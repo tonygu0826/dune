@@ -29,14 +29,16 @@ function fixture(respond = () => new Response(null, { status: 204 })) {
   return { calls, send: (path, opts) => apex.fetch(request(path, opts), env), env };
 }
 
-test('the two bindings are the only upstreams and there are no deployment routes, keys or persistence', () => {
+test('only the production HTTPS API route and two bindings are enabled, with no keys or persistence', () => {
   const text = readFileSync(new URL('./wrangler.toml', import.meta.url), 'utf8');
-  assert.match(text, /workers_dev = true/);
+  assert.match(text, /workers_dev = false/);
+  const route = 'routes = [{ pattern = "https://energydune.com/api/*", zone_name = "energydune.com" }]';
+  assert.ok(text.split('\n').includes(route));
   assert.match(text, /preview_urls = false/);
   assert.match(text, /\[observability\]\s+enabled = false/);
   assert.match(text, /binding = "ENQUIRIES"\s+service = "energydune-enquiries"/);
   assert.match(text, /binding = "INSIGHTS"\s+service = "energydune-insights"/);
-  assert.doesNotMatch(text, /\broutes?\b|d1_databases|\[vars\]|RESEND_API_KEY/);
+  assert.doesNotMatch(text.replace(route, ''), /\broutes?\b|d1_databases|\[vars\]|RESEND_API_KEY/);
 });
 
 test('only the four exact HTTPS paths and allowed methods invoke a service', async () => {

@@ -1,6 +1,6 @@
 # DUNE apex API gateway
 
-This module delegates to the two existing Workers through Cloudflare service bindings in the same account. It has no secrets, database, queue, public upstream fetch, fallback, retry loop, analytics or application logs. The supplied Wrangler configuration creates no zone routes. Account-level infrastructure logs and the existing services' own policies are separate.
+This module delegates to the two existing Workers through Cloudflare service bindings in the same account. It has no secrets, database, queue, public upstream fetch, fallback, retry loop, analytics or application logs. The production Wrangler configuration declares only the HTTPS API route. The workers.dev hostname and preview URLs are disabled. Account-level infrastructure logs and the existing services' own policies are separate.
 
 | HTTPS path on energydune.com | Methods | Service | Internal path |
 | --- | --- | --- | --- |
@@ -24,9 +24,9 @@ The production request body is streamed once. The two services retain their own 
 * Use direct edge traffic and same-account service bindings. Do not put an untrusted Worker in front of the gateway. A public cross-zone subrequest can change rate-limit identity. Local binding tests cannot establish the production edge transform settings. Check that no transform removes visitor IP headers. To confirm isolation without real data, use isolated staging service replicas and synthetic traffic from two distinct egress addresses. Compare limiter outcomes at the same edge location without logging or returning addresses. Avoid bursts against live bindings.
 * Retain `credentials: 'omit'` on the site and send the usual Origin. The analytics service accepts only `https://energydune.com`. Enquiries also accepts the www origin. The gateway never fabricates a browser origin or adds independent CORS grants. The analytics service supports GET health only.
 
-## Temporary checks
+## Temporary checks (inactive in production)
 
-The only test hostname is `energydune-apex.tonygu0826.workers.dev`. It accepts health requests and preflights. For POST it permits only an exact `application/octet-stream` probe, drops the entire body and removes body length and encoding. The existing services reject this type before writing. Regular form JSON or analytics text receives 403 locally. Do not use private or valid payloads. The bindings still target real services and each enquiry POST can consume a rate-limit slot.
+For the original preflight the test hostname was `energydune-apex.tonygu0826.workers.dev`. It accepts health requests and preflights. For POST it permits only an exact `application/octet-stream` probe, drops the entire body and removes body length and encoding. The existing services reject this type before writing. Regular form JSON or analytics text receives 403 locally. Do not use private or valid payloads. The bindings still target real services and each enquiry POST can consume a rate-limit slot.
 
 After a separately authorized staging deployment, an operator can run the following checks. Expect 200 on both health requests, 204 on allowed preflights and 415 on the empty wrong-type POSTs. Use no follow-redirect or retry flags. A DNT or Sec-GPC opt-out may instead yield 204 on analytics. Stop if any unexpected result occurs.
 
@@ -49,5 +49,5 @@ done
 1. Confirm the target account and existing service names. Keep the existing services running. Verify the two bindings before touching zone routes.
 2. The zone operator can assign one HTTPS route matching `https://energydune.com/api/*` after confirming that this namespace is dedicated to these endpoints. Every other path in this namespace returns 404. Do not route the entire website through this Worker. Ensure cache rules bypass these paths.
 3. Check both apex health paths and preflights before switching the site's endpoints and CSP. Preserve media types, privacy flags and the enquiry retry UUID. A healthy response does not demonstrate delivered email or a successful production write.
-4. Disable the temporary workers.dev hostname after cutover and synchronize the deployment configuration before any subsequent release. Keep the zone route managed by the selected release process.
+4. Keep the gateway workers.dev hostname and preview URLs disabled. Run Wrangler from this directory only. Check that the single HTTPS route and both service bindings are present after any deployment. The original service hostnames remain available to old pages.
 5. To roll back, restore the prior frontend endpoints and CSP first, verify the existing services, then remove the new zone route. Never replay possibly accepted submissions.
