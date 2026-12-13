@@ -9,6 +9,8 @@ import os
 from datetime import datetime
 from pathlib import Path
 
+import security_baseline
+import service_health
 from audit import collect_site, compare
 from actions import evaluate
 from optimizations import verify as verify_optimizations
@@ -59,6 +61,10 @@ def render(data):
     site, delta, sources = data["technical"], data["changes"], data["search_sources"]
     summary = site["summary"]
     state = "发现需处理的问题" if summary["critical"] else "本次未发现技术阻断"
+    checks = data.get("security") or {}
+    if (checks.get("status") == "attention" or checks.get("regressions")
+            or "attention" in checks.get("services", {}).values()):
+        state += "，网站安全或服务状态需优先核对"
     recorded = data.get("timing", {})
     schedule_note = ""
     if recorded.get("kind") == "daily":
@@ -81,6 +87,8 @@ def render(data):
         f"| 站点地图页面 | {coverage} |",
         f"| 技术问题 | 严重 {summary['critical']}；警告 {summary['warning']}；信息 {summary['info']} |",
         "| 检查范围 | HTTP、robots、sitemap、静态正文、canonical、hreflang、JSON-LD、AI 搜索爬虫权限 |", "",
+        *security_baseline.render(data.get("security")),
+        *service_health.render((data.get("security") or {}).get("services")),
         "## 搜索与 AI 引用", "",
         "| 数据源 | 状态 |", "| --- | --- |",
     ]
@@ -110,7 +118,7 @@ def render(data):
         lines.append(f"  - 操作：{safe_text(action['action'])}")
         lines.append(f"  - 验证：{safe_text(action['probe'])}")
     if not actions:
-        lines.append("本轮已执行的检查没有产生需修复事项，不添加固定待办。数据源未接入的限制单列在上面的搜索数据状态中。")
+        lines.append("本轮 SEO/GEO 检查没有产生需修复事项。网站安全基线和数据源限制单独列出。")
     if len(actions) > 30:
         lines.append(f"其余 {len(actions)-30} 项详见同批 JSON。")
     optimizations = data.get("optimization_checks", [])
@@ -147,6 +155,7 @@ def main():
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--kind", choices=("manual", "daily", "test"), default="manual")
     parser.add_argument("--expected-date", help="Toronto date selected by the workflow")
+    parser.add_argument("--service-health", action="store_true", help="Also check two fixed public DUNE health URLs")
     parser.add_argument("--private-metrics", action="store_true", help="Opt in to authorized APIs; private JSON is never included in the public report.")
     parser.add_argument("--private-output", type=Path)
     args = parser.parse_args()
@@ -189,6 +198,7 @@ def main():
         "version": 1, "report_date": now.date().isoformat(), "generated_at": now.isoformat(),
         "timezone": "America/Toronto", "technical": site,
         "changes": compare(previous, site), "baseline_checked_at": previous.get("checked_at") if previous else None,
+        "security": security_baseline.summarize(site, previous),
         "search_sources": measurement_status(), "queries": queries,
         "action_plan": evaluate(site, queries),
         "optimization_checks": verify_optimizations(site, json.loads((ROOT / 'optimization-log.json').read_text()) if (ROOT / 'optimization-log.json').exists() else []),
@@ -196,6 +206,8 @@ def main():
         "delivery": {"daily_generation": "GitHub Actions" if os.getenv("GITHUB_ACTIONS") else "local",
                      "automatic_codex_delivery": "external_task" if args.kind == "daily" else "not_requested"},
     }
+    if args.service_health:
+        data["security"]["services"] = service_health.collect()
     for result in data['optimization_checks']:
         for check in result['checks']:
             if check['status'] == 'passed':

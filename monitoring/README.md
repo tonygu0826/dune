@@ -17,7 +17,7 @@ python monitoring/run.py --output daily-report
 python monitoring/run.py --output daily-report --baseline prior-report/daily-result.json
 ```
 
-Runtime: Python 3.12; public checks have no third-party dependencies. The collector respects inherited proxies and TLS verification, allows only exact-origin public HTTPS GETs to energydune.com, caps bodies at 1 MiB and sitemap pages at 100, uses four page requests concurrently, and refuses external redirects. No search-engine result scraping or AI prompts are sent.
+Runtime: Python 3.12; public checks have no third-party dependencies. The site collector respects inherited proxies and TLS verification, allows only exact-origin public HTTPS GETs to energydune.com, caps bodies at 1 MiB and sitemap pages at 100, uses four page requests concurrently, and refuses external redirects. No search-engine result scraping or AI prompts are sent.
 
 ## What is measured
 
@@ -25,6 +25,15 @@ Runtime: Python 3.12; public checks have no third-party dependencies. The collec
 - Original HTML title, description, language, English/French alternatives and reciprocity, noindex directives, JSON-LD syntax and static readable text.
 - Allowed/blocked/unknown URL counts for named search and AI search crawlers. This measures permission only, not actual crawler traffic or citations.
 - Page-list changes, visible-text hashes and added/resolved technical findings against the previous available valid observation. CSS-only changes, off-site authority, complete Schema.org semantics, browser speed and Core Web Vitals are not measured.
+
+## Passive security baseline
+
+The Chinese security section reuses the same HTML GETs and adds at most three script GETs. In `daily-result.json`, `security.coverage` and `security.platform` give `ok`, `observed` and `expected` page counts. A missing observation is unknown. Inspect `technical.pages[].security` for individual boolean checks. `security.regressions` counts confirmed changes from true to false on the same URL. Older reports without these fields remain valid.
+
+- `security.status` covers HTTPS 200, the exact early CSP and no-referrer declarations, same-origin script references, absence of inline scripts other than JSON-LD, SHA-384 integrity markers on approved versioned script references and script byte checks, and the fixed enquiry destination on both mail pages only. The four legal pages normally have no external scripts. Update `security_baseline.py` and its tests together with any approved policy or endpoint change.
+- `security.platform_status` separately tracks response headers on successful page requests. Positive HSTS max-age, restrictive frame-ancestors or X-Frame-Options, nosniff, and a Permissions-Policy restriction with an empty allowlist count towards coverage. Missing controls are pending. Neither security section changes scheduling, exit codes or delivery.
+- `security.assets` verifies the bytes of `/app.js`, `/catalogue.js` and `/quote-state.js` against all observed valid SRI declarations and each SHA-256 version prefix. The only allowed query is the build's `?v=` plus 12 lowercase hex characters. Duplicate references use one GET per file. Conflicting declarations fail without a GET. Redirects, timeouts (5 seconds), absent observations and responses over 256 KiB remain unverified. Only flags, fixed filenames and counts are recorded. An inconsistent asset raises attention, while inconclusive results do not interrupt the report. A coordinated change to both markup and assets needs independent verification against the approved deployment.
+- The scheduled workflow also passes `--service-health`. This separate check only GETs the two fixed public DUNE Worker health resources, allows no redirects, and discards the response bodies. It records enquiry configuration and rate-limiter readiness, plus the expected MCP tool count and limiter readiness under `security.services`. Timeouts and unrecognized responses remain unknown. Update the expected count when adding tools. The monitor does not run JavaScript, submit an enquiry, verify mail delivery, invoke MCP tools or assess vulnerabilities. These checks cannot certify the entire site as secure.
 
 ## Tests, actions and applied improvements
 

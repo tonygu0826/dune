@@ -5,6 +5,7 @@ submission, cookies, credentials, search-engine scraping or third-party APIs.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import re
@@ -16,6 +17,11 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
+
+if __package__:
+    from . import security_baseline
+else:
+    import security_baseline
 
 MAX_BODY = 1024 * 1024
 MAX_PAGES = 100
@@ -84,10 +90,44 @@ def _fetch(url: str, origin: str) -> dict:
             except LookupError:
                 body = payload.decode("utf-8", errors="replace")
             return {"url": url, "status": response.status, "headers": headers, "body": body,
+                    "security_headers": security_baseline.response_checks(response.headers),
                     "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest(), "error": None}
     except (URLError, OSError, ValueError, HTTPException) as exc:
         # Do not copy request/response bodies or proxy credentials into reports.
         return {"url": url, "status": None, "headers": {}, "body": "", "error": type(exc).__name__ + ": public GET failed"}
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def _check_script(name, versions):
+    """GET one exact public asset. Conflicting declarations fail without a request."""
+    if name not in security_baseline.ASSETS or not versions:
+        return None
+    if len(versions) != 1:
+        return False
+    version, sri = next(iter(versions))
+    if not re.fullmatch(r"[0-9a-f]{12}", version):
+        return False
+    url = f"{security_baseline.ORIGIN}/{name}?v={version}"
+    limit = 256 * 1024
+    try:
+        request = Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "identity"})
+        with build_opener(_NoRedirect()).open(request, timeout=5) as response:
+            if response.status != 200 or response.geturl() != url:
+                return None
+            payload = response.read(limit + 1)
+            if len(payload) > limit:
+                return None
+    except HTTPError as exc:
+        exc.close()
+        return None
+    except (URLError, OSError, ValueError, HTTPException):
+        return None
+    digest = base64.b64encode(hashlib.sha384(payload).digest()).decode("ascii")
+    return sri == "sha384-" + digest and hashlib.sha256(payload).hexdigest()[:12] == version
 
 
 def _robots_octets(value: str) -> str:
@@ -207,12 +247,14 @@ class _Document(HTMLParser):
         self.links = []
         self.schemas = []
         self.visible = []
+        self.security = security_baseline.Markup()
         self._stack = []
         self._title = False
         self._schema = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        self.security.observe(tag, attrs, bool(self._stack and self._stack[-1][0] == "head"))
         if tag == "html":
             self.lang = attrs.get("lang", "")
         if tag == "title":
@@ -305,10 +347,15 @@ def _page(resource: dict) -> dict:
             "canonical": "", "hreflang": {}, "h1": [], "links": [], "schema_types": [], "visible_text_words": 0,
             "content_hash": None, "description_variants": {}, "issues": []}
     issues = page["issues"]
+    page["security"] = {}
+    if page["status"] is not None:
+        page["security"]["https"] = page["status"] == 200 and _allowed(url, security_baseline.ORIGIN)
     if resource.get("status") != 200:
         issues.append(_issue("page-http", "critical", "Canonical page did not return HTTP 200", url))
         return page
-    if "html" not in resource.get("headers", {}).get("content-type", "").lower():
+    page["security"].update(resource.get("security_headers", {}))
+    html = "html" in resource.get("headers", {}).get("content-type", "").lower()
+    if not html:
         issues.append(_issue("page-content-type", "critical", "Canonical page response is not identified as HTML", url))
     doc = _Document()
     try:
@@ -317,6 +364,9 @@ def _page(resource: dict) -> dict:
     except Exception:
         issues.append(_issue("html-parse", "critical", "HTML metadata could not be parsed", url))
         return page
+    if html:
+        page["security"].update(doc.security.checks(url))
+        page["_pins"] = doc.security.pins
     text = " ".join(" ".join(doc.visible).split())
     page.update(title=" ".join("".join(doc.title_parts).split()), description=doc.description.strip(),
                 lang=doc.lang, canonical=doc.canonicals[0] if doc.canonicals else "",
@@ -394,7 +444,7 @@ def _sitemap(resource: dict, origin: str) -> tuple[list[str], list[dict]]:
 
 
 def _public_resource(resource: dict) -> dict:
-    return {key: value for key, value in resource.items() if key != "body"}
+    return {key: value for key, value in resource.items() if key not in ("body", "security_headers")}
 
 
 def collect_site(origin: str = "https://energydune.com") -> dict:
@@ -411,6 +461,12 @@ def collect_site(origin: str = "https://energydune.com") -> dict:
         urls = [origin + "/"]
     with ThreadPoolExecutor(max_workers=4) as pool:
         pages = list(pool.map(lambda url: _page(_fetch(url, origin)), urls))
+        # Never follow URLs from markup. Deduplicate version/hash pairs for fixed paths.
+        pins = {name: set() for name in security_baseline.ASSETS}
+        for page in pages:
+            for name, version, sri in page.pop("_pins", ()):
+                pins[name].add((version, sri))
+        asset_checks = dict(zip(pins, pool.map(_check_script, pins, pins.values())))
     by_url = {page["url"]: page for page in pages}
     for page in pages:
         if page["status"] != 200:
@@ -456,7 +512,7 @@ def collect_site(origin: str = "https://energydune.com") -> dict:
     return {"origin": origin, "checked_at": datetime.now(timezone.utc).isoformat(),
             "scope": "Public GET technical readiness only; not search rankings, index coverage, AI mentions or citations",
             "resources": {name: _public_resource(value) for name, value in resources.items()},
-            "pages": pages, "crawler_access": access, "issues": issues,
+            "pages": pages, "asset_checks": asset_checks, "crawler_access": access, "issues": issues,
             "summary": {"pages_expected": None if fallback_page else len(urls), "pages_checked": len(pages),
                         "sitemap_valid": sitemap_valid, "fallback_page_only": fallback_page,
                         "http_ok": sum(page["status"] == 200 for page in pages), **counts,
