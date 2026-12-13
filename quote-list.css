@@ -17,7 +17,8 @@
 
 .content-article .pick-hint {
   margin: 18px 0 0;
-  font-size: 14px;
+  font-size: .9375rem;
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -48,16 +49,18 @@
   display: flex;
   align-items: center;
   gap: 12px 22px;
+  flex-wrap: wrap;
   padding: 17px 20px;
   margin-bottom: 28px;
   background: var(--paper);
   border-top: 3px solid var(--accent);
-  font-size: 14px;
+  font-size: .9375rem;
 }
 
 .quote-selected {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .quote-selected span {
@@ -72,22 +75,22 @@
   background: transparent;
   text-underline-offset: 4px;
   text-decoration: underline;
-  font-size: 13px;
-  min-height: 40px;
+  font-size: .9375rem;
+  min-height: 44px;
   padding-inline: 4px;
 }
 
 .quote-more {
   display: block;
-  padding-top: 12px;
+  padding-block: 12px 6px;
   text-align: center;
-  font-size: 13px;
+  font-size: .9375rem;
   font-weight: 600;
 }
 
 .quote-lines h2 {
   margin: 0 0 14px;
-  font-size: 19px;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -.015em;
 }
@@ -109,10 +112,14 @@
 
 .quote-line legend {
   float: left;
-  width: calc(100% - 70px);
+  width: calc(100% - 5rem);
+  text-wrap: pretty;
+  hyphens: none;
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
   padding: 0;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 .quote-line button {
@@ -131,9 +138,10 @@
 .quote-line .line-spec {
   clear: both;
   color: var(--muted);
-  margin: 0 0 12px;
-  padding-top: 4px;
-  font-size: 13px;
+  margin: 0 0 14px;
+  padding-top: 9px;
+  line-height: 1.55;
+  font-size: .9375rem;
 }
 
 #inquiry-form.list-active .form-row:has(> [data-single]) {
@@ -142,7 +150,7 @@
 
 .quote-lines [role="status"] {
   color: var(--accent-ink);
-  font-size: 14px;
+  font-size: .9375rem;
 }
 
 @media (max-width: 740px) {
@@ -158,7 +166,7 @@
   }
 
   .quote-selected span {
-    font-size: 12px;
+    font-size: .875rem;
   }
 
   .quote-line {
@@ -166,17 +174,17 @@
   }
 
   .quote-line legend {
-    font-size: 14px;
+    font-size: 1rem;
   }
 
   .quote-line button {
     top: 2px;
     right: 8px;
-    font-size: 12px;
+    font-size: .875rem;
   }
 
   .quote-line .form-row {
-    gap: 9px;
+    gap: 14px;
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -191,11 +199,13 @@
 .grade-compare {
   margin-top: 12px;
   border-block: 1px solid var(--line);
-  font-size: 13px;
+  font-size: .9375rem;
 }
 
 .grade-compare summary {
-  padding: 12px 0;
+  padding: 14px 0;
+  font-size: .9375rem;
+  line-height: 1.5;
   color: var(--accent-ink);
   cursor: pointer;
   font-weight: 600;
@@ -210,7 +220,7 @@
 
 .grade-compare th, .grade-compare td {
   text-align: center;
-  padding: 10px 3px;
+  padding: 12px 4px;
   border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
   line-height: 1.45;
@@ -228,6 +238,8 @@
 
 .grade-compare small, #message-limit {
   display: block;
+  font-size: .8125rem;
+  line-height: 1.5;
   color: var(--muted);
   font-weight: 400;
 }
@@ -252,11 +264,18 @@ textarea:invalid + #message-limit {
     padding-inline: 10px;
   }
   .grade-compare {
-    font-size: 12px;
+    font-size: .875rem;
+  }
+  .grade-compare th, .grade-compare td {
+    padding: 10px 2px;
   }
   .grade-compare th:first-child {
     padding-left: 3px;
     width: 34%;
+    hyphens: auto;
+  }
+  .grade-compare small {
+    font-size: .75rem;
   }
 }
 
@@ -277,7 +296,7 @@ textarea:invalid + #message-limit {
   flex: none;
   gap: 8px;
   min-height: 44px;
-  font-size: 12px;
+  font-size: .875rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--surface);
@@ -295,7 +314,7 @@ textarea:invalid + #message-limit {
 .quote-count {
   min-width: 21px;
   padding-inline: 4px;
-  font-size: 12px;
+  font-size: .8125rem;
   line-height: 21px;
   text-align: center;
   color: var(--ink);
@@ -307,11 +326,13 @@ textarea:invalid + #message-limit {
   flex-basis: 100%;
   justify-content: flex-start;
   margin-top: -15px;
-  font-size: 14px;
+  font-size: 1rem;
   gap: 10px;
 }
 
 .quote-hero .quote-label {
+  text-wrap: balance;
+  line-height: 1.5;
   text-decoration: underline;
   text-decoration-color: var(--accent-light);
   text-underline-offset: 5px;
@@ -323,7 +344,7 @@ textarea:invalid + #message-limit {
   padding-block: 12px;
   margin-block: 12px;
   border-block: 1px solid var(--line);
-  font-size: 13px;
+  font-size: .9375rem;
   line-height: 1.6;
 }
 
@@ -353,7 +374,7 @@ textarea:invalid + #message-limit {
 }
 
 .quote-tools a {
-  font-size: 14px;
+  font-size: .9375rem;
   font-weight: 600;
   color: var(--accent-ink);
   text-decoration: underline;
@@ -418,7 +439,8 @@ textarea:invalid + #message-limit {
     border-top: 3px solid var(--accent);
     box-shadow: 0 3px 14px rgb(9 44 52 / 20%);
     background: var(--ink);
-    font-size: 13px;
+    font-size: .9375rem;
+    max-width: calc(100% - 28px);
   }
   body:has(.quote-float:not([hidden])) > footer {
     padding-bottom: calc(90px + env(safe-area-inset-bottom));
@@ -430,9 +452,9 @@ textarea:invalid + #message-limit {
     display: none;
   }
   .quick-quote .button {
-    min-height: 46px;
+    min-height: 48px;
     padding-inline: 14px;
-    font-size: 13px;
+    font-size: .9375rem;
   }
 }
 @media (max-width: 680px) {
@@ -443,7 +465,7 @@ textarea:invalid + #message-limit {
   .mail-header-inner { column-gap: 12px; }
   .mail-header-inner .brand-logo { width: min(46vw, 210px); }
   .mail-header-inner .quote-header { order: 1; }
-  .hero-actions .quote-hero { font-size: 13px; margin-top: -6px; }
+  .hero-actions .quote-hero { font-size: .9375rem; margin-top: -6px; }
 }
 @media (max-width: 420px) {
   .content-header-inner .brand-logo { width: min(46vw, 180px); }
@@ -455,9 +477,9 @@ textarea:invalid + #message-limit {
 
 .quote-lines .quote-scope {
   color: var(--muted);
-  margin: 0 0 16px;
-  font-size: 13px;
-  line-height: 1.5;
+  margin: 0 0 18px;
+  font-size: .9375rem;
+  line-height: 1.6;
 }
 
 /* Keep the enquiry and the saved product list available at every width. */
@@ -475,14 +497,21 @@ textarea:invalid + #message-limit {
   line-height: 1.3;
 }
 .header-short { display: none; }
-@media (min-width: 1080px) and (max-width: 1220px) {
-  .site-header .header-inner { gap: 16px; width: calc(100% - 44px); }
-  .header-inner .brand-logo { width: 206px; }
-  .header-inner .desktop-nav, .header-inner .header-actions { gap: 16px; }
-  .header-inner .desktop-nav a { font-size: 11px; letter-spacing: .35px; }
+@media (min-width: 67.5em) and (max-width: 81em) {
+  .site-header .header-inner {
+    --nav-gap: clamp(12px, 10vw - 96px, 16px);
+    gap: var(--nav-gap);
+    width: calc(100% - 44px);
+  }
+  .header-inner .brand-logo { width: clamp(184px, 50vw - 356px, 206px); }
+  .header-inner .desktop-nav, .header-inner .header-actions { gap: var(--nav-gap); }
+  .header-inner .desktop-nav a { letter-spacing: .2px; }
   .header-inner .header-contact { gap: 10px; padding-inline: 12px; }
 }
-@media (max-width: 1079px) {
+@media (min-width: 67.5em) and (max-width: 73em) {
+  .header-inner .desktop-nav a { font-size: .8125rem; }
+}
+@media (width < 67.5em) {
   .site-header .header-inner { width: calc(100% - 40px); }
   .header-inner .desktop-nav { display: none; }
   .header-inner .menu-toggle { display: flex; }
@@ -492,19 +521,19 @@ textarea:invalid + #message-limit {
   .site-header .header-inner { width: calc(100% - 28px); gap: 10px; }
   .header-inner .header-actions { gap: 10px; }
   .header-inner .brand-logo { width: clamp(112px, calc(100vw - 300px), 214px); }
-  .header-inner .header-contact { padding-inline: 12px; font-size: 12px; }
+  .header-inner .header-contact { padding-inline: 12px; }
   .header-inner .header-contact > span[aria-hidden] { display: none; }
   .header-inner .menu-toggle { width: 38px; padding-inline: 7px; }
 }
 @media (max-width: 550px) {
   .site-header .header-inner { width: calc(100% - 20px); gap: 5px; min-height: 70px; }
   .header-inner .header-actions { gap: 5px; }
-  .header-inner .brand-logo { width: clamp(98px, calc(100vw - 220px), 184px); }
+  .header-inner .brand-logo { width: clamp(88px, calc(100vw - 232px), 184px); }
   .header-inner .language-current, .header-inner .language-divider,
   .header-inner .header-contact [data-i18n="getInTouch"] { display: none; }
-  .header-inner .language-switch { justify-content: center; width: 32px; font-size: 12px; }
+  .header-inner .language-switch { justify-content: center; min-width: 32px; font-size: .875rem; }
   .header-inner .header-short { display: inline; }
-  .header-inner .header-contact { font-size: 11px; padding-inline: 8px; }
+  .header-inner .header-contact { font-size: .8125rem; padding-inline: 8px; }
   .header-inner .menu-toggle { width: 32px; padding-inline: 4px; }
 }
 
@@ -529,8 +558,8 @@ textarea:invalid + #message-limit {
 
 .contact .contact-address {
   margin: 14px 0 0;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   font-style: normal;
   color: #f6efe2;
   overflow-wrap: anywhere;
