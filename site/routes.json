@@ -4,10 +4,10 @@
     "alternate": "/fr/",
     "language": "en",
     "title": "Multi-brand lubricants & energy | DUNE ENERGY GLOBAL",
-    "description": "Enquire about multi-brand engine oils, industrial lubricants, transmission fluids, greases and energy products. Product specifications and supply confirmed by quotation.",
+    "description": "Request a quote for multi-brand lubricants or energy products from DUNE ENERGY GLOBAL. Send your specifications, quantity and destination in English or French.",
     "file": "index.html",
     "kind": "WebPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/mail/",
@@ -23,11 +23,11 @@
     "path": "/lubricants/",
     "alternate": "/fr/lubrifiants/",
     "language": "en",
-    "title": "Automotive and industrial lubricants | DUNE ENERGY GLOBAL",
-    "description": "Lubricants and lubricating oil for automotive and industrial applications. Explore oil and grease types, product requirements and US or Canadian enquiries.",
+    "title": "Multi-brand lubricant supplier | DUNE ENERGY GLOBAL",
+    "description": "Compare engine oils, industrial lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
     "file": "lubricants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/products/",
@@ -63,11 +63,11 @@
     "path": "/products/industrial-lubricants/",
     "alternate": "/fr/products/lubrifiants-industriels/",
     "language": "en",
-    "title": "Industrial lubricants | DUNE ENERGY GLOBAL",
-    "description": "Enquire about hydraulic, gear and compressor oils by application, ISO VG grade and equipment requirement. Include reference, quantity and destination.",
+    "title": "Industrial lubricants and hydraulic oils | DUNE ENERGY GLOBAL",
+    "description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
     "file": "products/industrial-lubricants/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/products/transmission-and-gear-oils/",
@@ -103,11 +103,11 @@
     "path": "/guides/lubricant-selection/",
     "alternate": "/fr/guides/lubricant-selection/",
     "language": "en",
-    "title": "How to specify a lubricant for an enquiry | DUNE ENERGY GLOBAL",
-    "description": "Prepare a lubricant enquiry using the application, SAE or ISO VG grade, NLGI consistency and API/ACEA or OEM requirements. Know which documents to request.",
+    "title": "How do SAE, ISO VG and NLGI grades differ? | DUNE ENERGY GLOBAL",
+    "description": "Compare SAE 5W-30 and 75W-90, ISO VG 46 and NLGI 2. See which grade describes engine oil, gear oil, industrial oil or grease and what to check in the manual.",
     "file": "guides/lubricant-selection/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/about/",
@@ -124,10 +124,10 @@
     "alternate": "/",
     "language": "fr",
     "title": "Lubrifiants multimarques et énergie | DUNE ENERGY GLOBAL",
-    "description": "Demandez des huiles moteur, lubrifiants industriels, fluides de transmission, graisses et produits énergétiques. Spécifications et disponibilité confirmées par devis.",
+    "description": "Demandez un devis à DUNE ENERGY GLOBAL pour des lubrifiants multimarques ou des produits énergétiques. Précisez la quantité et la destination.",
     "file": "fr/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/fr/mail/",
@@ -143,11 +143,11 @@
     "path": "/fr/lubrifiants/",
     "alternate": "/lubricants/",
     "language": "fr",
-    "title": "Lubrifiants automobiles et industriels | DUNE ENERGY GLOBAL",
-    "description": "Lubrifiants automobiles et industriels : huiles et graisses, applications et choix du produit. Demandes avec une destination aux États-Unis ou au Canada.",
+    "title": "Fournisseur de lubrifiants multimarques | DUNE ENERGY GLOBAL",
+    "description": "Comparez huiles moteur, lubrifiants industriels et graisses. Demandez un devis pour le Canada ou les États-Unis en précisant le grade, le format et la quantité.",
     "file": "fr/lubrifiants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/fr/products/",
@@ -183,11 +183,11 @@
     "path": "/fr/products/lubrifiants-industriels/",
     "alternate": "/products/industrial-lubricants/",
     "language": "fr",
-    "title": "Lubrifiants industriels | DUNE ENERGY GLOBAL",
-    "description": "Demandez des huiles hydrauliques, pour réducteurs ou compresseurs selon l’application, le grade ISO VG et l’équipement. Précisez quantité et destination.",
+    "title": "Lubrifiants industriels et huiles hydrauliques | DUNE ENERGY GLOBAL",
+    "description": "Demandez un devis pour une huile hydraulique, de réducteur ou de compresseur. Consultez un exemple de demande pour le grade ISO VG 46.",
     "file": "fr/products/lubrifiants-industriels/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/fr/products/huiles-transmission-engrenages/",
@@ -223,11 +223,11 @@
     "path": "/fr/guides/lubricant-selection/",
     "alternate": "/guides/lubricant-selection/",
     "language": "fr",
-    "title": "Comment préciser un lubrifiant dans une demande | DUNE ENERGY GLOBAL",
-    "description": "Préparez votre demande avec l’application, le grade SAE ou ISO VG, la consistance NLGI et les normes API/ACEA ou constructeur. Identifiez les documents utiles.",
+    "title": "Quelle différence entre SAE, ISO VG et NLGI ? | DUNE ENERGY GLOBAL",
+    "description": "Comparez SAE 5W-30 et 75W-90, ISO VG 46 et NLGI 2. Distinguez la viscosité des huiles de la consistance des graisses et vérifiez les exigences du fabricant.",
     "file": "fr/guides/lubricant-selection/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/fr/about/",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import hashlib
 from html import escape
 import json
@@ -20,13 +21,14 @@ CONTENT = json.loads((ROOT / 'site/content.json').read_text())
 PILLAR = json.loads((ROOT / 'site/pillar.json').read_text())
 ORIGIN = CONFIG['origin']
 VERSION = CONFIG['cache_version']
-UPDATED = CONFIG['updated']
+PUBLISHED = CONFIG['updated']
+PAGE_UPDATES = CONFIG['page_updates']
 OUTPUTS: dict[str, str] = {}
 ROUTES: list[dict] = []
 LANGUAGES = ['en', 'fr']
 UI = {
-    'en': dict(home='Home', products='Products', guide='Selection guide', about='About DUNE', enquiry='Send an enquiry', resources='Product information', all_products='Explore all product categories', applications='Applications', checklist='What to include in your enquiry', questions='Common questions', references='Technical references', related='Related information', specifications='Product specifications and availability are confirmed by quotation.', brand='Brand names identify requested products, not authorised distribution.', updated='Updated 2 November 2026', summary='At a glance', contact='Contact', process='From requirements to quotation', facts='Company information', language='Read this page in French', reference_note='References explain industry terminology. They do not establish the specification, approval or availability of an individual product.'),
-    'fr': dict(home='Accueil', products='Produits', guide='Guide de sélection', about='À propos de DUNE', enquiry='Envoyer une demande', resources='Informations produits', all_products='Voir toutes les catégories', applications='Applications', checklist='Renseignements à joindre à votre demande', questions='Questions fréquentes', references='Références techniques', related='Informations connexes', specifications='Les spécifications et la disponibilité des produits sont confirmées par devis.', brand='Les marques identifient les produits demandés et n’impliquent pas de distribution agréée.', updated='Mis à jour le 2 novembre 2026', summary='En bref', contact='Contact', process='Des besoins au devis', facts='Informations sur l’entreprise', language='Read this page in English', reference_note='Ces références expliquent les termes du secteur. Elles ne confirment ni les spécifications, ni les homologations, ni la disponibilité d’un produit donné.'),
+    'en': dict(home='Home', products='Products', guide='Selection guide', about='About DUNE', enquiry='Send an enquiry', resources='Product information', all_products='Explore all product categories', applications='Applications', checklist='What to include in your enquiry', questions='Common questions', references='Technical references', related='Related information', specifications='Product specifications and availability are confirmed by quotation.', brand='Brand names identify requested products, not authorised distribution.', summary='At a glance', contact='Contact', process='From requirements to quotation', facts='Company information', language='Read this page in French', reference_note='References explain industry terminology. They do not establish the specification, approval or availability of an individual product.'),
+    'fr': dict(home='Accueil', products='Produits', guide='Guide de sélection', about='À propos de DUNE', enquiry='Envoyer une demande', resources='Informations produits', all_products='Voir toutes les catégories', applications='Applications', checklist='Renseignements à joindre à votre demande', questions='Questions fréquentes', references='Références techniques', related='Informations connexes', specifications='Les spécifications et la disponibilité des produits sont confirmées par devis.', brand='Les marques identifient les produits demandés et n’impliquent pas de distribution agréée.', summary='En bref', contact='Contact', process='Des besoins au devis', facts='Informations sur l’entreprise', language='Read this page in English', reference_note='Ces références expliquent les termes du secteur. Elles ne confirment ni les spécifications, ni les homologations, ni la disponibilité d’un produit donné.'),
 }
 
 
@@ -67,6 +69,15 @@ PAGES = CONTENT['pages']
 CATEGORIES = [p for p in PAGES if p['id'] != 'lubricant-selection']
 GUIDE = next(p for p in PAGES if p['id'] == 'lubricant-selection')
 SOURCES = {s['id']: s for s in CONTENT['sources']}
+BY_ID = {p['id']: p for p in PAGES + [PILLAR]}
+
+
+def updated_label(day, lang):
+    stamp = date.fromisoformat(day)
+    if lang == 'fr':
+        months = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
+        return f'Mis à jour le {stamp.day} {months[stamp.month - 1]} {stamp.year}'
+    return f'Updated {stamp.day} {stamp:%B %Y}'
 
 
 def organization():
@@ -126,11 +137,17 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
         f'<meta name="twitter:image" content="{absolute("/assets/lubricants-social.jpg")}">',
         '<link rel="icon" type="image/svg+xml" href="/assets/dune-symbol.svg?v=oil-amber-1">',
     ]
-    tags.extend(f'<link rel="stylesheet" href="/{name}?v={VERSION}">' for name in css)
+    for name in css:
+        version = VERSION
+        if name == 'seo.css' and path in PAGE_UPDATES:
+            version = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
+        tags.append(f'<link rel="stylesheet" href="/{name}?v={version}">')
     if endpoint:
         tags.append('<meta name="dune-enquiry-endpoint" content="https://energydune-enquiries.tonygu0826.workers.dev/enquiries">')
     if script:
-        tags.append(f'<script src="/app.js?v={VERSION}" defer></script>')
+        # Homepage metadata is also set by the client-side translations.
+        version = VERSION if endpoint else hashlib.sha256(OUTPUTS['app.js'].encode()).hexdigest()[:12]
+        tags.append(f'<script src="/app.js?v={version}" defer></script>')
     if structured:
         data = json.dumps(structured, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
         tags.append('<script type="application/ld+json">' + data + '</script>')
@@ -139,7 +156,7 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
 
 def register(path, other, lang, title, description, document, kind, modified=True):
     OUTPUTS[file_for(path)] = document + '\n'
-    ROUTES.append({'path': path, 'alternate': other, 'language': lang, 'title': title, 'description': description, 'file': file_for(path), 'kind': kind, 'lastmod': UPDATED if modified else None})
+    ROUTES.append({'path': path, 'alternate': other, 'language': lang, 'title': title, 'description': description, 'file': file_for(path), 'kind': kind, 'lastmod': PAGE_UPDATES.get(path, PUBLISHED) if modified else None})
 
 
 def render_header(lang, other):
@@ -193,22 +210,32 @@ def render_category_or_guide(page, lang):
     path, other = route(page, lang), route(page, 'fr' if lang == 'en' else 'en')
     is_guide = page['id'] == 'lubricant-selection'
     is_pillar = page['id'] == 'lubricants'
-    title = text['title'] + ' | DUNE ENERGY GLOBAL'
+    title = text.get('search_title', text['title']) + ' | DUNE ENERGY GLOBAL'
+    updated = PAGE_UPDATES.get(path, PUBLISHED)
     crumbs = [(ui['home'], home(lang))]
     if not is_guide and not is_pillar:
         crumbs.append((ui['products'], prefix(lang) + '/products/'))
     crumbs.append((text['title'], path))
-    body = '<p class="content-updated">' + e(ui['updated']) + '</p>'
-    if text.get('applications'):
+    body = '<p class="content-updated">' + e(updated_label(updated, lang)) + '</p>'
+    if is_guide:
+        body += render_comparison(lang)
+    elif is_pillar:
+        choices = ''.join(
+            f'<li><a href="{route(BY_ID[key], lang)}">{e(label)}</a></li>'
+            for key, label in text['category_labels'].items()
+        )
+        body += f'<section class="content-section"><h2>{e(text["category_heading"])}</h2><ul>{choices}</ul></section>'
+    elif text.get('applications'):
         body += '<section class="content-section"><h2>' + e(ui['applications']) + '</h2><ul>' + ''.join('<li>' + e(item) + '</li>' for item in text['applications']) + '</ul></section>'
     for section in text.get('sections', []):
         body += '<section class="content-section"><h2>' + e(section['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in section['paragraphs'])
+        if link := section.get('link'):
+            href = route(BY_ID[link['page']], lang)
+            body += f'<p><a href="{href}">{e(link["label"])}</a></p>'
         cited = [SOURCES[s] for s in section.get('source_ids', []) if s in SOURCES and SOURCES[s].get('publish', True)]
         if cited:
             body += '<p class="source-links">' + ('Références : ' if lang == 'fr' else 'References: ') + ' · '.join(f'<a href="#reference-{e(source["id"])}">{e(source.get("publisher", source["title"]))}</a>' for source in cited) + '</p>'
         body += '</section>'
-    if is_guide:
-        body += render_comparison(lang)
     if text.get('checklist'):
         body += '<section class="content-section"><h2>' + e(ui['checklist']) + '</h2><ul>' + ''.join('<li>' + e(item) + '</li>' for item in text['checklist']) + '</ul></section>'
     if text.get('faqs'):
@@ -219,26 +246,43 @@ def render_category_or_guide(page, lang):
         body += '<section class="content-section"><h2>' + e(ui['references']) + '</h2><p>' + e(ui['reference_note']) + '</p><ul class="source-list">' + ''.join(f'<li id="reference-{e(source["id"])}"><a href="{e(source["url"])}">{e(source.get("title_" + lang, source.get("title", source["id"])))}</a></li>' for source in sources) + '</ul></section>'
     body += cta(lang, None if is_guide or is_pillar else page['id']) + related(lang, page['id'])
     aside = '' if is_guide or is_pillar else '<aside class="content-aside"><h2>' + e(ui['summary']) + '</h2><p>' + e(text['summary']) + '</p><p>' + e(ui['specifications']) + '</p><a class="text-link" href="' + e(mail(lang, page['id'])) + '">' + e(ui['enquiry']) + '</a><p><a href="' + route(GUIDE, lang) + '">' + e(ui['guide']) + '</a></p></aside>'
-    extra = {'dateModified': UPDATED}
+    extra = {'dateModified': updated}
     if is_pillar:
-        extra['about'] = {'@type': 'Thing', 'name': 'Automotive and industrial lubricants'}
+        extra['about'] = {'@type': 'Thing', 'name': text['title']}
         extra['audience'] = {'@type': 'BusinessAudience', 'geographicArea': [{'@type': 'Country', 'name': country} for country in CONFIG['target_enquiry_markets']]}
         extra['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES) if p['id'] != 'energy']}
     elif is_guide:
-        extra['mainEntity'] = {'@type': 'Article', '@id': absolute(path) + '#article', 'headline': text['title'], 'description': text['summary'], 'inLanguage': lang, 'datePublished': UPDATED, 'dateModified': UPDATED, 'author': {'@id': absolute('/#organization')}, 'publisher': {'@id': absolute('/#organization')}, 'mainEntityOfPage': {'@id': absolute(path) + '#webpage'}}
+        extra['mainEntity'] = {'@type': 'Article', '@id': absolute(path) + '#article', 'headline': text['title'], 'description': text['summary'], 'inLanguage': lang, 'datePublished': PUBLISHED, 'dateModified': updated, 'author': {'@id': absolute('/#organization')}, 'publisher': {'@id': absolute('/#organization')}, 'mainEntityOfPage': {'@id': absolute(path) + '#webpage'}}
     else:
         extra['mainEntity'] = {'@type': 'Service', '@id': absolute(path) + '#supply-enquiry', 'name': text['title'], 'serviceType': 'Product sales and supply enquiries', 'provider': {'@id': absolute('/#organization')}, 'description': text['summary'], 'url': absolute(mail(lang, page['id']))}
+    if is_guide or is_pillar:
+        # Match the references actually shown in the document.
+        owner = extra['mainEntity'] if is_guide else extra
+        owner['citation'] = [source['url'] for source in sources]
     page_shell(path, other, lang, title, text['meta_description'], text['title'], text['summary'], body, crumbs, 'WebPage' if is_guide or is_pillar else 'CollectionPage', aside, extra, heading_cta=is_pillar)
 
 
 def render_comparison(lang):
     if lang == 'en':
-        title, headers = 'Viscosity, consistency and performance are different', ['Designation', 'What it describes', 'What it does not confirm']
-        rows = [('SAE J300', 'Engine oil viscosity grades, such as 5W-30.', 'API/ACEA performance, an OEM approval or drain interval.'), ('SAE J306', 'Automotive gear lubricant viscosity grades, such as 75W-90.', 'Interchangeability with an engine oil of a similar number.'), ('ISO VG', 'Industrial lubricant viscosity grade based on kinematic viscosity at 40°C.', 'Suitability for every hydraulic, gear or compressor application.'), ('NLGI', 'Grease consistency grade, such as NLGI 2.', 'Base oil viscosity, thickener compatibility or performance specification.'), ('API / ACEA / OEM', 'Performance categories, requirements or specific manufacturer approvals.', 'That every product of the same viscosity grade is approved.')]
+        title, headers = 'How to read a lubricant grade', ['Designation', 'What it describes', 'What it does not confirm']
+        rows = [('SAE J300', 'Engine oil viscosity grades, such as 5W-30.', 'API/ACEA performance, an OEM approval or drain interval.'), ('SAE J306', 'Automotive gear lubricant viscosity grades, such as 75W-90.', 'Interchangeability with an engine oil of a similar number.'), ('ISO VG', 'Industrial oil grades such as ISO VG 46, based on kinematic viscosity at 40 °C.', 'Suitability for every hydraulic, gear or compressor application.'), ('NLGI', 'Grease consistency grade, such as NLGI 2.', 'Base oil viscosity, thickener compatibility or performance specification.'), ('API / ACEA / OEM', 'Performance categories, requirements or specific manufacturer approvals.', 'That every product of the same viscosity grade is approved.')]
     else:
-        title, headers = 'Viscosité, consistance et performance : des notions distinctes', ['Désignation', 'Ce qu’elle décrit', 'Ce qu’elle ne confirme pas']
-        rows = [('SAE J300', 'Les grades de viscosité des huiles moteur, par exemple 5W-30.', 'La performance API/ACEA, une homologation constructeur ou un intervalle de vidange.'), ('SAE J306', 'Les grades de viscosité des lubrifiants pour engrenages automobiles, par exemple 75W-90.', 'L’interchangeabilité avec une huile moteur portant un nombre proche.'), ('ISO VG', 'Le grade de viscosité des lubrifiants industriels, fondé sur la viscosité cinématique à 40 °C.', 'L’aptitude à toutes les applications hydrauliques, d’engrenages ou de compression.'), ('NLGI', 'Le grade de consistance d’une graisse, par exemple NLGI 2.', 'La viscosité de l’huile de base, la compatibilité des épaississants ou les performances.'), ('API / ACEA / OEM', 'Des catégories de performance, exigences ou homologations précises de constructeurs.', 'L’homologation de tout produit présentant le même grade de viscosité.')]
-    return '<section class="content-section"><h2>' + e(title) + '</h2><div class="table-scroll" tabindex="0" role="region" aria-label="' + e(title) + '"><table class="comparison-table"><thead><tr>' + ''.join('<th scope="col">' + e(h) + '</th>' for h in headers) + '</tr></thead><tbody>' + ''.join('<tr><th scope="row">' + e(row[0]) + '</th>' + ''.join('<td>' + e(v) + '</td>' for v in row[1:]) + '</tr>' for row in rows) + '</tbody></table></div></section>'
+        title, headers = 'Comment lire le grade d’un lubrifiant ?', ['Désignation', 'Ce qu’elle décrit', 'Ce qu’elle ne confirme pas']
+        rows = [('SAE J300', 'Les grades de viscosité des huiles moteur, par exemple 5W-30.', 'La performance API/ACEA, une homologation constructeur ou un intervalle de vidange.'), ('SAE J306', 'Les grades de viscosité des lubrifiants pour engrenages automobiles, par exemple 75W-90.', 'L’interchangeabilité avec une huile moteur portant un nombre proche.'), ('ISO VG', 'Le grade des huiles industrielles selon leur viscosité cinématique à 40 °C, par exemple ISO VG 46.', 'L’aptitude à toutes les applications hydrauliques, d’engrenages ou de compression.'), ('NLGI', 'Le grade de consistance d’une graisse, par exemple NLGI 2.', 'La viscosité de l’huile de base, la compatibilité des épaississants ou les performances.'), ('API / ACEA / OEM', 'Des catégories de performance, exigences ou homologations précises de constructeurs.', 'L’homologation de tout produit présentant le même grade de viscosité.')]
+    columns = ''.join(f'<th scope="col" role="columnheader">{e(h)}</th>' for h in headers)
+    records = []
+    for label, *values in rows:
+        cells = ''.join(
+            f'<td role="cell"><span class="grade-label" aria-hidden="true">{e(header)}</span>{e(value)}</td>'
+            for header, value in zip(headers[1:], values, strict=True)
+        )
+        records.append(f'<tr role="row"><th scope="row" role="rowheader">{e(label)}</th>{cells}</tr>')
+    return (
+        f'<section class="content-section"><h2 id="grade-comparison">{e(title)}</h2>'
+        '<div class="table-scroll"><table class="comparison-table" role="table" aria-labelledby="grade-comparison">'
+        f'<thead role="rowgroup"><tr role="row">{columns}</tr></thead>'
+        f'<tbody role="rowgroup">{"".join(records)}</tbody></table></div></section>'
+    )
 
 
 def render_hub(lang):
@@ -265,7 +309,7 @@ def render_about(lang):
         paragraphs = ['Transmettez la catégorie de produits, la marque ou la référence souhaitée, les spécifications, la quantité et la destination au moyen de notre page de demande. Les précisions techniques permettent de distinguer des produits aux noms ou aux grades de viscosité proches.', 'La disponibilité, les spécifications, le conditionnement et les besoins de livraison sont examinés pour chaque demande. Le site présente des informations par catégorie, sans publier de stocks en temps réel, de prix ou de délais confirmés.', 'Demandez la fiche technique (PDS/TDS), la fiche de données de sécurité (SDS/FDS) et les justificatifs d’homologation constructeur nécessaires pour le produit proposé. Une fiche de données de sécurité n’est pas une homologation de performance.']
     body = '<section class="content-section"><h2>' + e(ui['facts']) + '</h2><dl class="fact-list">' + ''.join('<div><dt>' + e(k) + '</dt><dd>' + e(v) + '</dd></div>' for k, v in pairs) + '</dl></section>'
     body += '<section class="content-section"><h2>' + e(ui['process']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in paragraphs) + '<p>' + e(ui['brand']) + '</p></section>'
-    destination = PILLAR[lang]['sections'][-1]
+    destination = next(s for s in PILLAR[lang]['sections'] if s.get('id') == 'delivery-details')
     body += '<section class="content-section"><h2>' + e(destination['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in destination['paragraphs']) + '</section>'
     body += cta(lang) + related(lang)
     page_shell(path, other, lang, heading, description, heading, summary, body, [(ui['home'], home(lang)), (ui['about'], path)], 'AboutPage', extra={'mainEntity': {'@id': absolute('/#organization')}})
@@ -333,6 +377,10 @@ def render_existing_template(lang, is_mail=False):
     switch.set('data-language-link', '')
     switch.set('aria-label', COPY[lang]['switchLanguage'])
     if not is_mail:
+        for nav in body.xpath('//nav[@class="desktop-nav" or @id="mobile-nav"]'):
+            link = etree.Element('a', href=route(PILLAR, lang))
+            link.text = 'Lubrifiants' if lang == 'fr' else 'Lubricants'
+            nav.insert(1, link)
         hero = body.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," hero-image ")]')[0]
         hero.set('src', '/assets/lubricants-hero-1536.webp')
         hero.set('srcset', ', '.join(f'/assets/lubricants-hero-{width}.webp {width}w' for width in [640, 1024, 1536]))
@@ -347,7 +395,13 @@ def render_existing_template(lang, is_mail=False):
             heading.text = None
             heading.append(link)
         products = body.xpath('//*[@id="products"]')[0]
-        strip = html.fragment_fromstring('<div class="resource-strip"><p>' + e(UI[lang]['resources']) + '</p><div class="resource-links"><a href="' + route(PILLAR, lang) + '">' + ('Lubrifiants' if lang == 'fr' else 'Lubricants') + '</a><a href="' + prefix(lang) + '/products/">' + e(UI[lang]['all_products']) + '</a><a href="' + route(GUIDE, lang) + '">' + e(UI[lang]['guide']) + '</a></div></div>')
+        resources = [
+            (route(PILLAR, lang), PILLAR[lang]['title']),
+            (prefix(lang) + '/products/', UI[lang]['all_products']),
+            (route(GUIDE, lang), 'Comparer SAE, ISO VG et NLGI' if lang == 'fr' else 'Compare SAE, ISO VG and NLGI'),
+        ]
+        links = ''.join(f'<a href="{href}">{e(label)}</a>' for href, label in resources)
+        strip = html.fragment_fromstring(f'<div class="resource-strip"><p>{e(UI[lang]["resources"])}</p><div class="resource-links">{links}</div></div>')
         products.append(strip)
         about = body.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," about-copy ")]')[0]
         about.append(html.fragment_fromstring('<a class="text-link" href="' + prefix(lang) + '/about/">' + e(UI[lang]['about']) + ' <span aria-hidden="true">↗</span></a>'))
@@ -357,6 +411,8 @@ def render_existing_template(lang, is_mail=False):
     title = COPY[lang]['enquiryPageTitle' if is_mail else 'pageTitle']
     desc = COPY[lang]['enquiryPageDescription' if is_mail else 'metaDescription']
     extra = {'mainEntity': {'@id': absolute('/#organization')}} if is_mail else {'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES)]}}
+    if not is_mail:
+        extra['dateModified'] = PAGE_UPDATES.get(path, PUBLISHED)
     data = schema(path, lang, title, desc, 'ContactPage' if is_mail else 'WebPage', extra=extra)
     css = ('styles.css', 'mail.css') if is_mail else ('styles.css', 'seo.css')
     document = f'<!doctype html>\n<html lang="{lang}">\n' + head(path, other, lang, title, desc, data, css, True, is_mail) + '\n' + html.tostring(body, encoding='unicode', method='html') + '\n</html>'
@@ -403,11 +459,15 @@ def render_discovery():
     bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Meta-WebIndexer', 'facebookexternalhit']
     OUTPUTS['robots.txt'] = '# Public pages may be crawled by search engines and user-requested AI retrieval.\n' + '\n'.join('User-agent: ' + bot for bot in bots) + '\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ' + absolute('/sitemap.xml') + '\n'
     lines = ['# DUNE ENERGY GLOBAL', '', '> Energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications. Official website: https://energydune.com/.', '', 'DUNE ENERGY GLOBAL INC. is the legal company name. Contact: info@energydune.com. Availability and specifications are confirmed by quotation. SINOPEC and Great Wall Lubricants identify requested products; their listing does not imply authorised distribution. This website publishes category-level information, not live inventory, prices, SKU-level approvals or confirmed lead times.', '', '## Company and enquiries', '', '- [Company profile](https://energydune.com/about/): Public company identity, scope and quotation process.', '- [Send an enquiry](https://energydune.com/mail/): Direct enquiry form.', '- [French homepage](https://energydune.com/fr/): Site en français.', '- [French company profile](https://energydune.com/fr/about/): Informations sur l’entreprise.', '', '## Product information', '']
-    lines += [f'- [Automotive and industrial lubricants]({absolute(route(PILLAR, "en"))}): Lubricating oils, greases, application choices and enquiries with US or Canadian destinations; supply terms require a quotation.', f'- [Lubrifiants automobiles et industriels]({absolute(route(PILLAR, "fr"))}): Version française.']
+    for lang in LANGUAGES:
+        lines.append(f'- [{PILLAR[lang]["title"]}]({absolute(route(PILLAR, lang))}) — {PILLAR[lang]["meta_description"]}')
     for p in CATEGORIES:
         lines.append(f'- [{p["en"]["title"]}]({absolute(route(p, "en"))}): {p["en"]["summary"]}')
-        lines.append(f'- [{p["fr"]["title"]}]({absolute(route(p, "fr"))}): Version française.')
-    lines += ['', '## Selection reference', '', f'- [Lubricant selection guide]({absolute(route(GUIDE, "en"))}): SAE, ISO VG, NLGI, performance specifications, OEM approvals and enquiry details.', f'- [Guide de sélection]({absolute(route(GUIDE, "fr"))}): Version française.', '', '## Public machine-readable access', '', '- [MCP documentation](https://energydune-mcp.tonygu0826.workers.dev/docs): Public company and category lookup tools. Its enquiry tool prepares a draft; it does not send email.', '', '## Policies and discovery', '', '- [Privacy policy](https://energydune.com/privacy.html)', '- [Terms of use](https://energydune.com/terms.html)', '- [XML sitemap](https://energydune.com/sitemap.xml)', '']
+        lines.append(f'- [{p["fr"]["title"]}]({absolute(route(p, "fr"))}) — {p["fr"]["summary"]}')
+    lines += ['', '## Selection reference', '']
+    for lang in LANGUAGES:
+        lines.append(f'- [{GUIDE[lang]["title"]}]({absolute(route(GUIDE, lang))}) — {GUIDE[lang]["meta_description"]}')
+    lines += ['', '## Public machine-readable access', '', '- [MCP documentation](https://energydune-mcp.tonygu0826.workers.dev/docs): Public company and category lookup tools. Its enquiry tool prepares a draft; it does not send email.', '', '## Policies and discovery', '', '- [Privacy policy](https://energydune.com/privacy.html)', '- [Terms of use](https://energydune.com/terms.html)', '- [XML sitemap](https://energydune.com/sitemap.xml)', '']
     OUTPUTS['llms.txt'] = '\n'.join(lines)
     OUTPUTS['indexnow-key.txt'] = (ROOT / 'site/indexnow-key.txt').read_text().strip() + '\n'
 
@@ -425,6 +485,8 @@ def build(check=False):
         render_about(lang)
     render_legal()
     render_404()
+    if not PAGE_UPDATES.keys() <= {r['path'] for r in ROUTES if r['lastmod']}:
+        raise ValueError('Unknown or undated route in page_updates')
     render_discovery()
     OUTPUTS['site/routes.json'] = json.dumps(ROUTES, ensure_ascii=False, indent=2) + '\n'
     mismatches = []

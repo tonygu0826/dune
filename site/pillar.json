@@ -35,14 +35,22 @@
   ],
   "en": {
     "title": "Automotive and industrial lubricants",
-    "meta_description": "Lubricants and lubricating oil for automotive and industrial applications. Explore oil and grease types, product requirements and US or Canadian enquiries.",
-    "summary": "Find the lubricant category that matches your vehicle, equipment and purchasing requirement. DUNE ENERGY GLOBAL accepts multi-brand lubricant enquiries for automotive, commercial vehicle and industrial applications, with the product reference, specification, quantity and destination forming the basis of each request.",
+    "meta_description": "Compare engine oils, industrial lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
+    "summary": "DUNE ENERGY GLOBAL supplies automotive and industrial lubricants from multiple brands. For a quote to a US or Canadian destination, send the product name or equipment specification, pack size, quantity and destination.",
     "applications": [
       "Passenger cars",
       "Commercial vehicles",
       "Industrial equipment"
     ],
     "sections": [
+      {
+        "heading": "How to request a quote for the United States or Canada",
+        "paragraphs": [
+          "For a US destination, include the city, state and ZIP code. For Canada, include the city, province or territory and postal code. Add the requested date and indicate whether you need the exact brand or would consider an alternative. We accept enquiries in English and French. The quotation confirms availability, specifications and delivery terms."
+        ],
+        "source_ids": [],
+        "id": "delivery-details"
+      },
       {
         "heading": "What are automotive and industrial lubricants?",
         "paragraphs": [
@@ -75,14 +83,18 @@
       {
         "heading": "Read the grade in its application context",
         "paragraphs": [
-          "SAE engine-oil viscosity grades, automotive gear-lubricant grades, industrial ISO VG grades and NLGI grease consistency describe different classifications. None is a complete product specification. Start with the equipment requirement, then check the exact product's current technical information. The selection guide explains these grade systems and the distinction between a performance statement and a formal manufacturer approval."
+          "Engine oil and automotive gear oil use different SAE viscosity scales. Industrial oil specifications often use ISO VG. For grease, record the NLGI consistency grade. In each case, copy the performance requirements and any required approval from the equipment manual."
         ],
         "source_ids": [
           "saemobilus-j300",
           "saemobilus-j306-current",
           "nlgi-glossary",
           "mobil-gear-pds"
-        ]
+        ],
+        "link": {
+          "page": "lubricant-selection",
+          "label": "Compare SAE, ISO VG and NLGI grades"
+        }
       },
       {
         "heading": "Identify the brand and product reference",
@@ -93,13 +105,6 @@
           "mobil-product-faq",
           "mobil-gear-pds"
         ]
-      },
-      {
-        "heading": "Enquiries with a US or Canadian destination",
-        "paragraphs": [
-          "For enquiries with a US or Canadian delivery destination, provide the country, city, state or province and postal code, together with the product, quantity, packaging and requested date. These details describe your purchasing requirement. Availability, specifications, delivery arrangements and commercial terms need confirmation in the quotation for the particular request. You can describe your requirements in English or French."
-        ],
-        "source_ids": []
       }
     ],
     "checklist_heading": "Start a lubricant enquiry",
@@ -147,18 +152,35 @@
       "label": "Enquire about lubricants",
       "text": "Send your product requirements, quantity and destination to info@energydune.com.",
       "email": "info@energydune.com"
+    },
+    "search_title": "Multi-brand lubricant supplier",
+    "category_heading": "Which lubricant do you need?",
+    "category_labels": {
+      "passenger": "Passenger car engine oil",
+      "commercial": "Heavy-duty diesel engine oil",
+      "industrial": "Hydraulic, industrial gear and compressor oils",
+      "driveline": "Transmission fluids and automotive gear oils",
+      "grease": "Bearing and multipurpose greases"
     }
   },
   "fr": {
     "title": "Lubrifiants automobiles et industriels",
-    "meta_description": "Lubrifiants automobiles et industriels : huiles et graisses, applications et choix du produit. Demandes avec une destination aux États-Unis ou au Canada.",
-    "summary": "Identifiez la catégorie de lubrifiant adaptée à votre véhicule, à votre équipement et à votre besoin d’achat. DUNE ENERGY GLOBAL reçoit les demandes de lubrifiants multimarques pour véhicules légers, véhicules commerciaux et applications industrielles, selon la référence, la spécification, la quantité et la destination souhaitées.",
+    "meta_description": "Comparez huiles moteur, lubrifiants industriels et graisses. Demandez un devis pour le Canada ou les États-Unis en précisant le grade, le format et la quantité.",
+    "summary": "DUNE ENERGY GLOBAL fournit des lubrifiants automobiles et industriels de plusieurs marques. Pour une demande de prix au Canada ou aux États-Unis, indiquez le produit ou les exigences du fabricant, le format, la quantité et la destination.",
     "applications": [
       "Véhicules légers",
       "Véhicules commerciaux",
       "Équipements industriels"
     ],
     "sections": [
+      {
+        "heading": "Comment demander un devis pour le Canada ou les États-Unis ?",
+        "paragraphs": [
+          "Pour le Canada, précisez la ville, la province ou le territoire et le code postal. Pour les États-Unis, indiquez la ville, l’État et le code ZIP. Ajoutez la date souhaitée et précisez si vous acceptez d’étudier une autre marque. Vous pouvez écrire en français ou en anglais. Le devis confirme la disponibilité, les spécifications et les modalités de livraison."
+        ],
+        "source_ids": [],
+        "id": "delivery-details"
+      },
       {
         "heading": "Qu’est-ce qu’un lubrifiant automobile ou industriel ?",
         "paragraphs": [
@@ -191,14 +213,18 @@
       {
         "heading": "Lire le grade dans son contexte d’application",
         "paragraphs": [
-          "Les grades SAE pour huiles moteur, les grades pour engrenages automobiles, les grades industriels ISO VG et la consistance NLGI des graisses décrivent des classifications différentes. Aucun ne constitue une spécification complète. Partez des exigences de l’équipement, puis vérifiez la documentation technique à jour du produit exact. Le guide de sélection explique ces systèmes et distingue une déclaration de performance d’une homologation formelle du constructeur."
+          "Les huiles moteur et les huiles pour engrenages automobiles utilisent deux échelles de viscosité SAE distinctes. Les huiles industrielles portent souvent un grade ISO VG. Pour une graisse, relevez le grade de consistance NLGI. Dans chaque cas, reprenez les normes de performance et les homologations exigées dans le manuel."
         ],
         "source_ids": [
           "saemobilus-j300",
           "saemobilus-j306-current",
           "nlgi-glossary",
           "mobil-gear-pds"
-        ]
+        ],
+        "link": {
+          "page": "lubricant-selection",
+          "label": "Comparer les grades SAE, ISO VG et NLGI"
+        }
       },
       {
         "heading": "Identifier la marque et la référence",
@@ -209,13 +235,6 @@
           "mobil-product-faq",
           "mobil-gear-pds"
         ]
-      },
-      {
-        "heading": "Demandes avec une destination aux États-Unis ou au Canada",
-        "paragraphs": [
-          "Pour une demande avec une destination de livraison aux États-Unis ou au Canada, précisez le pays, la ville, l’État ou la province et le code postal, avec le produit, la quantité, l’emballage et la date souhaitée. Ces éléments décrivent votre besoin d’achat. La disponibilité, les spécifications, les modalités de livraison et les conditions commerciales doivent être confirmées par le devis correspondant. Vous pouvez décrire vos besoins en anglais ou en français."
-        ],
-        "source_ids": []
       }
     ],
     "checklist_heading": "Préparer une demande de lubrifiant",
@@ -263,6 +282,15 @@
       "label": "Demander un lubrifiant",
       "text": "Envoyez les exigences du produit, la quantité et la destination à info@energydune.com.",
       "email": "info@energydune.com"
+    },
+    "search_title": "Fournisseur de lubrifiants multimarques",
+    "category_heading": "Quel lubrifiant recherchez-vous ?",
+    "category_labels": {
+      "passenger": "Huiles moteur pour véhicules légers",
+      "commercial": "Huiles moteur diesel pour poids lourds",
+      "industrial": "Huiles hydrauliques, pour engrenages industriels et pour compresseurs",
+      "driveline": "Fluides de transmission et huiles pour engrenages automobiles",
+      "grease": "Graisses pour roulements et graisses polyvalentes"
     }
   }
 }

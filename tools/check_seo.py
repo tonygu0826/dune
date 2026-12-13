@@ -44,6 +44,33 @@ for item in routes:
     graph = graphs[0]['@graph']
     ids = {node['@id'] for node in graph}
     assert {ORIGIN + '/#organization', ORIGIN + '/#website', ORIGIN + path + '#webpage'} <= ids, path
+    page = next(node for node in graph if node.get('@id') == ORIGIN + path + '#webpage')
+    assert title == item['title'] == page['name'], path
+    assert description == item['description'] == page['description'], path
+    for field, expected in [('title', title), ('description', description)]:
+        assert doc.xpath(f'//meta[@property="og:{field}"]/@content') == [expected], path
+        assert doc.xpath(f'//meta[@name="twitter:{field}"]/@content') == [expected], path
+    if 'dateModified' in page:
+        assert page['dateModified'] == item['lastmod'], path
+    headings = [' '.join(h.text_content().split()) for h in doc.xpath('//article/section/h2')]
+    assert len(headings) == len(set(headings)), (path, 'duplicate section')
+    prefix = '/fr' if language == 'fr' else ''
+    pillar = '/fr/lubrifiants/' if prefix else '/lubricants/'
+    industrial = prefix + ('/products/lubrifiants-industriels/' if prefix else '/products/industrial-lubricants/')
+    guide = prefix + '/guides/lubricant-selection/'
+    if path == prefix + '/':
+        for menu in ['desktop-nav', 'mobile-nav']:
+            assert doc.xpath('//nav[@class=$menu]/a[@href=$dest]', menu=menu, dest=pillar), path
+    if path in (guide, pillar, industrial):
+        links = set(doc.xpath('//article/section[@class="content-section"]//a/@href'))
+        assert {guide: {pillar, industrial}, pillar: {industrial, guide}, industrial: {pillar}}[path] <= links, path
+    if path in (guide, pillar):
+        author = page['mainEntity'] if path == guide else page
+        assert author['citation'] == doc.xpath('//ul[@class="source-list"]/li/a/@href'), path
+        if path == guide:
+            assert author['datePublished'] <= author['dateModified'] == item['lastmod'], path
+            assert len(doc.xpath('//article/section[1]//table/tbody/tr')) == 5, path
+            assert len(doc.xpath('//table/tbody/tr/td/span[@class="grade-label"]')) == 10, path
     organization = next(node for node in graph if node.get('@type') == 'Organization')
     assert organization['email'] == 'info@energydune.com', path
     assert not {'address', 'telephone', 'aggregateRating', 'review', 'sameAs'} & organization.keys(), path
@@ -67,7 +94,10 @@ for item in routes:
             assert linked.xpath('//*[@id=$identifier]', identifier=unquote(parts.fragment)), (path, url)
 
 namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-listed = [node.text for node in ET.parse(ROOT / 'sitemap.xml').findall('s:url/s:loc', namespace)]
+entries = ET.parse(ROOT / 'sitemap.xml').findall('s:url', namespace)
+listed = [node.findtext('s:loc', namespaces=namespace) for node in entries]
+for url, entry in zip(listed, entries):
+    assert entry.findtext('s:lastmod', namespaces=namespace) == by_path[urlsplit(url).path]['lastmod'], url
 assert set(listed) == {ORIGIN + path for path in by_path} and len(listed) == len(routes)
 missing = html.parse(str(ROOT / '404.html'))
 assert missing.xpath('//meta[@name="robots"][contains(@content,"noindex")]')

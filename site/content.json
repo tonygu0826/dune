@@ -416,8 +416,8 @@
       ],
       "en": {
         "title": "Industrial lubricants",
-        "meta_description": "Enquire about hydraulic, gear and compressor oils by application, ISO VG grade and equipment requirement. Include reference, quantity and destination.",
-        "summary": "DUNE ENERGY GLOBAL accepts enquiries for hydraulic oils, industrial gear oils and compressor oils. Start with the equipment and its lubrication requirement, then identify the requested brand or reference. An industrial viscosity grade helps describe the request, but it does not make different application types interchangeable.",
+        "meta_description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
+        "summary": "DUNE ENERGY GLOBAL accepts enquiries for hydraulic, industrial gear and compressor oils. Include the machine model and oil specification from the manual so the supplier can check the exact product and grade.",
         "applications": [
           "Hydraulic systems",
           "Industrial gearboxes",
@@ -445,6 +445,18 @@
               "mobil-compressor-pds",
               "nlgi-glossary"
             ]
+          },
+          {
+            "heading": "Example request for ISO VG 46 hydraulic oil",
+            "paragraphs": [
+              "“Please quote four 20 L pails of ISO VG 46 hydraulic oil for delivery to [city, state and ZIP code]. The equipment is [make and model]. The manual requires [specification]. Please include the technical data sheet and safety data sheet.”",
+              "Replace the bracketed details and adjust the quantity and packaging to your needs. The quotation confirms available pack sizes and delivery terms."
+            ],
+            "source_ids": [],
+            "link": {
+              "page": "lubricants",
+              "label": "Prepare a multi-brand lubricant enquiry for the US or Canada"
+            }
           }
         ],
         "checklist_heading": "Include in your enquiry",
@@ -477,12 +489,13 @@
           "label": "Enquire about industrial lubricants",
           "text": "Send the application, specification, quantity and destination to info@energydune.com. Supply details are confirmed by quotation.",
           "email": "info@energydune.com"
-        }
+        },
+        "search_title": "Industrial lubricants and hydraulic oils"
       },
       "fr": {
         "title": "Lubrifiants industriels",
-        "meta_description": "Demandez des huiles hydrauliques, pour réducteurs ou compresseurs selon l’application, le grade ISO VG et l’équipement. Précisez quantité et destination.",
-        "summary": "DUNE ENERGY GLOBAL reçoit les demandes d’huiles hydrauliques, d’huiles pour engrenages industriels et d’huiles pour compresseurs. Partez de l’équipement et de ses exigences de lubrification, puis indiquez la marque ou la référence souhaitée. Le grade de viscosité précise la demande, sans rendre les différentes applications interchangeables.",
+        "meta_description": "Demandez un devis pour une huile hydraulique, de réducteur ou de compresseur. Consultez un exemple de demande pour le grade ISO VG 46.",
+        "summary": "DUNE ENERGY GLOBAL reçoit les demandes de prix pour les huiles hydrauliques, les huiles pour engrenages industriels et les huiles pour compresseurs. Précisez le modèle de la machine et la spécification indiquée dans le manuel.",
         "applications": [
           "Systèmes hydrauliques",
           "Réducteurs industriels",
@@ -510,6 +523,18 @@
               "mobil-compressor-pds",
               "nlgi-glossary"
             ]
+          },
+          {
+            "heading": "Exemple de demande de prix pour une huile hydraulique ISO VG 46",
+            "paragraphs": [
+              "« Je souhaite un devis pour quatre seaux de 20 L d’huile hydraulique ISO VG 46 à destination de [ville, province et code postal]. La machine est un modèle [marque et modèle]. Le manuel exige [spécification]. Merci de joindre la fiche technique et la fiche de données de sécurité. »",
+              "Adaptez la quantité et les renseignements entre crochets à vos besoins. Le devis confirme les formats disponibles et les modalités de livraison."
+            ],
+            "source_ids": [],
+            "link": {
+              "page": "lubricants",
+              "label": "Préparer une demande de lubrifiants multimarques pour le Canada ou les États-Unis"
+            }
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
@@ -542,7 +567,8 @@
           "label": "Demander un lubrifiant industriel",
           "text": "Envoyez l’application, la spécification, la quantité et la destination à info@energydune.com. Les conditions de fourniture sont confirmées par devis.",
           "email": "info@energydune.com"
-        }
+        },
+        "search_title": "Lubrifiants industriels et huiles hydrauliques"
       }
     },
     {
@@ -970,9 +996,9 @@
         "mobil-product-faq"
       ],
       "en": {
-        "title": "How to specify a lubricant for an enquiry",
-        "meta_description": "Prepare a lubricant enquiry using the application, SAE or ISO VG grade, NLGI consistency and API/ACEA or OEM requirements. Know which documents to request.",
-        "summary": "A clear lubricant enquiry describes the equipment requirement and the requested product separately. Start with the machine or vehicle documentation, identify the relevant viscosity or consistency system, then record the performance specification. Brand, quantity, packaging and destination complete the commercial request; they do not establish technical suitability.",
+        "title": "How do SAE, ISO VG and NLGI grades differ?",
+        "meta_description": "Compare SAE 5W-30 and 75W-90, ISO VG 46 and NLGI 2. See which grade describes engine oil, gear oil, industrial oil or grease and what to check in the manual.",
+        "summary": "SAE classifies viscosity on separate scales for engine oils and automotive gear oils. ISO VG classifies industrial oil by viscosity at 40 °C. NLGI grades describe grease consistency. None of these grades alone confirms a manufacturer approval.",
         "applications": [
           "Automotive lubricant purchasing",
           "Commercial vehicle maintenance",
@@ -991,9 +1017,9 @@
             ]
           },
           {
-            "heading": "2. Use the correct grade system",
+            "heading": "2. Match the grade to the application",
             "paragraphs": [
-              "SAE J300 classifies engine-oil viscosity; SAE J306 covers automotive gear-lubricant viscosity. These are different scales. ISO VG describes industrial lubricant viscosity at 40 °C. NLGI describes grease consistency, not the viscosity of its base oil. A grade number helps identify one property, but does not by itself establish performance or interchangeability."
+              "A vehicle axle manual might specify SAE 75W-90. An industrial gearbox manual might specify ISO VG 220. Both refer to gear oil, but the numbers follow different scales. Check the gearbox type, the specified grade and the required performance standard before comparing products."
             ],
             "source_ids": [
               "mobil-gear-pds",
@@ -1001,7 +1027,11 @@
               "nlgi-glossary",
               "saemobilus-j300",
               "saemobilus-j306-current"
-            ]
+            ],
+            "link": {
+              "page": "driveline",
+              "label": "Check transmission fluid and automotive gear oil specifications"
+            }
           },
           {
             "heading": "3. Keep performance and approval wording exact",
@@ -1024,14 +1054,22 @@
               "mobil-gear-pds",
               "mobil-compressor-pds",
               "mobil-product-faq"
-            ]
+            ],
+            "link": {
+              "page": "industrial",
+              "label": "See an example enquiry for ISO VG 46 hydraulic oil"
+            }
           },
           {
             "heading": "5. Complete the purchasing details",
             "paragraphs": [
               "Add the preferred brand, quantity with units, pack size, destination and requested date. Indicate whether an exact product is required or an alternative may be reviewed. An enquiry is a request for consideration; availability, specifications and commercial terms need confirmation in the quotation."
             ],
-            "source_ids": []
+            "source_ids": [],
+            "link": {
+              "page": "lubricants",
+              "label": "Request a lubricant quote for a US or Canadian destination"
+            }
           }
         ],
         "checklist_heading": "A compact enquiry checklist",
@@ -1064,9 +1102,9 @@
         }
       },
       "fr": {
-        "title": "Comment préciser un lubrifiant dans une demande",
-        "meta_description": "Préparez votre demande avec l’application, le grade SAE ou ISO VG, la consistance NLGI et les normes API/ACEA ou constructeur. Identifiez les documents utiles.",
-        "summary": "Une demande claire distingue les exigences de l’équipement du produit souhaité. Partez de la documentation du véhicule ou de la machine, identifiez le système de viscosité ou de consistance pertinent, puis relevez la spécification de performance. Marque, quantité, emballage et destination complètent la demande commerciale sans établir l’adéquation technique.",
+        "title": "Quelle différence entre SAE, ISO VG et NLGI ?",
+        "meta_description": "Comparez SAE 5W-30 et 75W-90, ISO VG 46 et NLGI 2. Distinguez la viscosité des huiles de la consistance des graisses et vérifiez les exigences du fabricant.",
+        "summary": "Les grades SAE indiquent la viscosité des huiles moteur et des huiles pour engrenages automobiles selon deux échelles distinctes. ISO VG classe les huiles industrielles selon leur viscosité à 40 °C. Le grade NLGI indique la consistance d’une graisse.",
         "applications": [
           "Achats de lubrifiants automobiles",
           "Entretien de véhicules commerciaux",
@@ -1085,9 +1123,9 @@
             ]
           },
           {
-            "heading": "2. Employer le bon système de grade",
+            "heading": "2. Associer le grade à l’application",
             "paragraphs": [
-              "SAE J300 classe la viscosité des huiles moteur ; SAE J306 concerne les lubrifiants d’engrenages automobiles. Ces échelles diffèrent. ISO VG décrit la viscosité des lubrifiants industriels à 40 °C. NLGI décrit la consistance d’une graisse, pas la viscosité de son huile de base. Un numéro de grade précise une propriété, sans suffire à établir performance ou interchangeabilité."
+              "Le manuel d’un pont automobile peut prescrire une huile SAE 75W-90. Celui d’un réducteur industriel peut indiquer ISO VG 220. Dans les deux cas, il s’agit d’huile pour engrenages, mais les échelles diffèrent. Vérifiez le type d’équipement, le grade et la norme de performance exigés avant de comparer deux produits."
             ],
             "source_ids": [
               "mobil-gear-pds",
@@ -1095,7 +1133,11 @@
               "nlgi-glossary",
               "saemobilus-j300",
               "saemobilus-j306-current"
-            ]
+            ],
+            "link": {
+              "page": "driveline",
+              "label": "Vérifier les spécifications des huiles de transmission et de pont"
+            }
           },
           {
             "heading": "3. Conserver les termes exacts de performance et d’homologation",
@@ -1118,14 +1160,22 @@
               "mobil-gear-pds",
               "mobil-compressor-pds",
               "mobil-product-faq"
-            ]
+            ],
+            "link": {
+              "page": "industrial",
+              "label": "Voir un exemple de demande pour une huile hydraulique ISO VG 46"
+            }
           },
           {
             "heading": "5. Compléter les détails d’achat",
             "paragraphs": [
               "Ajoutez la marque souhaitée, la quantité avec ses unités, le format, la destination et la date demandée. Indiquez si une référence exacte est nécessaire ou si une alternative peut être examinée. Une demande ouvre l’examen du besoin ; disponibilité, spécifications et conditions commerciales restent à confirmer par devis."
             ],
-            "source_ids": []
+            "source_ids": [],
+            "link": {
+              "page": "lubricants",
+              "label": "Préparer une demande de prix pour le Canada ou les États-Unis"
+            }
           }
         ],
         "checklist_heading": "Liste pratique pour votre demande",

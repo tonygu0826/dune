@@ -12,5 +12,15 @@
   "target_enquiry_markets": [
     "United States",
     "Canada"
-  ]
+  ],
+  "page_updates": {
+    "/": "2026-12-12",
+    "/fr/": "2026-12-12",
+    "/lubricants/": "2026-12-12",
+    "/fr/lubrifiants/": "2026-12-12",
+    "/guides/lubricant-selection/": "2026-12-12",
+    "/fr/guides/lubricant-selection/": "2026-12-12",
+    "/products/industrial-lubricants/": "2026-12-12",
+    "/fr/products/lubrifiants-industriels/": "2026-12-12"
+  }
 }
