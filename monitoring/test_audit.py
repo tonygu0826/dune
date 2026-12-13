@@ -66,6 +66,18 @@ class PageTests(unittest.TestCase):
         self.assertEqual(urls, [ORIGIN + "/"])
         self.assertEqual({issue["code"] for issue in issues}, {"sitemap-external-url", "sitemap-duplicate"})
 
+    def test_sitemap_catalogue_and_daily_cap(self):
+        for count in (64, 100, 101):
+            with self.subTest(count=count):
+                pages = [f"{ORIGIN}/products/{i}/" for i in range(count)]
+                entries = "".join(f"<url><loc>{url}</loc></url>" for url in pages)
+                urls, issues = _sitemap(resource(ORIGIN + "/sitemap.xml", f"<urlset>{entries}</urlset>"), ORIGIN)
+                self.assertEqual(urls, pages[:100])
+                self.assertEqual([issue["code"] for issue in issues], ["sitemap-cap"] if count > 100 else [])
+                if count > 100:
+                    self.assertEqual(issues[0]["severity"], "warning")
+                    self.assertIn("100-page", issues[0]["message"])
+
     def test_partial_http_read_returns_sanitized_failure(self):
         response = unittest.mock.MagicMock()
         response.__enter__.return_value = response

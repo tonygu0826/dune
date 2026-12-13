@@ -18,7 +18,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
 
 MAX_BODY = 1024 * 1024
-MAX_PAGES = 60
+MAX_PAGES = 100
 TIMEOUT = 15
 USER_AGENT = "DUNE-Daily-Readiness/1.0 (+https://energydune.com/)"
 CRAWLERS = (
@@ -389,7 +389,7 @@ def _sitemap(resource: dict, origin: str) -> tuple[list[str], list[dict]]:
     if not urls:
         issues.append(_issue("sitemap-empty", "critical", "No approved canonical URLs found in sitemap", resource["url"]))
     if len(urls) > MAX_PAGES:
-        issues.append(_issue("sitemap-cap", "warning", "Sitemap exceeds the 60-page daily check cap; remaining pages were not checked", resource["url"]))
+        issues.append(_issue("sitemap-cap", "warning", f"Sitemap exceeds the {MAX_PAGES}-page daily check cap. Remaining pages were not checked.", resource["url"]))
     return urls[:MAX_PAGES], issues
 
 

@@ -43,7 +43,7 @@ class KeywordActionTests(unittest.TestCase):
     def test_capped_observation_does_not_prove_a_target_is_missing(self):
         site = fixture()
         site["pages"] = site["pages"][:1]
-        site["issues"] = [{"code": "sitemap-cap", "severity": "warning", "message": "Only first 60 checked"}]
+        site["issues"] = [{"code": "sitemap-cap", "severity": "warning", "message": "Sitemap exceeds the daily check cap"}]
         result = evaluate(site, [QUERY])
         self.assertEqual(check(result, "sitemap")["status"], "unknown")
         self.assertEqual(check(result, "internal_entry")["status"], "passed")

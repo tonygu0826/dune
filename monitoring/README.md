@@ -17,7 +17,7 @@ python monitoring/run.py --output daily-report
 python monitoring/run.py --output daily-report --baseline prior-report/daily-result.json
 ```
 
-Runtime: Python 3.12; public checks have no third-party dependencies. The collector respects inherited proxies and TLS verification, allows only exact-origin public HTTPS GETs to energydune.com, caps bodies at 1 MiB and sitemap pages at 60, uses four page requests concurrently, and refuses external redirects. No search-engine result scraping or AI prompts are sent.
+Runtime: Python 3.12; public checks have no third-party dependencies. The collector respects inherited proxies and TLS verification, allows only exact-origin public HTTPS GETs to energydune.com, caps bodies at 1 MiB and sitemap pages at 100, uses four page requests concurrently, and refuses external redirects. No search-engine result scraping or AI prompts are sent.
 
 ## What is measured
 
