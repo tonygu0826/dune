@@ -3,14 +3,17 @@ import re
 from urllib.parse import urljoin, urlsplit
 
 ORIGIN = "https://energydune.com"
-LEGAL = {ORIGIN + "/" + name + ".html" for name in ("privacy", "privacy-fr", "terms", "terms-fr")}
+PRIVACY = {ORIGIN + "/privacy.html", ORIGIN + "/privacy-fr.html"}
+TERMS = {ORIGIN + "/terms.html", ORIGIN + "/terms-fr.html"}
+LEGAL = PRIVACY | TERMS
 MAIL = {ORIGIN + "/mail/", ORIGIN + "/fr/mail/"}
 ENDPOINT = "https://energydune-enquiries.tonygu0826.workers.dev/enquiries"
+EVENTS = "https://energydune-insights.tonygu0826.workers.dev/events"
 CSP = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
        "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; connect-src ")
 PAGE = {"https": "HTTPS 200", "csp": "页面 CSP", "referrer": "no-referrer",
         "scripts": "无跨源或内联执行脚本", "integrity": "脚本完整性标记", "enquiry": "询盘目标"}
-ASSETS = ("app.js", "catalogue.js", "quote-state.js")
+ASSETS = ("app.js", "catalogue.js", "quote-state.js", "tracking.js")
 SCRIPT = re.compile(r"/([a-z.-]+)\?v=([a-f0-9]{12})")
 HEADERS = {"hsts": "HSTS", "framing": "防嵌入", "nosniff": "nosniff", "permissions": "Permissions-Policy"}
 
@@ -74,10 +77,17 @@ class Markup:
 
     def checks(self, url):
         mail = url in MAIL
-        checks = {"csp": self.policy == [CSP + (ENDPOINT if mail else "'none'")],
+        connect = "'none'" if url in LEGAL else EVENTS
+        if mail:
+            connect = ENDPOINT + " " + EVENTS
+        checks = {"csp": self.policy == [CSP + connect],
                   "referrer": self.referrer == ["no-referrer"], "scripts": self.scripts}
-        if url not in LEGAL or self.has_script:
-            checks["integrity"] = self.has_script and self.integrity
+        if url not in TERMS or self.has_script:
+            names = [name for name, _, _ in self.pins]
+            # Privacy pages load only the consent controls. Terms have no scripts.
+            expected = names == ["tracking.js"] if url in PRIVACY else (
+                url not in TERMS and names.count("tracking.js") == 1 and len(names) > 1)
+            checks["integrity"] = self.integrity and expected
         if mail or self.endpoint:
             checks["enquiry"] = mail and self.endpoint == [ENDPOINT]
         return checks
@@ -93,7 +103,7 @@ def summarize(site, previous):
         if key == "enquiry":
             targets = MAIL | {url for url, values in pages.items() if key in values}
         elif key == "integrity":
-            targets = [url for url, values in pages.items() if url not in LEGAL or key in values]
+            targets = [url for url, values in pages.items() if url not in TERMS or key in values]
         observed = {url: pages[url][key] for url in targets if key in pages.get(url, {})}
         counts[key] = {"ok": sum(observed.values()), "observed": len(observed), "expected": len(targets)}
         lost = sum(old.get(url, {}).get(key) is True and not ok for url, ok in observed.items())

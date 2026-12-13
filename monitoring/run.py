@@ -159,7 +159,7 @@ def main():
     parser.add_argument("--kind", choices=("manual", "daily", "test"), default="manual")
     parser.add_argument("--expected-date", help="Toronto date selected by the workflow")
     parser.add_argument("--release-check", action="store_true", help="Compare live HTML against local public and source Git snapshots")
-    parser.add_argument("--service-health", action="store_true", help="Also check two fixed public DUNE health URLs")
+    parser.add_argument("--service-health", action="store_true", help="Also check fixed public DUNE health URLs")
     parser.add_argument("--private-metrics", action="store_true", help="Opt in to authorized APIs; private JSON is never included in the public report.")
     parser.add_argument("--private-output", type=Path)
     args = parser.parse_args()

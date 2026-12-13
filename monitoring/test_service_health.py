@@ -12,6 +12,8 @@ class HealthTests(unittest.TestCase):
             self.assertEqual(request.get_method(), "GET")
             self.assertIsNone(request.data)
             self.assertIn(request.full_url, health.URLS.values())
+            self.assertTrue(request.full_url.endswith("/health"))
+            self.assertFalse(request.has_header("Authorization"))
             self.assertEqual(timeout, 5)
             service = request.full_url.split("//")[1].split(".")[0]
             data = dict(status="ok", service=service, private="UNEXPECTED", tools=5,
@@ -26,9 +28,17 @@ class HealthTests(unittest.TestCase):
         with patch("service_health.build_opener") as opener:
             opener.return_value.open.side_effect = opened
             services = health.collect()
-            self.assertEqual(opener.return_value.open.call_count, 2)
-        self.assertEqual(services, {"enquiries": "ok", "mcp": "ok"})
+            self.assertEqual(opener.return_value.open.call_count, 3)
+        self.assertEqual(services, {"enquiries": "ok", "mcp": "ok", "insights": "ok"})
+        self.assertIn("访问统计服务正常", str(health.render(services)))
         self.assertNotIn("UNEXPECTED", str(health.render(services)))
+
+    def test_insights_only_requires_public_health(self):
+        self.assertEqual(health.URLS["insights"], "https://energydune-insights.tonygu0826.workers.dev/health")
+        self.assertEqual(health.evaluate("insights", {"status": "ok"}), "ok")
+        self.assertEqual(health.evaluate("insights", {"status": "degraded"}), "attention")
+        self.assertEqual(health.evaluate("insights", {"status": "ok", "service": "other"}), "unknown")
+        self.assertEqual(health.evaluate("insights", {}), "unknown")
 
     def test_unknown_and_unconfigured_are_not_healthy(self):
         self.assertEqual(health.evaluate("mcp", {}), "unknown")

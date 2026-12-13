@@ -10,6 +10,7 @@ import security_baseline as security
 
 ORIGIN = "https://energydune.com"
 ENDPOINT = "https://energydune-enquiries.tonygu0826.workers.dev/enquiries"
+EVENTS = "https://energydune-insights.tonygu0826.workers.dev/events"
 POLICY = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
           "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; connect-src ")
 HEADERS = {"strict-transport-security": "max-age=300; includeSubDomains",
@@ -17,10 +18,12 @@ HEADERS = {"strict-transport-security": "max-age=300; includeSubDomains",
            "permissions-policy": "camera=(), microphone=()"}
 
 
-def html(mail=False, legal=False):
-    target = ENDPOINT if mail else "'none'"
+def html(mail=False, legal=False, privacy=False):
+    target = "'none'" if legal else (ENDPOINT + " " if mail else "") + EVENTS
     endpoint = f'<meta name="dune-enquiry-endpoint" content="{ENDPOINT}">' if mail else ''
     script = '' if legal else f'<script src="/app.js?v=1234567890ab" integrity="sha384-{"a" * 64}"></script>'
+    if not legal or privacy:
+        script += f'<script src="/tracking.js?v=1234567890ab" integrity="sha384-{"a" * 64}"></script>'
     return (f'<html><head><meta http-equiv="Content-Security-Policy" content="{POLICY}{target}">'
             f'<meta name="referrer" content="no-referrer">{endpoint}{script}'
             '<script type="application/ld+json">{"@type":"WebPage"}</script></head></html>')
@@ -42,7 +45,7 @@ class SecurityTests(unittest.TestCase):
         version = hashlib.sha256(payload).hexdigest()[:12]
         digest = base64.b64encode(hashlib.sha384(payload).digest()).decode("ascii")
         js = "".join(f'<script src="/{name}?v={version}" integrity="sha384-{digest}"></script>'
-                     for name in security.ASSETS)
+                     for name in ("catalogue.js", "quote-state.js"))
         paths = ("/", "/mail/", "/fr/mail/")
         xml = "<urlset>" + "".join(f"<url><loc>{ORIGIN}{p}</loc></url>" for p in paths) + "</urlset>"
 
@@ -71,8 +74,8 @@ class SecurityTests(unittest.TestCase):
             self.assertEqual(current["asset_checks"], dict.fromkeys(security.ASSETS, True))
             previous = security.summarize(current, None)
             self.assertEqual(previous["status"], "ok")
-            self.assertEqual(previous["assets"]["ok"], 3)
-            self.assertIn("匹配 3/3", "\n".join(security.render(previous)))
+            self.assertEqual(previous["assets"]["ok"], 4)
+            self.assertIn("匹配 4/4", "\n".join(security.render(previous)))
             self.assertFalse(audit._check_script("app.js", {(version, "sha384-" + "1" * 64)}))
             self.assertFalse(audit._check_script("app.js", {("0" * 12, "sha384-" + digest)}))
             changed = dict(current, asset_checks={"app.js": False})
@@ -108,7 +111,7 @@ class SecurityTests(unittest.TestCase):
         for src in ("//example.org/a.js", "/unexpected.js?v=1234567890ab", "/app.js?v=1234567890ab&more"):
             observed = page("/", html().replace("/app.js?v=1234567890ab", src))
             self.assertFalse(observed["security"]["integrity"])
-            self.assertEqual(observed["_pins"], [])
+            self.assertEqual([pin[0] for pin in observed["_pins"]], ["tracking.js"])
 
     def test_existing_get_keeps_only_derived_header_results(self):
         response = MagicMock(status=200, headers=Message())
@@ -129,15 +132,36 @@ class SecurityTests(unittest.TestCase):
     def test_64_pages_and_separate_platform_pending(self):
         pages = [page(path, html(True)) for path in ("/mail/", "/fr/mail/")]
         pages += [page(f"/p/{i}/", html()) for i in range(58)]
-        pages += [page(url[len(ORIGIN):], html(legal=True))
+        pages += [page(url[len(ORIGIN):], html(legal=True, privacy=url in security.PRIVACY))
                   for url in security.LEGAL]
         result = security.summarize(site(*pages), None)
         self.assertEqual(result["status"], "ok")
         self.assertEqual(result["platform_status"], "pending")
         self.assertEqual(result["regressions"], {})
         text = "\n".join(security.render(result))
-        for part in ("页面 CSP 64/64", "脚本完整性标记 60/60", "询盘目标 2/2", "HSTS 0/64", "平台响应头（待办）"):
+        for part in ("页面 CSP 64/64", "脚本完整性标记 62/62", "询盘目标 2/2", "HSTS 0/64", "平台响应头（待办）"):
             self.assertIn(part, text)
+
+    def test_tracking_script_and_connect_scope(self):
+        privacy = html(legal=True, privacy=True)
+        terms = html(legal=True)
+        for path in ("/privacy.html", "/privacy-fr.html"):
+            self.assertFalse(page(path, terms)["security"]["integrity"])
+            changed = privacy.replace("connect-src 'none'", "connect-src " + EVENTS)
+            self.assertFalse(page(path, changed)["security"]["csp"])
+        for path in ("/terms.html", "/terms-fr.html"):
+            self.assertNotIn("integrity", page(path, terms)["security"])
+            self.assertFalse(page(path, privacy)["security"]["integrity"])
+        for path in ("/", "/fr/", "/mail/", "/fr/mail/"):
+            original = html(mail=path.endswith("/mail/"))
+            missing = original.replace("tracking.js", "app.js")
+            self.assertFalse(page(path, missing)["security"]["integrity"])
+            changed = original.replace(EVENTS, EVENTS + "/other")
+            self.assertFalse(page(path, changed)["security"]["csp"])
+        self.assertFalse(page("/", html().replace(EVENTS, ENDPOINT + " " + EVENTS))["security"]["csp"])
+        no_event = html(True).replace(" " + EVENTS, "")
+        self.assertFalse(page("/mail/", no_event)["security"]["csp"])
+        self.assertTrue(page("/mail/", no_event)["security"]["enquiry"])
 
     def test_changed_declarations_and_headers_only_count_confirmed_regressions(self):
         old = site(page("/mail/", html(True), HEADERS))
