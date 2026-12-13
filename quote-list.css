@@ -268,3 +268,194 @@ textarea:invalid + #message-limit {
 .grade-compare .pick-grade[aria-pressed="true"] {
   background-color: var(--ink);
 }
+
+/* Shared entry points use DUNE's wordmark, ink and amber palette. */
+.quote-access {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--surface);
+}
+
+.quote-access svg {
+  flex-shrink: 0;
+  color: var(--accent-light);
+}
+
+.quote-access:hover {
+  color: var(--accent-light);
+}
+
+.quote-count {
+  min-width: 21px;
+  padding-inline: 4px;
+  font-size: 12px;
+  line-height: 21px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--accent-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-actions .quote-hero {
+  flex-basis: 100%;
+  justify-content: flex-start;
+  margin-top: -15px;
+  font-size: 14px;
+  gap: 10px;
+}
+
+.quote-hero .quote-label {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-light);
+  text-underline-offset: 5px;
+}
+
+.content-aside .quote-category {
+  display: flex;
+  justify-content: flex-start;
+  padding-block: 12px;
+  margin-block: 12px;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.quote-category svg {
+  color: var(--accent-ink);
+}
+
+.quote-menu {
+  justify-content: flex-start;
+}
+
+.quote-float {
+  display: none;
+}
+
+.quote-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+  margin-bottom: 14px;
+}
+
+.quote-tools h2 {
+  margin: 0;
+}
+
+.quote-tools a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-block: 8px;
+}
+
+.quick-quote {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 24px;
+}
+
+.quote-add {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-gradient);
+}
+
+.quote-add:hover {
+  background: var(--accent-gradient-hover);
+}
+
+.quote-add[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+@media (min-width: 961px) {
+  .quick-quote a { display: none; }
+}
+@media (min-width: 681px) and (max-width: 860px) {
+  .header-inner { gap: 16px; }
+  .header-inner .brand-logo { width: 205px; }
+  .header-actions, .desktop-nav { gap: 14px; }
+}
+@media (max-width: 860px) {
+  .quote-header .quote-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .quote-header {
+    min-width: 44px;
+    gap: 5px;
+  }
+}
+@media (max-width: 740px) {
+  .quote-float {
+    display: inline-flex;
+    position: fixed;
+    z-index: 9;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    padding: 10px 14px;
+    min-height: 48px;
+    border-top: 3px solid var(--accent);
+    box-shadow: 0 3px 14px rgb(9 44 52 / 20%);
+    background: var(--ink);
+    font-size: 13px;
+  }
+  body:has(.quote-float:not([hidden])) > footer {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+  html:has(.quote-float:not([hidden])) {
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  body:has(input:focus, select:focus, .menu-toggle[aria-expanded="true"]) .quote-float {
+    display: none;
+  }
+  .quick-quote .button {
+    min-height: 46px;
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 680px) {
+  .header-inner .brand-logo {
+    width: clamp(126px, 44vw, 214px);
+  }
+  .header-inner, .header-actions { gap: 9px; }
+  .mail-header-inner { column-gap: 12px; }
+  .mail-header-inner .brand-logo { width: min(46vw, 210px); }
+  .mail-header-inner .quote-header { order: 1; }
+  .hero-actions .quote-hero { font-size: 13px; margin-top: -6px; }
+}
+@media (max-width: 420px) {
+  .content-header-inner .brand-logo { width: min(46vw, 180px); }
+  .quick-quote .button { width: 100%; }
+}
+@media print {
+  .quote-access, .quote-add { display: none; }
+}
+
+.quote-lines .quote-scope {
+  color: var(--muted);
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
