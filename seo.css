@@ -147,6 +147,10 @@
   text-wrap: balance;
 }
 
+.content-heading > .button {
+  margin-top: 20px;
+}
+
 .content-summary {
   max-width: 800px;
   margin: 0;
@@ -354,6 +358,56 @@ dl.fact-list > div {
 .comparison-table th {
   background: var(--paper);
   font-weight: 600;
+}
+
+.grade-label {
+  display: none;
+}
+
+/* Show each grade with both column labels at phone widths. */
+@media screen and (max-width: 640px) {
+  .comparison-table,
+  .comparison-table tbody,
+  .comparison-table tr,
+  .comparison-table th,
+  .comparison-table td {
+    display: block;
+    min-width: 0;
+  }
+
+  .comparison-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .comparison-table tr {
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    border: 0;
+    padding: 12px 16px;
+  }
+
+  .comparison-table th {
+    color: var(--accent-ink);
+    font-size: 17px;
+  }
+
+  .comparison-table td + td {
+    border-top: 1px solid var(--line);
+  }
+
+  .grade-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
 }
 
 .related-grid {
