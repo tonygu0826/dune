@@ -1,17 +1,20 @@
+import { PROVIDER_URL, readProviderResponse, type ProviderFetch, type ProviderResponseFormat } from './provider.ts';
+import { checkDelivery } from './delivery.ts';
+export type { ProviderFetch } from './provider.ts';
+import { claimLead, purgeExpiredLeads, recordNotification, type LeadStore, type Notification } from './leads.ts';
 import { isEmail, validateEnquiry, type Enquiry } from './validation.ts';
 
 export interface Env {
+  LEADS?: LeadStore;
   RESEND_API_KEY?: string;
   MAIL_FROM?: string;
   ENQUIRY_RATE_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   ENQUIRY_ALLOWED_ORIGINS?: string;
 }
-export type ProviderFetch = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
 export interface Dependencies { fetch?: ProviderFetch; timeoutMs?: number }
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const RECIPIENT = 'info@energydune.com';
-const PROVIDER_URL = 'https://api.resend.com/emails';
 const BODY_LIMIT = 64 * 1024;
 const ALLOWED_ORIGINS = ['https://energydune.com', 'https://www.energydune.com'];
 const CATEGORY_NAMES: Record<Enquiry['interest'], string> = {
@@ -107,9 +110,8 @@ function emailBody(enquiry: Enquiry): string {
 class ProviderTimeout extends Error {}
 
 type ProviderFailureReason = 'invalid_key' | 'sender_domain' | 'recipient_restriction' | 'quota' | 'idempotency' | 'http_error' | 'network_error' | 'invalid_response' | 'provider_timeout';
-type ProviderResponseFormat = 'json' | 'nonjson' | 'none';
 type ProviderFailure = { status: number; reason: ProviderFailureReason; responseFormat: ProviderResponseFormat };
-type ProviderResult = { outcome: 'accepted' } | { outcome: 'conflict' | 'unavailable'; diagnostic: ProviderFailure };
+type ProviderResult = { outcome: 'accepted'; messageId: string } | { outcome: 'conflict' | 'unavailable' | 'timeout'; diagnostic: ProviderFailure };
 
 function classifyProviderFailure(status: number, data: unknown): ProviderFailureReason {
   // Inspect only a bounded message in memory. Never return or log this text:
@@ -124,37 +126,13 @@ function classifyProviderFailure(status: number, data: unknown): ProviderFailure
   return 'http_error';
 }
 
-async function readProviderResponse(provider: Response): Promise<{ responseFormat: 'json' | 'nonjson'; data?: unknown }> {
-  if (!provider.body) return { responseFormat: 'nonjson' };
-  const reader = provider.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let length = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      length += value.byteLength;
-      if (length > 16 * 1024) {
-        try { await reader.cancel(); } catch { /* Do not expose stream errors. */ }
-        return { responseFormat: 'nonjson' };
-      }
-      chunks.push(value);
-    }
-  } finally { reader.releaseLock(); }
-  const bytes = new Uint8Array(length);
-  let offset = 0;
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  try { return { responseFormat: 'json', data: JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) }; }
-  catch { return { responseFormat: 'nonjson' }; }
-}
-
 function logProviderFailure(diagnostic: ProviderFailure): void {
   // Fixed metadata only. No request ID, enquiry, provider body, headers, API key,
   // exception message, or stack is passed to the logging service.
   console.warn('enquiry_provider_failure', diagnostic);
 }
 
-async function send(enquiry: Enquiry, env: Env, dependencies: Dependencies): Promise<'accepted' | 'conflict' | 'unavailable' | 'timeout'> {
+async function send(enquiry: Enquiry, env: Env, dependencies: Dependencies): Promise<ProviderResult> {
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let observedStatus = 0;
@@ -181,19 +159,28 @@ async function send(enquiry: Enquiry, env: Env, dependencies: Dependencies): Pro
       };
     }
     const data = parsed.data as { id?: unknown } | undefined;
-    if (typeof data?.id === 'string' && data.id.trim().length > 0 && data.id.length <= 254 && !/[\u0000-\u001f\u007f-\u009f]/u.test(data.id)) return { outcome: 'accepted' };
+    if (typeof data?.id === 'string' && data.id.trim().length > 0 && data.id.length <= 254 && !/[\u0000-\u001f\u007f-\u009f]/u.test(data.id)) return { outcome: 'accepted', messageId: data.id };
     return { outcome: 'unavailable', diagnostic: { status: provider.status, reason: 'invalid_response', responseFormat: parsed.responseFormat } };
   }
   try {
     const result = await Promise.race([requestProvider(), deadline]);
     if (result.outcome !== 'accepted') logProviderFailure(result.diagnostic);
-    return result.outcome;
+    return result;
   } catch (error) {
     const timeout = error instanceof ProviderTimeout || controller.signal.aborted;
-    logProviderFailure({ status: observedStatus, reason: timeout ? 'provider_timeout' : 'network_error', responseFormat: 'none' });
-    return timeout ? 'timeout' : 'unavailable';
+    const diagnostic: ProviderFailure = { status: observedStatus, reason: timeout ? 'provider_timeout' : 'network_error', responseFormat: 'none' };
+    logProviderFailure(diagnostic);
+    return { outcome: timeout ? 'timeout' : 'unavailable', diagnostic };
   }
   finally { if (timer !== undefined) clearTimeout(timer); }
+}
+
+function notification(result: ProviderResult): Notification {
+  if (result.outcome === 'accepted') return { status: 'accepted', messageId: result.messageId };
+  const error = result.diagnostic.reason;
+  if (result.outcome === 'conflict') return { status: 'conflict', error };
+  const uncertain = error === 'network_error' || error === 'provider_timeout' || error === 'invalid_response';
+  return { status: uncertain ? 'uncertain' : 'failed', error };
 }
 
 export async function handleRequest(request: Request, env: Env, dependencies: Dependencies = {}): Promise<Response> {
@@ -210,13 +197,15 @@ export async function handleRequest(request: Request, env: Env, dependencies: De
   if (path !== '/enquiries' && path !== '/enquiries/') return failure(request, 404, 'not_found');
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: responseHeaders(request) });
   if (request.method !== 'POST') return failure(request, 405, 'method_not_allowed', { Allow: 'POST, OPTIONS' });
-  if (!Object.values(configuration(env)).every(Boolean)) return failure(request, 503, 'service_unavailable');
+  if (!env.ENQUIRY_RATE_LIMITER) return failure(request, 503, 'service_unavailable');
+  const canSend = Object.values(configuration(env)).every(Boolean);
+  if (!canSend && !env.LEADS) return failure(request, 503, 'service_unavailable');
 
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown-client';
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
   const key = 'enquiry:' + Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
   try {
-    if (!(await env.ENQUIRY_RATE_LIMITER!.limit({ key })).success) return failure(request, 429, 'rate_limited', { 'Retry-After': '60' });
+    if (!(await env.ENQUIRY_RATE_LIMITER.limit({ key })).success) return failure(request, 429, 'rate_limited', { 'Retry-After': '60' });
   } catch { return failure(request, 503, 'service_unavailable'); }
 
   let raw: unknown;
@@ -226,11 +215,26 @@ export async function handleRequest(request: Request, env: Env, dependencies: De
   }
   const validation = validateEnquiry(raw);
   if (!validation.value) return json(request, 400, { status: 'error', code: 'validation_error', fieldErrors: validation.fieldErrors });
-  const outcome = await send(validation.value, env, dependencies);
+  const enquiry = validation.value;
+  const claim = env.LEADS ? await claimLead(env.LEADS, enquiry, canSend) : undefined;
+  if (claim?.state === 'conflict') return failure(request, 409, 'request_conflict');
+  if (claim?.state === 'accepted') return json(request, 202, { status: 'accepted', requestId: enquiry.requestId });
+  if (claim?.state === 'busy' || !canSend) return failure(request, 503, 'service_unavailable');
+  const result = await send(enquiry, env, dependencies);
+  if (env.LEADS) {
+    await recordNotification(env.LEADS, enquiry, claim?.state === 'claimed' ? claim.attempt : null, notification(result));
+  }
+  const { outcome } = result;
   if (outcome === 'conflict') return failure(request, 409, 'request_conflict');
   if (outcome === 'timeout') return failure(request, 504, 'provider_timeout');
   if (outcome !== 'accepted') return failure(request, 502, 'provider_unavailable');
   return json(request, 202, { status: 'accepted', requestId: validation.value.requestId });
 }
 
-export default { fetch: (request: Request, env: Env) => handleRequest(request, env) };
+export default {
+  fetch: (request: Request, env: Env) => handleRequest(request, env),
+  async scheduled(_controller: ScheduledController, env: Env) {
+    await purgeExpiredLeads(env.LEADS);
+    if (env.LEADS) await checkDelivery(env.LEADS, env.RESEND_API_KEY);
+  },
+} satisfies ExportedHandler<Env>;

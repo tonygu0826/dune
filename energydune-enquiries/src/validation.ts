@@ -21,11 +21,15 @@ export interface Enquiry {
 const SHORT_FIELDS = ['preferredBrand', 'productReference', 'viscosity', 'specification', 'quantity', 'destination'] as const;
 const FIELDS = new Set(['requestId', 'language', 'name', 'company', 'email', 'interest', 'message', 'documents', 'website', ...SHORT_FIELDS]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const EMAIL = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+const EMAIL = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 const CONTROLS = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/u;
 
 export function isEmail(value: string): boolean {
-  return value.length <= 254 && EMAIL.test(value) && !CONTROLS.test(value);
+  if (value.length > 254 || !EMAIL.test(value) || CONTROLS.test(value)) return false;
+  const local = value.slice(0, value.indexOf('@'));
+  const tld = value.slice(value.lastIndexOf('.') + 1);
+  if (!/^(?:[a-z]{2,63}|xn--[a-z0-9-]{1,58}[a-z0-9])$/i.test(tld)) return false;
+  return local.length <= 64 && !local.startsWith('.') && !local.endsWith('.') && !local.includes('..');
 }
 
 export function validateEnquiry(raw: unknown): { value?: Enquiry; fieldErrors: FieldError[] } {
