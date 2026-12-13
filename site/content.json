@@ -7,7 +7,7 @@
     "display_name": "DUNE ENERGY GLOBAL",
     "website": "https://energydune.com/",
     "email": "info@energydune.com",
-    "business_scope": "Energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications.",
+    "business_scope": "Energy products and multi-brand Lubricants for automotive, commercial vehicle and industrial applications.",
     "enquiry_brands": [
       "SINOPEC",
       "Great Wall Lubricants"
@@ -419,7 +419,7 @@
         "nlgi-glossary"
       ],
       "en": {
-        "title": "Industrial lubricants",
+        "title": "Industrial Lubricants",
         "meta_description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
         "summary": "DUNE ENERGY GLOBAL accepts enquiries for hydraulic, industrial gear and compressor oils. Include the machine model and oil specification from the manual so the supplier can check the exact product and grade.",
         "applications": [
@@ -490,11 +490,11 @@
           }
         ],
         "cta": {
-          "label": "Enquire about industrial lubricants",
+          "label": "Enquire about industrial Lubricants",
           "text": "Send the application, specification, quantity and destination to info@energydune.com. Supply details are confirmed by quotation.",
           "email": "info@energydune.com"
         },
-        "search_title": "Industrial lubricants and hydraulic oils",
+        "search_title": "Industrial Lubricants and hydraulic oils",
         "enquiry_tip": "For hydraulic, gear or compressor oil, pair the ISO VG grade with the equipment model and the specification in its manual."
       },
       "fr": {
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "mobil-hydraulics",
-      "title": "Hydraulic system lubricants",
+      "title": "Hydraulic system Lubricants",
       "publisher": "ExxonMobil / Mobil",
       "url": "https://www.mobil.com/en/lubricants/for-businesses/industrial/lubricants/applications/hydraulics",
       "retrieval_status": "fetched",
@@ -1368,7 +1368,7 @@
     },
     {
       "id": "mobil-product-faq",
-      "title": "Industrial lubricants FAQ",
+      "title": "Industrial Lubricants FAQ",
       "publisher": "ExxonMobil / Mobil",
       "url": "https://www.mobil.com/en/lubricants/for-businesses/industrial/industrial-faqs/industrial-lubricants-faq",
       "retrieval_status": "fetched",

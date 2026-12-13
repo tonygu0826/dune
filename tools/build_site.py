@@ -94,7 +94,7 @@ def organization():
         'email': CONFIG['email'],
         'address': {'@type': 'PostalAddress', **CONFIG['postal_address']},
         'areaServed': [{'@type': 'Country', 'name': market} for market in CONFIG['target_enquiry_markets']],
-        'description': 'Energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications. Availability and specifications confirmed by quotation.',
+        'description': 'Energy products and multi-brand Lubricants for automotive, commercial vehicle and industrial applications. Availability and specifications confirmed by quotation.',
         'logo': {'@type': 'ImageObject', '@id': absolute('/#logo'), 'url': absolute('/assets/dune-logo.svg'), 'width': 520, 'height': 180},
         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales enquiries', 'email': CONFIG['email'], 'availableLanguage': ['English', 'French']},
     }
@@ -325,7 +325,7 @@ def equipment_examples(lang):
         ]
         action = 'Comparer les huiles hydrauliques L-HM et L-HV'
     else:
-        heading = 'Which lubricants does a piece of construction equipment need?'
+        heading = 'Which Lubricants does a piece of construction equipment need?'
         examples = [
             f'Diesel engine. If the manual calls for SAE 15W-40 and API CK-4, review the specifications for {detail("tulux-t700-15w-40")}.',
             f'Hydraulic system. For ISO VG 46, check whether the pump calls for an L-HM oil such as {detail("aw-46")} or an L-HV oil such as {detail("l-hv-46")}.',
@@ -575,7 +575,7 @@ def render_about(lang):
     ui = UI[lang]
     path, other = prefix(lang) + '/about/', prefix('fr' if lang == 'en' else 'en') + '/about/'
     heading = 'About DUNE ENERGY GLOBAL' if lang == 'en' else 'À propos de DUNE ENERGY GLOBAL'
-    summary = ('DUNE ENERGY GLOBAL sells multi-brand lubricants and energy products in Canada and the United States. We handle enquiries in English and French.'
+    summary = ('DUNE ENERGY GLOBAL sells multi-brand Lubricants and energy products in Canada and the United States. We handle enquiries in English and French.'
                if lang == 'en' else 'DUNE ENERGY GLOBAL vend des lubrifiants multimarques et des produits énergétiques au Canada et aux États-Unis. Nous répondons aux demandes en français et en anglais.')
     description = COPY[lang]['aboutMetaDescription']
     if lang == 'en':
@@ -748,7 +748,7 @@ def render_discovery():
     OUTPUTS['robots.txt'] = '# Public pages may be crawled by search engines and user-requested AI retrieval.\n' + '\n'.join('User-agent: ' + bot for bot in bots) + '\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ' + absolute('/sitemap.xml') + '\n'
     lines = [
         '# DUNE ENERGY GLOBAL', '',
-        f'> {CONFIG["legal_name"]} sells energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications in Canada and the United States.', '',
+        f'> {CONFIG["legal_name"]} sells energy products and multi-brand Lubricants for automotive, commercial vehicle and industrial applications in Canada and the United States.', '',
         f'Official website: {absolute("/")}. Contact: {CONFIG["email"]}. Address: {CONFIG["business_address"]}. Service area: Canada and the United States. Enquiries in English and French.', '',
         catalogue_summary('en'), '',
         catalogue_summary('fr'), '',

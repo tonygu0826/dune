@@ -1,5 +1,6 @@
 """Run with python3 -B tools/check_readability.py. All browser responses use local files."""
 from pathlib import Path
+import re
 import shutil
 from urllib.parse import urlsplit
 
@@ -93,6 +94,11 @@ def main():
                         if width >= 1080:
                             limits['.desktop-nav a'] = 13
                     errors = page.evaluate(MEASURE, limits)
+                    # inner_text includes CSS text transformations from navigation and hero styles.
+                    for word in re.findall(r'\blubricants\b', page.locator('body').inner_text(), re.I):
+                        if word != 'Lubricants':
+                            errors.append(f'unexpected display case: {word}')
+                            break
                     if errors:
                         failures.append(f'{url} at {width}px: {", ".join(errors)}')
         browser.close()

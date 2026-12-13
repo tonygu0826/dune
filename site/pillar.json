@@ -34,9 +34,9 @@
     "All source IDs reuse the previously verified content-research/content.json source list; no source records were changed."
   ],
   "en": {
-    "title": "Automotive and industrial lubricants",
-    "meta_description": "Compare engine oils, industrial lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
-    "summary": "DUNE ENERGY GLOBAL supplies automotive and industrial lubricants from multiple brands. For a quote to a US or Canadian destination, send the product name or equipment specification, pack size, quantity and destination.",
+    "title": "Automotive and industrial Lubricants",
+    "meta_description": "Compare engine oils, industrial Lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
+    "summary": "DUNE ENERGY GLOBAL supplies automotive and industrial Lubricants from multiple brands. For a quote to a US or Canadian destination, send the product name or equipment specification, pack size, quantity and destination.",
     "applications": [
       "Passenger cars",
       "Commercial vehicles",
@@ -52,9 +52,9 @@
         "id": "delivery-details"
       },
       {
-        "heading": "What are automotive and industrial lubricants?",
+        "heading": "What are automotive and industrial Lubricants?",
         "paragraphs": [
-          "A lubricant is a material applied to surfaces to reduce friction or wear when those surfaces move relative to one another. Lubricating oil is a liquid lubricant; a lubricating grease contains a lubricating fluid held in a thickener structure. In vehicles and industrial equipment, the application determines the required product. An engine, a transmission and a compressor can need different lubricants even when a description or grade number looks similar."
+          "A lubricant is a material applied to surfaces to reduce friction or wear when those surfaces move relative to one another. Lubricating oil is a liquid lubricant; a lubricating grease contains a lubricating fluid held in a thickener structure. In vehicles and industrial equipment, the application determines the required product. An engine, a transmission and a compressor can need different Lubricants even when a description or grade number looks similar."
         ],
         "source_ids": [
           "nlgi-glossary",
@@ -118,7 +118,7 @@
     ],
     "faqs": [
       {
-        "question": "Which lubricants can I enquire about at DUNE ENERGY GLOBAL?",
+        "question": "Which Lubricants can I enquire about at DUNE ENERGY GLOBAL?",
         "answer": "You can enquire about passenger car engine oils, heavy-duty diesel engine oils, hydraulic, industrial gear and compressor oils, transmission and automotive gear oils, and lubricating greases.",
         "source_ids": []
       },
@@ -150,7 +150,7 @@
       }
     ],
     "cta": {
-      "label": "Enquire about lubricants",
+      "label": "Enquire about Lubricants",
       "text": "Send your product requirements, quantity and destination to info@energydune.com.",
       "email": "info@energydune.com"
     },

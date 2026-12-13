@@ -381,6 +381,12 @@ em {
   text-transform: uppercase;
 }
 
+/* Keep the English product name in its supplied case, including in the masthead. */
+html[lang="en"] .eyebrow[data-i18n="heroEyebrow"],
+.desktop-nav a[href="/lubricants/"] {
+  text-transform: none;
+}
+
 .desktop-nav a:hover {
   color: var(--accent-light);
 }

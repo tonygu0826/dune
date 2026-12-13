@@ -123,7 +123,7 @@ def category_entry(lang, key):
 def highlights(lang):
     """Surface a few exact grades, with the same links and IDs as the full catalogue."""
     fr = lang == 'fr'
-    heading = 'Lubrifiants SINOPEC.' if fr else 'SINOPEC lubricants.'
+    heading = 'Lubrifiants SINOPEC.' if fr else 'SINOPEC Lubricants.'
     kicker = 'Sélection de produits' if fr else 'Featured products'
     intro = ('Comparez les grades et regroupez plusieurs produits dans une seule demande de devis.'
              if fr else 'Compare grades and request a single quote for several products.')
@@ -168,8 +168,8 @@ def highlights(lang):
 
 def index(lang, mail):
     fr = lang == 'fr'
-    heading = 'Lubrifiants SINOPEC' if fr else 'SINOPEC lubricants'
-    title = 'Lubrifiants SINOPEC | Huiles et graisses par grade' if fr else 'SINOPEC lubricants | Compare oil and grease grades'
+    heading = 'Lubrifiants SINOPEC' if fr else 'SINOPEC Lubricants'
+    title = 'Lubrifiants SINOPEC | Huiles et graisses par grade' if fr else 'SINOPEC Lubricants | Compare oil and grease grades'
     intro = ('Comparez les huiles moteur, hydrauliques, pour réducteurs et transmissions, ainsi que les graisses. Consultez les fiches par grade et demandez un devis.'
              if fr else 'Compare diesel, hydraulic, gear and transmission oils and lithium greases by grade. Download technical summaries and request a quote for one or more products.')
     search = 'Rechercher un produit ou un grade' if fr else 'Search by product or grade'

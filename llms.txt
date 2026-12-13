@@ -1,6 +1,6 @@
 # DUNE ENERGY GLOBAL
 
-> DUNE ENERGY GLOBAL INC. sells energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications in Canada and the United States.
+> DUNE ENERGY GLOBAL INC. sells energy products and multi-brand Lubricants for automotive, commercial vehicle and industrial applications in Canada and the United States.
 
 Official website: https://energydune.com/. Contact: info@energydune.com. Address: 7130 Warden Ave, Markham, ON L3R 1S2. Service area: Canada and the United States. Enquiries in English and French.
 
@@ -20,7 +20,7 @@ DUNE publishes bilingual technical summaries based on manufacturer data sheets. 
 
 ## Product information
 
-- [Automotive and industrial lubricants](https://energydune.com/lubricants/) — Compare engine oils, industrial lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.
+- [Automotive and industrial Lubricants](https://energydune.com/lubricants/) — Compare engine oils, industrial Lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.
 - [SINOPEC catalogue](https://energydune.com/products/sinopec/)
 - [SINOPEC TULUX T700 E11/CK-4 10W-30 · SAE 10W-30 (EN)](https://energydune.com/products/sinopec/tulux-t700-10w-30/) — Diesel engine oil
 - [SINOPEC TULUX T700 E11/CK-4 15W-40 · SAE 15W-40 (EN)](https://energydune.com/products/sinopec/tulux-t700-15w-40/) — Diesel engine oil
@@ -64,7 +64,7 @@ DUNE publishes bilingual technical summaries based on manufacturer data sheets. 
 - [Huiles moteur pour véhicules légers](https://energydune.com/fr/products/huiles-moteur-vehicules-legers/) — Indiquez le modèle, le moteur et l’année du véhicule, le grade SAE et la norme API, ACEA ou du constructeur.
 - [Heavy-duty diesel engine oils](https://energydune.com/products/heavy-duty-diesel-engine-oils/) — For a fleet, group engines by their oil requirements and give the quantity needed for each SAE grade.
 - [Huiles moteur diesel pour poids lourds](https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/) — Pour un parc de véhicules, regroupez les moteurs qui exigent la même huile et précisez la quantité par grade SAE.
-- [Industrial lubricants](https://energydune.com/products/industrial-lubricants/) — For hydraulic, gear or compressor oil, pair the ISO VG grade with the equipment model and the specification in its manual.
+- [Industrial Lubricants](https://energydune.com/products/industrial-lubricants/) — For hydraulic, gear or compressor oil, pair the ISO VG grade with the equipment model and the specification in its manual.
 - [Lubrifiants industriels](https://energydune.com/fr/products/lubrifiants-industriels/) — Pour une huile hydraulique, de réducteur ou de compresseur, indiquez le grade ISO VG, le modèle de la machine et la norme du manuel.
 - [Transmission and gear oils](https://energydune.com/products/transmission-and-gear-oils/) — Identify the transmission or axle and copy the fluid specification from the service manual.
 - [Huiles de transmission et d’engrenages](https://energydune.com/fr/products/huiles-transmission-engrenages/) — Identifiez la boîte de vitesses ou le pont et reprenez la spécification du fluide dans le manuel d’entretien.
