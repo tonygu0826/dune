@@ -21,6 +21,12 @@ def document(lang="en", path="/", alternate="/fr/", robots="", schema='{"@type":
 
 
 class PageTests(unittest.TestCase):
+    def test_homepage_heading_captures_both_visible_lines(self):
+        body = document().replace('<h1>DUNE</h1>',
+                                  '<h1><span>Énergie &amp;</span><span><em>lubrifiants.</em></span>'
+                                  '<span aria-hidden="true">icon</span></h1>')
+        self.assertEqual(_page(resource(ORIGIN + "/", body))['h1'], ['Énergie & lubrifiants.'])
+
     def test_public_text_and_schema(self):
         page = _page(resource(ORIGIN + "/", document()))
         self.assertEqual(page["issues"], [])

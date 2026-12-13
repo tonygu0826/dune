@@ -119,8 +119,13 @@ def render(data):
         labels = {"passed": "通过", "failed": "发现差异，需核对", "unknown": "本轮无法验证"}
         commit_notes = []
         for item in optimizations:
-            target_lengths = "; ".join(f"{check['url']}：{check['description_characters']} 字符" for check in item['checks'] if check['description_characters'] is not None)
-            lines.append(f"| {safe_text(item['title'])} | {labels[item['status']]} | {safe_text(target_lengths)} |")
+            checks = item['checks']
+            passed = sum(check['status'] == 'passed' for check in checks)
+            details = [f"{check['url']} {check['reason']}" for check in checks if check['status'] != 'passed']
+            evidence = f"{passed}/{len(checks)} 页符合记录" if checks else "未提供验证目标"
+            if details:
+                evidence += "。" + " ".join(details)
+            lines.append(f"| {safe_text(item['title'])} | {labels[item['status']]} | {safe_text(evidence)} |")
             if item.get("commit_url"):
                 commit_notes.append(f"实施记录：[发布提交]({item['commit_url']})。")
         lines += [''] + commit_notes
@@ -199,7 +204,7 @@ def main():
                 'id': result['id'] + ':' + check['url'], 'code': 'optimization-recheck',
                 'url': check['url'], 'priority': 'warning', 'evidence': check['reason'],
                 'action': '核对已实施优化与当前版本的差异；有意更新时同步实施记录，异常变化时修复源模板后重新验证。',
-                'probe': '重新读取原始 HTML，比较 meta／OG／Twitter／WebPage 摘要、canonical 与语言。',
+                'probe': '对照优化记录复查 HTML 标题、H1、内链、各渠道摘要、规范网址和语言。',
                 'status': 'tested_failure' if check['status'] == 'failed' else 'not_verified',
                 'requires_change': check['status'] == 'failed',
             })

@@ -27,5 +27,133 @@
       "canonical_and_languages_preserved": true,
       "all_description_channels_synchronized": true
     }
+  },
+  {
+    "id": "2026-12-12-lubricant-discovery",
+    "title": "英法首页、润滑油专题、工业用油与等级指南的标题、摘要和内链",
+    "published_at": "2026-12-13T01:43:46Z",
+    "commit_url": "https://github.com/tonygu0826/dune/commit/b3cac8fcc34e8171c06684accdee939e4c039ccd",
+    "source_commit_url": "https://github.com/tonygu0826/dune/commit/b4ee298eecea4c668a4e0e4de560d6a95f210713",
+    "targets": [
+      {
+        "url": "https://energydune.com/",
+        "language": "en",
+        "title": "Multi-brand lubricants & energy | DUNE ENERGY GLOBAL",
+        "h1": "Energy & lubricants.",
+        "description": "Request a quote for multi-brand lubricants or energy products from DUNE ENERGY GLOBAL. Send your specifications, quantity and destination in English or French.",
+        "before_characters": 169,
+        "after_characters": 159,
+        "required_links": [
+          "https://energydune.com/lubricants/",
+          "https://energydune.com/guides/lubricant-selection/",
+          "https://energydune.com/products/industrial-lubricants/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/lubricants/",
+        "language": "en",
+        "title": "Multi-brand lubricant supplier | DUNE ENERGY GLOBAL",
+        "h1": "Automotive and industrial lubricants",
+        "description": "Compare engine oils, industrial lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
+        "before_characters": 155,
+        "after_characters": 153,
+        "required_links": [
+          "https://energydune.com/products/industrial-lubricants/",
+          "https://energydune.com/guides/lubricant-selection/",
+          "https://energydune.com/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/industrial-lubricants/",
+        "language": "en",
+        "title": "Industrial lubricants and hydraulic oils | DUNE ENERGY GLOBAL",
+        "h1": "Industrial lubricants",
+        "description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
+        "before_characters": 150,
+        "after_characters": 138,
+        "required_links": [
+          "https://energydune.com/guides/lubricant-selection/",
+          "https://energydune.com/lubricants/",
+          "https://energydune.com/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/guides/lubricant-selection/",
+        "language": "en",
+        "title": "How do SAE, ISO VG and NLGI grades differ? | DUNE ENERGY GLOBAL",
+        "h1": "How do SAE, ISO VG and NLGI grades differ?",
+        "description": "Compare SAE 5W-30 and 75W-90, ISO VG 46 and NLGI 2. See which grade describes engine oil, gear oil, industrial oil or grease and what to check in the manual.",
+        "before_characters": 155,
+        "after_characters": 157,
+        "required_links": [
+          "https://energydune.com/products/industrial-lubricants/",
+          "https://energydune.com/lubricants/",
+          "https://energydune.com/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/",
+        "language": "fr",
+        "title": "Lubrifiants multimarques et énergie | DUNE ENERGY GLOBAL",
+        "h1": "Énergie & lubrifiants.",
+        "description": "Demandez un devis à DUNE ENERGY GLOBAL pour des lubrifiants multimarques ou des produits énergétiques. Précisez la quantité et la destination.",
+        "before_characters": 166,
+        "after_characters": 142,
+        "required_links": [
+          "https://energydune.com/fr/lubrifiants/",
+          "https://energydune.com/fr/guides/lubricant-selection/",
+          "https://energydune.com/fr/products/lubrifiants-industriels/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "language": "fr",
+        "title": "Fournisseur de lubrifiants multimarques | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants automobiles et industriels",
+        "description": "Comparez huiles moteur, lubrifiants industriels et graisses. Demandez un devis pour le Canada ou les États-Unis en précisant le grade, le format et la quantité.",
+        "before_characters": 153,
+        "after_characters": 160,
+        "required_links": [
+          "https://energydune.com/fr/products/lubrifiants-industriels/",
+          "https://energydune.com/fr/guides/lubricant-selection/",
+          "https://energydune.com/fr/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
+        "language": "fr",
+        "title": "Lubrifiants industriels et huiles hydrauliques | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants industriels",
+        "description": "Demandez un devis pour une huile hydraulique, de réducteur ou de compresseur. Consultez un exemple de demande pour le grade ISO VG 46.",
+        "before_characters": 153,
+        "after_characters": 134,
+        "required_links": [
+          "https://energydune.com/fr/guides/lubricant-selection/",
+          "https://energydune.com/fr/lubrifiants/",
+          "https://energydune.com/fr/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/",
+        "language": "fr",
+        "title": "Quelle différence entre SAE, ISO VG et NLGI ? | DUNE ENERGY GLOBAL",
+        "h1": "Quelle différence entre SAE, ISO VG et NLGI ?",
+        "description": "Comparez SAE 5W-30 et 75W-90, ISO VG 46 et NLGI 2. Distinguez la viscosité des huiles de la consistance des graisses et vérifiez les exigences du fabricant.",
+        "before_characters": 159,
+        "after_characters": 156,
+        "required_links": [
+          "https://energydune.com/fr/products/lubrifiants-industriels/",
+          "https://energydune.com/fr/lubrifiants/",
+          "https://energydune.com/fr/mail/"
+        ]
+      }
+    ],
+    "deployment_checks": {
+      "build_and_28_document_check": true,
+      "canonical_and_languages_preserved": true,
+      "all_description_channels_synchronized": true,
+      "enquiry_logic_unchanged": true,
+      "mobile_and_desktop_checked": true
+    }
   }
 ]

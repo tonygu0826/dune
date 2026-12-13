@@ -272,10 +272,11 @@ class _Document(HTMLParser):
             self.title_parts.append(data)
         if self._schema is not None:
             self._schema.append(data)
-        if self._stack and self._stack[-1][0] in {"h1", "h2", "h3", "h4", "h5", "h6"} and self.headings:
-            self.headings[-1]["text"] += data
         if not self._stack or not self._stack[-1][1]:
             self.visible.append(data)
+            if self.headings and any(tag in {"h1", "h2", "h3", "h4", "h5", "h6"} for tag, _ in reversed(self._stack)):
+                # The homepage heading uses a separate span for each line.
+                self.headings[-1]["text"] += " " + data
 
 
 def _issue(code: str, severity: str, message: str, url: str | None = None) -> dict:
@@ -319,7 +320,7 @@ def _page(resource: dict) -> dict:
     text = " ".join(" ".join(doc.visible).split())
     page.update(title=" ".join("".join(doc.title_parts).split()), description=doc.description.strip(),
                 lang=doc.lang, canonical=doc.canonicals[0] if doc.canonicals else "",
-                hreflang=doc.hreflang, h1=[h["text"].strip() for h in doc.headings if h["level"] == 1],
+                hreflang=doc.hreflang, h1=[" ".join(h["text"].split()) for h in doc.headings if h["level"] == 1],
                 links=doc.links, visible_text_words=len(text.split()),
                 content_hash=hashlib.sha256(text.encode()).hexdigest())
     page['description_variants'] = doc.description_variants

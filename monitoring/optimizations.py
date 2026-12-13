@@ -1,6 +1,16 @@
 """Recheck deployed, source-backed changes without claiming traffic effects."""
 from __future__ import annotations
 
+from actions import _internal_link
+
+
+def _missing_links(page, target):
+    required = target.get('required_links', [])
+    if not required:
+        return []
+    actual = {_internal_link(page['url'], href) for href in page.get('links', [])}
+    return [url for url in required if url not in actual]
+
 
 def verify(site, records):
     pages = {page['url']: page for page in site.get('pages', [])}
@@ -19,8 +29,14 @@ def verify(site, records):
                 status, reason = 'failed', '搜索、社交或 WebPage 结构化摘要未保持一致。'
             elif page.get('canonical') != target['url'] or page.get('lang') != target['language']:
                 status, reason = 'failed', '摘要存在，但页面 canonical 或语言与预期不符。'
+            elif 'title' in target and page.get('title') != target['title']:
+                status, reason = 'failed', '页面 title 与优化版本不符。'
+            elif 'h1' in target and page.get('h1') != [target['h1']]:
+                status, reason = 'failed', '页面未保留预期的唯一 H1 主标题。'
+            elif missing := _missing_links(page, target):
+                status, reason = 'failed', '页面缺少指向 ' + '、'.join(missing) + ' 的站内链接。'
             else:
-                status, reason = 'passed', '本轮实际 HTML 的搜索／OG／Twitter／WebPage 摘要、canonical 和语言与优化版本一致。'
+                status, reason = 'passed', '本轮 HTML 的搜索／OG／Twitter／WebPage 摘要、canonical、语言及本页指定检查项均符合优化记录。'
             checks.append({'url': target['url'], 'status': status, 'reason': reason,
                            'description_characters': len(page['description']) if page and page.get('status') == 200 else None})
         status = 'failed' if any(item['status'] == 'failed' for item in checks) else 'unknown' if not checks or any(item['status'] == 'unknown' for item in checks) else 'passed'
