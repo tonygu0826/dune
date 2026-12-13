@@ -11,7 +11,6 @@ import security_baseline as security
 ORIGIN = "https://energydune.com"
 ENDPOINT = "https://energydune.com/api/enquiries"
 EVENTS = "https://energydune.com/api/analytics"
-COMPAT_ENQUIRY = "https://energydune-enquiries.tonygu0826.workers.dev/enquiries"
 POLICY = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
           "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; connect-src ")
 HEADERS = {"strict-transport-security": "max-age=300; includeSubDomains",
@@ -20,9 +19,7 @@ HEADERS = {"strict-transport-security": "max-age=300; includeSubDomains",
 
 
 def html(mail=False, legal=False, privacy=False):
-    target = "'none'" if legal else EVENTS
-    if mail:
-        target = f"{ENDPOINT} {EVENTS} {COMPAT_ENQUIRY}"
+    target = "'none'" if legal else (ENDPOINT + " " if mail else "") + EVENTS
     endpoint = f'<meta name="dune-enquiry-endpoint" content="{ENDPOINT}">' if mail else ''
     script = '' if legal else f'<script src="/app.js?v=1234567890ab" integrity="sha384-{"a" * 64}"></script>'
     if not legal or privacy:
@@ -144,28 +141,6 @@ class SecurityTests(unittest.TestCase):
         text = "\n".join(security.render(result))
         for part in ("页面 CSP 64/64", "脚本完整性标记 62/62", "询盘目标 2/2", "HSTS 0/64", "平台响应头（待办）"):
             self.assertIn(part, text)
-
-    def test_only_mail_csp_has_the_exact_transition_policy(self):
-        apex = f"{ENDPOINT} {EVENTS}"
-        expected = f"{apex} {COMPAT_ENQUIRY}"
-        for path in ("/mail/", "/fr/mail/"):
-            valid = html(mail=True)
-            self.assertTrue(page(path, valid)["security"]["csp"])
-            for altered in (apex, f"{apex}  {COMPAT_ENQUIRY}", f"{COMPAT_ENQUIRY} {apex}",
-                            f"{expected}/", f"{expected} {COMPAT_ENQUIRY}", f"{expected} 'self'"):
-                observed = page(path, valid.replace(expected, altered))["security"]
-                self.assertFalse(observed["csp"], altered)
-                self.assertTrue(observed["enquiry"])
-            changed_meta = valid.replace(f'content="{ENDPOINT}"', f'content="{COMPAT_ENQUIRY}"')
-            observed = page(path, changed_meta)["security"]
-            self.assertTrue(observed["csp"])
-            self.assertFalse(observed["enquiry"])
-        for path in ("/", "/fr/"):
-            self.assertFalse(page(path, html().replace(EVENTS, f"{EVENTS} {COMPAT_ENQUIRY}"))["security"]["csp"])
-        for url in security.LEGAL:
-            legal = html(legal=True, privacy=url in security.PRIVACY)
-            changed = legal.replace("connect-src 'none'", f"connect-src {COMPAT_ENQUIRY}")
-            self.assertFalse(page(url[len(ORIGIN):], changed)["security"]["csp"])
 
     def test_only_published_apex_targets_are_accepted(self):
         for path in ("/mail/", "/fr/mail/"):
