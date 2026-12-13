@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://energydune.com'
 ENQUIRIES = ORIGIN + '/api/enquiries'
 ANALYTICS = ORIGIN + '/api/analytics'
+DNS_TRANSITION = 'https://energydune-enquiries.tonygu0826.workers.dev/enquiries'
 routes = json.loads((ROOT / 'site/routes.json').read_text())
 by_path = {item['path']: item for item in routes}
 assert len(by_path) == len(routes), 'Duplicate canonical route'
@@ -24,7 +25,9 @@ category_links = {'en': {}, 'fr': {}}
 # clients here, independently of their generated script integrity hashes.
 for name, endpoint in (('app.js', ENQUIRIES), ('tracking.js', ANALYTICS)):
     script = (ROOT / name).read_text()
-    assert endpoint in script and '.workers.dev' not in script, (name, 'unexpected API target')
+    assert endpoint in script, (name, 'missing API target')
+    assert script.count(DNS_TRANSITION) == (1 if name == 'app.js' else 0)
+    assert '.workers.dev' not in script.replace(DNS_TRANSITION, ''), (name, 'unexpected API target')
     assert "mode: 'same-origin'" in script and "redirect: 'error'" in script, (name, 'transport policy')
 assert html.parse(str(ROOT / 'site/mail.html')).xpath('//meta[@name="dune-enquiry-endpoint"]/@content') == [ENQUIRIES]
 
@@ -36,7 +39,7 @@ def target(path):
 def check_security(doc, path):
     # Check published bytes independently of the generator, including the custom 404.
     mail = path in ('/mail/', '/fr/mail/')
-    connect = (ENQUIRIES + ' ' + ANALYTICS if mail else ANALYTICS) if path.endswith('/') or path == '/404.html' else "'none'"
+    connect = (' '.join((ENQUIRIES, ANALYTICS, DNS_TRANSITION)) if mail else ANALYTICS) if path.endswith('/') or path == '/404.html' else "'none'"
     expected = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
                 "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; "
                 f"connect-src {connect}")
