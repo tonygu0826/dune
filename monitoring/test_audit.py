@@ -57,6 +57,16 @@ class PageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             _SameOriginRedirect(ORIGIN).redirect_request(None, None, 302, "redirect", {}, "https://example.com/")
 
+    def test_static_crawler_excludes_api_urls_even_on_the_approved_host(self):
+        with patch("monitoring.audit.build_opener") as opener:
+            for path in ("/api", "/api/enquiries", "/api/analytics", "/api/analytics/health", "/products/../api/enquiries"):
+                url = ORIGIN + path
+                self.assertIsNone(_fetch(url, ORIGIN)["status"])
+                with self.assertRaises(ValueError):
+                    _SameOriginRedirect(ORIGIN).redirect_request(None, None, 302, "", {}, url)
+            opener.assert_not_called()
+        self.assertTrue(_allowed(ORIGIN + "/products/api-engine-oils/", ORIGIN))
+
     def test_sitemap_rejects_entities_and_cross_origin(self):
         urls, issues = _sitemap(resource(ORIGIN + "/sitemap.xml", '<!DOCTYPE x [<!ENTITY y "bad">]><urlset/>'), ORIGIN)
         self.assertFalse(urls)

@@ -9,8 +9,9 @@ import audit
 import security_baseline as security
 
 ORIGIN = "https://energydune.com"
-ENDPOINT = "https://energydune-enquiries.tonygu0826.workers.dev/enquiries"
-EVENTS = "https://energydune-insights.tonygu0826.workers.dev/events"
+ENDPOINT = "https://energydune.com/api/enquiries"
+EVENTS = "https://energydune.com/api/analytics"
+COMPAT_ENQUIRY = "https://energydune-enquiries.tonygu0826.workers.dev/enquiries"
 POLICY = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
           "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; connect-src ")
 HEADERS = {"strict-transport-security": "max-age=300; includeSubDomains",
@@ -19,7 +20,9 @@ HEADERS = {"strict-transport-security": "max-age=300; includeSubDomains",
 
 
 def html(mail=False, legal=False, privacy=False):
-    target = "'none'" if legal else (ENDPOINT + " " if mail else "") + EVENTS
+    target = "'none'" if legal else EVENTS
+    if mail:
+        target = f"{ENDPOINT} {EVENTS} {COMPAT_ENQUIRY}"
     endpoint = f'<meta name="dune-enquiry-endpoint" content="{ENDPOINT}">' if mail else ''
     script = '' if legal else f'<script src="/app.js?v=1234567890ab" integrity="sha384-{"a" * 64}"></script>'
     if not legal or privacy:
@@ -141,6 +144,58 @@ class SecurityTests(unittest.TestCase):
         text = "\n".join(security.render(result))
         for part in ("页面 CSP 64/64", "脚本完整性标记 62/62", "询盘目标 2/2", "HSTS 0/64", "平台响应头（待办）"):
             self.assertIn(part, text)
+
+    def test_only_mail_csp_has_the_exact_transition_policy(self):
+        apex = f"{ENDPOINT} {EVENTS}"
+        expected = f"{apex} {COMPAT_ENQUIRY}"
+        for path in ("/mail/", "/fr/mail/"):
+            valid = html(mail=True)
+            self.assertTrue(page(path, valid)["security"]["csp"])
+            for altered in (apex, f"{apex}  {COMPAT_ENQUIRY}", f"{COMPAT_ENQUIRY} {apex}",
+                            f"{expected}/", f"{expected} {COMPAT_ENQUIRY}", f"{expected} 'self'"):
+                observed = page(path, valid.replace(expected, altered))["security"]
+                self.assertFalse(observed["csp"], altered)
+                self.assertTrue(observed["enquiry"])
+            changed_meta = valid.replace(f'content="{ENDPOINT}"', f'content="{COMPAT_ENQUIRY}"')
+            observed = page(path, changed_meta)["security"]
+            self.assertTrue(observed["csp"])
+            self.assertFalse(observed["enquiry"])
+        for path in ("/", "/fr/"):
+            self.assertFalse(page(path, html().replace(EVENTS, f"{EVENTS} {COMPAT_ENQUIRY}"))["security"]["csp"])
+        for url in security.LEGAL:
+            legal = html(legal=True, privacy=url in security.PRIVACY)
+            changed = legal.replace("connect-src 'none'", f"connect-src {COMPAT_ENQUIRY}")
+            self.assertFalse(page(url[len(ORIGIN):], changed)["security"]["csp"])
+
+    def test_only_published_apex_targets_are_accepted(self):
+        for path in ("/mail/", "/fr/mail/"):
+            for other in ("/api/enquiries", ENDPOINT + "/", ENDPOINT + "/health",
+                          "https://energydune-enquiries.tonygu0826.workers.dev/enquiries"):
+                observed = page(path, html(True).replace(ENDPOINT, other))["security"]
+                self.assertFalse(observed["csp"])
+                self.assertFalse(observed["enquiry"])
+            for other in ("'self'", "/api/analytics", EVENTS + "/health",
+                          "https://energydune-insights.tonygu0826.workers.dev/events"):
+                observed = page(path, html(True).replace(EVENTS, other))["security"]
+                self.assertFalse(observed["csp"])
+                self.assertTrue(observed["enquiry"])
+
+    def test_edge_challenge_does_not_look_like_a_code_or_policy_regression(self):
+        response = MagicMock(status=200, headers=Message())
+        response.headers["Cf-Mitigated"] = "challenge"
+        response.headers["CF-Ray"] = "PRIVATE"
+        response.__enter__.return_value = response
+        response.geturl.return_value = ORIGIN + "/app.js?v=" + "1" * 12
+        with patch("audit.build_opener") as opener:
+            opener.return_value.open.return_value = response
+            resource = audit._fetch(ORIGIN + "/", ORIGIN)
+            self.assertIsNone(audit._check_script("app.js", {("1" * 12, "sha384-" + "a" * 64)}))
+        response.read.assert_not_called()
+        self.assertNotIn("PRIVATE", str(resource))
+        observed = audit._page(resource)
+        self.assertEqual(observed["security"], {})
+        self.assertEqual(observed["issues"][0]["severity"], "critical")
+        self.assertIsNone(observed["sha256"])
 
     def test_tracking_script_and_connect_scope(self):
         privacy = html(legal=True, privacy=True)

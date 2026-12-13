@@ -8,13 +8,14 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import posixpath
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from http.client import HTTPException
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
 
@@ -49,6 +50,10 @@ def _origin(origin: str) -> str:
 def _allowed(url: str, origin: str) -> bool:
     try:
         parts = urlsplit(url)
+        # API paths share the site host. The separate health collector owns its exact GETs.
+        path = posixpath.normpath(unquote(parts.path).replace("\\", "/")).lstrip("/")
+        if path.split("/", 1)[0].lower() == "api":
+            return False
         return (parts.scheme == "https" and parts.netloc == urlsplit(origin).netloc
                 and not parts.username and not parts.password
                 and not parts.query and not parts.fragment
@@ -63,13 +68,13 @@ class _SameOriginRedirect(HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if not _allowed(newurl, self.origin):
-            raise ValueError("Redirect outside the exact approved origin was refused")
+            raise ValueError("Redirect outside the approved static site was refused")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def _fetch(url: str, origin: str) -> dict:
     if not _allowed(url, origin):
-        return {"url": url, "status": None, "error": "URL outside approved origin refused", "headers": {}, "body": ""}
+        return {"url": url, "status": None, "error": "URL outside approved static site refused", "headers": {}, "body": ""}
     try:
         # Default handlers retain the environment's proxies and TLS validation.
         opener = build_opener(_SameOriginRedirect(origin))
@@ -79,6 +84,8 @@ def _fetch(url: str, origin: str) -> dict:
         except HTTPError as exc:
             response = exc
         with response:
+            if security_baseline.edge_challenge(response.headers):
+                return {"url": url, "status": None, "error": "edge-challenge", "headers": {}, "body": ""}
             payload = response.read(MAX_BODY + 1)
             if len(payload) > MAX_BODY:
                 raise ValueError("Response exceeded the 1 MiB safety limit")
@@ -116,7 +123,7 @@ def _check_script(name, versions):
     try:
         request = Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "identity"})
         with build_opener(_NoRedirect()).open(request, timeout=5) as response:
-            if response.status != 200 or response.geturl() != url:
+            if response.status != 200 or response.geturl() != url or security_baseline.edge_challenge(response.headers):
                 return None
             payload = response.read(limit + 1)
             if len(payload) > limit:
@@ -352,7 +359,9 @@ def _page(resource: dict) -> dict:
     if page["status"] is not None:
         page["security"]["https"] = page["status"] == 200 and _allowed(url, security_baseline.ORIGIN)
     if resource.get("status") != 200:
-        issues.append(_issue("page-http", "critical", "Canonical page did not return HTTP 200", url))
+        message = ("Edge challenge prevented observation of the canonical page"
+                   if resource.get("error") == "edge-challenge" else "Canonical page did not return HTTP 200")
+        issues.append(_issue("page-http", "critical", message, url))
         return page
     page["security"].update(resource.get("security_headers", {}))
     html = "html" in resource.get("headers", {}).get("content-type", "").lower()
@@ -432,7 +441,7 @@ def _sitemap(resource: dict, origin: str) -> tuple[list[str], list[dict]]:
             if child.tag.rsplit("}", 1)[-1] == "loc":
                 url = (child.text or "").strip()
                 if not _allowed(url, origin):
-                    issues.append(_issue("sitemap-external-url", "warning", "Sitemap URL outside the exact approved origin was refused", resource["url"]))
+                    issues.append(_issue("sitemap-external-url", "warning", "Sitemap URL outside the approved static site was refused", resource["url"]))
                 elif url in urls:
                     issues.append(_issue("sitemap-duplicate", "warning", "Sitemap contains a duplicate canonical URL", url))
                 else:

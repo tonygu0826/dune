@@ -5,10 +5,15 @@ import json
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+if __package__:
+    from . import security_baseline
+else:
+    import security_baseline
+
 URLS = {
-    "enquiries": "https://energydune-enquiries.tonygu0826.workers.dev/health",
+    "enquiries": security_baseline.ENDPOINT + "/health",
     "mcp": "https://energydune-mcp.tonygu0826.workers.dev/health",
-    "insights": "https://energydune-insights.tonygu0826.workers.dev/health",
+    "insights": security_baseline.EVENTS + "/health",
 }
 LABELS = {"enquiries": "询盘服务配置与限流", "mcp": "MCP 工具数量与限流", "insights": "访问统计服务"}
 
@@ -38,12 +43,22 @@ def evaluate(name, data):
     return "ok" if ready else "attention"
 
 
+def unverified_response(headers):
+    return security_baseline.edge_challenge(headers) or any(
+        key.lower() == "cf-cache-status" and str(value).strip().upper() in {"HIT", "STALE", "UPDATING"}
+        for key, value in (headers or {}).items()
+    )
+
+
 def check(name):
     url = URLS[name]
-    request = Request(url, headers={"Accept": "application/json", "User-Agent": "DUNE daily readiness/1.0"})
+    request = Request(url, headers={"Accept": "application/json", "Cache-Control": "no-cache",
+                                    "User-Agent": "DUNE daily readiness/1.0"})
     try:
         with build_opener(NoRedirect()).open(request, timeout=5) as response:
             if response.status != 200 or response.geturl() != url:
+                return "unknown"
+            if unverified_response(response.headers):
                 return "unknown"
             body = response.read(8193)
             if len(body) > 8192:
@@ -51,7 +66,7 @@ def check(name):
             return evaluate(name, json.loads(body))
     except HTTPError as exc:
         exc.close()
-        return "attention" if exc.code == 503 else "unknown"
+        return "attention" if exc.code == 503 and not unverified_response(exc.headers) else "unknown"
     except (URLError, OSError, HTTPException, ValueError, RecursionError):
         return "unknown"
 

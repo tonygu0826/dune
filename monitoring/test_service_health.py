@@ -1,5 +1,6 @@
 import json
 import unittest
+from email.message import Message
 from unittest.mock import MagicMock, patch
 from urllib.error import HTTPError
 
@@ -15,11 +16,17 @@ class HealthTests(unittest.TestCase):
             self.assertTrue(request.full_url.endswith("/health"))
             self.assertFalse(request.has_header("Authorization"))
             self.assertEqual(timeout, 5)
-            service = request.full_url.split("//")[1].split(".")[0]
+            self.assertEqual(request.get_header("Cache-control"), "no-cache")
+            service = {
+                "https://energydune.com/api/enquiries/health": "energydune-enquiries",
+                "https://energydune.com/api/analytics/health": "energydune-insights",
+                "https://energydune-mcp.tonygu0826.workers.dev/health": "energydune-mcp",
+            }[request.full_url]
             data = dict(status="ok", service=service, private="UNEXPECTED", tools=5,
                         configured=dict(sender=True, mailProvider=True, rateLimiter=True),
                         rate_limit=dict(configured=True))
-            reply = MagicMock(status=200)
+            reply = MagicMock(status=200, headers=Message())
+            reply.headers["CF-Cache-Status"] = "DYNAMIC"
             reply.__enter__.return_value = reply
             reply.geturl.return_value = request.full_url
             reply.read.return_value = json.dumps(data).encode()
@@ -33,8 +40,25 @@ class HealthTests(unittest.TestCase):
         self.assertIn("访问统计服务正常", str(health.render(services)))
         self.assertNotIn("UNEXPECTED", str(health.render(services)))
 
+    def test_challenge_or_cached_health_is_unverified_without_fallback(self):
+        with patch("service_health.build_opener") as opener:
+            call = opener.return_value.open
+            response = call.return_value.__enter__.return_value
+            response.status = 200
+            response.geturl.return_value = health.URLS["insights"]
+            for key, value in (("CF-Mitigated", "challenge"), ("CF-Cache-Status", "HIT"),
+                               ("CF-Cache-Status", "STALE"), ("CF-Cache-Status", "UPDATING")):
+                response.headers = Message()
+                response.headers[key] = value
+                self.assertEqual(health.check("insights"), "unknown")
+            response.read.assert_not_called()
+            call.side_effect = HTTPError("", 503, "", {"cf-mitigated": "challenge"}, None)
+            self.assertEqual(health.check("insights"), "unknown")
+            self.assertEqual(call.call_count, 5)
+            self.assertTrue(all(c.args[0].full_url == health.URLS["insights"] for c in call.call_args_list))
+
     def test_insights_only_requires_public_health(self):
-        self.assertEqual(health.URLS["insights"], "https://energydune-insights.tonygu0826.workers.dev/health")
+        self.assertEqual(health.URLS["insights"], "https://energydune.com/api/analytics/health")
         self.assertEqual(health.evaluate("insights", {"status": "ok"}), "ok")
         self.assertEqual(health.evaluate("insights", {"status": "degraded"}), "attention")
         self.assertEqual(health.evaluate("insights", {"status": "ok", "service": "other"}), "unknown")
