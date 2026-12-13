@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 from datetime import date
 import hashlib
 from html import escape
@@ -23,6 +24,7 @@ CONTENT = json.loads((ROOT / 'site/content.json').read_text())
 PILLAR = json.loads((ROOT / 'site/pillar.json').read_text())
 ENQUIRY_GRADES = json.loads((ROOT / 'site/enquiry-grades.json').read_text())
 ORIGIN = CONFIG['origin']
+ENQUIRY_ENDPOINT = 'https://energydune-enquiries.tonygu0826.workers.dev/enquiries'
 VERSION = CONFIG['cache_version']
 PUBLISHED = CONFIG['updated']
 PAGE_UPDATES = CONFIG['page_updates']
@@ -106,9 +108,26 @@ def schema(path, lang, title, description, kind='WebPage', crumbs=None, extra=No
     return {'@context': 'https://schema.org', '@graph': graph}
 
 
+def script_tag(name, attributes=''):
+    # app.js is rendered in memory before the HTML. Hash the pending output, not
+    # the previous build on disk, so a fresh build always agrees with --check.
+    raw = OUTPUTS[name].encode('utf-8') if name in OUTPUTS else (ROOT / name).read_bytes()
+    version = hashlib.sha256(raw).hexdigest()[:12]
+    digest = base64.b64encode(hashlib.sha384(raw).digest()).decode('ascii')
+    return f'<script src="/{name}?v={version}" integrity="sha384-{digest}"{attributes} defer></script>'
+
+
 def head(path, other, lang, title, description, structured, css=('styles.css', 'seo.css'), script=False, endpoint=False, index=True, catalogue_page=False):
+    # A meta policy applies only to subsequent markup. Keep it before all loads.
+    connect = ENQUIRY_ENDPOINT if endpoint else "'none'"
+    policy = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
+              "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; "
+              f"connect-src {connect}")
     tags = [
-        '<meta charset="UTF-8">', '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        '<meta charset="UTF-8">',
+        f'<meta http-equiv="Content-Security-Policy" content="{policy}">',
+        '<meta name="referrer" content="no-referrer">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
         '<meta name="theme-color" content="#092C34">',
         f'<title>{e(title)}</title>', f'<meta name="description" content="{e(description)}">',
         f'<meta name="robots" content="{"index,follow,max-image-preview:large" if index else "noindex,follow"}">',
@@ -148,17 +167,14 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
     if 'styles.css' in css:
         version = hashlib.sha256((ROOT / 'quote-list.css').read_bytes()).hexdigest()[:12]
         tags.append(f'<link rel="stylesheet" href="/quote-list.css?v={version}">')
-        version = hashlib.sha256((ROOT / 'quote-state.js').read_bytes()).hexdigest()[:12]
         ids = ','.join(item['slug'] for item in catalogue.ITEMS)
-        tags.append(f'<script src="/quote-state.js?v={version}" data-quote-ids="{ids}" defer></script>')
+        tags.append(script_tag('quote-state.js', f' data-quote-ids="{e(ids)}"'))
     if endpoint:
-        tags.append('<meta name="dune-enquiry-endpoint" content="https://energydune-enquiries.tonygu0826.workers.dev/enquiries">')
+        tags.append(f'<meta name="dune-enquiry-endpoint" content="{ENQUIRY_ENDPOINT}">')
     if script:
-        version = hashlib.sha256(OUTPUTS['app.js'].encode()).hexdigest()[:12]
-        tags.append(f'<script src="/app.js?v={version}" defer></script>')
+        tags.append(script_tag('app.js'))
     if catalogue_page:
-        version = hashlib.sha256((ROOT / 'catalogue.js').read_bytes()).hexdigest()[:12]
-        tags.append(f'<script defer src="/catalogue.js?v={version}"></script>')
+        tags.append(script_tag('catalogue.js'))
     if structured:
         data = json.dumps(structured, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
         tags.append('<script type="application/ld+json">' + data + '</script>')

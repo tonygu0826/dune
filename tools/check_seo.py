@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check publishing invariants across the generated bilingual static site."""
 from pathlib import Path
+import base64
+import hashlib
 import json
 from urllib.parse import parse_qs, urlsplit, unquote
 import xml.etree.ElementTree as ET
@@ -21,9 +23,45 @@ def target(path):
     return ROOT / (path.lstrip('/') + 'index.html' if path.endswith('/') else path.lstrip('/'))
 
 
+def check_security(doc, path):
+    # Check published bytes independently of the generator, including the custom 404.
+    mail = path in ('/mail/', '/fr/mail/')
+    worker = 'https://energydune-enquiries.tonygu0826.workers.dev/enquiries'
+    connect = worker if mail else "'none'"
+    expected = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
+                "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; "
+                f"connect-src {connect}")
+    head = doc.find('head')
+    assert head[0].tag == 'meta' and head[0].get('charset') == 'UTF-8', path
+    assert doc.xpath('//meta[@http-equiv]') == [head[1]], path
+    assert head[1].get('http-equiv') == 'Content-Security-Policy' and head[1].get('content') == expected, path
+    assert doc.xpath('//meta[@name="referrer"]') == [head[2]] and head[2].get('content') == 'no-referrer', path
+    assert doc.xpath('//meta[@name="dune-enquiry-endpoint"]/@content') == ([worker] if mail else []), path
+    assert not doc.xpath('//base | //object | //embed | //iframe | //style | //*[@style or @formaction]'), path
+    assert not any(k.startswith('on') for el in doc.iter() for k in el.attrib), path
+    assert all(action in ('/mail/', '/fr/mail/') for action in doc.xpath('//form/@action')), path
+    for script in doc.xpath('//script[not(@src)]'):
+        assert script.get('type') == 'application/ld+json', path
+        json.loads(script.text)
+    scripts = doc.xpath('//script[@src]')
+    names = ['quote-state.js'] if path.endswith('/') or path == '/404.html' else []
+    if mail or path in ('/', '/fr/'):
+        names.append('app.js')
+    if '/products/sinopec/' in path:
+        names.append('catalogue.js')
+    assert len(scripts) == len(names), path
+    for script, name in zip(scripts, names, strict=True):
+        raw = (ROOT / name).read_bytes()
+        version = hashlib.sha256(raw).hexdigest()[:12]
+        integrity = 'sha384-' + base64.b64encode(hashlib.sha384(raw).digest()).decode('ascii')
+        assert script.get('src') == f'/{name}?v={version}' and script.get('integrity') == integrity, (path, name)
+        assert 'defer' in script.attrib and 'async' not in script.attrib, (path, name)
+
+
 for item in routes:
     path, language = item['path'], item['language']
     doc = html.parse(str(ROOT / item['file']))
+    check_security(doc, path)
     assert doc.getroot().get('lang') == language, path
     assert len(doc.xpath('//h1')) == 1, path
     assert doc.xpath('//link[@rel="canonical"]/@href') == [ORIGIN + path], path
@@ -172,6 +210,7 @@ for url, entry in zip(listed, entries):
     assert entry.findtext('s:lastmod', namespaces=namespace) == by_path[urlsplit(url).path]['lastmod'], url
 assert set(listed) == {ORIGIN + path for path in by_path} and len(listed) == len(routes)
 missing = html.parse(str(ROOT / '404.html'))
+check_security(missing, '/404.html')
 assert missing.xpath('//meta[@name="robots"][contains(@content,"noindex")]')
 assert ORIGIN + '/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 assert 'OAI-SearchBot' in (ROOT / 'robots.txt').read_text()

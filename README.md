@@ -83,3 +83,19 @@ node --check app.js
 修改 `site/` 内容源再构建；不要手改生成后的 HTML 或 `app.js`。生成结果保持静态发布，后端发信与 MCP 工具实现不受构建器影响。
 
 美国与加拿大为目前明确的目标客户市场。英文 `/lubricants/` 和法文 `/fr/lubrifiants/` 作为汽车及工业润滑油专题，与分类目录和选型指南互链。目标包括普通搜索与联网AI引用；可重复的查询观察方法见 [docs/AI-SEARCH-MEASUREMENT.md](docs/AI-SEARCH-MEASUREMENT.md)，不把技术部署或单次AI回答等同于稳定排名。
+
+### 发布安全与回退
+
+在源代码分支提交候选版本后，先刷新 gh-pages 的远端跟踪引用，核对待发布版本和父提交。以下命令仅生成仓库外的发布清单与备份。
+
+```sh
+git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+parent=$(git rev-parse origin/gh-pages)
+python3 -B tools/verify_release.py --parent "$parent" --out "../dune-release-$(git rev-parse HEAD)"
+python3 -B tools/check_enquiries.py
+```
+
+- 核对 release.json 所列源版本、父提交、ZIP 校验值和改动范围。公开路径增删、域名和验证配置变化需单独审核。脚本不发布文件。
+- 页面构建时自动生成 CSP、来源策略和带版本标识的 SHA-384 脚本摘要。只允许两种语言的询盘页连接既有邮件服务。仅用模拟收件方式进行交互回归。
+- 取最新的 gh-pages 作为父提交，仅从已检查的源提交复制 deploy.paths 所列文件。逐一比对暂存文件与 published-sha256.json。若期间正式分支有更新，重新核验并备份。普通推送后确认 Pages 成功，复查线上页面、资源及服务。
+- 如需回退，在最新 gh-pages 上用 git revert 撤销对应发布提交，复核域名和已知正常文件后正常推送。保留后续合法提交，禁止强推、删除分支或将 ZIP、清单与检查工具发布到站点。
