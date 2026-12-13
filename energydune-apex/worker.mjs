@@ -1,7 +1,7 @@
 const SITE = 'https://energydune.com';
 const STAGING = 'https://energydune-apex.tonygu0826.workers.dev';
 const routes = new Map([
-  ['/api/enquiries', ['ENQUIRIES', '/enquiries', ['POST', 'OPTIONS']]],
+  ['/api/enquiries', ['ENQUIRIES', '/enquiries', ['POST', 'OPTIONS', 'HEAD']]],
   ['/api/analytics', ['INSIGHTS', '/events', ['POST', 'OPTIONS']]],
   ['/api/enquiries/health', ['ENQUIRIES', '/health', ['GET', 'HEAD']]],
   ['/api/analytics/health', ['INSIGHTS', '/health', ['GET']]],
@@ -25,6 +25,10 @@ export default {
     if ((!staging && url.origin !== SITE) || !route || request.url !== url.origin + url.pathname) return reject(404);
     const [service, path, methods] = route;
     if (!methods.includes(request.method)) return reject(405, methods);
+    // Confirm only that this hostname reaches the gateway. No downstream call or body.
+    if (path === '/enquiries' && request.method === 'HEAD') {
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+    }
     const source = request.headers;
     // Match the analytics service's existing rejection before removing credentials.
     if (path === '/events' && (source.has('Cookie') || source.has('Authorization'))) return reject(403);

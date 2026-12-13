@@ -199,3 +199,14 @@ test('no exception, redirect or missing binding can retry or fall back to a publ
     assert.equal((await apex.fetch(request(target), {})).status, 503);
   }
 });
+
+test('the DNS transition probe never calls a binding or returns a body', async () => {
+  const { send, calls } = fixture();
+  const result = await send('/api/enquiries', { method: 'HEAD' });
+  assert.equal(result.status, 204);
+  assert.equal(result.headers.get('Cache-Control'), 'no-store');
+  assert.equal(result.body, null);
+  assert.equal((await send('/api/enquiries?extra', { method: 'HEAD' })).status, 404);
+  assert.equal((await send('/api/analytics', { method: 'HEAD' })).status, 405);
+  assert.equal(calls.length, 0);
+});

@@ -4,6 +4,7 @@ This module delegates to the two existing Workers through Cloudflare service bin
 
 | HTTPS path on energydune.com | Methods | Service | Internal path |
 | --- | --- | --- | --- |
+| `/api/enquiries` | HEAD | gateway only | 204 with no body, no downstream call |
 | `/api/enquiries` | POST, OPTIONS | energydune-enquiries | `/enquiries` |
 | `/api/analytics` | POST, OPTIONS | energydune-insights | `/events` |
 | `/api/enquiries/health` | GET, HEAD | energydune-enquiries | `/health` |
