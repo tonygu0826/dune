@@ -27,7 +27,6 @@ ENQUIRY_GRADES = json.loads((ROOT / 'site/enquiry-grades.json').read_text())
 ORIGIN = CONFIG['origin']
 ENQUIRY_ENDPOINT = 'https://energydune.com/api/enquiries'
 ANALYTICS_ENDPOINT = 'https://energydune.com/api/analytics'
-DNS_TRANSITION_ENDPOINT = 'https://energydune-enquiries.tonygu0826.workers.dev/enquiries'
 VERSION = CONFIG['cache_version']
 PUBLISHED = CONFIG['updated']
 PAGE_UPDATES = CONFIG['page_updates']
@@ -126,7 +125,7 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
     # A meta policy applies only to subsequent markup. Keep it before all loads.
     connect = ANALYTICS_ENDPOINT if 'styles.css' in css else "'none'"
     if endpoint:
-        connect = ' '.join((ENQUIRY_ENDPOINT, ANALYTICS_ENDPOINT, DNS_TRANSITION_ENDPOINT))
+        connect = ENQUIRY_ENDPOINT + ' ' + ANALYTICS_ENDPOINT
     policy = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
               "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; "
               f"connect-src {connect}")
