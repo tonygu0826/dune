@@ -4,6 +4,7 @@ from html import escape as esc
 import json
 from pathlib import Path
 
+import featured
 from properties import PROPERTIES
 
 ITEMS = json.loads((Path(__file__).resolve().parents[1] / 'site/sinopec.json').read_text())
@@ -119,6 +120,52 @@ def category_entry(lang, key):
     )
 
 
+def highlights(lang):
+    """Surface a few exact grades, with the same links and IDs as the full catalogue."""
+    fr = lang == 'fr'
+    heading = 'Lubrifiants SINOPEC.' if fr else 'SINOPEC lubricants.'
+    kicker = 'Sélection de produits' if fr else 'Featured products'
+    intro = ('Comparez les grades et regroupez plusieurs produits dans une seule demande de devis.'
+             if fr else 'Compare grades and request a single quote for several products.')
+    browse = f'Voir les {len(ITEMS)} produits' if fr else f'View all {len(ITEMS)} products'
+    compare = 'Comparer les grades' if fr else 'Compare grades'
+    add = 'Ajouter au devis' if fr else 'Add to quote'
+    remove = 'Retirer du devis' if fr else 'Remove from quote'
+    review = 'Voir ma liste de devis' if fr else 'View quote list'
+    summary = 'Résumé DUNE' if fr else 'DUNE summary'
+    products = {item['slug']: item for item in ITEMS}
+    cards = []
+    for slug in ('tulux-t700-15w-40', 'aw-46', 'ep-lithium-2'):
+        item = products[slug]
+        key = item['family']
+        name = esc(item['name'])
+        visual = featured.photograph(item, lang)
+        cards.append(f'''<article class="featured-grade">
+<h3><a href="{path(lang, item)}" aria-label="{name}">
+<span class="featured-label"><span class="eyebrow">{esc(family_name(lang, key))}</span>
+<strong>{esc(series_title(key) if key == "hydraulic" else SERIES[key][0])}</strong><span>{esc(item['grade'])} {featured.ARROW}</span></span>
+{visual}</a></h3>
+<p>{esc(item[lang])}</p>
+<div class="featured-links">
+<a href="{path(lang)}#compare-{key}" aria-label="{compare} · {esc(SERIES[key][0])}">{compare}</a>
+<a href="{sheet(lang, item)}" download aria-label="{summary} PDF · {name}">PDF <span aria-hidden="true">↓</span></a>
+</div>
+<button type="button" data-feature-pick="{slug}" aria-pressed="false" aria-label="{add} · {name}" hidden>
+<span aria-hidden="true">+</span><span>{add}</span></button>
+</article>''')
+    return f'''<section class="featured" id="sinopec" aria-labelledby="featured-heading">
+<div class="section-shell section-space">
+<div class="featured-intro">
+<div><p class="eyebrow">{kicker}</p><h2 class="section-title" id="featured-heading">{heading}</h2>
+<p>{intro}</p></div>
+<a class="button button-dark" href="{path(lang)}">{browse} {featured.ARROW}</a>
+</div>
+<div class="featured-grades" data-add="{add}" data-remove="{remove}">{''.join(cards)}</div>
+<a class="featured-review text-link" href="{path(lang)}" data-quote-link data-feature-review hidden>
+{review} (<span data-quote-count>0</span>) <span aria-hidden="true">→</span></a>
+</div></section>'''
+
+
 def index(lang, mail):
     fr = lang == 'fr'
     heading = 'Lubrifiants SINOPEC' if fr else 'SINOPEC lubricants'
@@ -165,7 +212,7 @@ def index(lang, mail):
             parts.append(
                 '<div class="catalogue-choice">'
                 f'<a class="catalogue-row" data-keywords="{esc(keywords)}" href="{path(lang, item)}" aria-label="{esc(", ".join(info))}">'
-                f'<strong>{esc(item["grade"])}</strong><span>{number(lang, item["values"][0])}</span>'
+                f'<strong>{featured.photograph(item, lang)}{esc(item["grade"])}</strong><span>{number(lang, item["values"][0])}</span>'
                 f'<span>{number(lang, item["values"][1])}</span><span aria-hidden="true">→</span></a>'
             )
             grade_label = esc(short_name(item))

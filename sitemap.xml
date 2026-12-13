@@ -9,6 +9,7 @@
   </url>
   <url>
     <loc>https://energydune.com/mail/</loc>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://energydune.com/mail/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://energydune.com/fr/mail/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://energydune.com/mail/" />
@@ -204,7 +205,7 @@
   </url>
   <url>
     <loc>https://energydune.com/about/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://energydune.com/about/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://energydune.com/fr/about/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://energydune.com/about/" />
@@ -218,6 +219,7 @@
   </url>
   <url>
     <loc>https://energydune.com/fr/mail/</loc>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://energydune.com/mail/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://energydune.com/fr/mail/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://energydune.com/mail/" />
@@ -413,19 +415,21 @@
   </url>
   <url>
     <loc>https://energydune.com/fr/about/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://energydune.com/about/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://energydune.com/fr/about/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://energydune.com/about/" />
   </url>
   <url>
     <loc>https://energydune.com/privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://energydune.com/privacy.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://energydune.com/privacy-fr.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://energydune.com/privacy.html" />
   </url>
   <url>
     <loc>https://energydune.com/privacy-fr.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://energydune.com/privacy.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://energydune.com/privacy-fr.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://energydune.com/privacy.html" />

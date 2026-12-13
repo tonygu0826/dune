@@ -46,7 +46,7 @@
       {
         "heading": "How to request a quote for the United States or Canada",
         "paragraphs": [
-          "For a US destination, include the city, state and ZIP code. For Canada, include the city, province or territory and postal code. Add the requested date and indicate whether you need the exact brand or would consider an alternative. We accept enquiries in English and French. The quotation confirms availability, specifications and delivery terms."
+          "For Canada, include the city, province or territory and postal code. For the United States, include the city, state and ZIP code. Add your requested date and any receiving restrictions. Delivery terms are confirmed in the quotation."
         ],
         "source_ids": [],
         "id": "delivery-details"
@@ -99,7 +99,8 @@
       {
         "heading": "Identify the brand and product reference",
         "paragraphs": [
-          "If you have a preferred product, include its full name and reference rather than a brand alone. SINOPEC and Great Wall Lubricants can be identified in an enquiry. Brand names identify requested products, not authorised distribution. For technical review, request the relevant TDS/PDS; for handling and safety information, request the SDS. Keep any manufacturer approval wording specific to the documented product and grade."
+          "Select one or more SINOPEC grades in the catalogue to build a quote request. For Great Wall Lubricants or another brand, enter the full product name and reference on the enquiry form. Tell us whether you would consider an alternative.",
+          "Ask for a product data sheet (TDS/PDS) to review technical properties and a safety data sheet (SDS) for handling information. If the manufacturer requires an approval, request evidence for the exact product and grade."
         ],
         "source_ids": [
           "mobil-product-faq",
@@ -118,7 +119,7 @@
     "faqs": [
       {
         "question": "Which lubricants can I enquire about at DUNE ENERGY GLOBAL?",
-        "answer": "You can enquire about passenger car engine oils, heavy-duty diesel engine oils, hydraulic, industrial gear and compressor oils, transmission and automotive gear oils, and lubricating greases. Availability and specifications are confirmed by quotation.",
+        "answer": "You can enquire about passenger car engine oils, heavy-duty diesel engine oils, hydraulic, industrial gear and compressor oils, transmission and automotive gear oils, and lubricating greases.",
         "source_ids": []
       },
       {
@@ -138,8 +139,8 @@
         ]
       },
       {
-        "question": "How do I request a quotation for a US or Canadian destination?",
-        "answer": "Send the product or requirement, quantity, packaging and delivery destination to info@energydune.com. Include the requested date. Supply and delivery terms require confirmation in the quotation.",
+        "question": "How can I request a quote for several products?",
+        "answer": "Add each SINOPEC grade to your quote list and enter the quantity for each line. For a mix of brands, send the references and quantities to info@energydune.com with your destination.",
         "source_ids": []
       },
       {
@@ -176,7 +177,7 @@
       {
         "heading": "Comment demander un devis pour le Canada ou les États-Unis ?",
         "paragraphs": [
-          "Pour le Canada, précisez la ville, la province ou le territoire et le code postal. Pour les États-Unis, indiquez la ville, l’État et le code ZIP. Ajoutez la date souhaitée et précisez si vous acceptez d’étudier une autre marque. Vous pouvez écrire en français ou en anglais. Le devis confirme la disponibilité, les spécifications et les modalités de livraison."
+          "Pour le Canada, indiquez la ville, la province ou le territoire et le code postal. Pour les États-Unis, précisez la ville, l’État et le code ZIP. Ajoutez la date souhaitée et toute contrainte de réception. Le devis précise les modalités de livraison."
         ],
         "source_ids": [],
         "id": "delivery-details"
@@ -229,7 +230,8 @@
       {
         "heading": "Identifier la marque et la référence",
         "paragraphs": [
-          "Si vous souhaitez un produit précis, indiquez son nom complet et sa référence plutôt que la marque seule. Vous pouvez mentionner SINOPEC ou Great Wall Lubricants dans votre demande. Les marques identifient les produits demandés et n’impliquent pas de distribution agréée. Demandez la fiche technique TDS/PDS pour l’examen du produit, et la FDS/SDS pour les informations de manipulation et de sécurité. Conservez les termes d’homologation propres au produit et au grade documentés."
+          "Sélectionnez un ou plusieurs grades SINOPEC dans le catalogue pour préparer votre demande de devis. Pour Great Wall Lubricants ou une autre marque, indiquez le nom complet et la référence du produit dans le formulaire. Précisez si vous acceptez une solution de remplacement.",
+          "Demandez la fiche technique (TDS/PDS) pour vérifier les propriétés du produit et la fiche de données de sécurité (FDS) pour les consignes de manipulation. Si le constructeur exige une homologation, demandez le justificatif pour le produit et le grade précis."
         ],
         "source_ids": [
           "mobil-product-faq",
@@ -248,7 +250,7 @@
     "faqs": [
       {
         "question": "Quels lubrifiants puis-je demander à DUNE ENERGY GLOBAL ?",
-        "answer": "Vous pouvez demander des huiles moteur pour véhicules légers ou poids lourds, des huiles hydrauliques, d’engrenages industriels ou de compresseurs, des huiles de transmission et d’engrenages automobiles, ainsi que des graisses. Disponibilité et spécifications sont confirmées par devis.",
+        "answer": "Vous pouvez demander des huiles moteur pour véhicules légers ou poids lourds, des huiles hydrauliques, d’engrenages industriels ou de compresseurs, des huiles de transmission et d’engrenages automobiles, ainsi que des graisses.",
         "source_ids": []
       },
       {
@@ -268,8 +270,8 @@
         ]
       },
       {
-        "question": "Comment demander un devis pour une destination aux États-Unis ou au Canada ?",
-        "answer": "Envoyez le produit ou les exigences, la quantité, l’emballage et la destination à info@energydune.com. Ajoutez la date souhaitée. Les conditions de fourniture et de livraison restent à confirmer par devis.",
+        "question": "Comment demander un devis pour plusieurs produits ?",
+        "answer": "Ajoutez chaque grade SINOPEC à votre liste de devis et saisissez la quantité par ligne. Pour plusieurs marques, envoyez les références et les quantités à info@energydune.com en précisant la destination.",
         "source_ids": []
       },
       {

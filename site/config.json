@@ -69,6 +69,20 @@
     "/products/sinopec/to-4-50/": "2026-12-12",
     "/fr/products/sinopec/to-4-50/": "2026-12-12",
     "/products/sinopec/to-4-60/": "2026-12-12",
-    "/fr/products/sinopec/to-4-60/": "2026-12-12"
+    "/fr/products/sinopec/to-4-60/": "2026-12-12",
+    "/mail/": "2026-12-12",
+    "/about/": "2026-12-12",
+    "/fr/mail/": "2026-12-12",
+    "/fr/about/": "2026-12-12",
+    "/privacy.html": "2026-12-12",
+    "/privacy-fr.html": "2026-12-12"
+  },
+  "business_address": "7130 Warden Ave, Markham, ON L3R 1S2",
+  "postal_address": {
+    "streetAddress": "7130 Warden Ave",
+    "addressLocality": "Markham",
+    "addressRegion": "ON",
+    "postalCode": "L3R 1S2",
+    "addressCountry": "CA"
   }
 }

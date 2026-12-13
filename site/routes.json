@@ -17,7 +17,7 @@
     "description": "Send a product and supply enquiry to DUNE ENERGY GLOBAL.",
     "file": "mail/index.html",
     "kind": "ContactPage",
-    "lastmod": null
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/lubricants/",
@@ -297,7 +297,7 @@
     "description": "About DUNE ENERGY GLOBAL: multi-brand lubricant and energy product sales, purchasing requirements and official contact details.",
     "file": "about/index.html",
     "kind": "AboutPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/fr/",
@@ -317,7 +317,7 @@
     "description": "Envoyez une demande de produits et d’approvisionnement à DUNE ENERGY GLOBAL.",
     "file": "fr/mail/index.html",
     "kind": "ContactPage",
-    "lastmod": null
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/fr/lubrifiants/",
@@ -597,7 +597,7 @@
     "description": "DUNE ENERGY GLOBAL : vente de lubrifiants multimarques et de produits énergétiques. Découvrez l’entreprise et préparez votre demande de devis.",
     "file": "fr/about/index.html",
     "kind": "AboutPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/privacy.html",
@@ -607,7 +607,7 @@
     "description": "How Dune Energy Global Inc. collects, uses and shares information sent through energydune.com and by email.",
     "file": "privacy.html",
     "kind": "WebPage",
-    "lastmod": null
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/privacy-fr.html",
@@ -617,7 +617,7 @@
     "description": "Comment Dune Energy Global Inc. recueille, utilise et communique les renseignements transmis par energydune.com et par courriel.",
     "file": "privacy-fr.html",
     "kind": "WebPage",
-    "lastmod": null
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/terms.html",

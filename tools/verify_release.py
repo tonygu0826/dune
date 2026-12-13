@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXED = set(""".nojekyll CNAME 404.html app.js catalogue.js quote-state.js
 indexnow-key.txt llms.txt robots.txt sitemap.xml legal.css mail.css quote-list.css
 seo.css styles.css""".split())
+ADDITIONS = {"tracking.js", "featured.css"}
 KEEP = (".nojekyll", "CNAME", "indexnow-key.txt")
-ASSET = re.compile(r"assets/[a-z0-9-]+\.(?:svg|png|webp|jpg)|documents/sinopec/[a-z0-9-]+-(?:en|fr)\.pdf")
+ASSET = re.compile(r"assets/sinopec/[a-z0-9-]+\.jpg|assets/[a-z0-9-]+\.(?:svg|png|webp|jpg)|documents/sinopec/[a-z0-9-]+-(?:en|fr)\.pdf")
 APPROVAL = "site/release-paths.json"
 HTML = re.compile(r"(?:fr/)?(?:(?:about|guides|lubricants|lubrifiants|mail|products)/(?:[a-z0-9-]+/)*)?"
                   r"index\.html|(?:privacy|terms)(?:-fr)?\.html")
@@ -49,7 +50,7 @@ def public_names(source):
     routes = json.loads((ROOT / "site/routes.json").read_text())
     pages = {r["file"] for r in routes}
     require(len(pages) == len(routes) and all(HTML.fullmatch(p) for p in pages), "Review route inventory")
-    return FIXED | pages | {p for p in source if ASSET.fullmatch(p)}
+    return FIXED | ADDITIONS | pages | {p for p in source if ASSET.fullmatch(p)}
 
 
 def unique_keys(pairs):
@@ -61,7 +62,7 @@ def unique_keys(pairs):
 def path_changes(source, old, names, parent):
     """Authorize the exact delta from this production parent, never a wildcard."""
     require(FIXED <= old.keys(), "Unexpected missing production control or asset")
-    require(all(p in FIXED or HTML.fullmatch(p) or ASSET.fullmatch(p) for p in old),
+    require(all(p in FIXED | ADDITIONS or HTML.fullmatch(p) or ASSET.fullmatch(p) for p in old),
             "Unexpected public path in production. Review before creating any backup")
     added, removed = sorted(names - old.keys()), sorted(old.keys() - names)
     if added or removed:

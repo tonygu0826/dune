@@ -27,7 +27,8 @@ def check_security(doc, path):
     # Check published bytes independently of the generator, including the custom 404.
     mail = path in ('/mail/', '/fr/mail/')
     worker = 'https://energydune-enquiries.tonygu0826.workers.dev/enquiries'
-    connect = worker if mail else "'none'"
+    stats = 'https://energydune-insights.tonygu0826.workers.dev/events'
+    connect = (worker + ' ' + stats if mail else stats) if path.endswith('/') or path == '/404.html' else "'none'"
     expected = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
                 "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; "
                 f"connect-src {connect}")
@@ -49,6 +50,8 @@ def check_security(doc, path):
         names.append('app.js')
     if '/products/sinopec/' in path:
         names.append('catalogue.js')
+    if names or path in ('/privacy.html', '/privacy-fr.html'):
+        names.append('tracking.js')
     assert len(scripts) == len(names), path
     for script, name in zip(scripts, names, strict=True):
         raw = (ROOT / name).read_bytes()
@@ -102,12 +105,18 @@ for item in routes:
     pillar = '/fr/lubrifiants/' if prefix else '/lubricants/'
     industrial = prefix + ('/products/lubrifiants-industriels/' if prefix else '/products/industrial-lubricants/')
     guide = prefix + '/guides/lubricant-selection/'
+    for text in doc.xpath('//body//text()[contains(., "info@energydune.com")]'):
+        assert text.getparent().get('href') == 'mailto:info@energydune.com', path
+    if path.endswith('/') and path != prefix + '/mail/':
+        main_links = [prefix + '/products/', pillar, guide, prefix + '/about/']
+        for menu in ['desktop-nav', 'mobile-nav']:
+            assert doc.xpath('//nav[@class=$menu]/a/@href', menu=menu)[:4] == main_links, path
+        assert doc.xpath('//header//a[@class="header-contact"]/@href') == [prefix + '/mail/'], path
+        assert doc.xpath('//header//button[@aria-controls="mobile-nav" and @data-close]'), path
     if path == prefix + '/':
         assert doc.xpath('//*[@class="hero-actions"]/a[@data-quote-link]'), path
         assert doc.xpath('//*[@id="mobile-nav"]/a[@data-quote-link]'), path
         assert doc.xpath('//a[@href=$href]', href=prefix + '/products/#by-grade'), path
-        for menu in ['desktop-nav', 'mobile-nav']:
-            assert doc.xpath('//nav[@class=$menu]/a[@href=$dest]', menu=menu, dest=pillar), path
     if doc.xpath('//*[@id="by-grade"]'):
         hub = path == prefix + '/products/'
         index = grade_links[language] if hub else category_links[language]
@@ -134,7 +143,9 @@ for item in routes:
             assert len(doc.xpath('//table/tbody/tr/td/span[@class="grade-label"]')) == 10, path
     organization = next(node for node in graph if node.get('@type') == 'Organization')
     assert organization['email'] == 'info@energydune.com', path
-    assert not {'address', 'telephone', 'aggregateRating', 'review', 'sameAs'} & organization.keys(), path
+    assert organization['address']['postalCode'] == 'L3R 1S2' and 'telephone' not in organization
+    assert {x['name'] for x in organization['areaServed']} == {'Canada', 'United States'}
+    assert not {'telephone', 'aggregateRating', 'review', 'sameAs'} & organization.keys(), path
     def walk(value):
         if isinstance(value, dict):
             assert not {'aggregateRating', 'review', 'price', 'priceCurrency', 'offers'} & value.keys(), path
@@ -216,3 +227,21 @@ assert ORIGIN + '/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 assert 'OAI-SearchBot' in (ROOT / 'robots.txt').read_text()
 assert '/fr/' in (ROOT / 'llms.txt').read_text()
 print(f'Passed: {len(routes)} static documents, reciprocal languages, schemas, sitemap and internal targets.')
+
+# Packaging art must match the linked grade, including previews shared outside the site.
+photos = json.loads((ROOT / 'docs/product-images.json').read_text())
+assert set(photos) == {item['slug'] for item in json.loads((ROOT / 'site/sinopec.json').read_text())}
+for slug, photo in photos.items():
+    filename = 'assets/sinopec/' + slug + '.jpg'
+    assert hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() == photo['sha256']
+    for language in ('', '/fr'):
+        item = html.parse(str(target(language + '/products/sinopec/' + slug + '/')))
+        assert item.xpath('//img[@src=$image and @width and @height and @alt]', image='/' + filename)
+        assert item.xpath('//meta[@property="og:image"]/@content') == [ORIGIN + '/' + filename]
+for language in ('', '/fr'):
+    homepage = html.parse(str(target(language + '/')))
+    assert homepage.xpath('//*[@class="contact-address" and contains(.,"7130 Warden Ave")]')
+    assert len(homepage.xpath('//*[@data-feature-pick]')) == 3
+    assert len(html.parse(str(target(language + '/products/sinopec/'))).xpath('//img[starts-with(@src,"/assets/sinopec/")]')) == len(photos)
+    assert html.parse(str(target('/privacy-fr.html' if language else '/privacy.html'))).xpath('//*[@data-stats-opt-out]')
+print(f'Verified packaging and previews for {len(photos)} grades in each language.')

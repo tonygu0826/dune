@@ -7,8 +7,6 @@ let language = document.documentElement.lang === 'fr' ? 'fr' : 'en';
 const pageParameters = new URLSearchParams(window.location.search);
 const requestedLanguage = pageParameters.get('lang');
 
-const menuButton = document.querySelector('.menu-toggle');
-const mobileNav = document.querySelector('#mobile-nav');
 const form = document.querySelector('#inquiry-form');
 const result = document.querySelector('#inquiry-result');
 const preview = document.querySelector('#inquiry-preview');
@@ -20,6 +18,7 @@ const inquiryResultTitle = document.querySelector('#inquiry-result-title');
 const inquiryResultBody = document.querySelector('#inquiry-result-body');
 const formSubmitButton = form?.querySelector('[type="submit"]');
 let inquiryPhase = 'idle';
+let inquiryGeneration = 0;
 let inquiryError = '';
 let requestInFlight = false;
 let activeRequest = null;
@@ -34,6 +33,8 @@ function updateInquiryState() {
   inquiryResultTitle.textContent = t[pending ? 'inquirySending' : accepted ? 'inquiryReady' : 'inquiryUnconfirmed'];
   inquiryResultBody.textContent = t[pending ? 'inquirySendingBody' : accepted ? 'inquiryReadyBody' : errorKeys[inquiryError] || 'inquirySendError'];
   result.dataset.state = inquiryPhase;
+  result.dataset.attempt = String(inquiryGeneration);
+  document.querySelector('#inquiry-email-help').hidden = inquiryPhase !== 'error';
   result.setAttribute('aria-busy', String(pending));
   formSubmitButton.disabled = requestInFlight;
   sendInquiryButton.hidden = accepted || inquiryError === 'validation_error' || inquiryError === 'request_conflict';
@@ -70,6 +71,7 @@ function prepareInquiryRequest() {
   const signature = JSON.stringify(payload);
   if (!activeRequest || signature !== activeRequestSignature) {
     activeRequest = { ...payload, requestId: createInquiryRequestId() };
+    inquiryGeneration++;
     activeRequestSignature = signature;
   }
 }
@@ -137,12 +139,6 @@ async function submitInquiry() {
   }
 }
 
-function setMenu(open) {
-  if (!menuButton || !mobileNav) return;
-  menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', translations[language][open ? 'menuClose' : 'menuOpen']);
-  mobileNav.hidden = !open;
-}
 function formatInquiry() {
   const data = enquiryData();
   const t = translations[language];
@@ -215,11 +211,9 @@ function setLanguage(nextLanguage) {
   document.querySelector('.language-switch').setAttribute('aria-label', t.switchLanguage);
   document.querySelectorAll('.brand').forEach(el => el.setAttribute('aria-label', t.home));
   document.querySelector('.desktop-nav')?.setAttribute('aria-label', t.navLabel);
-  mobileNav?.setAttribute('aria-label', t.mobileNavLabel);
   const heroImage = document.querySelector('.hero-image');
   if (heroImage) heroImage.alt = t.heroAlt;
   document.querySelector('.hero-scroll')?.setAttribute('aria-label', t.explore);
-  if (menuButton) menuButton.setAttribute('aria-label', t[mobileNav.hidden ? 'menuOpen' : 'menuClose']);
   document.querySelectorAll('[data-inquiry]').forEach(link => {
     const target = new URL(language === 'fr' ? '/fr/mail/' : '/mail/', window.location.origin);
     if (link.dataset.category) target.searchParams.set('category', link.dataset.category);
@@ -243,12 +237,6 @@ function setLanguage(nextLanguage) {
   }
   updateInquiryState();
 }
-menuButton?.addEventListener('click', () => setMenu(mobileNav.hidden));
-mobileNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
-document.addEventListener('click', event => { if (mobileNav && !mobileNav.hidden && !document.querySelector('.site-header').contains(event.target)) setMenu(false); });
-window.matchMedia('(min-width: 681px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
-
 document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => updateProductFilter(button.dataset.filter)));
 function redirectLegacyRoute() {
   const nextLanguage = requestedLanguage === 'en' || requestedLanguage === 'fr' ? requestedLanguage : language;
@@ -626,7 +614,7 @@ if (form) {
   form.addEventListener('invalid', event => {
     const input = event.target;
     if (!input.value.trim()) input.setCustomValidity(translations[language].requiredField);
-    else if (input.type === 'email' && input.validity.typeMismatch) input.setCustomValidity(translations[language].invalidEmail);
+    else if (input.type === 'email' && (input.validity.typeMismatch || input.validity.patternMismatch)) input.setCustomValidity(translations[language].invalidEmail);
   }, true);
   form.addEventListener('submit', event => {
     event.preventDefault();

@@ -140,6 +140,12 @@ def run_one(page, origin, lang, record, ui):
         page.locator(f'#inquiry-result[data-state="{state}"][aria-busy=false]').wait_for(state='visible')
         check(page.locator('#inquiry-result-title').inner_text().strip() == ui[title], route, 'receipt title', state)
         check(form.is_hidden(), route, 'form stays visible', state)
+        fallback = page.locator('#inquiry-email-help a')
+        check(fallback.get_attribute('href') == 'mailto:info@energydune.com', route, 'unsafe email URL')
+        check(fallback.is_visible() == (state == 'error'), route, 'fallback email visibility')
+        if state == 'error':
+            for button in ('send', 'copy', 'download'):
+                check(page.locator('#' + button + '-inquiry:enabled').is_visible(), route, button, 'not available')
         if state == 'accepted':
             check(page.locator('#inquiry-result-body').inner_text().strip() == ui['inquiryReadyBody'], route, 'receipt body')
             check(page.locator('#send-inquiry').is_hidden(), route, 'retry visible after acceptance')
@@ -201,6 +207,38 @@ def run_one(page, origin, lang, record, ui):
           ('productReference','viscosity','specification','quantity','email','message')), route, 'stale preview')
     print(f'PASS {route}  GET → prefill → mock 502 → same-ID retry 202 → preview/TXT → clean new 202', flush=True)
     return payload
+
+
+def run_controls(page, origin, lang):
+    root = origin + ('/fr' if lang == 'fr' else '')
+    original = page.viewport_size
+    for width in (320, 390, 768, 1080, 1440):
+        page.set_viewport_size({'width':width, 'height':844})
+        for path in ('/', '/products/', '/products/sinopec/aw-46/'):
+            page.goto(root + path)
+            header = page.locator('header.site-header')
+            contact = header.locator('.header-contact')
+            check(contact.is_visible() and contact.get_attribute('href') == root[len(origin):] + '/mail/', path, width)
+            check(header.locator('.quote-header').is_visible(), path, width)
+            check(page.evaluate('document.documentElement.scrollWidth <= innerWidth'), path, width, 'page overflow')
+            if width < 1080:
+                header.locator('.menu-toggle').click()
+                check(header.locator('#mobile-nav').is_visible(), path, width)
+                page.keyboard.press('Escape')
+                check(header.locator('#mobile-nav').is_hidden(), path, width)
+            else:
+                check(header.locator('.desktop-nav').is_visible(), path, width)
+    page.set_viewport_size(original)
+    page.goto(root + '/mail/')
+    email = page.locator('#inquiry-form input[type=email]')
+    for sample in ('a@gmailcom', 'a@example.1', 'a@-shop.example', '.a@example.ca', 'a..b@example.ca'):
+        email.fill(sample)
+        check(not email.evaluate('e=>e.checkValidity()'), lang, 'invalid address accepted', sample)
+    for sample in ('buyer+fleet@orders.example.ca', 'john.doe@sub.example.co.uk', 'qa@site.xn--p1ai'):
+        email.fill(sample)
+        check(email.evaluate('e=>e.checkValidity()'), lang, 'valid address rejected', sample)
+    check(not page.evaluate('window.__localMail.calls.length'), lang, 'validation submitted an enquiry')
+    print('PASS', lang, 'responsive header, menu and email validation')
 
 
 def run_navigation(page, origin, lang):
@@ -384,6 +422,7 @@ def main():
                     page.on('pageerror', lambda exc: errors.append(str(exc)))
                     for lang in ('en','fr'):
                         page.set_viewport_size({'width':1366 if lang=='en' else 390,'height':920})
+                        run_controls(page, origin, lang)
                         run_navigation(page, origin, lang)
                         run_comparison(page, origin, lang)
                         run_list(page, origin, lang)

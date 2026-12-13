@@ -16,6 +16,7 @@ import xml.etree.ElementTree as ET
 from lxml import html, etree
 
 import catalogue
+import featured
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / 'site/config.json').read_text())
@@ -32,7 +33,7 @@ OUTPUTS: dict[str, str] = {}
 ROUTES: list[dict] = []
 LANGUAGES = ['en', 'fr']
 UI = {
-    'en': dict(home='Home', products='Products', guide='Selection guide', about='About DUNE', enquiry='Send an enquiry', resources='Product information', all_products='Explore all product categories', applications='Applications', checklist='What to include in your enquiry', questions='Common questions', references='Technical references', related='Related information', specifications='Product specifications and availability are confirmed by quotation.', brand='Brand names identify requested products, not authorised distribution.', summary='At a glance', contact='Contact', process='From requirements to quotation', facts='Company information', language='Read this page in French', reference_note='References explain industry terminology. They do not establish the specification, approval or availability of an individual product.'),
+    'en': dict(home='Home', products='Products', guide='Selection guide', about='About DUNE', enquiry='Send an enquiry', resources='Product information', all_products='Explore all product categories', applications='Applications', checklist='What to include in your enquiry', questions='Common questions', references='Technical references', related='Related information', specifications='Product specifications and availability are confirmed by quotation.', brand='Listing a brand does not imply authorised distribution.', summary='At a glance', contact='Contact', process='From requirements to quotation', facts='Company information', language='Read this page in French', reference_note='References explain industry terminology. They do not establish the specification, approval or availability of an individual product.'),
     'fr': dict(home='Accueil', products='Produits', guide='Guide de sélection', about='À propos de DUNE', enquiry='Envoyer une demande', resources='Informations produits', all_products='Voir toutes les catégories', applications='Applications', checklist='Renseignements à joindre à votre demande', questions='Questions fréquentes', references='Références techniques', related='Informations connexes', specifications='Les spécifications et la disponibilité des produits sont confirmées par devis.', brand='Les marques identifient les produits demandés et n’impliquent pas de distribution agréée.', summary='En bref', contact='Contact', process='Des besoins au devis', facts='Informations sur l’entreprise', language='Read this page in English', reference_note='Ces références expliquent les termes du secteur. Elles ne confirment ni les spécifications, ni les homologations, ni la disponibilité d’un produit donné.'),
 }
 
@@ -90,6 +91,8 @@ def organization():
         '@type': 'Organization', '@id': absolute('/#organization'),
         'name': CONFIG['name'], 'legalName': CONFIG['legal_name'], 'url': absolute('/'),
         'email': CONFIG['email'],
+        'address': {'@type': 'PostalAddress', **CONFIG['postal_address']},
+        'areaServed': [{'@type': 'Country', 'name': market} for market in CONFIG['target_enquiry_markets']],
         'description': 'Energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications. Availability and specifications confirmed by quotation.',
         'logo': {'@type': 'ImageObject', '@id': absolute('/#logo'), 'url': absolute('/assets/dune-logo.svg'), 'width': 520, 'height': 180},
         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales enquiries', 'email': CONFIG['email'], 'availableLanguage': ['English', 'French']},
@@ -119,7 +122,8 @@ def script_tag(name, attributes=''):
 
 def head(path, other, lang, title, description, structured, css=('styles.css', 'seo.css'), script=False, endpoint=False, index=True, catalogue_page=False):
     # A meta policy applies only to subsequent markup. Keep it before all loads.
-    connect = ENQUIRY_ENDPOINT if endpoint else "'none'"
+    stats = 'https://energydune-insights.tonygu0826.workers.dev/events'
+    connect = (ENQUIRY_ENDPOINT + ' ' + stats if endpoint else stats) if 'styles.css' in css else "'none'"
     policy = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
               "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; "
               f"connect-src {connect}")
@@ -145,18 +149,22 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
         pair = {lang: path, ('fr' if lang == 'en' else 'en'): other}
         tags.extend(f'<link rel="alternate" hreflang="{code}" href="{e(absolute(pair[code]))}">' for code in ['en', 'fr'])
         tags.append(f'<link rel="alternate" hreflang="x-default" href="{e(absolute(pair["en"]))}">')
+    preview = next((node['primaryImageOfPage'] for node in (structured or {}).get('@graph', [])
+                    if 'primaryImageOfPage' in node), None)
+    image = preview or {'url': absolute('/assets/lubricants-social.jpg'), 'width': 1200, 'height': 800,
+                        'caption': COPY[lang]['heroAlt']}
     tags += [
         '<meta property="og:type" content="website">', f'<meta property="og:site_name" content="{e(CONFIG["name"])}">',
         f'<meta property="og:title" content="{e(title)}">', f'<meta property="og:description" content="{e(description)}">',
         f'<meta property="og:url" content="{e(absolute(path))}">',
         f'<meta property="og:locale" content="{"fr_FR" if lang == "fr" else "en_US"}">',
         f'<meta property="og:locale:alternate" content="{"en_US" if lang == "fr" else "fr_FR"}">',
-        f'<meta property="og:image" content="{absolute("/assets/lubricants-social.jpg")}">',
-        '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="800">',
-        f'<meta property="og:image:alt" content="{e(COPY[lang]["heroAlt"])}">',
-        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta property="og:image" content="{e(image["url"])}">',
+        f'<meta property="og:image:width" content="{image["width"]}">', f'<meta property="og:image:height" content="{image["height"]}">',
+        f'<meta property="og:image:alt" content="{e(image["caption"])}">',
+        f'<meta name="twitter:card" content="{"summary" if preview else "summary_large_image"}">',
         f'<meta name="twitter:title" content="{e(title)}">', f'<meta name="twitter:description" content="{e(description)}">',
-        f'<meta name="twitter:image" content="{absolute("/assets/lubricants-social.jpg")}">',
+        f'<meta name="twitter:image" content="{e(image["url"])}">',
         '<link rel="icon" type="image/svg+xml" href="/assets/dune-symbol.svg?v=oil-amber-1">',
     ]
     for name in css:
@@ -167,6 +175,9 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
     if 'styles.css' in css:
         version = hashlib.sha256((ROOT / 'quote-list.css').read_bytes()).hexdigest()[:12]
         tags.append(f'<link rel="stylesheet" href="/quote-list.css?v={version}">')
+        if catalogue_page or path == home(lang):
+            version = hashlib.sha256((ROOT / 'featured.css').read_bytes()).hexdigest()[:12]
+            tags.append(f'<link rel="stylesheet" href="/featured.css?v={version}">')
         ids = ','.join(item['slug'] for item in catalogue.ITEMS)
         tags.append(script_tag('quote-state.js', f' data-quote-ids="{e(ids)}"'))
     if endpoint:
@@ -175,6 +186,8 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
         tags.append(script_tag('app.js'))
     if catalogue_page:
         tags.append(script_tag('catalogue.js'))
+    if 'styles.css' in css or path in ('/privacy.html', '/privacy-fr.html'):
+        tags.append(script_tag('tracking.js'))
     if structured:
         data = json.dumps(structured, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
         tags.append('<script type="application/ld+json">' + data + '</script>')
@@ -200,15 +213,46 @@ def quote_entry(lang, placement='header'):
             f'{icon}<span class="quote-label" data-i18n="{key}">{e(COPY[lang][key])}</span>{badge}</a>')
 
 
+def set_header(header, lang, other, is_mail=False):
+    """Use the same bilingual header and enquiry destinations on every page."""
+    labels = COPY[lang]
+    other_lang = 'fr' if lang == 'en' else 'en'
+    switch = header.find('.//*[@class="language-switch"]')
+    switch.tag = 'a'
+    switch.attrib.pop('type', None)
+    switch.attrib.update({'href': other, 'hreflang': other_lang, 'lang': other_lang,
+                          'data-language-link': '', 'aria-label': labels['switchLanguage']})
+    switch.addprevious(html.fragment_fromstring(quote_entry(lang)))
+    if is_mail:
+        return
+    header.find('.//*[@class="brand"]').set('href', home(lang))
+    toggle = header.find('.//*[@class="menu-toggle"]')
+    toggle.set('data-close', labels['menuClose'])
+    for nav in header.xpath('.//nav'):
+        for link in nav.xpath('./a[@data-i18n="navExpertise"]'):
+            link.set('href', prefix(lang) + '/products/')
+        for link in nav.xpath('./a[@data-i18n="navAbout"]'):
+            link.set('href', prefix(lang) + '/about/')
+        links = [(route(PILLAR, lang), 'Lubrifiants' if lang == 'fr' else 'Lubricants'),
+                 (route(GUIDE, lang), UI[lang]['guide'])]
+        for index, (url, text) in enumerate(links, 1):
+            link = etree.Element('a', href=url)
+            link.text = text
+            nav.insert(index, link)
+    header.find('.//*[@id="mobile-nav"]').append(html.fragment_fromstring(quote_entry(lang, 'menu')))
+
+
 def render_header(lang, other):
-    ui = UI[lang]
-    return f'''<a class="skip-link" href="#main">{e(COPY[lang]['skip'])}</a>
-<header class="site-header"><div class="content-header-inner">
-<a class="brand" href="{home(lang)}" aria-label="{e(COPY[lang]['home'])}"><img class="brand-logo" src="/assets/dune-logo-light.svg?v=logo-align-1" width="520" height="180" alt="DUNE ENERGY GLOBAL"></a>
-<nav class="content-nav" aria-label="{e(COPY[lang]['navLabel'])}"><a href="{route(PILLAR, lang)}">{'Lubrifiants' if lang == 'fr' else 'Lubricants'}</a><a href="{prefix(lang)}/products/">{e(ui['products'])}</a><a href="{route(GUIDE, lang)}">{e(ui['guide'])}</a><a href="{prefix(lang)}/about/">{e(ui['about'])}</a></nav>
-{quote_entry(lang)}
-<a class="content-language" data-language-link href="{other}" hreflang="{'fr' if lang == 'en' else 'en'}" lang="{'fr' if lang == 'en' else 'en'}" aria-label="{e(ui['language'])}">{'FR' if lang == 'en' else 'EN'}</a>
-</div></header>{quote_entry(lang, 'float')}'''
+    header = localize_template('home.html', lang).find('header')
+    set_header(header, lang, other)
+    skip = f'<a class="skip-link" href="#main">{e(COPY[lang]["skip"])}</a>'
+    return skip + html.tostring(header, encoding='unicode', method='html') + quote_entry(lang, 'float')
+
+
+def link_email(text):
+    # Only render the published company address, without form values or a subject.
+    address = e(CONFIG['email'])
+    return e(text).replace(address, f'<a href="mailto:{address}">{address}</a>')
 
 
 def footer(lang):
@@ -228,7 +272,7 @@ def related(lang, exclude=None):
     current = next((p for p in PAGES + [PILLAR] if p['id'] == exclude), None)
     selected = current.get('related_page_ids', []) if current else []
     candidates = [p for p in CATEGORIES if p['id'] != exclude and (not selected or p['id'] in selected)]
-    cards = ''.join(f'<a class="related-card" href="{route(p, lang)}"><h3>{e(p[lang]["title"])}</h3><p>{e(p[lang]["summary"])}</p></a>' for p in candidates)
+    cards = ''.join(f'<a class="related-card" href="{route(p, lang)}"><h3>{e(p[lang]["title"])}</h3><p>{e(p[lang]["enquiry_tip"])}</p></a>' for p in candidates)
     if exclude != GUIDE['id']:
         cards += f'<a class="related-card" href="{route(GUIDE, lang)}"><h3>{e(UI[lang]["guide"])}</h3><p>{e(GUIDE[lang]["summary"])}</p></a>'
     if exclude != PILLAR['id']:
@@ -236,7 +280,7 @@ def related(lang, exclude=None):
     return '<section class="content-section"><h2>' + e(UI[lang]['related']) + '</h2><div class="related-grid">' + cards + '</div></section>'
 
 
-def page_shell(path, other, lang, title, description, heading, summary, body, crumbs, kind='WebPage', aside='', extra=None, heading_cta=False, catalogue_page=False):
+def page_shell(path, other, lang, title, description, heading, summary, body, crumbs, kind='WebPage', aside='', extra=None, heading_cta=False, catalogue_page=False, visual=''):
     data = schema(path, lang, title, description, kind, crumbs, extra)
     meta = head(path, other, lang, title, description, data, catalogue_page=catalogue_page)
     body_cls = 'content-page catalogue-page' if catalogue_page else 'content-page'
@@ -244,7 +288,7 @@ def page_shell(path, other, lang, title, description, heading, summary, body, cr
     document += '<main class="content-main" id="main">' + breadcrumb(crumbs, lang) + f'<header class="content-heading"><p class="eyebrow">DUNE ENERGY GLOBAL</p><h1>{e(heading)}</h1><p class="content-summary">{e(summary)}</p>'
     if heading_cta:
         document += f'<a class="button button-dark" href="{mail(lang)}">{e(COPY[lang]["startConversation"])}</a>'
-    document += '</header>'
+    document += visual + '</header>'
     document += '<div class="content-layout"><article class="content-article">' + body + '</article>' + aside + '</div></main>' + footer(lang) + '</body></html>'
     register(path, other, lang, title, description, document, kind)
 
@@ -274,8 +318,14 @@ def render_catalogue(lang):
                            'url': absolute(catalogue.sheet(lang, item)), 'encodingFormat': 'application/pdf',
                            'description': item[lang], 'inLanguage': lang, 'publisher': {'@id': absolute('/#organization')}},
         }
+        photo = featured.image_info(item, lang)
+        if photo:
+            url = absolute(photo['url'])
+            extra['primaryImageOfPage'] = {'@type': 'ImageObject', **photo, 'url': url}
+            extra['about']['image'] = url
         page_shell(path, catalogue.path(opposite, item), lang, title + ' | DUNE ENERGY GLOBAL', desc, item['name'],
-                   item[lang], content, crumbs + [(item['grade'], path)], 'ItemPage', aside, extra, catalogue_page=True)
+                   item[lang], content, crumbs + [(item['grade'], path)], 'ItemPage', aside, extra, catalogue_page=True,
+                   visual=featured.detail_visual(item, lang))
 
 
 def grade_index_link(lang):
@@ -318,8 +368,7 @@ def render_grade_choices(lang, category=None):
     return (
         f'<section class="content-section grade-choices" id="by-grade"><h2>{grade_index_link(lang)[1]}</h2>'
         f'<p>{e(intro)}</p>{"".join(rows)}'
-        f'<div class="grade-alternative"><div class="resource-links">{"".join(alternatives)}</div>'
-        f'<p>{e(UI[lang]["specifications"])}</p></div></section>'
+        f'<div class="grade-alternative"><div class="resource-links">{"".join(alternatives)}</div></div></section>'
     )
 
 
@@ -371,7 +420,7 @@ def render_category_or_guide(page, lang):
     if text.get('checklist'):
         body += '<section class="content-section"><h2>' + e(ui['checklist']) + '</h2><ul>' + ''.join('<li>' + e(item) + '</li>' for item in text['checklist']) + '</ul></section>'
     if text.get('faqs'):
-        body += '<section class="content-section"><h2>' + e(ui['questions']) + '</h2>' + ''.join('<h3>' + e(q['question']) + '</h3><p>' + e(q['answer']) + '</p>' for q in text['faqs']) + '</section>'
+        body += '<section class="content-section"><h2>' + e(ui['questions']) + '</h2>' + ''.join('<h3>' + e(q['question']) + '</h3><p>' + link_email(q['answer']) + '</p>' for q in text['faqs']) + '</section>'
     source_ids = list(dict.fromkeys(page.get('source_ids', []) + [s for section in text.get('sections', []) for s in section.get('source_ids', [])] + [s for q in text.get('faqs', []) for s in q.get('source_ids', [])]))
     sources = [SOURCES[s] for s in source_ids if s in SOURCES and SOURCES[s].get('publish', True)]
     if sources:
@@ -379,10 +428,13 @@ def render_category_or_guide(page, lang):
     body += cta(lang, None if is_guide or is_pillar else page['id']) + related(lang, page['id'])
     aside = ''
     if not is_guide and not is_pillar:
+        options = ''
+        if page['id'] != 'energy':
+            options = (quote_entry(lang, 'category')
+                       + f'<p><a href="{route(GUIDE, lang)}">{e(ui["guide"])}</a></p>')
         aside = (
-            f'<aside class="content-aside"><h2>{e(ui["summary"])}</h2><p>{e(text["summary"])}</p>'
-            f'<p>{e(ui["specifications"])}</p><a class="text-link" href="{e(mail(lang, page["id"]))}">{e(ui["enquiry"])}</a>'
-            f'{quote_entry(lang, "category")}<p><a href="{route(GUIDE, lang)}">{e(ui["guide"])}</a></p></aside>'
+            f'<aside class="content-aside"><h2>{e(ui["summary"])}</h2><p>{e(text["enquiry_tip"])}</p>'
+            f'<a class="text-link" href="{e(mail(lang, page["id"]))}">{e(ui["enquiry"])}</a>{options}</aside>'
         )
     extra = {'dateModified': updated}
     if is_pillar:
@@ -434,20 +486,42 @@ def render_hub(lang):
     page_shell(path, other, lang, heading + ' | DUNE ENERGY GLOBAL', summary, heading, summary, body, [(ui['home'], home(lang)), (ui['products'], path)], 'CollectionPage', extra=extra)
 
 
+def catalogue_summary(lang):
+    products, series = len(catalogue.ITEMS), len(catalogue.FAMILIES)
+    if lang == 'fr':
+        return f'Le catalogue présente {products} produits SINOPEC répartis en {series} séries. Pour Great Wall Lubricants ou toute autre marque, indiquez la référence souhaitée dans votre demande.'
+    return f'The catalogue covers {products} SINOPEC products across {series} series. For Great Wall Lubricants or another brand, send the product reference you need.'
+
+
 def render_about(lang):
     ui = UI[lang]
     path, other = prefix(lang) + '/about/', prefix('fr' if lang == 'en' else 'en') + '/about/'
     heading = 'About DUNE ENERGY GLOBAL' if lang == 'en' else 'À propos de DUNE ENERGY GLOBAL'
-    summary = COPY[lang]['aboutLead']
+    summary = ('DUNE ENERGY GLOBAL sells multi-brand lubricants and energy products in Canada and the United States. We handle enquiries in English and French.'
+               if lang == 'en' else 'DUNE ENERGY GLOBAL vend des lubrifiants multimarques et des produits énergétiques au Canada et aux États-Unis. Nous répondons aux demandes en français et en anglais.')
     description = COPY[lang]['aboutMetaDescription']
     if lang == 'en':
-        pairs = [('Legal company name', CONFIG['legal_name']), ('Business', 'Energy products and multi-brand lubricant sales'), ('Applications', 'Passenger vehicles, commercial vehicles and industrial equipment'), ('Enquiry brands shown on this website', 'SINOPEC and Great Wall Lubricants'), ('Communication', 'English and French'), ('Official email', CONFIG['email'])]
-        paragraphs = ['Send your product category, preferred brand or reference, specifications, quantity and delivery destination through our enquiry page. Optional technical details help distinguish products with similar names or viscosity grades.', 'Availability, product specifications, packaging and delivery requirements are reviewed for the individual request. The website presents category-level information; it does not publish live inventory, product prices or confirmed lead times.', 'Ask for the relevant product data sheet (PDS/TDS), safety data sheet (SDS) and any required evidence of an OEM approval for the product being quoted. A safety data sheet is not a performance approval.']
+        pairs = [('Legal company name', CONFIG['legal_name']), ('Business', 'Energy products and multi-brand lubricant sales'), ('Applications', 'Passenger vehicles, commercial vehicles and industrial equipment'), ('Official email', CONFIG['email'])]
+        paragraphs = [
+            'Compare SINOPEC grades and download our technical summaries in English or French. Select the products you want to quote and enter the quantity for each one.',
+            'If your equipment requires a specific approval, include its exact wording. Ask for the current product data sheet (PDS/TDS), safety data sheet (SDS) or proof of approval for the grade you need.',
+        ]
     else:
-        pairs = [('Dénomination légale', CONFIG['legal_name']), ('Activité', 'Vente de produits énergétiques et de lubrifiants multimarques'), ('Applications', 'Véhicules légers, véhicules commerciaux et équipements industriels'), ('Marques proposées pour les demandes sur ce site', 'SINOPEC et Great Wall Lubricants'), ('Communication', 'Anglais et français'), ('Courriel officiel', CONFIG['email'])]
-        paragraphs = ['Transmettez la catégorie de produits, la marque ou la référence souhaitée, les spécifications, la quantité et la destination au moyen de notre page de demande. Les précisions techniques permettent de distinguer des produits aux noms ou aux grades de viscosité proches.', 'La disponibilité, les spécifications, le conditionnement et les besoins de livraison sont examinés pour chaque demande. Le site présente des informations par catégorie, sans publier de stocks en temps réel, de prix ou de délais confirmés.', 'Demandez la fiche technique (PDS/TDS), la fiche de données de sécurité (SDS/FDS) et les justificatifs d’homologation constructeur nécessaires pour le produit proposé. Une fiche de données de sécurité n’est pas une homologation de performance.']
-    body = '<section class="content-section"><h2>' + e(ui['facts']) + '</h2><dl class="fact-list">' + ''.join('<div><dt>' + e(k) + '</dt><dd>' + e(v) + '</dd></div>' for k, v in pairs) + '</dl></section>'
-    body += '<section class="content-section"><h2>' + e(ui['process']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in paragraphs) + '<p>' + e(ui['brand']) + '</p></section>'
+        pairs = [('Dénomination légale', CONFIG['legal_name']), ('Activité', 'Vente de produits énergétiques et de lubrifiants multimarques'), ('Applications', 'Véhicules légers, véhicules commerciaux et équipements industriels'), ('Courriel officiel', CONFIG['email'])]
+        paragraphs = [
+            'Comparez les grades SINOPEC et téléchargez nos résumés techniques en français ou en anglais. Sélectionnez les produits à inclure dans le devis et indiquez la quantité pour chacun.',
+            'Si votre équipement exige une homologation, reprenez son libellé exact. Demandez la fiche technique (PDS/TDS) à jour, la fiche de données de sécurité (FDS) ou le justificatif d’homologation pour le grade souhaité.',
+        ]
+    pairs[1:1] = [
+        ('Adresse' if lang == 'fr' else 'Address', CONFIG['business_address']),
+        ('Territoire desservi' if lang == 'fr' else 'Service area', 'Canada et États-Unis' if lang == 'fr' else 'Canada and the United States'),
+    ]
+    body = '<section class="content-section"><h2>' + e(ui['facts']) + '</h2><dl class="fact-list">' + ''.join('<div><dt>' + e(k) + '</dt><dd>' + link_email(v) + '</dd></div>' for k, v in pairs) + '</dl></section>'
+    other_brand = 'Autre marque ou référence' if lang == 'fr' else 'Other brands and references'
+    body += (f'<section class="content-section"><h2>{e(ui["process"])}</h2><p>{e(catalogue_summary(lang))}</p>'
+             f'<div class="resource-links"><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a>'
+             f'<a href="{mail(lang)}">{other_brand}</a></div>'
+             + ''.join('<p>' + e(p) + '</p>' for p in paragraphs) + '<p>' + e(ui['brand']) + '</p></section>')
     destination = next(s for s in PILLAR[lang]['sections'] if s.get('id') == 'delivery-details')
     body += '<section class="content-section"><h2>' + e(destination['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in destination['paragraphs']) + '</section>'
     body += cta(lang) + related(lang)
@@ -507,23 +581,12 @@ def render_existing_template(lang, is_mail=False):
     path = mail(lang) if is_mail else home(lang)
     other_lang = 'fr' if lang == 'en' else 'en'
     other = mail(other_lang) if is_mail else home(other_lang)
-    switch = body.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," language-switch ")]')[0]
-    switch.tag = 'a'
-    switch.attrib.pop('type', None)
-    switch.set('href', other)
-    switch.set('hreflang', other_lang)
-    switch.set('lang', other_lang)
-    switch.set('data-language-link', '')
-    switch.set('aria-label', COPY[lang]['switchLanguage'])
-    switch.addprevious(html.fragment_fromstring(quote_entry(lang)))
+    set_header(body.find('header'), lang, other, is_mail)
     if not is_mail:
         body.find('header').addnext(html.fragment_fromstring(quote_entry(lang, 'float')))
-        body.xpath('//*[@id="mobile-nav"]')[0].append(html.fragment_fromstring(quote_entry(lang, 'menu')))
         body.xpath('//*[@class="hero-actions"]')[0].append(html.fragment_fromstring(quote_entry(lang, 'hero')))
-        for nav in body.xpath('//nav[@class="desktop-nav" or @id="mobile-nav"]'):
-            link = etree.Element('a', href=route(PILLAR, lang))
-            link.text = 'Lubrifiants' if lang == 'fr' else 'Lubricants'
-            nav.insert(1, link)
+        body.xpath('//*[@data-catalogue]')[0].set('href', catalogue.path(lang))
+        body.xpath('//*[@data-catalogue]/span')[0].text = catalogue.label(lang)
         hero = body.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," hero-image ")]')[0]
         hero.set('src', '/assets/lubricants-hero-1536.webp')
         hero.set('srcset', ', '.join(f'/assets/lubricants-hero-{width}.webp {width}w' for width in [640, 1024, 1536]))
@@ -537,6 +600,9 @@ def render_existing_template(lang, is_mail=False):
             link.text = heading.text
             heading.text = None
             heading.append(link)
+        region = 'Canada et États-Unis' if lang == 'fr' else 'Canada and the United States'
+        office = f'<address class="contact-address">{e(CONFIG["business_address"])}<br>{region}</address>'
+        body.xpath('//*[@class="contact-email"]')[0].addnext(html.fragment_fromstring(office))
         products = body.xpath('//*[@id="products"]')[0]
         resources = [
             (route(PILLAR, lang), PILLAR[lang]['title']),
@@ -548,13 +614,11 @@ def render_existing_template(lang, is_mail=False):
         links = ''.join(f'<a href="{href}">{e(label)}</a>' for href, label in resources)
         strip = html.fragment_fromstring(f'<div class="resource-strip"><p>{e(UI[lang]["resources"])}</p><div class="resource-links">{links}</div></div>')
         products.append(strip)
+        products.addnext(html.fragment_fromstring(catalogue.highlights(lang)))
         about = body.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," about-copy ")]')[0]
         about.append(html.fragment_fromstring('<a class="text-link" href="' + prefix(lang) + '/about/">' + e(UI[lang]['about']) + ' <span aria-hidden="true">↗</span></a>'))
     else:
         body.xpath('//*[@data-browse]')[0].set('href', catalogue.path(lang))
-    if is_mail and lang == 'fr':
-        for node in body.xpath('//noscript/p'):
-            node.text = 'Activez JavaScript pour envoyer ce formulaire, ou écrivez directement à info@energydune.com.'
     title = COPY[lang]['enquiryPageTitle' if is_mail else 'pageTitle']
     desc = COPY[lang]['enquiryPageDescription' if is_mail else 'metaDescription']
     extra = {'mainEntity': {'@id': absolute('/#organization')}} if is_mail else {'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES)]}}
@@ -563,7 +627,7 @@ def render_existing_template(lang, is_mail=False):
     data = schema(path, lang, title, desc, 'ContactPage' if is_mail else 'WebPage', extra=extra)
     css = ('styles.css', 'mail.css') if is_mail else ('styles.css', 'seo.css')
     document = f'<!doctype html>\n<html lang="{lang}">\n' + head(path, other, lang, title, desc, data, css, True, is_mail) + '\n' + html.tostring(body, encoding='unicode', method='html') + '\n</html>'
-    register(path, other, lang, title, desc, document, 'ContactPage' if is_mail else 'WebPage', not is_mail)
+    register(path, other, lang, title, desc, document, 'ContactPage' if is_mail else 'WebPage')
 
 
 def render_legal():
@@ -578,8 +642,7 @@ def render_legal():
             description = doc.xpath('//meta[@name="description"]/@content')[0]
             text = re.sub(r'<head>.*?</head>', head(path, other, lang, title, description, schema(path, lang, title, description), ('legal.css',)), text, count=1, flags=re.S)
             text = text.replace('href="./?lang=' + lang + '"', 'href="' + home(lang) + '"')
-            text = text.replace('href="/mail/?lang=' + lang + '"', 'href="' + mail(lang) + '"')
-            register(path, other, lang, title, description, text.rstrip(), 'WebPage', False)
+            register(path, other, lang, title, description, text.rstrip(), 'WebPage', name == 'privacy')
 
 
 def render_404():
@@ -605,18 +668,32 @@ def render_discovery():
     OUTPUTS['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding='unicode') + '\n'
     bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Meta-WebIndexer', 'facebookexternalhit']
     OUTPUTS['robots.txt'] = '# Public pages may be crawled by search engines and user-requested AI retrieval.\n' + '\n'.join('User-agent: ' + bot for bot in bots) + '\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ' + absolute('/sitemap.xml') + '\n'
-    lines = ['# DUNE ENERGY GLOBAL', '', '> Energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications. Official website: https://energydune.com/.', '', 'DUNE ENERGY GLOBAL INC. is the legal company name. Contact: info@energydune.com. Availability and specifications are confirmed by quotation. SINOPEC and Great Wall Lubricants identify requested products; their listing does not imply authorised distribution. This website publishes category-level information, not live inventory, prices, SKU-level approvals or confirmed lead times.', '', '## Company and enquiries', '', '- [Company profile](https://energydune.com/about/): Public company identity, scope and quotation process.', '- [Send an enquiry](https://energydune.com/mail/): Direct enquiry form.', '- [French homepage](https://energydune.com/fr/): Site en français.', '- [French company profile](https://energydune.com/fr/about/): Informations sur l’entreprise.', '', '## Product information', '']
+    lines = [
+        '# DUNE ENERGY GLOBAL', '',
+        f'> {CONFIG["legal_name"]} sells energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications in Canada and the United States.', '',
+        f'Official website: {absolute("/")}. Contact: {CONFIG["email"]}. Address: {CONFIG["business_address"]}. Service area: Canada and the United States. Enquiries in English and French.', '',
+        catalogue_summary('en'), '',
+        catalogue_summary('fr'), '',
+        'DUNE publishes bilingual technical summaries based on manufacturer data sheets. Typical values do not establish product approvals. Brand listings do not imply authorised distribution. Product specifications, availability, price and delivery terms are confirmed by quotation.', '',
+        '## Company and enquiries', '',
+        '- [Company profile](https://energydune.com/about/) — Company details and quotation process.',
+        '- [Send an enquiry](https://energydune.com/mail/) — Direct enquiry form.',
+        '- [French homepage](https://energydune.com/fr/) — Site en français.',
+        '- [French company profile](https://energydune.com/fr/about/) — Informations sur l’entreprise.',
+        '- [Envoyer une demande](https://energydune.com/fr/mail/) — Formulaire de demande de devis.', '',
+        '## Product information', '',
+    ]
     for lang in LANGUAGES:
         lines.append(f'- [{PILLAR[lang]["title"]}]({absolute(route(PILLAR, lang))}) — {PILLAR[lang]["meta_description"]}')
         lines.append(f'- [{catalogue.label(lang)}]({absolute(catalogue.path(lang))})')
         for item in catalogue.ITEMS:
             lines.append(f'- [{item["name"]} · {item["grade"]} ({lang.upper()})]({absolute(catalogue.path(lang, item))}) — {catalogue.family_name(lang, item["family"])}')
         href, label = grade_index_link(lang)
-        note = 'Exemples de grades pour les demandes de devis. Disponibilité à confirmer.' if lang == 'fr' else 'Example grades for enquiries. Availability is confirmed by quotation.'
+        note = 'Choisir un grade pour préremplir le formulaire.' if lang == 'fr' else 'Choose a grade to prefill the enquiry form.'
         lines.append(f'- [{label}]({absolute(href)}) — {note}')
     for p in CATEGORIES:
-        lines.append(f'- [{p["en"]["title"]}]({absolute(route(p, "en"))}): {p["en"]["summary"]}')
-        lines.append(f'- [{p["fr"]["title"]}]({absolute(route(p, "fr"))}) — {p["fr"]["summary"]}')
+        lines.append(f'- [{p["en"]["title"]}]({absolute(route(p, "en"))}) — {p["en"]["enquiry_tip"]}')
+        lines.append(f'- [{p["fr"]["title"]}]({absolute(route(p, "fr"))}) — {p["fr"]["enquiry_tip"]}')
     lines += ['', '## Selection reference', '']
     for lang in LANGUAGES:
         lines.append(f'- [{GUIDE[lang]["title"]}]({absolute(route(GUIDE, lang))}) — {GUIDE[lang]["meta_description"]}')

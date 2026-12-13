@@ -182,7 +182,7 @@
           },
           {
             "question": "Can I request a particular brand?",
-            "answer": "You can identify SINOPEC or Great Wall Lubricants and a product reference in your enquiry. Brand names identify requested products, not authorised distribution. Availability and specifications are confirmed by quotation.",
+            "answer": "Yes. Include the brand and exact product reference. You can ask about SINOPEC, Great Wall Lubricants or another brand. A brand listing does not imply authorised distribution.",
             "source_ids": []
           }
         ],
@@ -190,7 +190,8 @@
           "label": "Enquire about engine oils",
           "text": "Send your brand, vehicle requirement, quantity and destination to info@energydune.com.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "Send the vehicle model, engine and model year with the SAE grade and API, ACEA or manufacturer requirement."
       },
       "fr": {
         "title": "Huiles moteur pour véhicules légers",
@@ -244,7 +245,7 @@
           },
           {
             "question": "Puis-je demander une marque précise ?",
-            "answer": "Vous pouvez indiquer SINOPEC ou Great Wall Lubricants avec une référence. Les marques identifient les produits demandés et n’impliquent pas de distribution agréée. Disponibilité et spécifications sont confirmées par devis.",
+            "answer": "Oui. Précisez la marque et la référence exacte. Vous pouvez demander un produit SINOPEC, Great Wall Lubricants ou d’une autre marque. La mention d’une marque n’implique pas de distribution agréée.",
             "source_ids": []
           }
         ],
@@ -252,7 +253,8 @@
           "label": "Demander une huile moteur",
           "text": "Envoyez la marque, les exigences du véhicule, la quantité et la destination à info@energydune.com.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "Indiquez le modèle, le moteur et l’année du véhicule, le grade SAE et la norme API, ACEA ou du constructeur."
       }
     },
     {
@@ -332,7 +334,8 @@
           "label": "Enquire about diesel engine oils",
           "text": "Send the engine requirement and purchasing details to info@energydune.com. Availability and specifications are confirmed by quotation.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "For a fleet, group engines by their oil requirements and give the quantity needed for each SAE grade."
       },
       "fr": {
         "title": "Huiles moteur diesel pour poids lourds",
@@ -393,7 +396,8 @@
           "label": "Demander une huile moteur diesel",
           "text": "Envoyez les exigences moteur et les détails d’achat à info@energydune.com. Disponibilité et spécifications sont confirmées par devis.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "Pour un parc de véhicules, regroupez les moteurs qui exigent la même huile et précisez la quantité par grade SAE."
       }
     },
     {
@@ -490,7 +494,8 @@
           "text": "Send the application, specification, quantity and destination to info@energydune.com. Supply details are confirmed by quotation.",
           "email": "info@energydune.com"
         },
-        "search_title": "Industrial lubricants and hydraulic oils"
+        "search_title": "Industrial lubricants and hydraulic oils",
+        "enquiry_tip": "For hydraulic, gear or compressor oil, pair the ISO VG grade with the equipment model and the specification in its manual."
       },
       "fr": {
         "title": "Lubrifiants industriels",
@@ -568,7 +573,8 @@
           "text": "Envoyez l’application, la spécification, la quantité et la destination à info@energydune.com. Les conditions de fourniture sont confirmées par devis.",
           "email": "info@energydune.com"
         },
-        "search_title": "Lubrifiants industriels et huiles hydrauliques"
+        "search_title": "Lubrifiants industriels et huiles hydrauliques",
+        "enquiry_tip": "Pour une huile hydraulique, de réducteur ou de compresseur, indiquez le grade ISO VG, le modèle de la machine et la norme du manuel."
       }
     },
     {
@@ -649,7 +655,8 @@
           "label": "Enquire about transmission oils",
           "text": "Send the unit specification, product reference, quantity and destination to info@energydune.com. Availability and specifications are confirmed by quotation.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "Identify the transmission or axle and copy the fluid specification from the service manual."
       },
       "fr": {
         "title": "Huiles de transmission et d’engrenages",
@@ -710,7 +717,8 @@
           "label": "Demander une huile de transmission",
           "text": "Envoyez la spécification de l’organe, la référence, la quantité et la destination à info@energydune.com. Disponibilité et spécifications sont confirmées par devis.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "Identifiez la boîte de vitesses ou le pont et reprenez la spécification du fluide dans le manuel d’entretien."
       }
     },
     {
@@ -788,7 +796,8 @@
           "label": "Enquire about lubricating greases",
           "text": "Send the grease reference, equipment requirement, quantity and destination to info@energydune.com. Availability and specifications are confirmed by quotation.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "Include the NLGI grade and the grease currently in use so you can check compatibility before changing products."
       },
       "fr": {
         "title": "Graisses lubrifiantes",
@@ -849,7 +858,8 @@
           "label": "Demander une graisse lubrifiante",
           "text": "Envoyez la référence, les exigences de l’équipement, la quantité et la destination à info@energydune.com. Disponibilité et spécifications sont confirmées par devis.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "Indiquez le grade NLGI et la graisse en place pour pouvoir vérifier la compatibilité avant de changer de produit."
       }
     },
     {
@@ -865,50 +875,45 @@
       ],
       "source_ids": [],
       "editorial_notes": [
-        "Intentionally focused on enquiry definition. The company has not confirmed individual energy products, supply territories, transport capabilities or stock."
+        "Energy enquiries are reviewed by specification. No specific product, stock, transport capability or delivery term is implied."
       ],
       "en": {
         "title": "Energy products",
         "meta_description": "Send an energy-product enquiry with the exact product, specification, volume, delivery format and destination. Supply details are confirmed by quotation.",
-        "summary": "DUNE ENERGY GLOBAL accepts energy-product enquiries by named product, specification and destination. This category is a starting point for a defined commercial request. It is not a published list of individual products or a statement that a particular grade, volume or delivery arrangement is available.",
-        "applications": [
-          "Product-specific commercial enquiries",
-          "Requirements defined by grade, volume and destination"
-        ],
+        "summary": "Request a quote for an energy product by name or specification. Tell us how you will use it, how much you need and where it is going.",
         "sections": [
           {
-            "heading": "Define the product before discussing supply",
+            "heading": "Which specification should I send?",
             "paragraphs": [
-              "Use the exact commercial product name and the grade or specification required. Include the intended use when it helps distinguish the request. If you have a written specification or product reference, identify it clearly in your message rather than relying on a broad description such as energy supply."
+              "Copy the grade, standard number and revision date from your purchasing specification. If several grades are acceptable, list them separately and mark your first choice. Include the product reference you use today if you have one."
             ],
             "source_ids": []
           },
           {
-            "heading": "Separate your requirement from confirmed terms",
+            "heading": "Sample energy product enquiry",
             "paragraphs": [
-              "State the volume, unit of measure, packaging or delivery format you require, destination and requested schedule. These are enquiry details, not confirmed delivery terms. Availability, specifications and any proposed commercial arrangements need to be established in the quotation for the particular request."
+              "“Please quote [product and grade] to [standard and revision] for [intended use]. We need [volume and unit] in [preferred format] at [city and postal or ZIP code] during [date range]. Please include [required documents].”"
             ],
             "source_ids": []
           }
         ],
         "checklist_heading": "Include in your enquiry",
         "checklist": [
-          "Exact product name and reference, if known.",
-          "Required grade or specification and intended use.",
-          "Volume and unit of measure.",
-          "Requested packaging or delivery format.",
-          "Destination and requested delivery period.",
-          "Your company contact and any documentation requirements."
+          "Product name, grade and any mandatory specification.",
+          "Volume per shipment and unit of measure. For gallons, specify US or imperial.",
+          "Preferred format and any site access or unloading restrictions.",
+          "City, state or province, postal or ZIP code and requested dates.",
+          "Company contact and required documents, including the language of any safety data sheet."
         ],
         "faqs": [
           {
-            "question": "Which individual energy products are listed?",
-            "answer": "The website currently publishes an energy-products category rather than a SKU-level catalogue. Send the exact product and specification so the request can be considered without assuming supply.",
+            "question": "How do I describe a recurring requirement?",
+            "answer": "Give the volume per delivery, the frequency and the period you want quoted. For seasonal demand, list the months and the volume for each.",
             "source_ids": []
           },
           {
-            "question": "Does an enquiry reserve stock or confirm a delivery date?",
-            "answer": "No. An enquiry states your requirements. It does not reserve stock, create an order or establish a delivery commitment. Availability and specifications are confirmed by quotation.",
+            "question": "Can I request a product that is not listed?",
+            "answer": "Yes. Send the commercial name or the specification you need. An enquiry does not reserve stock or book a delivery date.",
             "source_ids": []
           }
         ],
@@ -916,50 +921,46 @@
           "label": "Send an energy-product enquiry",
           "text": "Email the product, specification, volume and destination to info@energydune.com.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "For multiple destinations, give the volume, unit of measure and requested date for each site."
       },
       "fr": {
         "title": "Produits énergétiques",
         "meta_description": "Précisez produit énergétique, spécification, volume, mode de livraison et destination dans votre demande. Les conditions sont confirmées par devis.",
-        "summary": "DUNE ENERGY GLOBAL reçoit les demandes de produits énergétiques selon le produit nommé, la spécification et la destination. Cette catégorie permet de définir une demande commerciale. Elle ne constitue ni une liste de produits individuels ni une confirmation de disponibilité pour un grade, un volume ou un mode de livraison précis.",
-        "applications": [
-          "Demandes commerciales pour un produit précis",
-          "Besoins définis par grade, volume et destination"
-        ],
+        "summary": "Demandez un devis pour un produit énergétique en indiquant son nom ou sa spécification. Précisez l’usage prévu, la quantité et la destination.",
         "sections": [
           {
-            "heading": "Définir le produit avant la fourniture",
+            "heading": "Quelle spécification transmettre ?",
             "paragraphs": [
-              "Indiquez le nom commercial exact du produit et le grade ou la spécification requis. Ajoutez l’usage prévu lorsqu’il permet de distinguer la demande. Si vous disposez d’une spécification écrite ou d’une référence, identifiez-la clairement dans votre message plutôt que d’utiliser une description générale comme fourniture d’énergie."
+              "Reprenez le grade, le numéro de la norme et sa date de révision dans votre cahier des charges. Si plusieurs grades conviennent, indiquez-les par ordre de préférence. Ajoutez la référence du produit que vous utilisez actuellement si vous la connaissez."
             ],
             "source_ids": []
           },
           {
-            "heading": "Distinguer besoin et conditions confirmées",
+            "heading": "Exemple de demande de devis",
             "paragraphs": [
-              "Précisez le volume, l’unité de mesure, l’emballage ou le mode de livraison demandé, la destination et la période souhaitée. Ces éléments décrivent votre besoin ; ils ne constituent pas des conditions de livraison confirmées. Disponibilité, spécifications et modalités commerciales proposées doivent être établies dans le devis correspondant à la demande."
+              "« Pourriez-vous nous proposer un prix pour [produit et grade] conforme à [norme et version] pour [usage prévu] ? Nous avons besoin de [volume et unité] en [format souhaité] à [ville et code postal ou ZIP] entre le [date] et le [date]. Merci de joindre [documents requis]. »"
             ],
             "source_ids": []
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
         "checklist": [
-          "Nom exact du produit et référence, si connue.",
-          "Grade ou spécification requis et usage prévu.",
-          "Volume et unité de mesure.",
-          "Emballage ou mode de livraison souhaité.",
-          "Destination et période de livraison demandée.",
-          "Coordonnées professionnelles et documents nécessaires."
+          "Nom du produit, grade et spécification obligatoire, le cas échéant.",
+          "Volume par livraison et unité de mesure. Pour les gallons, précisez s’il s’agit de gallons américains ou impériaux.",
+          "Format souhaité et contraintes d’accès ou de déchargement sur le site.",
+          "Ville, province ou État, code postal ou ZIP et dates souhaitées.",
+          "Coordonnées professionnelles et documents requis, y compris la langue de la fiche de données de sécurité."
         ],
         "faqs": [
           {
-            "question": "Quels produits énergétiques individuels sont répertoriés ?",
-            "answer": "Le site présente actuellement une catégorie de produits énergétiques, sans catalogue de références individuelles. Indiquez le produit et la spécification exacts pour permettre l’examen de la demande sans présumer la fourniture.",
+            "question": "Comment décrire un besoin récurrent ?",
+            "answer": "Précisez le volume par livraison, la fréquence et la période visée par le devis. Pour un besoin saisonnier, indiquez les mois concernés et le volume de chaque mois.",
             "source_ids": []
           },
           {
-            "question": "Une demande réserve-t-elle du stock ou une date de livraison ?",
-            "answer": "Non. Une demande expose vos besoins. Elle ne réserve pas de stock, ne crée pas de commande et ne constitue pas un engagement de livraison. Disponibilité et spécifications sont confirmées par devis.",
+            "question": "Puis-je demander un produit qui ne figure pas sur le site ?",
+            "answer": "Oui. Indiquez le nom commercial ou la spécification requise. Une demande ne réserve ni stock ni date de livraison.",
             "source_ids": []
           }
         ],
@@ -967,7 +968,8 @@
           "label": "Demander un produit énergétique",
           "text": "Envoyez produit, spécification, volume et destination à info@energydune.com.",
           "email": "info@energydune.com"
-        }
+        },
+        "enquiry_tip": "Pour plusieurs destinations, précisez le volume, l’unité de mesure et la date souhaitée pour chaque site."
       }
     },
     {

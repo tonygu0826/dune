@@ -46,9 +46,9 @@ python3 -m http.server 8000 --bind 0.0.0.0 --directory /workspace/dune
 
 询盘现可填写后直接点击 Send enquiry／Envoyer la demande，通过独立 Cloudflare Worker 与 Resend 发送至官方邮箱。提交过程中防重复点击；相同内容重试保留同一请求 UUID，由服务商幂等处理。仅在后端返回有效接受回执后显示已提交，失败时保留资料并提供重试。复制、下载功能保留。发信子域为 `notify.energydune.com`，密钥仅存于后端；英法隐私页已覆盖表单提交及服务商处理。实现和配置见 `energydune-enquiries/README.md`。
 
-品牌名称仅作为客户意向产品的询盘选项，不表示授权经销、库存保证或合作关系。SAE、ISO VG、NLGI 与 API/ACEA/OEM 要求分开表述，具体批准和可供情况逐项报价确认。
+SINOPEC 17 款产品按 6 个系列展示，每个型号有对应的包装示意图和双语技术摘要。其他品牌按具体需求询价。包装图片用于识别产品，不能推断库存或实际交付包装。保留必要的品牌、资质及适用性说明。
 
-首页已移除中石化 SINOPEC 与长城润滑油的 Logo 展示区及对应导航入口。品牌名称可继续作为询盘意向填写。既有品牌图片资产保留兼容历史链接，当前页面不再引用。
+已退役 6 个历史文件。产品图片按型号存放于 `assets/sinopec/`，源地址和校验和记录在 `docs/product-images.json`。如需替换，需复核使用许可、标签和具体牌号。官网的公开地址及服务区域在 `site/config.json` 维护。
 
 ## 发布
 
@@ -116,3 +116,9 @@ python3 -B tools/check_enquiries.py
 两个数组均必填，使用仓库相对路径，按字典序排列，不得重复。增删清单必须与本次实际差异完全一致。退役文件也须从源分支移除。文件范围限于既有公开栏目、指定静态资源和 SINOPEC 双语 PDF。新增顶级栏目时需单独审查并更新路径规则。审核单不进入网站。每次变更以核对过的父提交为准，旧审核单不能批准后续变更。
 
 ZIP 按上版正式文件逐一校验。release.json 单列 added、removed，deploy.paths 包含增加、修改、删除的全部路径。在指定父提交的干净发布工作区使用 `git restore --source="$source" --staged --worktree --pathspec-from-file="$out/deploy.paths"`，其中 source 为已核对的源提交号，out 为本次输出目录。默认同步会删除源提交里不存在的退役文件。清单为空时无需发布。提交前确认暂存区完整文件集合及哈希与 published-sha256.json 一致。
+
+### 邮件和统计
+
+通用询价、批量清单与直接发邮件各自独立。询盘库、邮件状态和匿名汇总统计由 `codex/enquiry-email-service` 上的两个独立 Worker 处理。网站分支只包含浏览器代码。提交失败保留重试、复制、下载及直接联系入口。
+
+更改统计或接收端点时同步核对英法隐私页面、CSP、构建检查及 main 分支的安全监测。统计服务故障不能拦截询盘。请勿向公开报告或仓库写入真实询价、访问统计及密钥。
