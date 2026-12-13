@@ -43,8 +43,8 @@
     "path": "/products/sinopec/",
     "alternate": "/fr/products/sinopec/",
     "language": "en",
-    "title": "SINOPEC TULUX T700 diesel oil and AW hydraulic oil | DUNE ENERGY GLOBAL",
-    "description": "Compare grades within each series. Choose the grade specified in your manual to see its technical data and request a quote.",
+    "title": "SINOPEC lubricants | Compare oil and grease grades | DUNE ENERGY GLOBAL",
+    "description": "Compare diesel, hydraulic, gear and transmission oils and lithium greases by grade. Download technical summaries and request a quote for one or more products.",
     "file": "products/sinopec/index.html",
     "kind": "CollectionPage",
     "lastmod": "2026-12-12"
@@ -54,7 +54,7 @@
     "alternate": "/fr/products/sinopec/tulux-t700-10w-30/",
     "language": "en",
     "title": "SINOPEC TULUX T700 E11/CK-4 10W-30 | Diesel engine oil | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC TULUX T700 E11/CK-4 10W-30 — diesel engine oil, SAE 10W-30. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "description": "SINOPEC TULUX T700 E11/CK-4 10W-30 — diesel engine oil, SAE 10W-30. Compare grades, download technical data and enquire about packaging and availability.",
     "file": "products/sinopec/tulux-t700-10w-30/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
@@ -64,7 +64,7 @@
     "alternate": "/fr/products/sinopec/tulux-t700-15w-40/",
     "language": "en",
     "title": "SINOPEC TULUX T700 E11/CK-4 15W-40 | Diesel engine oil | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC TULUX T700 E11/CK-4 15W-40 — diesel engine oil, SAE 15W-40. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "description": "SINOPEC TULUX T700 E11/CK-4 15W-40 — diesel engine oil, SAE 15W-40. Compare grades, download technical data and enquire about packaging and availability.",
     "file": "products/sinopec/tulux-t700-15w-40/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
@@ -74,7 +74,7 @@
     "alternate": "/fr/products/sinopec/aw-32/",
     "language": "en",
     "title": "SINOPEC AW 32 (L-HM) | Anti-wear hydraulic oil | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 32 (L-HM) — anti-wear hydraulic oil, ISO VG 32. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "description": "SINOPEC AW 32 (L-HM) — anti-wear hydraulic oil, ISO VG 32. Compare grades, download technical data and enquire about packaging and availability.",
     "file": "products/sinopec/aw-32/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
@@ -84,7 +84,7 @@
     "alternate": "/fr/products/sinopec/aw-46/",
     "language": "en",
     "title": "SINOPEC AW 46 (L-HM) | Anti-wear hydraulic oil | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 46 (L-HM) — anti-wear hydraulic oil, ISO VG 46. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "description": "SINOPEC AW 46 (L-HM) — anti-wear hydraulic oil, ISO VG 46. Compare grades, download technical data and enquire about packaging and availability.",
     "file": "products/sinopec/aw-46/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
@@ -94,8 +94,128 @@
     "alternate": "/fr/products/sinopec/aw-68/",
     "language": "en",
     "title": "SINOPEC AW 68 (L-HM) | Anti-wear hydraulic oil | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 68 (L-HM) — anti-wear hydraulic oil, ISO VG 68. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "description": "SINOPEC AW 68 (L-HM) — anti-wear hydraulic oil, ISO VG 68. Compare grades, download technical data and enquire about packaging and availability.",
     "file": "products/sinopec/aw-68/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/l-hv-32/",
+    "alternate": "/fr/products/sinopec/l-hv-32/",
+    "language": "en",
+    "title": "SINOPEC L-HV 32 | Low-temperature hydraulic oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-HV 32 — low-temperature hydraulic oil, ISO VG 32. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/l-hv-32/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/l-hv-46/",
+    "alternate": "/fr/products/sinopec/l-hv-46/",
+    "language": "en",
+    "title": "SINOPEC L-HV 46 | Low-temperature hydraulic oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-HV 46 — low-temperature hydraulic oil, ISO VG 46. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/l-hv-46/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/l-ckd-150/",
+    "alternate": "/fr/products/sinopec/l-ckd-150/",
+    "language": "en",
+    "title": "SINOPEC L-CKD 150 | Industrial gear oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-CKD 150 — industrial gear oil, ISO VG 150. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/l-ckd-150/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/l-ckd-220/",
+    "alternate": "/fr/products/sinopec/l-ckd-220/",
+    "language": "en",
+    "title": "SINOPEC L-CKD 220 | Industrial gear oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-CKD 220 — industrial gear oil, ISO VG 220. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/l-ckd-220/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/l-ckd-320/",
+    "alternate": "/fr/products/sinopec/l-ckd-320/",
+    "language": "en",
+    "title": "SINOPEC L-CKD 320 | Industrial gear oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-CKD 320 — industrial gear oil, ISO VG 320. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/l-ckd-320/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/ep-lithium-0/",
+    "alternate": "/fr/products/sinopec/ep-lithium-0/",
+    "language": "en",
+    "title": "SINOPEC EP Lithium NLGI 0 | Extreme-pressure lithium grease | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC EP Lithium NLGI 0 — extreme-pressure lithium grease, NLGI 0. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/ep-lithium-0/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/ep-lithium-1/",
+    "alternate": "/fr/products/sinopec/ep-lithium-1/",
+    "language": "en",
+    "title": "SINOPEC EP Lithium NLGI 1 | Extreme-pressure lithium grease | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC EP Lithium NLGI 1 — extreme-pressure lithium grease, NLGI 1. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/ep-lithium-1/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/ep-lithium-2/",
+    "alternate": "/fr/products/sinopec/ep-lithium-2/",
+    "language": "en",
+    "title": "SINOPEC EP Lithium NLGI 2 | Extreme-pressure lithium grease | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC EP Lithium NLGI 2 — extreme-pressure lithium grease, NLGI 2. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/ep-lithium-2/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/to-4-10w/",
+    "alternate": "/fr/products/sinopec/to-4-10w/",
+    "language": "en",
+    "title": "SINOPEC TO-4 SAE 10W | Off-highway transmission fluid | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TO-4 SAE 10W — off-highway transmission fluid, SAE 10W. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/to-4-10w/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/to-4-30/",
+    "alternate": "/fr/products/sinopec/to-4-30/",
+    "language": "en",
+    "title": "SINOPEC TO-4 SAE 30 | Off-highway transmission fluid | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TO-4 SAE 30 — off-highway transmission fluid, SAE 30. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/to-4-30/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/to-4-50/",
+    "alternate": "/fr/products/sinopec/to-4-50/",
+    "language": "en",
+    "title": "SINOPEC TO-4 SAE 50 | Off-highway transmission fluid | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TO-4 SAE 50 — off-highway transmission fluid, SAE 50. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/to-4-50/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/to-4-60/",
+    "alternate": "/fr/products/sinopec/to-4-60/",
+    "language": "en",
+    "title": "SINOPEC TO-4 SAE 60 | Off-highway transmission fluid | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TO-4 SAE 60 — off-highway transmission fluid, SAE 60. Compare grades, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/to-4-60/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
   },
@@ -223,8 +343,8 @@
     "path": "/fr/products/sinopec/",
     "alternate": "/products/sinopec/",
     "language": "fr",
-    "title": "Huiles diesel TULUX T700 et hydrauliques AW | SINOPEC | DUNE ENERGY GLOBAL",
-    "description": "Comparez les grades d’une même série. Ouvrez la fiche du grade indiqué dans votre manuel pour consulter les données techniques et demander un devis.",
+    "title": "Lubrifiants SINOPEC | Huiles et graisses par grade | DUNE ENERGY GLOBAL",
+    "description": "Comparez les huiles moteur, hydrauliques, pour réducteurs et transmissions, ainsi que les graisses. Consultez les fiches par grade et demandez un devis.",
     "file": "fr/products/sinopec/index.html",
     "kind": "CollectionPage",
     "lastmod": "2026-12-12"
@@ -234,7 +354,7 @@
     "alternate": "/products/sinopec/tulux-t700-10w-30/",
     "language": "fr",
     "title": "SINOPEC TULUX T700 E11/CK-4 10W-30 | Huile moteur diesel | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC TULUX T700 E11/CK-4 10W-30 — huile moteur diesel, SAE 10W-30. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "description": "SINOPEC TULUX T700 E11/CK-4 10W-30 — huile moteur diesel, SAE 10W-30. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
     "file": "fr/products/sinopec/tulux-t700-10w-30/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
@@ -244,7 +364,7 @@
     "alternate": "/products/sinopec/tulux-t700-15w-40/",
     "language": "fr",
     "title": "SINOPEC TULUX T700 E11/CK-4 15W-40 | Huile moteur diesel | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC TULUX T700 E11/CK-4 15W-40 — huile moteur diesel, SAE 15W-40. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "description": "SINOPEC TULUX T700 E11/CK-4 15W-40 — huile moteur diesel, SAE 15W-40. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
     "file": "fr/products/sinopec/tulux-t700-15w-40/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
@@ -254,7 +374,7 @@
     "alternate": "/products/sinopec/aw-32/",
     "language": "fr",
     "title": "SINOPEC AW 32 (L-HM) | Huile hydraulique antiusure | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 32 (L-HM) — huile hydraulique antiusure, ISO VG 32. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "description": "SINOPEC AW 32 (L-HM) — huile hydraulique antiusure, ISO VG 32. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
     "file": "fr/products/sinopec/aw-32/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
@@ -264,7 +384,7 @@
     "alternate": "/products/sinopec/aw-46/",
     "language": "fr",
     "title": "SINOPEC AW 46 (L-HM) | Huile hydraulique antiusure | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 46 (L-HM) — huile hydraulique antiusure, ISO VG 46. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "description": "SINOPEC AW 46 (L-HM) — huile hydraulique antiusure, ISO VG 46. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
     "file": "fr/products/sinopec/aw-46/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
@@ -274,8 +394,128 @@
     "alternate": "/products/sinopec/aw-68/",
     "language": "fr",
     "title": "SINOPEC AW 68 (L-HM) | Huile hydraulique antiusure | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 68 (L-HM) — huile hydraulique antiusure, ISO VG 68. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "description": "SINOPEC AW 68 (L-HM) — huile hydraulique antiusure, ISO VG 68. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
     "file": "fr/products/sinopec/aw-68/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/l-hv-32/",
+    "alternate": "/products/sinopec/l-hv-32/",
+    "language": "fr",
+    "title": "SINOPEC L-HV 32 | Huile hydraulique basse température | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-HV 32 — huile hydraulique basse température, ISO VG 32. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/l-hv-32/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/l-hv-46/",
+    "alternate": "/products/sinopec/l-hv-46/",
+    "language": "fr",
+    "title": "SINOPEC L-HV 46 | Huile hydraulique basse température | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-HV 46 — huile hydraulique basse température, ISO VG 46. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/l-hv-46/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/l-ckd-150/",
+    "alternate": "/products/sinopec/l-ckd-150/",
+    "language": "fr",
+    "title": "SINOPEC L-CKD 150 | Huile pour réducteurs industriels | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-CKD 150 — huile pour réducteurs industriels, ISO VG 150. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/l-ckd-150/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/l-ckd-220/",
+    "alternate": "/products/sinopec/l-ckd-220/",
+    "language": "fr",
+    "title": "SINOPEC L-CKD 220 | Huile pour réducteurs industriels | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-CKD 220 — huile pour réducteurs industriels, ISO VG 220. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/l-ckd-220/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/l-ckd-320/",
+    "alternate": "/products/sinopec/l-ckd-320/",
+    "language": "fr",
+    "title": "SINOPEC L-CKD 320 | Huile pour réducteurs industriels | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC L-CKD 320 — huile pour réducteurs industriels, ISO VG 320. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/l-ckd-320/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/ep-lithium-0/",
+    "alternate": "/products/sinopec/ep-lithium-0/",
+    "language": "fr",
+    "title": "SINOPEC EP Lithium NLGI 0 | Graisse au lithium extrême pression | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC EP Lithium NLGI 0 — graisse au lithium extrême pression, NLGI 0. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/ep-lithium-0/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/ep-lithium-1/",
+    "alternate": "/products/sinopec/ep-lithium-1/",
+    "language": "fr",
+    "title": "SINOPEC EP Lithium NLGI 1 | Graisse au lithium extrême pression | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC EP Lithium NLGI 1 — graisse au lithium extrême pression, NLGI 1. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/ep-lithium-1/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/ep-lithium-2/",
+    "alternate": "/products/sinopec/ep-lithium-2/",
+    "language": "fr",
+    "title": "SINOPEC EP Lithium NLGI 2 | Graisse au lithium extrême pression | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC EP Lithium NLGI 2 — graisse au lithium extrême pression, NLGI 2. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/ep-lithium-2/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/to-4-10w/",
+    "alternate": "/products/sinopec/to-4-10w/",
+    "language": "fr",
+    "title": "SINOPEC TO-4 SAE 10W | Huile de transmission hors route | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TO-4 SAE 10W — huile de transmission hors route, SAE 10W. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/to-4-10w/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/to-4-30/",
+    "alternate": "/products/sinopec/to-4-30/",
+    "language": "fr",
+    "title": "SINOPEC TO-4 SAE 30 | Huile de transmission hors route | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TO-4 SAE 30 — huile de transmission hors route, SAE 30. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/to-4-30/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/to-4-50/",
+    "alternate": "/products/sinopec/to-4-50/",
+    "language": "fr",
+    "title": "SINOPEC TO-4 SAE 50 | Huile de transmission hors route | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TO-4 SAE 50 — huile de transmission hors route, SAE 50. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/to-4-50/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/to-4-60/",
+    "alternate": "/products/sinopec/to-4-60/",
+    "language": "fr",
+    "title": "SINOPEC TO-4 SAE 60 | Huile de transmission hors route | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TO-4 SAE 60 — huile de transmission hors route, SAE 60. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/to-4-60/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-12"
   },

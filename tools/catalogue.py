@@ -4,6 +4,8 @@ from html import escape as esc
 import json
 from pathlib import Path
 
+from properties import PROPERTIES
+
 ITEMS = json.loads((Path(__file__).resolve().parents[1] / 'site/sinopec.json').read_text())
 FAMILIES = defaultdict(list)
 for product in ITEMS:
@@ -23,10 +25,39 @@ def label(lang):
     return 'Catalogue SINOPEC' if lang == 'fr' else 'SINOPEC catalogue'
 
 
+# Short filter, series title, English and French application, selection guidance.
+SERIES = {
+    'diesel': ('TULUX T700', 'TULUX T700 E11/CK-4', 'Diesel engine oil', 'Huile moteur diesel',
+               'Check the engine specification and the SAE grade for your climate.',
+               'Vérifiez la norme du moteur et le grade SAE adapté au climat.'),
+    'hydraulic': ('AW / L-HM', 'AW · L-HM', 'Anti-wear hydraulic oil', 'Huile hydraulique antiusure',
+                  'Check for L-HM on the pump specification. L-HV oils can share the same ISO grade.',
+                  'Vérifiez si la pompe exige une huile L-HM. Une L-HV peut avoir le même grade ISO.'),
+    'hvi': ('L-HV', 'L-HV · HVLP', 'Low-temperature hydraulic oil', 'Huile hydraulique basse température',
+            'Check cold-start viscosity limits with the pump maker. The pour point is not a starting temperature.',
+            'Vérifiez la viscosité admise à froid par le fabricant de la pompe. Le point d’écoulement ne fixe pas la température de démarrage.'),
+    'industrial-gear': ('L-CKD', 'L-CKD', 'Industrial gear oil', 'Huile pour réducteurs industriels',
+                        'For enclosed gear drives. Confirm the CKD class and viscosity on the gearbox nameplate.',
+                        'Pour réducteurs fermés. Vérifiez la classe CKD et la viscosité sur la plaque du réducteur.'),
+    'grease': ('EP Lithium', 'EP Lithium', 'Extreme-pressure lithium grease', 'Graisse au lithium extrême pression',
+               'A lower NLGI grade indicates a softer grease. Check thickener compatibility before changing products.',
+               'Un grade NLGI plus bas indique une graisse plus souple. Vérifiez la compatibilité des épaississants avant tout changement.'),
+    'transmission': ('TO-4', 'TO-4', 'Off-highway transmission fluid', 'Huile de transmission hors route',
+                     'Check the specified grade for each compartment. TO-4 is for heavy equipment, not passenger car ATF.',
+                     'Vérifiez le grade de chaque compartiment. Une huile TO-4 pour engins lourds ne remplace pas une huile ATF pour voitures.'),
+}
+
+
 def family_name(lang, key):
-    if key == 'diesel':
-        return 'Huile moteur diesel' if lang == 'fr' else 'Diesel engine oil'
-    return 'Huile hydraulique antiusure' if lang == 'fr' else 'Anti-wear hydraulic oil'
+    return SERIES[key][3 if lang == 'fr' else 2]
+
+
+def series_title(key):
+    return SERIES[key][1]
+
+
+def packs(item):
+    return ['pail', 'drum', 'cartridge'] if item['family'] == 'grease' else ['pail', 'drum', 'tote', 'bulk']
 
 
 def number(lang, text):
@@ -37,24 +68,37 @@ def short_name(item):
     return item['name'].removeprefix('SINOPEC ')
 
 
-def series_title(key):
-    return 'TULUX T700 E11/CK-4' if key == 'diesel' else 'AW · L-HM'
-
-
 def metrics(item, lang):
+    for (en, fr, method, unit), value in zip(PROPERTIES[item['family']], item['values'], strict=True):
+        suffix = '' if unit == '-' else (' × ' if method == 'D217' else ' ') + unit
+        yield (fr if lang == 'fr' else en, 'ASTM ' + method, number(lang, value + suffix))
+
+
+def comparison(lang, key, items):
+    """Same-series grades share methods and units. Keep all columns accessible without JS."""
     fr = lang == 'fr'
-    viscosity = 'Viscosité cinématique à ' if fr else 'Kinematic viscosity at '
-    oil = ('ASTM D445', 'cSt')
-    hundred = (viscosity + '100 °C', *oil)
-    if item['family'] == 'diesel':
-        rows = [hundred, ('Viscosité HTHS à 150 °C' if fr else 'HTHS viscosity at 150 °C', 'ASTM D4683', 'cP'),
-                ('Indice de base total' if fr else 'Total base number', 'ASTM D2896', 'mg KOH/g')]
-    else:
-        rows = [(viscosity + '40 °C', *oil), hundred,
-                ('Indice de viscosité' if fr else 'Viscosity index', 'ASTM D2270', '')]
-    rows.append(('Point d’éclair (COC)' if fr else 'Flash point (COC)', 'ASTM D92', '°C'))
-    return [(name, method, (number(lang, value) + ' ' + unit).strip())
-            for (name, method, unit), value in zip(rows, item['values'], strict=True)]
+    caption = 'Comparer tous les grades' if fr else 'Compare all grades'
+    props = PROPERTIES[key]
+    heads = ''.join(f'<th scope="col"><a data-model href="{path(lang, p)}">{esc(p["grade"])}</a></th>' for p in items)
+    rows = []
+    for i, (english, french, method, unit) in enumerate(props):
+        label = french if fr else english
+        if unit != '-':
+            label += ' · ' + number(lang, unit)
+        cells = ''.join(f'<td>{number(lang, item["values"][i])}</td>' for item in items)
+        rows.append(f'<tr><th scope="row">{esc(label)}<small>ASTM {method}</small></th>{cells}</tr>')
+    pdf = ''.join(f'<td><a href="{sheet(lang, p)}" download aria-label="PDF · {esc(p["name"])}">PDF ↓</a></td>' for p in items)
+    picks = ''.join(f'<td><button type="button" class="pick-grade" data-compare-pick="{p["slug"]}"><span aria-hidden="true">+</span></button></td>' for p in items)
+    basket = 'Votre sélection' if fr else 'Your selection'
+    note = 'Valeurs typiques des fiches citées. Demandez la version en vigueur.' if fr else 'Typical values from the cited sheets. Request the current edition.'
+    dates = ', '.join(dict.fromkeys(item['issued'] for item in items))
+    return f"""<details class="grade-compare" id="compare-{key}">
+<summary>{caption} · {esc(SERIES[key][0])}</summary>
+<table aria-label="{esc(family_name(lang, key))}"><thead><tr><th scope="col">Grade</th>{heads}</tr></thead>
+<tbody>{''.join(rows)}<tr><th scope="row">{'Résumé' if fr else 'Summary'} DUNE</th>{pdf}</tr></tbody>
+<tfoot hidden><tr><th scope="row"><a href="#selection" data-jump hidden>{basket} (<span></span>) ↓</a>
+<span data-prompt>{"Devis" if fr else "Quote"}</span></th>{picks}</tr></tfoot></table>
+<p class="catalogue-note">PDS {dates} · {note}</p></details>"""
 
 
 def series_links(lang, key, current=None):
@@ -70,66 +114,71 @@ def category_entry(lang, key):
         '<section class="content-section series-entry">'
         f'<h2>SINOPEC {series_title(key)}</h2>'
         f'<p>{"Fiches techniques par grade" if lang == "fr" else "Product data by grade"}</p>'
-        f'{series_links(lang, key)}<a href="{path(lang)}">{label(lang)}</a></section>'
+        f'{series_links(lang, key)}<a href="{path(lang)}#compare-{key}">'
+        f'{"Comparer les grades" if lang == "fr" else "Compare grades"} · {esc(SERIES[key][0])}</a></section>'
     )
 
 
 def index(lang, mail):
     fr = lang == 'fr'
     heading = 'Lubrifiants SINOPEC' if fr else 'SINOPEC lubricants'
-    title = 'Huiles diesel TULUX T700 et hydrauliques AW | SINOPEC' if fr else 'SINOPEC TULUX T700 diesel oil and AW hydraulic oil'
-    intro = ('Comparez les grades d’une même série. Ouvrez la fiche du grade indiqué dans votre manuel pour consulter les données techniques et demander un devis.'
-             if fr else 'Compare grades within each series. Choose the grade specified in your manual to see its technical data and request a quote.')
+    title = 'Lubrifiants SINOPEC | Huiles et graisses par grade' if fr else 'SINOPEC lubricants | Compare oil and grease grades'
+    intro = ('Comparez les huiles moteur, hydrauliques, pour réducteurs et transmissions, ainsi que les graisses. Consultez les fiches par grade et demandez un devis.'
+             if fr else 'Compare diesel, hydraulic, gear and transmission oils and lithium greases by grade. Download technical summaries and request a quote for one or more products.')
     search = 'Rechercher un produit ou un grade' if fr else 'Search by product or grade'
     all_label = 'Toutes les séries' if fr else 'All series'
     clear = 'Réinitialiser' if fr else 'Reset'
     add = 'Ajouter au devis' if fr else 'Add to quote'
     hint = ('Sélectionnez un ou plusieurs grades avec le bouton + pour demander un seul devis.' if fr else
             'Use the + buttons to request one quote for multiple grades.')
-    filters = [('', all_label), ('diesel', 'TULUX T700'), ('hydraulic', 'AW / L-HM')]
+    filters = [('', all_label)] + [(key, SERIES[key][0]) for key in FAMILIES]
     buttons = ''.join(f'<button type="button" data-series="{key}" aria-pressed="{str(not key).lower()}">{title_text}</button>'
                       for key, title_text in filters)
     parts = [
         '<div class="finder" data-finder hidden>',
-        f'<label>{search}<input type="search" maxlength="80" placeholder="T700, 15W-40, AW 46…" autocomplete="off"></label>',
+        f'<label>{search}<input type="search" maxlength="80" placeholder="AW 46, L-CKD 220, NLGI 2…" autocomplete="off"></label>',
         f'<div role="group" aria-label="{all_label}">{buttons}</div></div>',
         f'<p class="matches" role="status" hidden><span></span><button type="button" data-clear>{clear}</button></p>',
-        f'<p class="pick-hint" data-pick-hint hidden>{hint}</p>',
+        f'<p class="pick-hint" data-pick-hint hidden>{hint} <a href="#selection" data-jump hidden>{"Votre sélection" if fr else "Your selection"} (<span></span>) ↓</a></p>',
         '<div class="catalogue-grid">'
     ]
     for key, items in FAMILIES.items():
-        grade = 'Grade'
-        primary = '100 °C' if key == 'diesel' else '40 °C'
-        second = 'HTHS · 150 °C' if key == 'diesel' else '100 °C'
-        units = 'cP' if key == 'diesel' else 'cSt'
+        if key == 'diesel':
+            primary, second = '100 °C · cSt', 'HTHS · 150 °C · cP'
+        elif key == 'grease':
+            primary = '60 coups' if fr else '60 strokes'
+            second = '100 000 coups' if fr else '100,000 strokes'
+        else:
+            primary, second = '40 °C · cSt', '100 °C · cSt'
+        guide = SERIES[key][5 if fr else 4]
+        if key == 'grease':
+            guide = ('Pénétration en dixièmes de mm. ' if fr else 'Penetration in tenths of a mm. ') + guide
         parts += [
             f'<section class="family" data-family="{key}"><p class="eyebrow">{family_name(lang, key)}</p>',
             f'<h2>{series_title(key)}</h2><p>{esc(items[0]["standard"])}</p>',
-            f'<div class="grade-columns" aria-hidden="true"><span>{grade}</span><span>{primary} · cSt</span><span>{second} · {units}</span></div>'
+            f'<div class="grade-columns" aria-hidden="true"><span>Grade</span><span>{primary}</span><span>{second}</span></div>'
         ]
         for item in items:
-            m = metrics(item, lang)
-            keywords = ' '.join([item['name'], item['grade'], item['standard'], family_name('en', key), family_name('fr', key)])
-            info = [item['grade'], *(f'{name} {value}' for name, _, value in m[:2])]
+            m = list(metrics(item, lang))
+            keywords = ' '.join([item['name'], item['grade'], item['standard'], series_title(key), family_name('en', key), family_name('fr', key)])
+            info = [item['name'], item['grade'], *(f'{name} {value}' for name, _, value in m[:2])]
             parts.append(
                 '<div class="catalogue-choice">'
                 f'<a class="catalogue-row" data-keywords="{esc(keywords)}" href="{path(lang, item)}" aria-label="{esc(", ".join(info))}">'
                 f'<strong>{esc(item["grade"])}</strong><span>{number(lang, item["values"][0])}</span>'
                 f'<span>{number(lang, item["values"][1])}</span><span aria-hidden="true">→</span></a>'
             )
-            grade_label = esc(item['grade'])
+            grade_label = esc(short_name(item))
             parts.append(
                 f'<button type="button" class="pick-grade" data-pick="{item["slug"]}" data-grade="{grade_label}" '
                 f'aria-label="{add} · {grade_label}" aria-pressed="false" hidden><span aria-hidden="true">+</span></button></div>'
             )
-        caption = ('Viscosités typiques. Sélectionnez un grade pour consulter la fiche.' if fr else
-                   'Typical viscosity values. Select a grade for the full data summary.')
-        parts.append(f'<p class="catalogue-note">{caption}</p></section>')
+        parts.append(f'<p class="catalogue-note">{esc(guide)}</p>{comparison(lang, key, items)}</section>')
     parts.append('</div>')
     basket = 'Votre sélection' if fr else 'Your selection'
     review = 'Préparer la demande' if fr else 'Review your quote request'
     remove = 'Tout retirer' if fr else 'Clear selection'
-    parts.append(f'''<div class="quote-bar" hidden>
+    parts.append(f'''<div class="quote-bar" id="selection" tabindex="-1" hidden>
 <div class="quote-selected"><strong>{basket}</strong><span role="status" data-picked></span></div>
 <button type="button" data-empty>{remove}</button>
 <a class="button button-dark" href="{mail}" data-review>{review} <span aria-hidden="true">→</span></a>
@@ -148,18 +197,31 @@ def detail(lang, item, category_path, category_name):
     grade = item['grade']
     name = item['name']
     title = name + ' | ' + family_name(lang, key)
-    description = (f'{name} — {family_name(lang, key).lower()}, {grade}. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.'
-                   if fr else f'{name} — {family_name(lang, key).lower()}, {grade}. Compare viscosities, download technical data and enquire about packaging and availability.')
+    description = (f'{name} — {family_name(lang, key).lower()}, {grade}. Comparez les grades, téléchargez le résumé technique et demandez un devis.'
+                   if fr else f'{name} — {family_name(lang, key).lower()}, {grade}. Compare grades, download technical data and enquire about packaging and availability.')
     heading = 'Données techniques' if fr else 'Technical data'
     source_date = item['issued'].split('-')
     month = (('janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre') if fr else
              ('January','February','March','April','May','June','July','August','September','October','November','December'))[int(source_date[1])-1]
     source = f'{esc(item["source"])}, {month} {source_date[0]}, p. 2'
+    if key == 'industrial-gear':
+        source += '–3'
     performance = 'Normes citées dans la fiche' if fr else 'Standards listed in the data sheet'
     caution = ('Valeurs typiques de cette édition. Avant toute commande, vérifiez la fiche en vigueur et les exigences du constructeur.' if fr else
                'These are typical values from this edition. Check the current data sheet and equipment requirements before ordering.')
+    if key == 'industrial-gear':
+        caution = ('Données historiques de 2017. Vérifiez l’indice de viscosité et les normes dans la fiche à jour avant toute commande.' if fr else
+                   'Historical values from 2017. Verify the viscosity index and standards against the current data sheet before ordering.')
     download = 'Télécharger le résumé DUNE (PDF)' if fr else 'Download DUNE summary (PDF)'
-    more = 'Comparer les séries' if fr else 'Compare series'
+    more = 'Comparer les grades' if fr else 'Compare grades'
+    peer = ''
+    if key in ('hydraulic', 'hvi'):
+        other = 'hydraulic' if key == 'hvi' else 'hvi'
+        for p in FAMILIES[other]:
+            if p['grade'] == grade:
+                hint = 'Même grade, autre classe' if fr else 'Same grade, different fluid class'
+                peer = f'<p class="catalogue-note">{hint} · <a data-model href="{path(lang, p)}">{esc(short_name(p))}</a></p>'
+                break
     rows = ''.join(f'<div><dt>{esc(metric)} <small>{method}</small></dt><dd>{esc(value)}</dd></div>'
                    for metric, method, value in metrics(item, lang))
     jump = 'Demander un devis' if fr else 'Request a quote'
@@ -168,9 +230,10 @@ def detail(lang, item, category_path, category_name):
 <h2>{heading}</h2>{series_links(lang, key, item)}
 <dl><div><dt>{performance}</dt><dd>{esc(item["standard"])}</dd></div>{rows}</dl>
 <p class="catalogue-note">Sinopec PDS · <cite>{source}</cite>. {caution}</p>
+{peer}
 <a class="sheet-download" href="{sheet(lang, item)}" download>{download} <span aria-hidden="true">↓</span></a>
 </section>
-<div class="resource-links"><a href="{path(lang)}">{more}</a><a href="{category_path}">{esc(category_name)}</a></div>'''
+<div class="resource-links"><a href="{path(lang)}#compare-{key}">{more}</a><a href="{category_path}">{esc(category_name)}</a></div>'''
     return title, description, body
 
 
@@ -186,7 +249,7 @@ def quote_panel(lang, item, mail, copy):
     note = 'Format et disponibilité à confirmer par devis.' if fr else 'Packaging and availability are confirmed by quotation.'
     valid_ids = ','.join(product['slug'] for product in ITEMS)
     multi = 'Demander plusieurs produits' if fr else 'Enquire about multiple products'
-    packages = [('', 'packNone'), ('pail', 'packPail'), ('drum', 'packDrum'), ('tote', 'packTote'), ('bulk', 'packBulk')]
+    packages = [('', 'packNone')] + [(code, 'pack' + code.title()) for code in packs(item)]
     options = ''.join(f'<option value="{code}">{esc(copy[key])}</option>' for code, key in packages)
     return f'''<aside class="content-aside quote-panel" id="request" tabindex="-1"><h2>{title}</h2>
 <p>{intro}</p>

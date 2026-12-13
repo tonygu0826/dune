@@ -146,6 +146,8 @@
     "listShared": "Destination and documents",
     "listMissing": "Some product references were not recognised. Check your list before sending.",
     "listQuantity": "Quantity and size",
+    "listRemaining": "Characters left for notes",
+    "listShorten": "Shorten your notes by this many characters",
     "listComment": "Notes",
     "listEmpty": "Choose at least one product."
   },
@@ -296,6 +298,8 @@
     "listShared": "Destination et documents",
     "listMissing": "Certaines références sont inconnues. Vérifiez votre liste avant l’envoi.",
     "listQuantity": "Quantité et format",
+    "listRemaining": "Caractères disponibles pour les précisions",
+    "listShorten": "Nombre de caractères à retirer des précisions",
     "listComment": "Remarques",
     "listEmpty": "Choisissez au moins un produit."
   }

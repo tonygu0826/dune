@@ -254,7 +254,7 @@ def grade_presets(key, group):
 
 
 def render_grade_choices(lang, category=None):
-    """Keep each grade tied to its application, including the two industrial oil families."""
+    """Keep each grade tied to its application, including families that share ISO grades."""
     rows = []
     for key, group in ENQUIRY_GRADES.items():
         if category and group['category'] != category:
@@ -303,6 +303,12 @@ def render_category_or_guide(page, lang):
     body = '<p class="content-updated">' + e(updated_label(updated, lang)) + '</p>'
     if is_guide:
         body += render_comparison(lang)
+        title_compare = 'Comparer les grades SINOPEC' if lang == 'fr' else 'Compare SINOPEC grades'
+        links = ''.join(
+            f'<a href="{catalogue.path(lang)}#compare-{key}">{e(catalogue.series_title(key))}</a>'
+            for key in catalogue.FAMILIES
+        )
+        body += f'<section class="content-section series-entry"><h2>{title_compare}</h2><div class="series-grades">{links}</div></section>'
     elif is_pillar:
         choices = ''.join(
             f'<li><a href="{route(BY_ID[key], lang)}">{e(label)}</a></li>'
@@ -582,7 +588,7 @@ def build(check=False):
     ]
     product_choices = [
         dict(slug=p['slug'], category=ENQUIRY_GRADES[p['family']]['category'], reference=catalogue.short_name(p),
-             grade=p['grade'], standard=p['standard']) for p in catalogue.ITEMS
+             grade=p['grade'], standard=p['standard'], packs=catalogue.packs(p)) for p in catalogue.ITEMS
     ]
     OUTPUTS['app.js'] = (
         (ROOT / 'site/app.template.js').read_text()

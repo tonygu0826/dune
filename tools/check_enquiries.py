@@ -67,12 +67,13 @@ def run_one(page, origin, lang, record, ui):
     slug = record['slug']
     route = prefix + 'products/sinopec/' + slug + '/'
     mail_path = prefix + 'mail/'
-    category = {'diesel': 'commercial', 'hydraulic': 'industrial'}[record['family']]
+    category = json.loads((ROOT / 'site/enquiry-grades.json').read_text())[record['family']]['category']
     pack = 'Fût' if lang == 'fr' else 'Drum'
     product = record['name'].removeprefix('SINOPEC ')
     index = prefix + 'products/sinopec/'
     page.goto(origin + index)
     search = page.locator('[data-finder] input')
+    page.locator('[data-series="' + record['family'] + '"]').click()
     search.fill(record['grade'])
     matches = page.locator('a[data-keywords]:visible')
     check(matches.count() == 1 and matches.first.get_attribute('href') == route, route, 'grade search')
@@ -202,6 +203,45 @@ def run_one(page, origin, lang, record, ui):
     return payload
 
 
+def run_comparison(page, origin, lang):
+    """Go from the selection guide to a comparison, its data sheets and a mixed quote."""
+    root = origin + ('/fr' if lang == 'fr' else '')
+    loc = page.locator
+    page.goto(root + '/guides/lubricant-selection/')
+    loc('a[href$="#compare-grease"]').click()
+    table = loc('#compare-grease[open]')
+    table.wait_for()
+    table.locator('[data-compare-pick="ep-lithium-2"]').click()
+    check(loc('[data-pick="ep-lithium-2"]').get_attribute('aria-pressed') == 'true', 'selection not synced')
+    loc('[data-finder] input').fill('ISO VG 46')
+    check(loc('.catalogue-row:visible').count() == 2, 'expected two hydraulic classes')
+    for slug in ('aw-46', 'l-hv-46'):
+        loc(f'[data-pick="{slug}"]').click()
+    check(all(model in loc('[data-picked]').inner_text() for model in ('AW 46', 'L-HV 46')), 'ambiguous grade')
+    loc('[data-keywords][href*="/aw-46/"]').click()
+    loc('[data-model][href*="/l-hv-46/"]').click()
+    loc('.resource-links a[href*="#compare-hvi"]').click()
+    loc('#compare-hvi[open]').wait_for()
+    loc('[data-review]').click()
+    check(loc('[data-line]').count() == 3, 'lost comparison selection')
+    grease = loc('[data-line="ep-lithium-2"]')
+    grease.locator('[data-packaging]').select_option('cartridge')
+    check(not loc('[data-line="aw-46"] option[value=cartridge]').count(), 'oil cartridge')
+    check(not grease.locator('option[value=tote]').count(), 'grease tote')
+    for code in (lang, 'fr' if lang == 'en' else 'en'):
+        for slug in ('ep-lithium-2', 'l-hv-46', 'aw-46'):
+            pdf = loc(f'[data-line="{slug}"] a[download]')
+            check(pdf.get_attribute('href') == f'/documents/sinopec/{slug}-{code}.pdf', 'wrong PDF')
+        check(grease.locator('[data-packaging]').input_value() == 'cartridge', 'lost packaging')
+        loc('[data-language-link]').click()
+    notes = loc('[name=message]')
+    notes.fill('x' * 5000)
+    check(notes.evaluate('el => el.validity.customError'), 'missing length guard')
+    notes.fill('sample')
+    check(notes.evaluate('el => el.validity.valid'), 'sticky length guard')
+    print(f'PASS {lang} selection guide, grade comparison, hydraulic cross-links, packaging, PDF and notes')
+
+
 def run_list(page, origin, lang):
     """Exercise the real list controls, with the same fetch mock as a single enquiry."""
     prefix = '/fr/' if lang == 'fr' else '/'
@@ -283,6 +323,7 @@ def main():
                     page.on('pageerror', lambda exc: errors.append(str(exc)))
                     for lang in ('en','fr'):
                         page.set_viewport_size({'width':1366 if lang=='en' else 390,'height':920})
+                        run_comparison(page, origin, lang)
                         run_list(page, origin, lang)
                         for record in products:
                             captured.append(run_one(page,origin,lang,record,trans[lang]))

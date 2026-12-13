@@ -17,6 +17,8 @@ from reportlab.pdfbase.pdfmetrics import registerFont, stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
+from properties import PROPERTIES
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'documents/sinopec'
 WIDTH, HEIGHT = letter
@@ -29,22 +31,13 @@ REGULAR, BOLD = 'Vera', 'VeraBold'
 registerFont(TTFont(REGULAR, 'Vera.ttf'))
 registerFont(TTFont(BOLD, 'VeraBd.ttf'))
 
-# The values in site/sinopec.json follow the order of these four properties.
-KV100 = ('Kinematic viscosity at 100 °C', 'Viscosité cinématique à 100 °C', 'D445', 'cSt')
-FLASH = ('Flash point (Cleveland open cup)', 'Point d’éclair (vase ouvert Cleveland)', 'D92', '°C')
-PROPERTIES = {
-    'diesel': (
-        KV100,
-        ('HTHS viscosity at 150 °C', 'Viscosité HTHS à 150 °C', 'D4683', 'cP'),
-        ('Total base number (TBN)', 'Indice de base total (TBN)', 'D2896', 'mg KOH/g'),
-        FLASH,
-    ),
-    'hydraulic': (
-        ('Kinematic viscosity at 40 °C', 'Viscosité cinématique à 40 °C', 'D445', 'cSt'),
-        KV100,
-        ('Viscosity index', 'Indice de viscosité', 'D2270', '-'),
-        FLASH,
-    ),
+CATEGORIES = {
+    'diesel': ('Heavy-duty diesel engine oil', 'Huile moteur diesel pour poids lourds'),
+    'hydraulic': ('Anti-wear hydraulic oil', 'Huile hydraulique antiusure'),
+    'hvi': ('High viscosity index hydraulic oil', 'Huile hydraulique à indice de viscosité élevé'),
+    'transmission': ('Heavy-duty transmission fluid', 'Fluide pour transmissions à service intensif'),
+    'industrial-gear': ('Industrial gear oil', 'Huile pour engrenages industriels'),
+    'grease': ('Extreme pressure lithium grease', 'Graisse au lithium extrême pression'),
 }
 
 
@@ -80,8 +73,14 @@ def build_sheet(item, lang, logo, origin):
         c.setFillColor(HexColor(color))
         c.drawString(x, HEIGHT-y, label)
 
-    def paragraph(y, value, bottom, size=11, leading=15, color=INK):
-        for line in simpleSplit(value, REGULAR, size, RIGHT-LEFT):
+    def paragraph(y, value, bottom, size=11, leading=15, color=INK, balance=False):
+        lines = simpleSplit(value, REGULAR, size, RIGHT-LEFT)
+        if balance and len(lines) == 3:
+            # Avoid a lone word on the last line of longer descriptions.
+            shorter = simpleSplit(value, REGULAR, size, 440)
+            if len(shorter) == 3:
+                lines = shorter
+        for line in lines:
             if y > bottom:
                 raise ValueError(f"Paragraph too long for {item['slug']} ({lang})")
             text(LEFT, y, line, size, color, limit=RIGHT-LEFT)
@@ -104,18 +103,23 @@ def build_sheet(item, lang, logo, origin):
 
     rect(0, 82, WIDTH, 127, INK)
     rect(LEFT, 82, 60, 3, GOLD)
-    category = (tr('Heavy-duty diesel engine oil', 'Huile moteur diesel pour poids lourds')
-                if family == 'diesel' else tr('Anti-wear hydraulic oil', 'Huile hydraulique antiusure'))
-    text(LEFT, 111, category.upper(), 10, GOLD, BOLD)
+    category = tr(*CATEGORIES[family])
+    text(LEFT, 111, category.upper(), 10, GOLD, BOLD, limit=RIGHT-LEFT)
     text(LEFT, 149, item['name'], 22, WHITE, BOLD, limit=RIGHT-LEFT)
     text(LEFT, 184, item['grade'], 13, WHITE, BOLD, limit=110)
     rect(LEFT+116, 172, 1, 15, GOLD)
-    text(LEFT+134, 184, item['standard'], 12, WHITE)
+    text(LEFT+134, 184, item['standard'], 12, WHITE, limit=RIGHT-LEFT-134)
 
+    # Keep the original diesel and AW layouts reproducible.
+    original = family in ('diesel', 'hydraulic')
     text(LEFT, 240, tr('Application', 'Utilisation'), 15, INK, BOLD)
-    paragraph(260, item[lang], 294, size=11, leading=16)
+    paragraph(260, item[lang], 294, size=11 if original else 10.6, leading=16, balance=not original)
 
-    text(LEFT, 321, tr('Typical properties', 'Caractéristiques typiques'), 15, INK, BOLD)
+    year, month = item['issued'].split('-')
+    heading = tr('Typical properties', 'Caractéristiques typiques')
+    if not original:
+        heading = tr(f'Typical values from the {year} data sheet', f'Valeurs typiques de la fiche de {year}')
+    text(LEFT, 321, heading, 15, INK, BOLD, limit=RIGHT-LEFT)
     rect(LEFT, 335, RIGHT-LEFT, 29, PETROL)
     for x, label in [(LEFT+12, tr('Property', 'Propriété')), (320, tr('Test method', 'Méthode')),
                      (427, tr('Unit', 'Unité'))]:
@@ -129,7 +133,7 @@ def build_sheet(item, lang, logo, origin):
         rect(LEFT, y+31.5, RIGHT-LEFT, 0.5, LINE)
         text(LEFT+12, y+20, tr(en, fr), 10.8, limit=255)
         text(320, y+20, 'ASTM ' + method, 10, MUTED)
-        text(427, y+20, unit, 10.5, MUTED)
+        text(427, y+20, unit.replace('.', ',') if french else unit, 10.5, MUTED)
         text(RIGHT-12, y+21, value.replace('.', ',') if french else value,
              13, INK, BOLD, right=True, limit=66)
 
@@ -138,7 +142,6 @@ def build_sheet(item, lang, logo, origin):
               512, size=10.5, color=MUTED)
 
     rect(LEFT, 537, RIGHT-LEFT, 0.8, LINE)
-    year, month = item['issued'].split('-')
     months = tr('January February March April May June July August September October November December',
                 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre')
     edition = f'{months.split()[int(month)-1]} {year}'
@@ -185,7 +188,8 @@ def main():
     else:
         OUTPUT.mkdir(parents=True, exist_ok=True)
         for path, data in outputs.items():
-            path.write_bytes(data)
+            if not path.exists() or path.read_bytes() != data:
+                path.write_bytes(data)
     print(('Verified' if args.check else 'Generated'), len(outputs), 'technical summaries.')
 
 

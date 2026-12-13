@@ -146,6 +146,8 @@ const translations = {
     "listShared": "Destination and documents",
     "listMissing": "Some product references were not recognised. Check your list before sending.",
     "listQuantity": "Quantity and size",
+    "listRemaining": "Characters left for notes",
+    "listShorten": "Shorten your notes by this many characters",
     "listComment": "Notes",
     "listEmpty": "Choose at least one product."
   },
@@ -295,6 +297,8 @@ const translations = {
     "listShared": "Destination et documents",
     "listMissing": "Certaines références sont inconnues. Vérifiez votre liste avant l’envoi.",
     "listQuantity": "Quantité et format",
+    "listRemaining": "Caractères disponibles pour les précisions",
+    "listShorten": "Nombre de caractères à retirer des précisions",
     "listComment": "Remarques",
     "listEmpty": "Choisissez au moins un produit."
   }
@@ -371,6 +375,30 @@ const enquiryGrades = [
       "en": "Lubricating grease",
       "fr": "Graisse lubrifiante"
     }
+  },
+  {
+    "category": "industrial",
+    "grades": {
+      "hvi-32": "ISO VG 32",
+      "hvi-46": "ISO VG 46"
+    },
+    "names": {
+      "en": "Low-temperature hydraulic oil (L-HV)",
+      "fr": "Huile hydraulique basse température (L-HV)"
+    }
+  },
+  {
+    "category": "driveline",
+    "grades": {
+      "transmission-10w": "SAE 10W",
+      "transmission-30": "SAE 30",
+      "transmission-50": "SAE 50",
+      "transmission-60": "SAE 60"
+    },
+    "names": {
+      "en": "Off-highway transmission fluid (TO-4)",
+      "fr": "Huile de transmission hors route (TO-4)"
+    }
   }
 ];
 const productChoices = [
@@ -379,35 +407,218 @@ const productChoices = [
     "category": "commercial",
     "reference": "TULUX T700 E11/CK-4 10W-30",
     "grade": "SAE 10W-30",
-    "standard": "API CK-4 · ACEA E11"
+    "standard": "API CK-4 · ACEA E11",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
   },
   {
     "slug": "tulux-t700-15w-40",
     "category": "commercial",
     "reference": "TULUX T700 E11/CK-4 15W-40",
     "grade": "SAE 15W-40",
-    "standard": "API CK-4 · ACEA E11"
+    "standard": "API CK-4 · ACEA E11",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
   },
   {
     "slug": "aw-32",
     "category": "industrial",
     "reference": "AW 32 (L-HM)",
     "grade": "ISO VG 32",
-    "standard": "ISO 11158 L-HM · DIN 51524-2"
+    "standard": "ISO 11158 L-HM · DIN 51524-2",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
   },
   {
     "slug": "aw-46",
     "category": "industrial",
     "reference": "AW 46 (L-HM)",
     "grade": "ISO VG 46",
-    "standard": "ISO 11158 L-HM · DIN 51524-2"
+    "standard": "ISO 11158 L-HM · DIN 51524-2",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
   },
   {
     "slug": "aw-68",
     "category": "industrial",
     "reference": "AW 68 (L-HM)",
     "grade": "ISO VG 68",
-    "standard": "ISO 11158 L-HM · DIN 51524-2"
+    "standard": "ISO 11158 L-HM · DIN 51524-2",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
+  },
+  {
+    "slug": "l-hv-32",
+    "category": "industrial",
+    "reference": "L-HV 32",
+    "grade": "ISO VG 32",
+    "standard": "ISO 11158 L-HV · DIN 51524-3",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
+  },
+  {
+    "slug": "l-hv-46",
+    "category": "industrial",
+    "reference": "L-HV 46",
+    "grade": "ISO VG 46",
+    "standard": "ISO 11158 L-HV · DIN 51524-3",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
+  },
+  {
+    "slug": "l-ckd-150",
+    "category": "industrial",
+    "reference": "L-CKD 150",
+    "grade": "ISO VG 150",
+    "standard": "ISO 12925-1 CKD · DIN 51517-3",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
+  },
+  {
+    "slug": "l-ckd-220",
+    "category": "industrial",
+    "reference": "L-CKD 220",
+    "grade": "ISO VG 220",
+    "standard": "ISO 12925-1 CKD · DIN 51517-3",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
+  },
+  {
+    "slug": "l-ckd-320",
+    "category": "industrial",
+    "reference": "L-CKD 320",
+    "grade": "ISO VG 320",
+    "standard": "ISO 12925-1 CKD · DIN 51517-3",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
+  },
+  {
+    "slug": "ep-lithium-0",
+    "category": "grease",
+    "reference": "EP Lithium NLGI 0",
+    "grade": "NLGI 0",
+    "standard": "Q/SH303 243-2004",
+    "packs": [
+      "pail",
+      "drum",
+      "cartridge"
+    ]
+  },
+  {
+    "slug": "ep-lithium-1",
+    "category": "grease",
+    "reference": "EP Lithium NLGI 1",
+    "grade": "NLGI 1",
+    "standard": "Q/SH303 243-2004",
+    "packs": [
+      "pail",
+      "drum",
+      "cartridge"
+    ]
+  },
+  {
+    "slug": "ep-lithium-2",
+    "category": "grease",
+    "reference": "EP Lithium NLGI 2",
+    "grade": "NLGI 2",
+    "standard": "Q/SH303 243-2004",
+    "packs": [
+      "pail",
+      "drum",
+      "cartridge"
+    ]
+  },
+  {
+    "slug": "to-4-10w",
+    "category": "driveline",
+    "reference": "TO-4 SAE 10W",
+    "grade": "SAE 10W",
+    "standard": "Caterpillar TO-4",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
+  },
+  {
+    "slug": "to-4-30",
+    "category": "driveline",
+    "reference": "TO-4 SAE 30",
+    "grade": "SAE 30",
+    "standard": "Caterpillar TO-4",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
+  },
+  {
+    "slug": "to-4-50",
+    "category": "driveline",
+    "reference": "TO-4 SAE 50",
+    "grade": "SAE 50",
+    "standard": "Caterpillar TO-4",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
+  },
+  {
+    "slug": "to-4-60",
+    "category": "driveline",
+    "reference": "TO-4 SAE 60",
+    "grade": "SAE 60",
+    "standard": "Caterpillar TO-4",
+    "packs": [
+      "pail",
+      "drum",
+      "tote",
+      "bulk"
+    ]
   }
 ];
 
@@ -710,6 +921,7 @@ function initQuoteList() {
     return { el, key, original: el.dataset.i18n };
   });
   const current = () => [...lines.children];
+  const limit = document.querySelector('#message-limit');
   const details = form.querySelector('.inquiry-specs');
 
   function layout(active) {
@@ -721,8 +933,8 @@ function initQuoteList() {
       el.textContent = translations[language][el.dataset.i18n];
     }
     message.required = !active;
-    // Reserve room for five full line items within the Worker's 5,000-character limit.
-    message.maxLength = active ? 3500 : 5000;
+    limit.hidden = !active;
+    message.setCustomValidity('');
     message.dataset.i18nPlaceholder = active ? 'listHint' : 'messagePlaceholder';
     message.placeholder = translations[language][message.dataset.i18nPlaceholder];
     details.open = active;
@@ -736,6 +948,9 @@ function initQuoteList() {
     if (first) interest.value = first.category;
     for (const row of rows) {
       const p = choices.get(row.dataset.line);
+      const sheet = row.querySelector('[data-line-sheet]');
+      sheet.href = '/documents/sinopec/' + p.slug + '-' + language + '.pdf';
+      sheet.setAttribute('aria-label', 'PDF · ' + p.reference + ' · ' + language.toUpperCase());
       const remove = row.querySelector('[data-remove]');
       remove.textContent = t.listRemove;
       remove.setAttribute('aria-label', t.listRemove + ' ' + p.reference);
@@ -753,6 +968,7 @@ function initQuoteList() {
     link.lang = link.hreflang = other;
     link.href = url(other) + '?' + params;
     history.replaceState(null, '', url(language) + '?' + params);
+    checkLength();
   }
 
   function append(id, initialPack = '') {
@@ -761,11 +977,11 @@ function initQuoteList() {
     const row = document.querySelector('#quote-line').content.firstElementChild.cloneNode(true);
     row.dataset.line = id;
     row.querySelector('legend').textContent = 'SINOPEC ' + p.reference;
-    row.querySelector('.line-spec').textContent = p.grade + ' · ' + p.standard;
+    row.querySelector('.line-spec span').textContent = p.grade + ' · ' + p.standard;
     for (const el of row.querySelectorAll('[data-i18n]')) el.textContent = translations[language][el.dataset.i18n];
     const pack = row.querySelector('[data-packaging]');
     for (const opt of packaging.options) {
-      if (opt.value && !opt.dataset.pack) continue;
+      if (opt.value && !p.packs.includes(opt.dataset.pack)) continue;
       const option = opt.cloneNode(true);
       option.value = opt.dataset.pack || '';
       pack.add(option);
@@ -793,7 +1009,7 @@ function initQuoteList() {
       const amount = row.querySelector('[data-amount]').value.trim();
       const pack = row.querySelector('[data-packaging]').selectedOptions[0];
       const qty = [amount, pack.value ? pack.textContent : ''].filter(Boolean).join(' · ');
-      if (index === 0) {
+      if (data && index === 0) {
         data.set('interest', p.category);
         data.set('preferredBrand', 'SINOPEC');
         data.set('productReference', p.reference + (rows.length > 1 ? ' (1/' + rows.length + ')' : ''));
@@ -804,10 +1020,32 @@ function initQuoteList() {
       return (index + 1) + '. SINOPEC ' + p.reference + ' | ' + p.grade + ' | ' + p.standard + '\n   ' + qty;
     });
     const notes = message.value.trim();
-    data.set('message', t.listHeading + ' (' + rows.length + ')\n' + text.join('\n') +
-      (notes ? '\n\n' + t.listComment + '\n' + notes : ''));
+    const summary = t.listHeading + ' (' + rows.length + ')\n' + text.join('\n');
+    const withNotes = summary + '\n\n' + t.listComment + '\n' + notes;
+    if (data) data.set('message', notes ? withNotes : summary);
+    return message.maxLength - withNotes.length;
   }
 
+  // Count the actual translated rows, packaging and notes against the Worker's limit.
+  // Editing a quantity or changing language must never truncate an existing draft.
+  function checkLength() {
+    if (section.hidden) return;
+    const remaining = serialize();
+    const t = translations[language];
+    const label = remaining < 0 ? t.listShorten : t.listRemaining;
+    limit.textContent = label + ' · ' + Math.abs(remaining);
+    message.setCustomValidity(remaining < 0 ? limit.textContent : '');
+  }
+  // Also validate restored or autofilled values before the main submit handler.
+  form.addEventListener('submit', event => {
+    checkLength();
+    if (!message.reportValidity()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  form.addEventListener('input', checkLength);
+  form.addEventListener('change', checkLength);
   layout(true);
   section.querySelector('[data-invalid-list]').hidden = requested.every(id => choices.has(id));
   ids.forEach((id, index) => append(id, index === 0 ? pageParameters.get('pack') : ''));
@@ -839,7 +1077,14 @@ function initProductEnquiry() {
   const base = lang => lang === 'fr' ? '/fr/mail/' : '/mail/';
   const other = () => language === 'fr' ? 'en' : 'fr';
   const documents = [...form.querySelectorAll('input[name="documents"]')];
+  function filterPackaging(active) {
+    for (const opt of packaging.options) {
+      const unavailable = active && opt.dataset.pack && !item.packs.includes(opt.dataset.pack);
+      opt.hidden = opt.disabled = Boolean(unavailable);
+    }
+  }
   const cleanLink = () => {
+    filterPackaging(false);
     link.href = base(other());
     history.replaceState(null, '', base(language));
     intro.textContent = translations[language].inquiryDescription;
@@ -857,7 +1102,8 @@ function initProductEnquiry() {
                      viscosity: item.grade, specification: item.standard };
   interest.value = item.category;
   for (const [key, value] of Object.entries(defaults)) form.elements[key].value = value;
-  const pack = [...packaging.options].find(option => option.dataset.pack === pageParameters.get('pack'));
+  filterPackaging(true);
+  const pack = [...packaging.options].find(option => !option.disabled && option.dataset.pack === pageParameters.get('pack'));
   if (pack) pack.selected = true;
   for (const box of documents) box.checked = pageParameters.get(box.value === 'SDS' ? 'sds' : 'pds') === '1';
   form.querySelector('.inquiry-specs').open = true;

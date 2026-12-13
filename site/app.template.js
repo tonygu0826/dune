@@ -302,6 +302,7 @@ function initQuoteList() {
     return { el, key, original: el.dataset.i18n };
   });
   const current = () => [...lines.children];
+  const limit = document.querySelector('#message-limit');
   const details = form.querySelector('.inquiry-specs');
 
   function layout(active) {
@@ -313,8 +314,8 @@ function initQuoteList() {
       el.textContent = translations[language][el.dataset.i18n];
     }
     message.required = !active;
-    // Reserve room for five full line items within the Worker's 5,000-character limit.
-    message.maxLength = active ? 3500 : 5000;
+    limit.hidden = !active;
+    message.setCustomValidity('');
     message.dataset.i18nPlaceholder = active ? 'listHint' : 'messagePlaceholder';
     message.placeholder = translations[language][message.dataset.i18nPlaceholder];
     details.open = active;
@@ -328,6 +329,9 @@ function initQuoteList() {
     if (first) interest.value = first.category;
     for (const row of rows) {
       const p = choices.get(row.dataset.line);
+      const sheet = row.querySelector('[data-line-sheet]');
+      sheet.href = '/documents/sinopec/' + p.slug + '-' + language + '.pdf';
+      sheet.setAttribute('aria-label', 'PDF · ' + p.reference + ' · ' + language.toUpperCase());
       const remove = row.querySelector('[data-remove]');
       remove.textContent = t.listRemove;
       remove.setAttribute('aria-label', t.listRemove + ' ' + p.reference);
@@ -345,6 +349,7 @@ function initQuoteList() {
     link.lang = link.hreflang = other;
     link.href = url(other) + '?' + params;
     history.replaceState(null, '', url(language) + '?' + params);
+    checkLength();
   }
 
   function append(id, initialPack = '') {
@@ -353,11 +358,11 @@ function initQuoteList() {
     const row = document.querySelector('#quote-line').content.firstElementChild.cloneNode(true);
     row.dataset.line = id;
     row.querySelector('legend').textContent = 'SINOPEC ' + p.reference;
-    row.querySelector('.line-spec').textContent = p.grade + ' · ' + p.standard;
+    row.querySelector('.line-spec span').textContent = p.grade + ' · ' + p.standard;
     for (const el of row.querySelectorAll('[data-i18n]')) el.textContent = translations[language][el.dataset.i18n];
     const pack = row.querySelector('[data-packaging]');
     for (const opt of packaging.options) {
-      if (opt.value && !opt.dataset.pack) continue;
+      if (opt.value && !p.packs.includes(opt.dataset.pack)) continue;
       const option = opt.cloneNode(true);
       option.value = opt.dataset.pack || '';
       pack.add(option);
@@ -385,7 +390,7 @@ function initQuoteList() {
       const amount = row.querySelector('[data-amount]').value.trim();
       const pack = row.querySelector('[data-packaging]').selectedOptions[0];
       const qty = [amount, pack.value ? pack.textContent : ''].filter(Boolean).join(' · ');
-      if (index === 0) {
+      if (data && index === 0) {
         data.set('interest', p.category);
         data.set('preferredBrand', 'SINOPEC');
         data.set('productReference', p.reference + (rows.length > 1 ? ' (1/' + rows.length + ')' : ''));
@@ -396,10 +401,32 @@ function initQuoteList() {
       return (index + 1) + '. SINOPEC ' + p.reference + ' | ' + p.grade + ' | ' + p.standard + '\n   ' + qty;
     });
     const notes = message.value.trim();
-    data.set('message', t.listHeading + ' (' + rows.length + ')\n' + text.join('\n') +
-      (notes ? '\n\n' + t.listComment + '\n' + notes : ''));
+    const summary = t.listHeading + ' (' + rows.length + ')\n' + text.join('\n');
+    const withNotes = summary + '\n\n' + t.listComment + '\n' + notes;
+    if (data) data.set('message', notes ? withNotes : summary);
+    return message.maxLength - withNotes.length;
   }
 
+  // Count the actual translated rows, packaging and notes against the Worker's limit.
+  // Editing a quantity or changing language must never truncate an existing draft.
+  function checkLength() {
+    if (section.hidden) return;
+    const remaining = serialize();
+    const t = translations[language];
+    const label = remaining < 0 ? t.listShorten : t.listRemaining;
+    limit.textContent = label + ' · ' + Math.abs(remaining);
+    message.setCustomValidity(remaining < 0 ? limit.textContent : '');
+  }
+  // Also validate restored or autofilled values before the main submit handler.
+  form.addEventListener('submit', event => {
+    checkLength();
+    if (!message.reportValidity()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  form.addEventListener('input', checkLength);
+  form.addEventListener('change', checkLength);
   layout(true);
   section.querySelector('[data-invalid-list]').hidden = requested.every(id => choices.has(id));
   ids.forEach((id, index) => append(id, index === 0 ? pageParameters.get('pack') : ''));
@@ -431,7 +458,14 @@ function initProductEnquiry() {
   const base = lang => lang === 'fr' ? '/fr/mail/' : '/mail/';
   const other = () => language === 'fr' ? 'en' : 'fr';
   const documents = [...form.querySelectorAll('input[name="documents"]')];
+  function filterPackaging(active) {
+    for (const opt of packaging.options) {
+      const unavailable = active && opt.dataset.pack && !item.packs.includes(opt.dataset.pack);
+      opt.hidden = opt.disabled = Boolean(unavailable);
+    }
+  }
   const cleanLink = () => {
+    filterPackaging(false);
     link.href = base(other());
     history.replaceState(null, '', base(language));
     intro.textContent = translations[language].inquiryDescription;
@@ -449,7 +483,8 @@ function initProductEnquiry() {
                      viscosity: item.grade, specification: item.standard };
   interest.value = item.category;
   for (const [key, value] of Object.entries(defaults)) form.elements[key].value = value;
-  const pack = [...packaging.options].find(option => option.dataset.pack === pageParameters.get('pack'));
+  filterPackaging(true);
+  const pack = [...packaging.options].find(option => !option.disabled && option.dataset.pack === pageParameters.get('pack'));
   if (pack) pack.selected = true;
   for (const box of documents) box.checked = pageParameters.get(box.value === 'SDS' ? 'sds' : 'pds') === '1';
   form.querySelector('.inquiry-specs').open = true;

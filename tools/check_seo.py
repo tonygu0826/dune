@@ -145,7 +145,13 @@ for lang in ('en', 'fr'):
         assert fields[0].xpath('.//*[@name="item"]/@value') == [product['slug']]
         assert detail.xpath('//a[@data-many]/@href') == [prefix + '/mail/?items=' + product['slug']]
         assert set(fields[0].xpath('.//input/@name | .//select/@name')) == {'item', 'pack', 'pds', 'sds'}
-        assert fields[0].xpath('.//select[@name="pack"]/option/@value') == ['', 'pail', 'drum', 'tote', 'bulk']
+        packs = ['cartridge'] if product['family'] == 'grease' else ['tote', 'bulk']
+        assert fields[0].xpath('.//select[@name="pack"]/option/@value') == ['', 'pail', 'drum', *packs]
+        comparison = catalogue.xpath('//details[@id=$id]', id='compare-' + product['family'])[0]
+        column = comparison.xpath('.//thead//a/@href').index(path)
+        assert comparison.xpath('.//tbody//a[@download]/@href')[column] == sheet
+        compared = [row.xpath('td/text()')[column].replace(',', '.') for row in comparison.xpath('.//tbody/tr')[:-1]]
+        assert compared == product['values'], path
         assert detail.xpath('//dl/div/dd/text()')[0] == product['standard']
         values = detail.xpath('//dl/div/dd/text()')[1:]
         assert [v.split()[0].replace(',', '.') for v in values] == product['values'], path

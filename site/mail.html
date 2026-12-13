@@ -49,7 +49,7 @@
         <div class="form-row"><label><span><span data-i18n="emailLabel">Email</span></span><input type="email" name="email" autocomplete="email" maxlength="254" required></label><label data-single><span data-i18n="interestLabel">Product category</span><select name="interest" required><option value="passenger" data-i18n="product1Title">Passenger car engine oils</option><option value="commercial" data-i18n="product2Title">Heavy-duty diesel engine oils</option><option value="industrial" data-i18n="product3Title">Industrial lubricants</option><option value="driveline" data-i18n="product4Title">Transmission &amp; gear oils</option><option value="grease" data-i18n="product5Title">Lubricating greases</option><option value="energy" data-i18n="product6Title">Energy products</option></select></label></div>
         <div class="form-row" data-single><label><span><span data-i18n="brandLabel">Brand</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="preferredBrand" autocomplete="off" maxlength="254" data-i18n-placeholder="brandPlaceholder" placeholder="Brand name" list="brand-options"></label><label><span><span data-i18n="referenceLabel">Product / reference</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="productReference" autocomplete="off" maxlength="254" data-i18n-placeholder="referencePlaceholder" placeholder="Name or code on the label"></label></div>
         <datalist id="brand-options"><option value="SINOPEC"></option><option value="Great Wall Lubricants"></option></datalist>
-        <label><span data-i18n="messageLabel">Your requirements</span><textarea name="message" rows="3" maxlength="5000" data-i18n-placeholder="messagePlaceholder" placeholder="Product, quantity and delivery requirements" required></textarea></label>
+        <label><span data-i18n="messageLabel">Your requirements</span><textarea name="message" aria-describedby="message-limit" rows="3" maxlength="5000" data-i18n-placeholder="messagePlaceholder" placeholder="Product, quantity and delivery requirements" required></textarea><small id="message-limit" aria-live="polite" hidden></small></label>
         <details class="inquiry-specs">
           <summary data-i18n="moreSpecifications">Grade, packaging and documents</summary>
           <div class="form-row" data-single><label><span><span data-i18n="viscosityLabel">Viscosity / consistency grade</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="viscosity" autocomplete="off" maxlength="254" data-i18n-placeholder="viscosityPlaceholder" placeholder="SAE 5W-30 / ISO VG 46 / NLGI 2"></label><label><span><span data-i18n="specificationLabel">Specification / OEM approval</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="specification" autocomplete="off" maxlength="254" data-i18n-placeholder="specificationPlaceholder" placeholder="API / ACEA / OEM requirement"></label></div>
@@ -61,7 +61,7 @@
                 <option data-pack="pail" data-i18n="packPail">Pail</option>
                 <option data-pack="drum" data-i18n="packDrum">Drum</option>
                 <option data-pack="tote" data-i18n="packTote">IBC tote</option>
-                <option data-i18n="packCartridge">Cartridge</option>
+                <option data-pack="cartridge" data-i18n="packCartridge">Cartridge</option>
                 <option data-pack="bulk" data-i18n="packBulk">Bulk</option>
               </select>
             </label>
@@ -76,7 +76,7 @@
         <fieldset class="quote-line">
           <legend></legend>
           <button type="button" data-remove></button>
-          <p class="line-spec"></p>
+          <p class="line-spec"><span></span> · <a data-line-sheet download>PDF ↓</a></p>
           <div class="form-row">
             <label><span data-i18n="listQuantity">Quantity and size</span>
               <input data-amount type="text" maxlength="60" required autocomplete="off" data-i18n-placeholder="quantityPlaceholder">

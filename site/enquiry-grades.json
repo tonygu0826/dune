@@ -70,5 +70,29 @@
       "name": "Graisse lubrifiante",
       "hint": "Pour un roulement ou un système de graissage centralisé, indiquez la graisse actuelle, la charge et la température de fonctionnement."
     }
+  },
+  "hvi": {
+    "category": "industrial",
+    "grades": ["ISO VG 32", "ISO VG 46"],
+    "en": {
+      "name": "Low-temperature hydraulic oil (L-HV)",
+      "hint": "Include the pump model, fluid class and lowest start-up temperature."
+    },
+    "fr": {
+      "name": "Huile hydraulique basse température (L-HV)",
+      "hint": "Précisez le modèle de pompe, la classe du fluide et la température minimale au démarrage."
+    }
+  },
+  "transmission": {
+    "category": "driveline",
+    "grades": ["SAE 10W", "SAE 30", "SAE 50", "SAE 60"],
+    "en": {
+      "name": "Off-highway transmission fluid (TO-4)",
+      "hint": "Include the machine model, compartment and TO-4 grade specified in the manual."
+    },
+    "fr": {
+      "name": "Huile de transmission hors route (TO-4)",
+      "hint": "Précisez le modèle de l’engin, le compartiment et le grade TO-4 prescrit dans le manuel."
+    }
   }
 }
