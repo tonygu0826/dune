@@ -52,6 +52,14 @@ def check_security(doc, path):
     assert not doc.xpath('//base | //object | //embed | //iframe | //style | //*[@style or @formaction]'), path
     assert not any(k.startswith('on') for el in doc.iter() for k in el.attrib), path
     assert all(action in ('/mail/', '/fr/mail/') for action in doc.xpath('//form/@action')), path
+    if path.endswith('/') or path == '/404.html':
+        sheets = ['styles.css', 'mail.css' if mail else 'seo.css', 'quote-list.css']
+        if path in ('/', '/fr/') or '/products/sinopec/' in path:
+            sheets.append('featured.css')
+    else:
+        sheets = ['legal.css']
+    expected_links = [f'/{name}?v={hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]}' for name in sheets]
+    assert doc.xpath('//link[@rel="stylesheet"]/@href') == expected_links, (path, 'stylesheets')
     for script in doc.xpath('//script[not(@src)]'):
         assert script.get('type') == 'application/ld+json', path
         json.loads(script.text)

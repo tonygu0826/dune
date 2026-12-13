@@ -12,8 +12,8 @@
   --accent-gradient-hover: linear-gradient(35deg, #c99549 0%, #d4aa63 55%, #e1bd7c 86%, #dbb36e 100%);
   --accent-line-gradient: linear-gradient(90deg, #885017, #b67f35);
   --brand-surface: #123f46;
-  --muted: #536166;
-  --on-dark-muted: #bfd0d4;
+  --muted: #46595e;
+  --on-dark-muted: #d0dfe1;
   --line: #ccd5d5;
   --line-dark: #35545b;
   --field-line: #829396;
@@ -37,7 +37,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -138,7 +138,7 @@ em {
 
 .eyebrow {
   margin: 0;
-  font-size: 11px;
+  font-size: .75rem;
   font-weight: 700;
   line-height: 1.6;
   letter-spacing: 1.7px;
@@ -248,13 +248,13 @@ em {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 26px;
-  min-height: 51px;
+  gap: 20px;
+  min-height: 52px;
   padding: 13px 24px;
   border: 1px solid transparent;
   background: var(--accent-gradient);
   color: var(--ink);
-  font-size: 13px;
+  font-size: .9375rem;
   font-weight: 700;
   line-height: 1.4;
   text-align: center;
@@ -309,7 +309,7 @@ em {
   border-bottom: 1px solid currentColor;
   background: none;
   color: var(--accent-ink);
-  font-size: 13px;
+  font-size: .9375rem;
   font-weight: 600;
   line-height: 1.5;
   text-align: left;
@@ -375,9 +375,9 @@ em {
 
 .desktop-nav a {
   padding-block: 12px;
-  font-size: 12px;
+  font-size: .875rem;
   font-weight: 600;
-  letter-spacing: .7px;
+  letter-spacing: .45px;
   text-transform: uppercase;
 }
 
@@ -400,7 +400,7 @@ em {
   padding: 0;
   border: 0;
   background: transparent;
-  font-size: 12px;
+  font-size: .875rem;
   font-weight: 600;
 }
 
@@ -417,12 +417,12 @@ em {
   display: inline-flex;
   align-items: center;
   gap: 24px;
-  min-height: 43px;
+  min-height: 44px;
   padding: 10px 18px;
   border: 1px solid var(--accent);
   background: var(--accent-gradient);
   color: var(--ink);
-  font-size: 12px;
+  font-size: .875rem;
   font-weight: 600;
   transition: background-color 160ms ease, border-color 160ms ease;
 }
@@ -478,7 +478,7 @@ em {
 .mobile-nav a {
   padding: 13px 0;
   border-bottom: 1px solid var(--line-dark);
-  font-size: 15px;
+  font-size: 1.0625rem;
 }
 
 .mobile-nav a:hover {
@@ -528,8 +528,8 @@ em {
 .hero .eyebrow {
   margin-bottom: 28px;
   color: var(--accent-light);
-  font-size: 11px;
-  letter-spacing: 2.15px;
+  font-size: .8125rem;
+  letter-spacing: 1.85px;
 }
 
 .hero h1 {
@@ -546,10 +546,10 @@ em {
 }
 
 .hero-description {
-  max-width: 400px;
+  max-width: 460px;
   margin: 26px 0 0;
-  color: #e1ebed;
-  font-size: 16px;
+  color: #edf4f5;
+  font-size: 1.125rem;
   line-height: 1.65;
 }
 
@@ -614,7 +614,7 @@ em {
 .product-intro > p {
   margin: 0 0 4px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 1rem;
   text-align: right;
 }
 
@@ -636,13 +636,13 @@ em {
 }
 
 .filter-button {
-  min-height: 38px;
-  padding: 6px 0;
+  min-height: 44px;
+  padding: 8px 0;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
   color: var(--muted);
-  font-size: 12px;
+  font-size: .9375rem;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -668,7 +668,7 @@ em {
 .product-count {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: .875rem;
   white-space: nowrap;
 }
 
@@ -728,8 +728,8 @@ em {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 278px;
-  padding: 0 21px 7px;
+  min-height: 300px;
+  padding: 0 clamp(14px, 1.2vw, 20px) 7px;
   border-left: 1px solid var(--line);
   scroll-snap-align: start;
 }
@@ -744,16 +744,17 @@ em {
 }
 
 .product-category {
-  margin-bottom: 19px;
+  margin-bottom: 14px;
   color: var(--accent-ink);
-  font-size: 10px;
+  font-size: .75rem;
   letter-spacing: 1.4px;
 }
 
 .product-card h3 {
-  min-height: 73px;
+  min-height: 3.96em;
   margin: 0 0 13px;
-  font-size: 19px;
+  font-size: 1.25rem;
+  text-wrap: balance;
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -.4px;
@@ -761,9 +762,9 @@ em {
 }
 
 .product-description {
-  margin: 0 0 19px;
+  margin: 0 0 22px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: .9375rem;
   line-height: 1.65;
 }
 
@@ -773,7 +774,7 @@ em {
   gap: 6px;
   margin-top: auto;
   padding-bottom: 19px;
-  font-size: 10px;
+  font-size: .75rem;
   font-weight: 600;
   line-height: 1.6;
   letter-spacing: .15px;
@@ -784,7 +785,7 @@ em {
   max-width: 100%;
   padding-bottom: 4px;
   border-bottom-color: var(--line);
-  font-size: 12px;
+  font-size: .9375rem;
 }
 
 .product-enquiry .arrow-icon {
@@ -795,8 +796,25 @@ em {
 .products-note {
   margin: 22px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: .875rem;
   line-height: 1.7;
+}
+
+/* Align the six category titles and enquiry controls even when translations wrap. */
+@supports (grid-template-rows: subgrid) {
+  .product-grid {
+    grid-template-rows: auto auto 1fr auto auto;
+  }
+
+  .product-grid .product-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+  }
+
+  .product-grid .product-card h3 {
+    min-height: 0;
+  }
 }
 
 /* Official brand marks, displayed together without altering their colours. */
@@ -822,7 +840,7 @@ em {
 .brands-heading p {
   margin: 0 0 2px;
   color: var(--on-dark-muted);
-  font-size: 14px;
+  font-size: 1rem;
 }
 
 .brand-grid {
@@ -870,7 +888,7 @@ em {
 .brand-note {
   margin-top: 25px;
   color: var(--on-dark-muted);
-  font-size: 12px;
+  font-size: .875rem;
   line-height: 1.65;
 }
 
@@ -919,8 +937,8 @@ em {
   max-width: 510px;
   margin: 0;
   color: var(--on-dark-muted);
-  font-size: 17px;
-  line-height: 1.85;
+  font-size: 1.125rem;
+  line-height: 1.72;
 }
 
 /* One clear contact invitation */
@@ -940,7 +958,7 @@ em {
 .contact .eyebrow {
   margin-bottom: 14px;
   color: var(--accent-light);
-  font-size: 10px;
+  font-size: .75rem;
 }
 
 .contact h2 {
@@ -961,7 +979,7 @@ em {
   padding-bottom: 2px;
   border-bottom: 1px solid currentColor;
   color: #e9d5b1;
-  font-size: 18px;
+  font-size: 1.1875rem;
   line-height: 1.5;
 }
 
@@ -1003,7 +1021,7 @@ em {
 .footer-summary {
   margin-left: auto;
   color: var(--on-dark-muted);
-  font-size: 13px;
+  font-size: .9375rem;
   line-height: 1.75;
   white-space: pre-line;
 }
@@ -1017,18 +1035,18 @@ em {
   gap: 8px;
   justify-items: start;
   margin-left: 30px;
-  font-size: 12px;
+  font-size: .875rem;
 }
 
 .footer-email {
-  font-size: 14px;
+  font-size: 1rem;
 }
 
 .footer-links .text-link {
   padding-bottom: 1px;
   border-bottom-color: var(--on-dark-muted);
   color: var(--on-dark-muted);
-  font-size: 12px;
+  font-size: .875rem;
   font-weight: 400;
 }
 
@@ -1045,7 +1063,7 @@ em {
   padding-top: 21px;
   border-top: 1px solid var(--line-dark);
   color: var(--on-dark-muted);
-  font-size: 11px;
+  font-size: .875rem;
   line-height: 1.7;
 }
 
@@ -1123,7 +1141,7 @@ dialog::backdrop {
 .dialog-inner > .eyebrow {
   max-width: calc(100% - 20px);
   color: var(--accent-ink);
-  font-size: 10px;
+  font-size: .75rem;
 }
 
 .dialog-inner h2 {
@@ -1136,7 +1154,7 @@ dialog::backdrop {
 
 .dialog-description {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.75;
 }
 
@@ -1153,7 +1171,7 @@ dialog::backdrop {
   margin: 0 0 25px;
   padding-bottom: 19px;
   border-bottom: 1px solid var(--line);
-  font-size: 12px;
+  font-size: .9375rem;
 }
 
 .inquiry-contact > span {
@@ -1185,7 +1203,7 @@ dialog::backdrop {
   display: grid;
   min-width: 0;
   gap: 7px;
-  font-size: 12px;
+  font-size: .875rem;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -1200,7 +1218,7 @@ dialog::backdrop {
   border: 1px solid var(--field-line);
   background: var(--surface);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -1231,14 +1249,14 @@ dialog::backdrop {
 
 #inquiry-form input::placeholder,
 #inquiry-form textarea::placeholder {
-  color: #677479;
+  color: #58696e;
   opacity: 1;
 }
 
 .optional-label {
-  margin-left: 4px;
+  margin-left: 5px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: .75rem;
   font-weight: 400;
   white-space: nowrap;
 }
@@ -1246,7 +1264,7 @@ dialog::backdrop {
 .form-section-label {
   margin: 6px 0 -3px;
   color: var(--accent-ink);
-  font-size: 10px;
+  font-size: .8125rem;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -1260,7 +1278,7 @@ dialog::backdrop {
 .inquiry-specs > summary {
   width: fit-content;
   cursor: pointer;
-  font-size: 12px;
+  font-size: .9375rem;
   font-weight: 600;
 }
 
@@ -1295,7 +1313,7 @@ dialog::backdrop {
 .documents-fieldset legend {
   margin-bottom: 7px;
   padding: 0;
-  font-size: 12px;
+  font-size: .875rem;
   font-weight: 600;
 }
 
@@ -1309,15 +1327,15 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  min-height: 30px;
-  font-size: 12px;
+  min-height: 36px;
+  font-size: .875rem;
   font-weight: 400;
 }
 
 .checkbox-label input {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   margin: 0;
   accent-color: var(--accent-ink);
 }
@@ -1325,7 +1343,7 @@ dialog::backdrop {
 .form-note {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: .875rem;
   line-height: 1.65;
 }
 
@@ -1364,7 +1382,7 @@ dialog::backdrop {
 .inquiry-result > p:not(.form-note) {
   margin: 0 0 18px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -1375,7 +1393,7 @@ dialog::backdrop {
   border: 1px solid var(--line);
   background: var(--paper);
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: .9375rem;
   line-height: 1.8;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -1391,7 +1409,7 @@ dialog::backdrop {
 .result-actions .button {
   min-height: 45px;
   padding: 11px 16px;
-  font-size: 12px;
+  font-size: .875rem;
 }
 
 #copy-status {
@@ -1426,7 +1444,7 @@ dialog::backdrop {
   }
 
   .product-grid {
-    grid-auto-columns: max(218px, 24%);
+    grid-auto-columns: max(244px, 24%);
   }
 
   .product-card {
@@ -1434,8 +1452,7 @@ dialog::backdrop {
   }
 
   .product-card h3 {
-    min-height: 73px;
-    font-size: 20px;
+    font-size: 1.3125rem;
   }
 
 }
@@ -1451,10 +1468,6 @@ dialog::backdrop {
 
   .desktop-nav {
     gap: 20px;
-  }
-
-  .desktop-nav a {
-    font-size: 11px;
   }
 
   .header-actions {
@@ -1495,7 +1508,7 @@ dialog::backdrop {
   }
 
   .about-copy p {
-    font-size: 15px;
+    font-size: 1.0625rem;
   }
 
   .contact-inner {
@@ -1553,7 +1566,6 @@ dialog::backdrop {
 
   .language-switch {
     gap: 5px;
-    font-size: 11px;
   }
 
   .menu-toggle {
@@ -1589,11 +1601,11 @@ dialog::backdrop {
   }
 
   .hero .eyebrow {
-    max-width: 290px;
-    margin-bottom: 27px;
-    font-size: 9px;
+    max-width: 100%;
+    margin-bottom: 22px;
+    font-size: .75rem;
     line-height: 1.8;
-    letter-spacing: 1.45px;
+    letter-spacing: 1.1px;
   }
 
   .hero h1 {
@@ -1604,28 +1616,27 @@ dialog::backdrop {
   }
 
   .hero-description {
-    max-width: 310px;
+    max-width: 360px;
     margin-top: 23px;
-    font-size: 14px;
+    font-size: 1rem;
     line-height: 1.7;
   }
 
   .hero-actions {
-    align-items: flex-start;
+    align-items: stretch;
     gap: 23px;
     margin-top: 29px;
   }
 
   .hero-actions .button {
     min-width: 0;
-    padding-inline: 19px;
-    font-size: 12px;
+    padding-inline: 16px;
+    font-size: .875rem;
   }
 
   .hero-actions .text-link {
     min-height: 45px;
     padding-block: 12px 4px;
-    font-size: 12px;
   }
 
   .hero-scroll {
@@ -1639,7 +1650,7 @@ dialog::backdrop {
 
   .product-intro > p {
     margin: 12px 0 0;
-    font-size: 13px;
+    font-size: .9375rem;
     text-align: left;
   }
 
@@ -1652,12 +1663,11 @@ dialog::backdrop {
 
   .filter-group {
     flex-basis: 100%;
-    gap: 5px 21px;
+    gap: 4px 18px;
   }
 
   .filter-button {
-    min-height: 35px;
-    font-size: 12px;
+    min-height: 42px;
   }
 
   .product-toolbar-end {
@@ -1665,33 +1675,29 @@ dialog::backdrop {
     width: 100%;
   }
 
-  .product-count {
-    font-size: 11px;
-  }
-
   .product-scroll-button {
-    width: 33px;
-    height: 33px;
+    width: 40px;
+    height: 40px;
   }
 
   .product-grid {
-    grid-auto-columns: min(78vw, 280px);
+    grid-auto-columns: min(81vw, 304px);
     padding-bottom: 20px;
   }
 
   .product-card {
     min-height: 272px;
-    padding-inline: 25px;
+    padding-inline: 22px;
   }
 
   .product-card h3 {
-    min-height: 54px;
+    min-height: 2.65em;
     margin-bottom: 14px;
-    font-size: 21px;
+    font-size: 1.375rem;
   }
 
   .product-description {
-    font-size: 13px;
+    font-size: 1rem;
   }
 
   .product-category {
@@ -1700,7 +1706,6 @@ dialog::backdrop {
 
   .product-tags {
     padding-bottom: 21px;
-    font-size: 10px;
   }
 
   .brands {
@@ -1718,7 +1723,7 @@ dialog::backdrop {
 
   .brands-heading p {
     margin-top: 13px;
-    font-size: 13px;
+    font-size: .9375rem;
   }
 
   .brand-grid {
@@ -1736,7 +1741,6 @@ dialog::backdrop {
 
   .brand-note {
     margin-top: 20px;
-    font-size: 11px;
   }
 
   .about-grid {
@@ -1745,8 +1749,7 @@ dialog::backdrop {
   }
 
   .about-copy p {
-    font-size: 15px;
-    line-height: 1.85;
+    font-size: 1rem;
   }
 
   .contact {
@@ -1766,12 +1769,11 @@ dialog::backdrop {
   }
 
   .contact-email {
-    font-size: 17px;
+    font-size: 1.125rem;
   }
 
   .contact .button {
     min-width: 0;
-    font-size: 12px;
   }
 
   .site-footer {
@@ -1793,7 +1795,7 @@ dialog::backdrop {
     flex-basis: 100%;
     max-width: none;
     margin-left: 0;
-    font-size: 12px;
+    font-size: .875rem;
   }
 
   .footer-links {
@@ -1802,15 +1804,10 @@ dialog::backdrop {
     margin-top: -8px;
   }
 
-  .footer-email {
-    font-size: 14px;
-  }
-
   .footer-bottom {
     flex-direction: column;
     gap: 14px;
     padding-top: 19px;
-    font-size: 10px;
   }
 
   .footer-bottom > div {
@@ -1833,7 +1830,6 @@ dialog::backdrop {
   }
 
   .dialog-inner > .eyebrow {
-    font-size: 9px;
     letter-spacing: 1.3px;
   }
 
@@ -1843,13 +1839,12 @@ dialog::backdrop {
   }
 
   .dialog-description {
-    font-size: 13px;
+    font-size: 1rem;
   }
 
   .inquiry-contact {
     margin-bottom: 21px;
     padding-bottom: 16px;
-    font-size: 12px;
   }
 
   .form-row {
@@ -1865,11 +1860,6 @@ dialog::backdrop {
   #inquiry-form select,
   #inquiry-form textarea {
     padding: 10px;
-    font-size: 16px;
-  }
-
-  .optional-label {
-    font-size: 10px;
   }
 
   .form-submit {
@@ -1878,7 +1868,7 @@ dialog::backdrop {
 
   #inquiry-preview {
     padding: 13px;
-    font-size: 12px;
+    font-size: .875rem;
   }
 
   .result-actions {
@@ -1910,7 +1900,6 @@ dialog::backdrop {
 
   .language-switch {
     gap: 4px;
-    font-size: 10px;
   }
 
   .hero h1 {
@@ -1922,8 +1911,8 @@ dialog::backdrop {
   }
 
   .hero-actions .button {
-    gap: 15px;
-    padding-inline: 17px;
+    gap: 12px;
+    padding-inline: 14px;
   }
 
   .brand-grid {
@@ -1958,7 +1947,7 @@ html[lang='fr'] .hero h1 {
 }
 
 html[lang='fr'] .product-card h3 {
-  font-size: 18px;
+  font-size: 1.1875rem;
   line-height: 1.32;
 }
 
@@ -1979,7 +1968,7 @@ html[lang='fr'] .header-contact {
   }
 
   html[lang='fr'] .product-card h3 {
-    font-size: 20px;
+    font-size: 1.3125rem;
   }
 
   html[lang='fr'] .hero-actions {

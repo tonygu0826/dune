@@ -93,8 +93,10 @@ git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
 parent=$(git rev-parse origin/gh-pages)
 python3 -B tools/verify_release.py --parent "$parent" --out "../dune-release-$(git rev-parse HEAD)"
 python3 -B tools/check_enquiries.py
+python3 -B tools/check_readability.py
 ```
 
+- 改动样式后重建页面，以便按文件内容更新 CSS 版本号。使用 Playwright 与 Chromium 离线检查英法页面在手机、窄屏电脑和宽屏电脑上的实际字号、导航及按钮布局。
 - 核对 release.json 所列源版本、父提交、ZIP 校验值和改动范围。公开路径增删、域名和验证配置变化需单独审核。脚本不发布文件。
 - 页面构建时自动生成 CSP、来源策略和带版本标识的 SHA-384 脚本摘要。只允许两种语言的询盘页连接既有邮件服务。仅用模拟收件方式进行交互回归。
 - 取最新的 gh-pages 作为父提交，按 deploy.paths 从已检查的源提交同步文件，包括删除确认退役的路径。逐一比对暂存文件与 published-sha256.json。若期间正式分支有更新，重新核验并备份。普通推送后确认 Pages 成功，复查线上页面、资源及服务。

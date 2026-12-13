@@ -24,7 +24,7 @@ body {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 1.0625rem;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
@@ -95,19 +95,19 @@ a:focus-visible {
   gap: 9px;
   flex: 0 0 auto;
   padding-block: 10px;
-  font-size: 14px;
+  font-size: .9375rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .home-link span {
   color: var(--amber);
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1;
 }
 
 .legal-main {
-  width: min(calc(100% - 48px), 800px);
+  width: min(calc(100% - 48px), 78ch);
   margin-inline: auto;
   padding-block: 64px 40px;
 }
@@ -121,7 +121,7 @@ a:focus-visible {
 .document-kicker {
   margin-bottom: 12px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: .14em;
   line-height: 1.5;
@@ -140,7 +140,7 @@ a:focus-visible {
 
 h1 {
   margin: 0 0 16px;
-  font-size: clamp(32px, 4vw, 42px);
+  font-size: clamp(2rem, 4vw, 2.625rem);
   font-weight: 600;
   letter-spacing: -.035em;
   line-height: 1.18;
@@ -150,13 +150,13 @@ h1 {
 
 .updated {
   color: var(--muted);
-  font-size: 13px;
+  font-size: .875rem;
   line-height: 1.65;
 }
 
 .document-language {
   margin-top: 15px;
-  font-size: 13px;
+  font-size: .9375rem;
 }
 
 .legal-copy {
@@ -168,15 +168,15 @@ h1 {
 }
 
 .legal-copy h2 {
-  margin: 34px 0 10px;
-  font-size: 20px;
+  margin: 36px 0 12px;
+  font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -.015em;
   line-height: 1.4;
 }
 
 .legal-copy p {
-  margin: 0 0 18px;
+  margin: 0 0 1.25rem;
 }
 
 .legal-copy ul {
@@ -204,7 +204,7 @@ h1 {
   flex-wrap: wrap;
   gap: 10px 24px;
   margin-bottom: 18px;
-  font-size: 13px;
+  font-size: .9375rem;
 }
 
 .footer-nav a[aria-current="page"] {
@@ -215,11 +215,15 @@ h1 {
 .document-footer small {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: .875rem;
   line-height: 1.7;
 }
 
 @media (max-width: 560px) {
+  body {
+    font-size: 1rem;
+  }
+
   .header-inner {
     align-items: flex-start;
     flex-direction: column;
@@ -235,8 +239,8 @@ h1 {
   }
 
   .home-link {
-    padding: 0 0 0 10px;
-    font-size: 13px;
+    padding: 6px 0 6px 10px;
+    min-height: 44px;
   }
 
   .legal-main {
@@ -251,7 +255,7 @@ h1 {
 
   .legal-copy h2 {
     margin-top: 28px;
-    font-size: 19px;
+    font-size: 1.25rem;
   }
 }
 

@@ -28,7 +28,6 @@ ORIGIN = CONFIG['origin']
 ENQUIRY_ENDPOINT = 'https://energydune.com/api/enquiries'
 ANALYTICS_ENDPOINT = 'https://energydune.com/api/analytics'
 DNS_TRANSITION_ENDPOINT = 'https://energydune-enquiries.tonygu0826.workers.dev/enquiries'
-VERSION = CONFIG['cache_version']
 PUBLISHED = CONFIG['updated']
 PAGE_UPDATES = CONFIG['page_updates']
 OUTPUTS: dict[str, str] = {}
@@ -170,17 +169,15 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
         f'<meta name="twitter:image" content="{e(image["url"])}">',
         '<link rel="icon" type="image/svg+xml" href="/assets/dune-symbol.svg?v=oil-amber-1">',
     ]
-    for name in css:
-        version = VERSION
-        if name == 'seo.css' and path in PAGE_UPDATES:
-            version = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
+    stylesheets = list(css)
+    if 'styles.css' in css:
+        stylesheets.append('quote-list.css')
+        if catalogue_page or path == home(lang):
+            stylesheets.append('featured.css')
+    for name in stylesheets:
+        version = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
         tags.append(f'<link rel="stylesheet" href="/{name}?v={version}">')
     if 'styles.css' in css:
-        version = hashlib.sha256((ROOT / 'quote-list.css').read_bytes()).hexdigest()[:12]
-        tags.append(f'<link rel="stylesheet" href="/quote-list.css?v={version}">')
-        if catalogue_page or path == home(lang):
-            version = hashlib.sha256((ROOT / 'featured.css').read_bytes()).hexdigest()[:12]
-            tags.append(f'<link rel="stylesheet" href="/featured.css?v={version}">')
         ids = ','.join(item['slug'] for item in catalogue.ITEMS)
         tags.append(script_tag('quote-state.js', f' data-quote-ids="{e(ids)}"'))
     if endpoint:
