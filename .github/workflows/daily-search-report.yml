@@ -68,6 +68,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
@@ -85,7 +86,7 @@ jobs:
           REPORT_DAY: ${{ needs.checks.outputs.day }}
         run: |
           python monitoring/run.py --output daily-report --baseline .daily-baseline/daily-result.json \
-            --service-health --kind "$REPORT_MODE" --expected-date "$REPORT_DAY"
+            --release-check --service-health --kind "$REPORT_MODE" --expected-date "$REPORT_DAY"
       - name: Publish the dated archive
         id: archive
         if: steps.observe.outputs.archive != ''

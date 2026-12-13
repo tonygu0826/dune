@@ -347,6 +347,7 @@ def _page(resource: dict) -> dict:
             "canonical": "", "hreflang": {}, "h1": [], "links": [], "schema_types": [], "visible_text_words": 0,
             "content_hash": None, "description_variants": {}, "issues": []}
     issues = page["issues"]
+    page["sha256"] = resource.get("sha256")
     page["security"] = {}
     if page["status"] is not None:
         page["security"]["https"] = page["status"] == 200 and _allowed(url, security_baseline.ORIGIN)
