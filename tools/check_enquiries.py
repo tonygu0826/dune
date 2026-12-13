@@ -218,12 +218,15 @@ def run_comparison(page, origin, lang):
     for slug in ('aw-46', 'l-hv-46'):
         loc(f'[data-pick="{slug}"]').click()
     check(all(model in loc('[data-picked]').inner_text() for model in ('AW 46', 'L-HV 46')), 'ambiguous grade')
-    loc('[data-keywords][href*="/aw-46/"]').click()
-    loc('[data-model][href*="/l-hv-46/"]').click()
-    loc('.resource-links a[href*="#compare-hvi"]').click()
+    for selector in ('[data-keywords][href*="/aw-46/"]', '[data-model][href*="/l-hv-46/"]',
+                     '.resource-links a[href*="#compare-hvi"]'):
+        with page.expect_navigation(wait_until='load'):
+            loc(selector).click()
     loc('#compare-hvi[open]').wait_for()
-    loc('[data-review]').click()
-    check(loc('[data-line]').count() == 3, 'lost comparison selection')
+    with page.expect_navigation(wait_until='load'):
+        loc('[data-review]').click()
+    ids = loc('[data-line]').evaluate_all('(els)=>els.map(row=>row.dataset.line)')
+    check(ids == ['ep-lithium-2', 'aw-46', 'l-hv-46'], 'lost comparison selection', ids)
     grease = loc('[data-line="ep-lithium-2"]')
     grease.locator('[data-packaging]').select_option('cartridge')
     check(not loc('[data-line="aw-46"] option[value=cartridge]').count(), 'oil cartridge')
