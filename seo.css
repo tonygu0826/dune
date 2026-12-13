@@ -228,7 +228,7 @@
   color: var(--accent-ink);
 }
 
-.content-article a:not(.button):not(.related-card),
+.content-article a:not(.button, .related-card, .grade-links a),
 .content-aside a:not(.button) {
   color: var(--accent-ink);
   text-decoration: underline;
@@ -407,6 +407,77 @@ dl.fact-list > div {
     display: block;
     margin-bottom: 4px;
     font-weight: 600;
+  }
+}
+
+.grade-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 46%);
+  align-items: center;
+  gap: 12px 24px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.grade-row h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+.grade-row p,
+.grade-alternative p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.grade-alternative {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.grade-alternative p {
+  margin-top: 8px;
+}
+
+.grade-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grade-links a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 3px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.grade-links a:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 740px) {
+  .grade-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grade-links {
+    gap: 5px;
+  }
+
+  .grade-links a {
+    font-size: clamp(11px, 3.4vw, 14px);
   }
 }
 
