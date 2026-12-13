@@ -1,0 +1,74 @@
+{
+  "diesel": {
+    "category": "commercial",
+    "grades": ["SAE 10W-30", "SAE 10W-40", "SAE 15W-40"],
+    "en": {
+      "name": "Heavy-duty diesel engine oil",
+      "hint": "For trucks and off-road equipment, include the engine model and required API or OEM specification."
+    },
+    "fr": {
+      "name": "Huile moteur diesel pour poids lourds",
+      "hint": "Pour un camion ou un engin hors route, précisez le modèle du moteur et la norme API ou la spécification du constructeur."
+    }
+  },
+  "hydraulic": {
+    "category": "industrial",
+    "grades": ["ISO VG 32", "ISO VG 46", "ISO VG 68"],
+    "en": {
+      "name": "Hydraulic oil",
+      "hint": "For excavators and presses, include the pump requirements and the lowest start-up temperature."
+    },
+    "fr": {
+      "name": "Huile hydraulique",
+      "hint": "Pour une excavatrice ou une presse, indiquez les exigences de la pompe et la température minimale au démarrage."
+    }
+  },
+  "industrial-gear": {
+    "category": "industrial",
+    "grades": ["ISO VG 150", "ISO VG 220", "ISO VG 320"],
+    "en": {
+      "name": "Industrial gear oil",
+      "hint": "For a conveyor or mill, include the gearbox model and the oil reference on its nameplate or in its manual."
+    },
+    "fr": {
+      "name": "Huile pour réducteur industriel",
+      "hint": "Pour un convoyeur ou un broyeur, indiquez le modèle du réducteur et la référence de l’huile inscrite sur la plaque ou dans le manuel."
+    }
+  },
+  "passenger": {
+    "category": "passenger",
+    "grades": ["SAE 0W-20", "SAE 5W-30", "SAE 5W-40"],
+    "en": {
+      "name": "Passenger car engine oil",
+      "hint": "Include the vehicle year, engine and oil specification from the owner’s manual."
+    },
+    "fr": {
+      "name": "Huile moteur pour véhicule léger",
+      "hint": "Indiquez l’année du véhicule, la motorisation et la spécification d’huile du manuel du propriétaire."
+    }
+  },
+  "axle": {
+    "category": "driveline",
+    "grades": ["SAE 75W-90", "SAE 80W-90", "SAE 85W-140"],
+    "en": {
+      "name": "Axle and differential oil",
+      "hint": "Include the axle specification and whether the differential is limited-slip."
+    },
+    "fr": {
+      "name": "Huile pour pont et différentiel",
+      "hint": "Précisez la spécification du pont et indiquez si le différentiel est à glissement limité."
+    }
+  },
+  "grease": {
+    "category": "grease",
+    "grades": ["NLGI 0", "NLGI 1", "NLGI 2"],
+    "en": {
+      "name": "Lubricating grease",
+      "hint": "For bearings and central lubrication systems, include the current grease, load and operating temperature."
+    },
+    "fr": {
+      "name": "Graisse lubrifiante",
+      "hint": "Pour un roulement ou un système de graissage centralisé, indiquez la graisse actuelle, la charge et la température de fonctionnement."
+    }
+  }
+}

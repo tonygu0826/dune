@@ -2,7 +2,7 @@
 """Check publishing invariants across the generated bilingual static site."""
 from pathlib import Path
 import json
-from urllib.parse import urlsplit, unquote
+from urllib.parse import parse_qs, urlsplit, unquote
 import xml.etree.ElementTree as ET
 from lxml import html
 
@@ -13,6 +13,8 @@ by_path = {item['path']: item for item in routes}
 assert len(by_path) == len(routes), 'Duplicate canonical route'
 titles = set()
 descriptions = set()
+grade_links = {'en': {}, 'fr': {}}
+category_links = {'en': {}, 'fr': {}}
 
 
 def target(path):
@@ -59,8 +61,23 @@ for item in routes:
     industrial = prefix + ('/products/lubrifiants-industriels/' if prefix else '/products/industrial-lubricants/')
     guide = prefix + '/guides/lubricant-selection/'
     if path == prefix + '/':
+        assert doc.xpath('//a[@href=$href]', href=prefix + '/products/#by-grade'), path
         for menu in ['desktop-nav', 'mobile-nav']:
             assert doc.xpath('//nav[@class=$menu]/a[@href=$dest]', menu=menu, dest=pillar), path
+    if doc.xpath('//*[@id="by-grade"]'):
+        hub = path == prefix + '/products/'
+        index = grade_links[language] if hub else category_links[language]
+        for link in doc.xpath('//*[@class="grade-links"]/a'):
+            target_url = urlsplit(link.get('href'))
+            query = parse_qs(target_url.query)
+            assert target_url.path == prefix + '/mail/' and not target_url.netloc, path
+            assert set(query) == {'category', 'preset'}, path
+            category, preset = query['category'][0], query['preset'][0]
+            assert preset not in index and link.text in link.get('aria-label', ''), (path, preset)
+            index[preset] = (category, link.text)
+            if not hub:
+                assert page['mainEntity']['url'] == ORIGIN + prefix + '/mail/?category=' + category, path
+                assert doc.xpath('//*[@id="by-grade"]//a[@href=$url]', url=target_url.path + '?category=' + category + '&brand=SINOPEC'), path
     if path in (guide, pillar, industrial):
         links = set(doc.xpath('//article/section[@class="content-section"]//a/@href'))
         assert {guide: {pillar, industrial}, pillar: {industrial, guide}, industrial: {pillar}}[path] <= links, path
@@ -93,6 +110,9 @@ for item in routes:
             linked = html.parse(str(dest))
             assert linked.xpath('//*[@id=$identifier]', identifier=unquote(parts.fragment)), (path, url)
 
+choices = json.loads((ROOT / 'site/enquiry-grades.json').read_text())
+assert len(grade_links['en']) == sum(len(g['grades']) for g in choices.values())
+assert grade_links['en'] == grade_links['fr'] and category_links == grade_links
 namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 entries = ET.parse(ROOT / 'sitemap.xml').findall('s:url', namespace)
 listed = [node.findtext('s:loc', namespaces=namespace) for node in entries]

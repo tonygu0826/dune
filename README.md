@@ -20,6 +20,10 @@ python3 -m http.server 8000 --bind 0.0.0.0 --directory /workspace/dune
 
 首页仅保留产品、品牌、公司简介与联系方式，技术规格集中到询价表单的可选展开项。
 
+首页产品资料栏、润滑油专题和选型指南均可进入英法文产品目录的 `#by-grade` 区域。常用等级及设备提示由 `site/enquiry-grades.json` 维护，目录、各润滑油分类和表单使用同一份数据。等级属于客户询价示例，实际适用性及供货情况须逐项确认。产品分类也提供按 SINOPEC 标签型号发起询价的入口。
+
+询盘页只会从与品类匹配的 `preset` 自动带入品名和等级。包装偏好与数量合并写入原有 `quantity` 字段，邮件服务接口保持不变。修改等级后运行 `python3 tools/build_site.py` 和 `python3 tools/check_seo.py`，核对两种语言及分类入口是否一致。
+
 ## 品牌资产
 
 - 标准 Logo：`assets/dune-logo.svg`

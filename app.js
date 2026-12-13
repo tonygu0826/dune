@@ -86,11 +86,11 @@ const translations = {
     "documentsLabel": "Documents",
     "optional": "Optional",
     "brandPlaceholder": "Brand name",
-    "referencePlaceholder": "Product name or reference",
+    "referencePlaceholder": "Name or code on the label",
     "viscosityPlaceholder": "SAE 5W-30 / ISO VG 46 / NLGI 2",
     "specificationPlaceholder": "API / ACEA / OEM requirement",
-    "quantityPlaceholder": "Quantity and pack size",
-    "destinationPlaceholder": "City, country",
+    "quantityPlaceholder": "e.g. 4 × 20 L",
+    "destinationPlaceholder": "City, state or province, country",
     "messagePlaceholder": "Product, quantity and delivery requirements",
     "notSpecified": "Not specified",
     "inquiryDocumentTitle": "Product and supply enquiry",
@@ -116,7 +116,7 @@ const translations = {
     "productScrollPrevious": "Previous product categories",
     "productScrollNext": "Next product categories",
     "brandNoteLabel": "Brand information",
-    "moreSpecifications": "Additional specifications",
+    "moreSpecifications": "Grade, packaging and documents",
     "requiredField": "Please complete this field.",
     "invalidEmail": "Please enter a valid email address.",
     "categoryIndustrial": "INDUSTRIAL",
@@ -125,7 +125,15 @@ const translations = {
     "categoryEnergy": "ENERGY",
     "backToWebsite": "Back to website",
     "enquiryPageTitle": "Product enquiry | DUNE ENERGY GLOBAL",
-    "enquiryPageDescription": "Send a product and supply enquiry to DUNE ENERGY GLOBAL."
+    "enquiryPageDescription": "Send a product and supply enquiry to DUNE ENERGY GLOBAL.",
+    "amountLabel": "Quantity and size",
+    "packLabel": "Preferred packaging",
+    "packNone": "No preference",
+    "packPail": "Pail",
+    "packDrum": "Drum",
+    "packTote": "IBC tote",
+    "packCartridge": "Cartridge",
+    "packBulk": "Bulk"
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -213,11 +221,11 @@ const translations = {
     "documentsLabel": "Documents",
     "optional": "Facultatif",
     "brandPlaceholder": "Nom de la marque",
-    "referencePlaceholder": "Nom ou référence du produit",
+    "referencePlaceholder": "Nom ou code sur l’étiquette",
     "viscosityPlaceholder": "SAE 5W-30 / ISO VG 46 / NLGI 2",
     "specificationPlaceholder": "API / ACEA / exigence OEM",
-    "quantityPlaceholder": "Quantité et format",
-    "destinationPlaceholder": "Ville, pays",
+    "quantityPlaceholder": "Ex. 4 × 20 L",
+    "destinationPlaceholder": "Ville, province ou État, pays",
     "messagePlaceholder": "Produit, quantité et livraison souhaitée",
     "notSpecified": "Non précisé",
     "inquiryDocumentTitle": "Demande de produits et d’approvisionnement",
@@ -243,7 +251,7 @@ const translations = {
     "productScrollPrevious": "Catégories précédentes",
     "productScrollNext": "Catégories suivantes",
     "brandNoteLabel": "À propos des marques",
-    "moreSpecifications": "Autres spécifications",
+    "moreSpecifications": "Grade, emballage et documents",
     "requiredField": "Veuillez remplir ce champ.",
     "categoryIndustrial": "INDUSTRIE",
     "categoryDriveline": "TRANSMISSION",
@@ -252,9 +260,91 @@ const translations = {
     "invalidEmail": "Veuillez saisir une adresse courriel valide.",
     "backToWebsite": "Retour au site",
     "enquiryPageTitle": "Demande de prix | DUNE ENERGY GLOBAL",
-    "enquiryPageDescription": "Envoyez une demande de produits et d’approvisionnement à DUNE ENERGY GLOBAL."
+    "enquiryPageDescription": "Envoyez une demande de produits et d’approvisionnement à DUNE ENERGY GLOBAL.",
+    "amountLabel": "Quantité et format",
+    "packLabel": "Emballage souhaité",
+    "packNone": "Sans préférence",
+    "packPail": "Seau",
+    "packDrum": "Fût",
+    "packTote": "Conteneur (GRV)",
+    "packCartridge": "Cartouche",
+    "packBulk": "Vrac"
   }
 };
+const enquiryGrades = [
+  {
+    "category": "commercial",
+    "grades": {
+      "diesel-10w-30": "SAE 10W-30",
+      "diesel-10w-40": "SAE 10W-40",
+      "diesel-15w-40": "SAE 15W-40"
+    },
+    "names": {
+      "en": "Heavy-duty diesel engine oil",
+      "fr": "Huile moteur diesel pour poids lourds"
+    }
+  },
+  {
+    "category": "industrial",
+    "grades": {
+      "hydraulic-32": "ISO VG 32",
+      "hydraulic-46": "ISO VG 46",
+      "hydraulic-68": "ISO VG 68"
+    },
+    "names": {
+      "en": "Hydraulic oil",
+      "fr": "Huile hydraulique"
+    }
+  },
+  {
+    "category": "industrial",
+    "grades": {
+      "industrial-gear-150": "ISO VG 150",
+      "industrial-gear-220": "ISO VG 220",
+      "industrial-gear-320": "ISO VG 320"
+    },
+    "names": {
+      "en": "Industrial gear oil",
+      "fr": "Huile pour réducteur industriel"
+    }
+  },
+  {
+    "category": "passenger",
+    "grades": {
+      "passenger-0w-20": "SAE 0W-20",
+      "passenger-5w-30": "SAE 5W-30",
+      "passenger-5w-40": "SAE 5W-40"
+    },
+    "names": {
+      "en": "Passenger car engine oil",
+      "fr": "Huile moteur pour véhicule léger"
+    }
+  },
+  {
+    "category": "driveline",
+    "grades": {
+      "axle-75w-90": "SAE 75W-90",
+      "axle-80w-90": "SAE 80W-90",
+      "axle-85w-140": "SAE 85W-140"
+    },
+    "names": {
+      "en": "Axle and differential oil",
+      "fr": "Huile pour pont et différentiel"
+    }
+  },
+  {
+    "category": "grease",
+    "grades": {
+      "grease-0": "NLGI 0",
+      "grease-1": "NLGI 1",
+      "grease-2": "NLGI 2"
+    },
+    "names": {
+      "en": "Lubricating grease",
+      "fr": "Graisse lubrifiante"
+    }
+  }
+];
 
 let language = document.documentElement.lang === 'fr' ? 'fr' : 'en';
 const pageParameters = new URLSearchParams(window.location.search);
@@ -304,8 +394,16 @@ function createInquiryRequestId() {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-function prepareInquiryRequest() {
+function enquiryData() {
   const data = new FormData(form);
+  // The mail service and text export share one quantity / packaging field.
+  const quantity = String(data.get('quantity') || '').trim();
+  data.set('quantity', [quantity, data.get('packaging')].filter(Boolean).join(' · '));
+  return data;
+}
+
+function prepareInquiryRequest() {
+  const data = enquiryData();
   const fields = ['name', 'company', 'email', 'interest', 'preferredBrand', 'productReference', 'message', 'viscosity', 'specification', 'quantity', 'destination', 'website'];
   const payload = Object.fromEntries(fields.map(name => [name, String(data.get(name) || '').trim()]));
   payload.language = language;
@@ -380,7 +478,7 @@ function setMenu(open) {
   mobileNav.hidden = !open;
 }
 function formatInquiry() {
-  const data = new FormData(form);
+  const data = enquiryData();
   const t = translations[language];
   const fields = [['name', 'nameLabel'], ['company', 'companyLabel'], ['email', 'emailLabel'], ['interest', 'interestLabel'], ['preferredBrand', 'brandLabel'], ['productReference', 'referenceLabel'], ['viscosity', 'viscosityLabel'], ['specification', 'specificationLabel'], ['quantity', 'quantityLabel'], ['destination', 'destinationLabel'], ['documents', 'documentsLabel']];
   const lines = fields.map(([name, label]) => {
@@ -466,7 +564,7 @@ function setLanguage(nextLanguage) {
   if (form) {
     document.querySelectorAll('[data-language-link]').forEach(link => {
       const target = new URL(link.href);
-      for (const key of ['category', 'brand']) {
+      for (const key of ['category', 'brand', 'preset']) {
         if (pageParameters.has(key)) target.searchParams.set(key, pageParameters.get(key));
       }
       link.href = target.pathname + target.search;
@@ -498,13 +596,41 @@ function redirectLegacyRoute() {
 }
 window.addEventListener('hashchange', redirectLegacyRoute);
 
+function initGradeEnquiry(category) {
+  const { interest, productReference, viscosity } = form.elements;
+  const preset = pageParameters.get('preset');
+  const group = enquiryGrades.find(item => item.category === category && Object.hasOwn(item.grades, preset));
+  if (group) {
+    productReference.value = group.names[language];
+    viscosity.value = group.grades[preset];
+    form.querySelector('.inquiry-specs').open = true;
+  }
+
+  interest.addEventListener('change', () => {
+    // Remove stale suggestions when changing applications. Keep the buyer's own text.
+    if (group) {
+      if (productReference.value === group.names[language]) productReference.value = '';
+      if (viscosity.value === group.grades[preset]) viscosity.value = '';
+    }
+    const link = document.querySelector('[data-language-link]');
+    const target = new URL(link.href);
+    target.searchParams.delete('preset');
+    target.searchParams.set('category', interest.value);
+    link.href = target.pathname + target.search;
+  });
+}
+
 if (form) {
   const category = pageParameters.get('category');
   if ([...form.elements.interest.options].some(option => option.value === category)) {
     form.elements.interest.value = category;
   }
+  initGradeEnquiry(category);
   const brand = pageParameters.get('brand');
-  if (brand) form.elements.preferredBrand.value = brand.slice(0, 254);
+  if (brand) {
+    form.elements.preferredBrand.value = brand.slice(0, 254);
+    if (category) form.querySelector('.inquiry-specs').open = true;
+  }
   form.addEventListener('invalid', event => {
     const input = event.target;
     if (!input.value.trim()) input.setCustomValidity(translations[language].requiredField);

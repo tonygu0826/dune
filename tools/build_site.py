@@ -19,6 +19,7 @@ CONFIG = json.loads((ROOT / 'site/config.json').read_text())
 COPY = json.loads((ROOT / 'site/ui-copy.json').read_text())
 CONTENT = json.loads((ROOT / 'site/content.json').read_text())
 PILLAR = json.loads((ROOT / 'site/pillar.json').read_text())
+ENQUIRY_GRADES = json.loads((ROOT / 'site/enquiry-grades.json').read_text())
 ORIGIN = CONFIG['origin']
 VERSION = CONFIG['cache_version']
 PUBLISHED = CONFIG['updated']
@@ -145,8 +146,7 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
     if endpoint:
         tags.append('<meta name="dune-enquiry-endpoint" content="https://energydune-enquiries.tonygu0826.workers.dev/enquiries">')
     if script:
-        # Homepage metadata is also set by the client-side translations.
-        version = VERSION if endpoint else hashlib.sha256(OUTPUTS['app.js'].encode()).hexdigest()[:12]
+        version = hashlib.sha256(OUTPUTS['app.js'].encode()).hexdigest()[:12]
         tags.append(f'<script src="/app.js?v={version}" defer></script>')
     if structured:
         data = json.dumps(structured, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
@@ -205,6 +205,51 @@ def page_shell(path, other, lang, title, description, heading, summary, body, cr
     register(path, other, lang, title, description, document, kind)
 
 
+def grade_index_link(lang):
+    label = 'Demander un devis par grade' if lang == 'fr' else 'Request a quote by grade'
+    return prefix(lang) + '/products/#by-grade', label
+
+
+def grade_presets(key, group):
+    return {key + '-' + grade.split()[-1].lower(): grade for grade in group['grades']}
+
+
+def render_grade_choices(lang, category=None):
+    """Keep each grade tied to its application, including the two industrial oil families."""
+    rows = []
+    for key, group in ENQUIRY_GRADES.items():
+        if category and group['category'] != category:
+            continue
+        name = group[lang]['name']
+        links = []
+        for preset, grade in grade_presets(key, group).items():
+            params = urlencode(dict(category=group['category'], preset=preset))
+            label = f'{grade} · {name} · {UI[lang]["enquiry"]}'
+            links.append(f'<a href="{mail(lang)}?{e(params)}" aria-label="{e(label)}">{e(grade)}</a>')
+        rows.append(
+            f'<div class="grade-row"><div><h3>{e(name)}</h3><p>{e(group[lang]["hint"])}</p></div>'
+            f'<div class="grade-links">{"".join(links)}</div></div>'
+        )
+    if not rows:
+        return ''
+    if lang == 'fr':
+        intro = 'Sélectionnez le grade indiqué dans le manuel pour préremplir votre demande. Précisez ensuite le format, la quantité et la destination.'
+        other = 'Autre grade ou produit ?'
+    else:
+        intro = 'Select the grade in your equipment manual to start an enquiry. Then add your preferred packaging, quantity and destination.'
+        other = 'Need a different grade or product?'
+    alternatives = [f'<a href="{e(mail(lang, category))}">{e(other)}</a>']
+    if category:
+        reference = 'Demande par référence SINOPEC' if lang == 'fr' else 'Enquire by SINOPEC reference'
+        alternatives.append(f'<a href="{e(mail(lang, category))}&amp;brand=SINOPEC">{e(reference)}</a>')
+    return (
+        f'<section class="content-section grade-choices" id="by-grade"><h2>{grade_index_link(lang)[1]}</h2>'
+        f'<p>{e(intro)}</p>{"".join(rows)}'
+        f'<div class="grade-alternative"><div class="resource-links">{"".join(alternatives)}</div>'
+        f'<p>{e(UI[lang]["specifications"])}</p></div></section>'
+    )
+
+
 def render_category_or_guide(page, lang):
     text, ui = page[lang], UI[lang]
     path, other = route(page, lang), route(page, 'fr' if lang == 'en' else 'en')
@@ -227,6 +272,11 @@ def render_category_or_guide(page, lang):
         body += f'<section class="content-section"><h2>{e(text["category_heading"])}</h2><ul>{choices}</ul></section>'
     elif text.get('applications'):
         body += '<section class="content-section"><h2>' + e(ui['applications']) + '</h2><ul>' + ''.join('<li>' + e(item) + '</li>' for item in text['applications']) + '</ul></section>'
+    if is_guide or is_pillar:
+        href, label = grade_index_link(lang)
+        body += f'<p><a href="{href}">{e(label)}</a></p>'
+    else:
+        body += render_grade_choices(lang, page['id'])
     for section in text.get('sections', []):
         body += '<section class="content-section"><h2>' + e(section['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in section['paragraphs'])
         if link := section.get('link'):
@@ -290,7 +340,8 @@ def render_hub(lang):
     path, other = prefix(lang) + '/products/', prefix('fr' if lang == 'en' else 'en') + '/products/'
     heading = 'Lubricants and energy products' if lang == 'en' else 'Lubrifiants et produits énergétiques'
     summary = 'Explore the product categories for your application, then send the specifications, quantity and destination needed for a quotation.' if lang == 'en' else 'Consultez les catégories adaptées à votre application, puis transmettez les spécifications, la quantité et la destination pour obtenir un devis.'
-    body = related(lang) + '<p>' + e(ui['brand']) + '</p>' + cta(lang)
+    href, label = grade_index_link(lang)
+    body = f'<p><a href="{href}">{e(label)} ↓</a></p>' + related(lang) + render_grade_choices(lang) + '<p>' + e(ui['brand']) + '</p>' + cta(lang)
     extra = {'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES)]}}
     page_shell(path, other, lang, heading + ' | DUNE ENERGY GLOBAL', summary, heading, summary, body, [(ui['home'], home(lang)), (ui['products'], path)], 'CollectionPage', extra=extra)
 
@@ -398,6 +449,7 @@ def render_existing_template(lang, is_mail=False):
         resources = [
             (route(PILLAR, lang), PILLAR[lang]['title']),
             (prefix(lang) + '/products/', UI[lang]['all_products']),
+            grade_index_link(lang),
             (route(GUIDE, lang), 'Comparer SAE, ISO VG et NLGI' if lang == 'fr' else 'Compare SAE, ISO VG and NLGI'),
         ]
         links = ''.join(f'<a href="{href}">{e(label)}</a>' for href, label in resources)
@@ -461,6 +513,9 @@ def render_discovery():
     lines = ['# DUNE ENERGY GLOBAL', '', '> Energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications. Official website: https://energydune.com/.', '', 'DUNE ENERGY GLOBAL INC. is the legal company name. Contact: info@energydune.com. Availability and specifications are confirmed by quotation. SINOPEC and Great Wall Lubricants identify requested products; their listing does not imply authorised distribution. This website publishes category-level information, not live inventory, prices, SKU-level approvals or confirmed lead times.', '', '## Company and enquiries', '', '- [Company profile](https://energydune.com/about/): Public company identity, scope and quotation process.', '- [Send an enquiry](https://energydune.com/mail/): Direct enquiry form.', '- [French homepage](https://energydune.com/fr/): Site en français.', '- [French company profile](https://energydune.com/fr/about/): Informations sur l’entreprise.', '', '## Product information', '']
     for lang in LANGUAGES:
         lines.append(f'- [{PILLAR[lang]["title"]}]({absolute(route(PILLAR, lang))}) — {PILLAR[lang]["meta_description"]}')
+        href, label = grade_index_link(lang)
+        note = 'Exemples de grades pour les demandes de devis. Disponibilité à confirmer.' if lang == 'fr' else 'Example grades for enquiries. Availability is confirmed by quotation.'
+        lines.append(f'- [{label}]({absolute(href)}) — {note}')
     for p in CATEGORIES:
         lines.append(f'- [{p["en"]["title"]}]({absolute(route(p, "en"))}): {p["en"]["summary"]}')
         lines.append(f'- [{p["fr"]["title"]}]({absolute(route(p, "fr"))}) — {p["fr"]["summary"]}')
@@ -474,7 +529,16 @@ def render_discovery():
 
 def build(check=False):
     client_copy = {lang: {key: value for key, value in copy.items() if key != 'aboutMetaDescription'} for lang, copy in COPY.items()}
-    OUTPUTS['app.js'] = (ROOT / 'site/app.template.js').read_text().replace('__UI_TRANSLATIONS__', json.dumps(client_copy, ensure_ascii=False, indent=2))
+    presets = [
+        dict(category=group['category'], grades=grade_presets(key, group),
+             names={lang: group[lang]['name'] for lang in LANGUAGES})
+        for key, group in ENQUIRY_GRADES.items()
+    ]
+    OUTPUTS['app.js'] = (
+        (ROOT / 'site/app.template.js').read_text()
+        .replace('__UI_TRANSLATIONS__', json.dumps(client_copy, ensure_ascii=False, indent=2))
+        .replace('__ENQUIRY_GRADES__', json.dumps(presets, ensure_ascii=False, indent=2))
+    )
     for lang in LANGUAGES:
         render_existing_template(lang)
         render_existing_template(lang, True)

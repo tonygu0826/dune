@@ -1,5 +1,6 @@
 'use strict';
 const translations = __UI_TRANSLATIONS__;
+const enquiryGrades = __ENQUIRY_GRADES__;
 
 let language = document.documentElement.lang === 'fr' ? 'fr' : 'en';
 const pageParameters = new URLSearchParams(window.location.search);
@@ -49,8 +50,16 @@ function createInquiryRequestId() {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-function prepareInquiryRequest() {
+function enquiryData() {
   const data = new FormData(form);
+  // The mail service and text export share one quantity / packaging field.
+  const quantity = String(data.get('quantity') || '').trim();
+  data.set('quantity', [quantity, data.get('packaging')].filter(Boolean).join(' · '));
+  return data;
+}
+
+function prepareInquiryRequest() {
+  const data = enquiryData();
   const fields = ['name', 'company', 'email', 'interest', 'preferredBrand', 'productReference', 'message', 'viscosity', 'specification', 'quantity', 'destination', 'website'];
   const payload = Object.fromEntries(fields.map(name => [name, String(data.get(name) || '').trim()]));
   payload.language = language;
@@ -125,7 +134,7 @@ function setMenu(open) {
   mobileNav.hidden = !open;
 }
 function formatInquiry() {
-  const data = new FormData(form);
+  const data = enquiryData();
   const t = translations[language];
   const fields = [['name', 'nameLabel'], ['company', 'companyLabel'], ['email', 'emailLabel'], ['interest', 'interestLabel'], ['preferredBrand', 'brandLabel'], ['productReference', 'referenceLabel'], ['viscosity', 'viscosityLabel'], ['specification', 'specificationLabel'], ['quantity', 'quantityLabel'], ['destination', 'destinationLabel'], ['documents', 'documentsLabel']];
   const lines = fields.map(([name, label]) => {
@@ -211,7 +220,7 @@ function setLanguage(nextLanguage) {
   if (form) {
     document.querySelectorAll('[data-language-link]').forEach(link => {
       const target = new URL(link.href);
-      for (const key of ['category', 'brand']) {
+      for (const key of ['category', 'brand', 'preset']) {
         if (pageParameters.has(key)) target.searchParams.set(key, pageParameters.get(key));
       }
       link.href = target.pathname + target.search;
@@ -243,13 +252,41 @@ function redirectLegacyRoute() {
 }
 window.addEventListener('hashchange', redirectLegacyRoute);
 
+function initGradeEnquiry(category) {
+  const { interest, productReference, viscosity } = form.elements;
+  const preset = pageParameters.get('preset');
+  const group = enquiryGrades.find(item => item.category === category && Object.hasOwn(item.grades, preset));
+  if (group) {
+    productReference.value = group.names[language];
+    viscosity.value = group.grades[preset];
+    form.querySelector('.inquiry-specs').open = true;
+  }
+
+  interest.addEventListener('change', () => {
+    // Remove stale suggestions when changing applications. Keep the buyer's own text.
+    if (group) {
+      if (productReference.value === group.names[language]) productReference.value = '';
+      if (viscosity.value === group.grades[preset]) viscosity.value = '';
+    }
+    const link = document.querySelector('[data-language-link]');
+    const target = new URL(link.href);
+    target.searchParams.delete('preset');
+    target.searchParams.set('category', interest.value);
+    link.href = target.pathname + target.search;
+  });
+}
+
 if (form) {
   const category = pageParameters.get('category');
   if ([...form.elements.interest.options].some(option => option.value === category)) {
     form.elements.interest.value = category;
   }
+  initGradeEnquiry(category);
   const brand = pageParameters.get('brand');
-  if (brand) form.elements.preferredBrand.value = brand.slice(0, 254);
+  if (brand) {
+    form.elements.preferredBrand.value = brand.slice(0, 254);
+    if (category) form.querySelector('.inquiry-specs').open = true;
+  }
   form.addEventListener('invalid', event => {
     const input = event.target;
     if (!input.value.trim()) input.setCustomValidity(translations[language].requiredField);
