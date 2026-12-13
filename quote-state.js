@@ -7,6 +7,7 @@ window.duneQuote = (() => {
   const packages = new Set(['pail', 'drum', 'tote', 'cartridge', 'bulk']);
   const links = document.querySelectorAll('[data-quote-link]');
   const browse = document.querySelector('[data-browse]');
+  const featurePicks = document.querySelectorAll('[data-feature-pick]');
   const restores = [];
   let storage = true;
 
@@ -38,7 +39,18 @@ window.duneQuote = (() => {
       el.href = onList ? '#list-heading' : base + '/mail/?' + params;
       const count = el.querySelector('[data-quote-count]');
       if (count) count.textContent = state.ids.length;
-      if (el.hasAttribute('data-quote-float')) el.hidden = !state.ids.length;
+      if (el.matches('[data-quote-float], [data-feature-review]')) el.hidden = !state.ids.length;
+    }
+    for (const button of featurePicks) {
+      const selected = state.ids.includes(button.dataset.featurePick);
+      const labels = button.closest('.featured-grades').dataset;
+      const name = button.closest('article').querySelector('h3 a').getAttribute('aria-label');
+      const verb = selected ? labels.remove : labels.add;
+      button.hidden = false;
+      button.setAttribute('aria-pressed', String(selected));
+      button.setAttribute('aria-label', verb + ' · ' + name);
+      button.firstElementChild.textContent = selected ? '−' : '+';
+      button.lastElementChild.textContent = verb;
     }
     if (browse) browse.href = base + '/products/sinopec/' + (state.ids.length ? '?' + params : '');
     // If storage is unavailable, carry validated IDs on internal navigation only.
@@ -61,6 +73,15 @@ window.duneQuote = (() => {
       else sessionStorage.removeItem(key);
     } catch { storage = false; }
     paint();
+  }
+
+  for (const button of featurePicks) {
+    button.addEventListener('click', () => {
+      const ids = new Set(state.ids);
+      const id = button.dataset.featurePick;
+      if (!ids.delete(id)) ids.add(id);
+      save([...ids]);
+    });
   }
 
   // A newly opened shared link defines its own list. History traversal must
@@ -98,3 +119,35 @@ window.duneQuote = (() => {
     onRestore(refresh) { restores.push(refresh); }
   };
 })();
+
+// The homepage, catalogue and editorial pages all load this script. Keep the
+// navigation independent of quote preferences and of the enquiry application.
+{
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('mobile-nav');
+  if (toggle && menu) {
+    const label = toggle.getAttribute('aria-label');
+    const setOpen = open => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? toggle.dataset.close : label);
+      menu.hidden = !open;
+    };
+    toggle.addEventListener('click', () => setOpen(menu.hidden));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!menu.hidden && !toggle.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('focusin', event => {
+      if (!menu.hidden && !menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    });
+    window.matchMedia('(min-width: 1080px)').addEventListener('change', event => {
+      if (event.matches) setOpen(false);
+    });
+    window.addEventListener('pageshow', () => setOpen(false));
+  }
+}
