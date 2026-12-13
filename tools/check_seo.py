@@ -142,6 +142,16 @@ for item in routes:
             if not hub:
                 assert page['mainEntity']['url'] == ORIGIN + prefix + '/mail/?category=' + category, path
                 assert doc.xpath('//*[@id="by-grade"]//a[@href=$url]', url=target_url.path + '?category=' + category + '&brand=SINOPEC'), path
+    brand_root = prefix + '/products/sinopec/'
+    if path == prefix + '/products/':
+        expected_grades = {p for p in by_path if p.startswith(brand_root) and p != brand_root}
+        targets = doc.xpath('//*[@id="technical-summaries"]//a/@href')
+        assert len(targets) == len(expected_grades) and set(targets) == expected_grades, path
+    if path == industrial:
+        targets = doc.xpath('//*[@id="iso-vg-46"]//a/@href')
+        assert {brand_root + 'aw-46/', brand_root + 'l-hv-46/', prefix + '/mail/?items=aw-46%2Cl-hv-46'} <= set(targets), path
+    if path in (brand_root, pillar):
+        assert industrial + '#iso-vg-46' in doc.xpath('//article//a/@href'), path
     if path in (guide, pillar, industrial):
         links = set(doc.xpath('//article/section[@class="content-section"]//a/@href'))
         assert {guide: {pillar, industrial}, pillar: {industrial, guide}, industrial: {pillar}}[path] <= links, path

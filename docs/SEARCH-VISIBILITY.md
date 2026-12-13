@@ -5,7 +5,7 @@ The website publishes English and French as separate static documents. The HTML 
 ## What changed
 
 - English homepage `/` and French homepage `/fr/`, plus separate `/mail/` and `/fr/mail/` enquiry pages. Old `?lang=` links and `/#mail` remain compatible through client-side redirects on GitHub Pages.
-- Six distinct category pages in each language, an English/French product hub, a source-backed lubricant selection guide, a factual company profile and a dedicated automotive/industrial lubricants overview. `site/routes.json` records all 28 canonical documents and their alternatives.
+- Six distinct category pages in each language, an English/French product hub, a source-backed lubricant selection guide, a factual company profile and a dedicated automotive/industrial lubricants overview. `site/routes.json` records all 64 canonical documents and their alternatives.
 - Consistent `Organization` and `WebSite` identities, document schemas and visible breadcrumbs. Category pages describe sales-enquiry services, not invented SKU-level products, inventory, prices, ratings or authorised distributorships.
 - Distinct static titles/descriptions, canonical and alternate URLs, Open Graph/Twitter sharing metadata, a custom noindex 404 and a sitemap of canonical URLs. Last-modified dates are used only where substantial content actually changed.
 - Responsive 640/1024/1536px WebP hero images replace a 2,259,934-byte PNG in the page. Original image files remain available for existing links. The large sharing image is a separate JPEG.

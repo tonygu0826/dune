@@ -296,10 +296,84 @@ def page_shell(path, other, lang, title, description, heading, summary, body, cr
     register(path, other, lang, title, description, document, kind)
 
 
+def product_directory(lang):
+    """Permanent HTML links from the indexed product hubs, separate from quote presets."""
+    fr = lang == 'fr'
+    title = 'Fiches techniques SINOPEC par série' if fr else 'SINOPEC technical summaries by series'
+    summary = ('Choisissez un grade pour consulter les propriétés, télécharger le PDF ou ajouter le produit à votre demande.'
+               if fr else 'Choose a grade to review its properties, download the PDF or add it to your enquiry.')
+    rows = []
+    for key, items in catalogue.FAMILIES.items():
+        series = e(catalogue.series_title(key))
+        links = ''.join(f'<a href="{catalogue.path(lang, item)}" aria-label="{e(item["name"])}">{e(item["grade"])}</a>'
+                        for item in items)
+        rows.append(f'<li>{e(catalogue.family_name(lang, key))} · <strong>{series}</strong><div class="series-grades">{links}</div></li>')
+    return f'<section id="technical-summaries" class="content-section"><h2>{title}</h2><p>{summary}</p><ul>{"".join(rows)}</ul></section>'
+
+
+def equipment_examples(lang):
+    fr = lang == 'fr'
+    items = {item['slug']: item for item in catalogue.ITEMS}
+
+    def detail(slug):
+        product = items[slug]
+        return f'<a href="{catalogue.path(lang, product)}">{e(product["name"])}</a>'
+
+    if fr:
+        heading = 'Quels lubrifiants prévoir pour un engin de chantier ?'
+        examples = [
+            f'Moteur diesel. Si le manuel exige une huile SAE 15W-40 API CK-4, consultez la fiche de {detail("tulux-t700-15w-40")}.',
+            f'Circuit hydraulique. Pour un grade ISO VG 46, vérifiez si la pompe exige une huile de classe L-HM comme {detail("aw-46")} ou une huile de classe L-HV comme {detail("l-hv-46")}.',
+            f'Graisseurs. Si le constructeur prescrit une graisse EP au lithium NLGI 2, vérifiez la compatibilité de {detail("ep-lithium-2")} avec la graisse en place.',
+        ]
+        action = 'Comparer les huiles hydrauliques L-HM et L-HV'
+    else:
+        heading = 'Which lubricants does a piece of construction equipment need?'
+        examples = [
+            f'Diesel engine. If the manual calls for SAE 15W-40 and API CK-4, review the specifications for {detail("tulux-t700-15w-40")}.',
+            f'Hydraulic system. For ISO VG 46, check whether the pump calls for an L-HM oil such as {detail("aw-46")} or an L-HV oil such as {detail("l-hv-46")}.',
+            f'Grease points. If the manual specifies NLGI 2 lithium EP grease, check the compatibility of {detail("ep-lithium-2")} with the grease in service.',
+        ]
+        action = 'Compare L-HM and L-HV hydraulic oils'
+    target = route(BY_ID['industrial'], lang) + '#iso-vg-46'
+    return (f'<section class="content-section" id="equipment"><h2>{heading}</h2><ul>'
+            + ''.join(f'<li>{example}</li>' for example in examples)
+            + f'</ul><p><a href="{target}">{action}</a></p></section>')
+
+
+def hydraulic_comparison(lang):
+    """Reuse the exact grade records and VI measurement behind both product sheets."""
+    fr = lang == 'fr'
+    heading = ('ISO VG 46, quelle différence entre L-HM et L-HV ?' if fr
+               else 'How do L-HM and L-HV hydraulic oils differ at ISO VG 46?')
+    intro = ('Les deux huiles ont le même grade de viscosité à 40 °C. Un indice de viscosité plus élevé indique que la viscosité varie moins avec la température.'
+             if fr else 'Both oils share the same viscosity grade at 40 °C. A higher viscosity index means viscosity changes less as temperature changes.')
+    note = ('Ces indices sont des valeurs typiques des fiches indiquées. Pour un démarrage à froid, relevez la température minimale prévue et vérifiez la classe du fluide et la viscosité maximale admise par le fabricant de la pompe. Le point d’écoulement ne fixe pas la température de démarrage.'
+            if fr else 'These are typical figures from the dated data sheets. For winter operation, record the lowest expected start-up temperature and check the fluid class and maximum starting viscosity in the pump manual. The pour point alone cannot establish a safe start-up temperature.')
+    rows = []
+    for item in catalogue.ITEMS:
+        if item['slug'] not in ('aw-46', 'l-hv-46'):
+            continue
+        label = 'indice de viscosité' if fr else 'viscosity index'
+        rows.append(f'<li><a href="{catalogue.path(lang, item)}">{e(item["name"])}</a> · {e(item["standard"])} · {label} {e(item["values"][2])} (ASTM D2270, {e(item["issued"])}).</li>')
+    action = 'Préparer une demande pour les deux huiles' if fr else 'Prepare an enquiry for both oils'
+    return (f'<section id="iso-vg-46" class="content-section"><h2>{heading}</h2><p>{intro}</p>'
+            f'<ul>{"".join(rows)}</ul><p>{note}</p><p><a href="{mail(lang)}?items=aw-46%2Cl-hv-46">{action}</a></p></section>')
+
+
+def catalogue_references(lang):
+    labels = (('Choisir par application', 'Comparer L-HM et L-HV', 'Lire les grades SAE, ISO VG et NLGI')
+              if lang == 'fr' else ('Choose by application', 'Compare L-HM and L-HV', 'Read SAE, ISO VG and NLGI grades'))
+    paths = (route(PILLAR, lang), route(BY_ID['industrial'], lang) + '#iso-vg-46', route(GUIDE, lang))
+    links = ''.join(f'<a href="{path}">{label}</a>' for path, label in zip(paths, labels))
+    return f'<div class="resource-links">{links}</div>'
+
+
 def render_catalogue(lang):
     root = catalogue.path(lang)
     opposite = 'fr' if lang == 'en' else 'en'
     title, heading, intro, body = catalogue.index(lang, mail(lang))
+    body += catalogue_references(lang)
     base = [(UI[lang]['home'], home(lang)), (UI[lang]['products'], prefix(lang) + '/products/')]
     crumbs = base + [(catalogue.label(lang), root)]
     entries = [{'@type': 'ListItem', 'position': i, 'name': p['name'], 'url': absolute(catalogue.path(lang, p))}
@@ -411,6 +485,10 @@ def render_category_or_guide(page, lang):
             if ENQUIRY_GRADES[family]['category'] == page['id']:
                 body += catalogue.category_entry(lang, family)
         body += render_grade_choices(lang, page['id'])
+    if is_pillar:
+        body += equipment_examples(lang)
+    if page['id'] == 'industrial':
+        body += hydraulic_comparison(lang)
     for section in text.get('sections', []):
         body += '<section class="content-section"><h2>' + e(section['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in section['paragraphs'])
         if link := section.get('link'):
@@ -484,8 +562,8 @@ def render_hub(lang):
     heading = 'Lubricants and energy products' if lang == 'en' else 'Lubrifiants et produits énergétiques'
     summary = 'Explore the product categories for your application, then send the specifications, quantity and destination needed for a quotation.' if lang == 'en' else 'Consultez les catégories adaptées à votre application, puis transmettez les spécifications, la quantité et la destination pour obtenir un devis.'
     href, label = grade_index_link(lang)
-    body = f'<div class="resource-links"><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a><a href="{href}">{e(label)} ↓</a></div>' + related(lang) + render_grade_choices(lang) + '<p>' + e(ui['brand']) + '</p>' + cta(lang)
-    extra = {'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES)]}}
+    body = f'<div class="resource-links"><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a><a href="{href}">{e(label)} ↓</a></div>' + related(lang) + product_directory(lang) + render_grade_choices(lang) + '<p>' + e(ui['brand']) + '</p>' + cta(lang)
+    extra = {'dateModified': PAGE_UPDATES[path], 'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES)]}}
     page_shell(path, other, lang, heading + ' | DUNE ENERGY GLOBAL', summary, heading, summary, body, [(ui['home'], home(lang)), (ui['products'], path)], 'CollectionPage', extra=extra)
 
 

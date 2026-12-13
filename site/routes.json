@@ -27,7 +27,7 @@
     "description": "Compare engine oils, industrial lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
     "file": "lubricants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-13"
   },
   {
     "path": "/products/",
@@ -37,7 +37,7 @@
     "description": "Explore the product categories for your application, then send the specifications, quantity and destination needed for a quotation.",
     "file": "products/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-13"
   },
   {
     "path": "/products/sinopec/",
@@ -47,7 +47,7 @@
     "description": "Compare diesel, hydraulic, gear and transmission oils and lithium greases by grade. Download technical summaries and request a quote for one or more products.",
     "file": "products/sinopec/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-13"
   },
   {
     "path": "/products/sinopec/tulux-t700-10w-30/",
@@ -247,7 +247,7 @@
     "description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
     "file": "products/industrial-lubricants/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-13"
   },
   {
     "path": "/products/transmission-and-gear-oils/",
@@ -327,7 +327,7 @@
     "description": "Comparez huiles moteur, lubrifiants industriels et graisses. Demandez un devis pour le Canada ou les États-Unis en précisant le grade, le format et la quantité.",
     "file": "fr/lubrifiants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-13"
   },
   {
     "path": "/fr/products/",
@@ -337,7 +337,7 @@
     "description": "Consultez les catégories adaptées à votre application, puis transmettez les spécifications, la quantité et la destination pour obtenir un devis.",
     "file": "fr/products/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-13"
   },
   {
     "path": "/fr/products/sinopec/",
@@ -347,7 +347,7 @@
     "description": "Comparez les huiles moteur, hydrauliques, pour réducteurs et transmissions, ainsi que les graisses. Consultez les fiches par grade et demandez un devis.",
     "file": "fr/products/sinopec/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-13"
   },
   {
     "path": "/fr/products/sinopec/tulux-t700-10w-30/",
@@ -547,7 +547,7 @@
     "description": "Demandez un devis pour une huile hydraulique, de réducteur ou de compresseur. Consultez un exemple de demande pour le grade ISO VG 46.",
     "file": "fr/products/lubrifiants-industriels/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-13"
   },
   {
     "path": "/fr/products/huiles-transmission-engrenages/",
