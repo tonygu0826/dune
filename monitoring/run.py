@@ -44,9 +44,9 @@ def timing(kind, now, previous):
 
 def measurement_status():
     return {
-        "google": {"status": "not_measured", "reason": "Google Search Console 只读数据尚未接入；站点验证成功不代表已取得统计数据。"},
-        "bing": {"status": "not_measured", "reason": "Bing Webmaster Tools 只读数据尚未接入。"},
-        "ai": {"status": "not_measured", "reason": "未取得实际联网 AI 答案及引用证据；爬虫放行不等于被引用。",
+        "google": {"status": "not_measured", "reason": "公开检查不读取 Search Console。平均位置、曝光与点击单独采集。"},
+        "bing": {"status": "not_measured", "reason": "公开检查不读取 Bing Webmaster Tools 的热门查询和平均位置。"},
+        "ai": {"status": "not_measured", "reason": "公开检查只验证爬虫权限。AI 引用需单独核对平台记录或联网回答。",
                "platforms": ["ChatGPT Search", "Google AI Mode / Gemini", "Microsoft Copilot", "Perplexity"]},
     }
 
@@ -74,7 +74,7 @@ def render(data):
         f"# DUNE SEO / GEO 日报 · {data['report_date']}", "",
         f"网站：https://energydune.com/　｜　采集：{data['generated_at']}（多伦多）", "",
         *([schedule_note, ""] if schedule_note else []),
-        f"**{state}。实际搜索排名与 AI 引用：尚未测量。**", "",
+        f"**{state}。本公开报告只展示技术检查，搜索表现和 AI 引用在私有环境中核对。**", "",
         "美国 / 加拿大；英文 / 法文。报告只反映注明范围内的实际观测。", "",
         "## 今日技术检查", "",
         "| 项目 | 观测 |", "| --- | --- |",
@@ -124,13 +124,13 @@ def render(data):
             if item.get("commit_url"):
                 commit_notes.append(f"实施记录：[发布提交]({item['commit_url']})。")
         lines += [''] + commit_notes
-        lines.append("\n复测通过只确认修改已在实际 HTML 生效；排名、流量和 AI 引用的改善尚未测量。")
+        lines.append("\n复测通过只确认修改已在实际 HTML 生效。排名、流量和 AI 引用的变化需另行核对。")
     lines += ["", "## 关键词对应页面自动测试", "",
               "优先词：`lubricants`、`lubrifiants`；采购词与品牌词分别记录。每次自动检验目标页、语言、canonical、noindex、爬虫权限和内部入口。主题词只作为线索，不强行插入整条搜索词。", "",
-              "| 查询 | 目标页 | 站内检测 | 实际排名 / AI 引用 |", "| --- | --- | --- | --- |"]
+              "| 查询 | 目标页 | 站内检测 |", "| --- | --- | --- |"]
     labels = {"passed": "通过", "failed": "发现问题", "unknown": "无法判定"}
     for item in plan['keyword_tests']:
-        lines.append(f"| {safe_text(item['query'])} | {safe_text(item['target_url'])} | {labels[item['on_site_status']]} | 未测 / 未测 |")
+        lines.append(f"| {safe_text(item['query'])} | {safe_text(item['target_url'])} | {labels[item['on_site_status']]} |")
     lines += ["", "站内测试通过不等于搜索排名或 AI 推荐。每项检查的证据、失败原因和内部入口见 JSON。", "",
               "每日流程只读测试并生成处理建议；网站优化的发布与复测单独留存记录，不会自动编造产品事实或购买监测服务。", ""]
     return "\n".join(lines)
@@ -145,6 +145,8 @@ def main():
     parser.add_argument("--private-metrics", action="store_true", help="Opt in to authorized APIs; private JSON is never included in the public report.")
     parser.add_argument("--private-output", type=Path)
     args = parser.parse_args()
+    if args.private_metrics and os.getenv("GITHUB_ACTIONS"):
+        parser.error("Private metrics require a private runtime outside public GitHub Actions")
     if args.private_metrics and not args.private_output:
         parser.error("--private-metrics requires --private-output outside the public report folder")
     if args.private_metrics and (args.output.resolve() == args.private_output.resolve() or args.output.resolve() in args.private_output.resolve().parents):
@@ -204,16 +206,10 @@ def main():
     data['action_plan']['summary']['actions'] = len(data['action_plan']['actions'])
     if args.private_metrics:
         from sources import collect_sources
-        private = collect_sources()
-        args.private_output.mkdir(parents=True, exist_ok=True, mode=0o700)
-        private_file = args.private_output / "search-metrics.json"
-        private_file.write_text(json.dumps(private, ensure_ascii=False, indent=2) + "\n")
-        private_file.chmod(0o600)
-        # Intentionally keep all API-derived values out of public Markdown/JSON and logs.
-        for key in ("google", "bing"):
-            status = private[key]["status"]
-            label = {"ok": "采集成功", "not_connected": "未配置数据源", "error": "采集失败"}.get(status, "采集结果待核对")
-            data["search_sources"][key] = {"status": status, "reason": f"私有模式：{label}。详细结果仅保存在私有目录；本公开报告不包含统计数据。"}
+        from visibility import save, write_report
+        private = collect_sources(now=now)
+        save(args.private_output, "search-metrics.json", json.dumps(private, ensure_ascii=False, indent=2) + "\n")
+        write_report(args.private_output, queries, now)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "daily-result.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     markdown = render(data)

@@ -7,12 +7,14 @@ Use one native ChatGPT/Codex task scheduled daily at **09:00 America/Toronto**. 
 3. If GitHub is unavailable or the wait expires, perform a fresh read-only check of https://energydune.com/ and label it “降级采集”. Explain any delay, missing data or collection failure. Never present a previous report as today's findings.
 4. Do not submit forms, create another schedule or send a second update when a late artifact arrives. Do not claim receipt without confirmation.
 
+In a private runtime, run `python monitoring/visibility.py --output <private-directory>` from the main branch. Read the fresh JSON and check the reporting dates. Use explicitly designated DUNE exports or authorized dashboard connections when available. Do not include uploads, keys, answers or metrics in public Actions. If this step is blocked or times out, post the technical findings and identify the missing evidence.
+
 Include the following in the update.
 
 1. Observation date/time and report/run link; US/Canada, English/French scope.
 2. Public website technical findings and important changes from the last valid snapshot. Describe missing history accurately.
 3. Google/Bing actual impressions, clicks and average position only if a company-authorized read-only source is available, with the measured data dates and lag. Otherwise state “未测／数据未接入”. Do not equate technical accessibility, ownership verification or submitted sitemaps with indexing or rankings.
-4. Actual web-grounded AI mentions/citations only when original answer and citation evidence exists. Otherwise state “未测／无实际答案观测源”. Keep a brand mention, source-panel citation and recommendation distinct.
+4. Report Google generative AI impressions and clicks separately from Bing AI Performance citation totals. Attribute specific products only with direct evidence. For answer-level checks, use the original prompt, observed answer and actual citation URLs. Keep brand mentions, source panels, inline citations and recommendations distinct. Otherwise state “未测／无实际答案观测源”.
 5. Up to three actionable priorities, derived from evidence, not automatic filler or content invention.
 
 Use `lubricants` and `lubrifiants` plus the queries in monitoring/queries.csv; distinguish branded controls from nonbranded procurement queries. Do not invent positions, treat missing access as zero, expose credentials or customer data, publish private metrics to public artifacts, change content or buy monitoring services without authorization.

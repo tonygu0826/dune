@@ -14,7 +14,7 @@ class ReportTests(unittest.TestCase):
                 'optimization_checks': [{'title': title, 'status': 'passed', 'checks': [], 'commit_url': 'https://github.com/tonygu0826/dune/commit/example'} for title in ('First change', 'Second change')]}
         report = render(data)
         self.assertLess(report.index('| Second change'), report.index('实施记录：'))
-        self.assertIn('排名、流量和 AI 引用的改善尚未测量', report)
+        self.assertIn('排名、流量和 AI 引用的变化需另行核对', report)
 
     def test_failed_collection_still_saves_an_honest_report(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -32,7 +32,8 @@ class ReportTests(unittest.TestCase):
                 "technical": {"summary": {"critical": 0, "warning": 0, "info": 0, "pages_expected": 28, "pages_checked": 28, "http_ok": 28}, "issues": [], "crawler_access": {}},
                 "changes": {"baseline_available": False}, "search_sources": measurement_status(), "queries": []}
         report = render(data)
-        self.assertIn("尚未测量", report)
+        self.assertIn("本公开报告只展示技术检查", report)
+        self.assertNotIn("尚未测量", report)
         self.assertIn("首轮", report)
         for item in data["search_sources"].values():
             self.assertNotIn("metrics", item)

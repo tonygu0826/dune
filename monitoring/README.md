@@ -38,29 +38,37 @@ The daily job tests and reports; it does **not** enable unattended production ed
 
 Critical technical failures, failed keyword target checks or a confirmed regression in a recorded optimization fail the run after the report is saved. Unavailable search/AI data alone does not fail the technical job or become a zero result.
 
-## What remains unmeasured
+## Private rankings and AI citations
 
-The owner previously reported successful Google verification and Bing import. Those facts do not grant API access. The scheduled report therefore marks Google impressions/clicks/positions and actual AI answers/citations **not measured**, not zero. Public crawling readiness is not a proxy for search rankings, indexing or AI recommendations.
+The daily public artifact covers the technical checks. The separate chat task checks private sources on each run. Never commit or upload credentials, private exports, answers or private reports to this public repository or its Actions artifacts. Keep raw inputs outside the checkout.
 
-`queries.csv` preserves the 20 US/Canada English/French target queries. Main terms, purchase-intent terms and branded controls remain distinct. A GSC average position is not a live regional search-result rank. Bing's available aggregate statistics are not automatically US/Canada-specific. A model API output is not proof of what the consumer ChatGPT, Copilot, Gemini or Perplexity interface would answer.
-
-## Optional private search data
-
-`sources.py` implements opt-in read-only Google Search Console and Bing Webmaster API collection. **No credentials or source calls are enabled in the public scheduled workflow.** Account keys, tokens, cookies, enquiries and non-public search statistics must not be committed or uploaded to public Actions artifacts.
-
-For a future private deployment:
-
-1. Create a company-controlled Google service account, enable the Search Console API and give its email read-only/restricted access to the verified `https://energydune.com/` property. Bind its JSON as `GSC_SERVICE_ACCOUNT_JSON` in a private runtime, never in code. The adapter uses only `webmasters.readonly` scope. Install `google-auth[requests]==2.43.0` in that runtime.
-2. Optionally bind an owner-issued `BING_WEBMASTER_API_KEY` in the private runtime. The adapter uses the official Bing read-only stats endpoint. Reports preserve actual coverage dates and unknown regional scope.
-3. Explicitly run a private collection outside the public report directory:
+Run this command in the private environment to collect query data without crawling the website. Credentials and exports are optional. Missing access, empty responses and errors have separate statuses.
 
 ```sh
-python monitoring/run.py --output daily-report --private-metrics --private-output private-reports
+python monitoring/visibility.py --output private-reports
 ```
 
-The private JSON is written with restricted file permissions; all API-derived values are excluded from the public Markdown/JSON and logs. The GSC window ends three days before the current Pacific date and compares completed seven-day windows; this does not guarantee Google has finalized every date. Bing missing days are marked incomplete, never filled with invented zeroes. Do not upload `private-reports/` or reuse its credentials as browser/site secrets.
+The command writes `visibility.json` and a Chinese `visibility.md` with owner-only file permissions. To collect site totals alongside website checks, run `python monitoring/run.py --output daily-report --private-metrics --private-output private-reports`. Only the private folder receives those totals and query metrics. The public workflow has no search credentials and never calls the private collector.
 
-4. For GEO, obtain authorized observations of actual web-grounded answers, with original query, platform/mode, time, language, observed region and citation URLs. Merely letting a crawler through, appearing in `llms.txt`, or being mentioned in a generated model response does not establish real search visibility. No fabricated AI citation score is produced.
+### Read-only APIs
+
+- Google Search Console needs an authorized service account with read access. Set `GSC_SERVICE_ACCOUNT_JSON` in private runtime secrets. Set `GSC_PROPERTY=sc-domain:energydune.com` for the verified domain property or leave it unset for `https://energydune.com/`. Use a private Python environment with `google-auth[requests]>=2.43,<3`. The only authorization scope used is `webmasters.readonly`.
+- [Google Search Analytics](https://developers.google.com/webmaster-tools/v1/searchanalytics/query) checks the 20 US/Canada query and country combinations in `queries.csv`. It requests finalized Web data over seven Pacific dates ending three days ago and compares the preceding seven days. The provider can omit queries for privacy or data limits. This measures average position over impressions. It cannot determine a real-time city rank. The separate `generativeAi` scope measures country-level AI impressions and clicks. Do not add those impressions to Web totals or report them as citation counts.
+- With a private `BING_WEBMASTER_API_KEY`, Bing [GetQueryStats](https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi.getquerystats?view=bing-webmaster-dotnet) returns dated top queries across all markets. The collector retains matches for the target terms from the latest two provider snapshots and preserves Bing's average impression position. Never assign these to individual countries. Missing terms may be below the reporting threshold.
+
+### Owner-designated DUNE exports
+
+```sh
+python monitoring/visibility.py --output private-reports \
+  --gsc-export /private/us.zip --gsc-export /private/ca.zip \
+  --bing-ai /private/ai-performance.csv
+```
+
+Use only the options for available inputs. Each window is reported separately. Reusing the same export does not create a new observation.
+
+- In Search Console select the DUNE property, Web search, an English CSV export and optionally United States or Canada. The ZIP should contain `Queries.csv`, `Chart.csv` and `Filters.csv`. Exports without a country filter stay global. Unsupported comparison/filter combinations fail closed. Confirm the source property before importing because CSV files cannot authenticate their origin.
+- For [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) use the site's daily citation totals. Normalize to UTF-8 CSV with `Date,Total Citations` (ISO date and integer count). Optional columns are `Site` and `Cited Pages`. Keep the original export for verification. Missing dates remain gaps. Never combine daily totals, cited pages and grounding-query counts. The total spans Microsoft's supported AI experiences.
+- For individual AI answers use source evidence from a fresh web-grounded query, independent of this conversation. Retain platform, mode, date, location if known, exact prompt, answer and citation URLs privately. Separate branded queries, mentions, source panels and inline links to the official domain. No product-specific citation claim can be inferred from another product or an aggregate.
 
 ## Daily message
 

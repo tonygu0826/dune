@@ -12,7 +12,7 @@ Open the run's **Summary** for the Chinese report or download `dune-daily-report
 
 The report executes 20 keyword target-page tests, generates evidence-based actions, and rechecks recorded published optimizations. The About search-summary improvement is implemented and tracked separately from its unmeasured ranking or AI-citation effects. Daily automatic production rewriting is not enabled.
 
-This workflow uses public GET requests only. It does not modify the site or send enquiries. It has no Google, Bing, mail or AI credentials, and does not publish private search statistics. The 20-query US/Canada English/French list is a measurement plan, not observed ranking data.
+This workflow uses public GET requests only. It does not modify the site or send enquiries. It has no Google, Bing, mail or AI credentials, and does not publish private search statistics. A [private collector](monitoring/README.md#private-rankings-and-ai-citations) checks Google and Bing query positions, Google AI search traffic and Bing AI Performance exports when authorized data is available.
 
 One separately configured [ChatGPT/Codex task](monitoring/codex-daily-task.md) targets 09:00 Toronto time and posts a Chinese update every day, including days with no issues. If the report is missing, the task requests a catch-up run or checks the live site directly. Platform queues can delay generation or posting. A successful GitHub run alone cannot confirm message delivery.
 

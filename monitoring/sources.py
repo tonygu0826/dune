@@ -17,6 +17,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 
 SITE = "https://energydune.com/"
+GSC_PROPERTIES = (SITE, "sc-domain:energydune.com")
 READ_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
 MAX_RESPONSE = 1_000_000
 TIMEOUT = 20
@@ -98,14 +99,12 @@ def _make_google_session(info: dict):
         raise SourceError("google_auth_configuration_failed") from None
 
 
-def _google_query(session, window: dict, country: str) -> dict:
+def _google_rows(session, property_id: str, payload: dict) -> list[dict]:
+    """Read a bounded Search Analytics page from a known DUNE property only."""
+    if property_id not in GSC_PROPERTIES:
+        raise SourceError("unapproved_google_property")
     endpoint = ("https://www.googleapis.com/webmasters/v3/sites/"
-                + quote(SITE, safe="") + "/searchAnalytics/query")
-    payload = {"startDate": window["start"], "endDate": window["end"],
-               "type": "web", "dataState": "final", "rowLimit": 1,
-               "dimensionFilterGroups": [{"groupType": "and", "filters": [
-                   {"dimension": "country", "operator": "equals", "expression": country}
-               ]}]}
+                + quote(property_id, safe="") + "/searchAnalytics/query")
     response = None
     try:
         response = session.post(endpoint, json=payload, timeout=TIMEOUT,
@@ -121,16 +120,10 @@ def _google_query(session, window: dict, country: str) -> dict:
             chunks.append(chunk)
         data = json.loads(b"".join(chunks))
         rows = data.get("rows", []) if isinstance(data, dict) else None
-        if not isinstance(rows, list) or len(rows) > 1:
+        if (not isinstance(rows, list) or len(rows) > payload["rowLimit"]
+                or any(not isinstance(row, dict) for row in rows)):
             raise SourceError("google_invalid_response")
-        if not rows:
-            return {"clicks": 0.0, "impressions": 0.0, "position": None}
-        row = rows[0]
-        if not isinstance(row, dict):
-            raise SourceError("google_invalid_response")
-        return {"clicks": _number(row["clicks"]),
-                "impressions": _number(row["impressions"]),
-                "position": _number(row["position"]) if "position" in row else None}
+        return rows
     except SourceError:
         raise
     except Exception:
@@ -144,8 +137,23 @@ def _google_query(session, window: dict, country: str) -> dict:
                 pass
 
 
-def _google(raw: str | None, current: dict, previous: dict) -> dict:
-    base = {"provider": "Google Search Console", "property": SITE,
+def _google_query(session, window: dict, country: str, property_id: str = SITE) -> dict | None:
+    payload = {"startDate": window["start"], "endDate": window["end"],
+               "type": "web", "dataState": "final", "rowLimit": 1,
+               "dimensionFilterGroups": [{"groupType": "and", "filters": [
+                   {"dimension": "country", "operator": "equals", "expression": country}
+               ]}]}
+    rows = _google_rows(session, property_id, payload)
+    if not rows:
+        return None
+    row = rows[0]
+    return {"clicks": _number(row.get("clicks")),
+            "impressions": _number(row.get("impressions")),
+            "position": _number(row["position"]) if "position" in row else None}
+
+
+def _google(raw: str | None, current: dict, previous: dict, property_id: str = SITE) -> dict:
+    base = {"provider": "Google Search Console", "property": property_id if property_id in GSC_PROPERTIES else None,
             "data_window": current, "comparison_window": previous,
             "scope": "Web search, United States and Canada; API average positions, not live SERP ranks",
             "caveats": ["The window ends three Pacific calendar days before collection to reduce reporting lag.",
@@ -154,21 +162,28 @@ def _google(raw: str | None, current: dict, previous: dict) -> dict:
                         "Search Console totals are not a separate AI citation measurement."]}
     if not raw:
         return {**base, "status": "not_connected", "reason": "service_account_not_configured"}
+    if property_id not in GSC_PROPERTIES:
+        return {**base, "status": "error", "reason": "unapproved_google_property"}
     session = None
     try:
         session = _make_google_session(_parse_service_account(raw))
         breakdown = []
         for country in ("usa", "can"):
-            this = _google_query(session, current, country)
-            before = _google_query(session, previous, country)
+            this = _google_query(session, current, country, property_id)
+            before = _google_query(session, previous, country, property_id)
             breakdown.append({"country": country,
-                              "current": _aggregate([this]), "previous": _aggregate([before])})
-        def combined(period: str) -> dict:
+                              "current": _aggregate([this]) if this else None,
+                              "previous": _aggregate([before]) if before else None})
+        def combined(period: str) -> dict | None:
+            if any(row[period] is None for row in breakdown):
+                return None
             return _aggregate([{"clicks": row[period]["clicks"],
                                 "impressions": row[period]["impressions"],
                                 "position": row[period]["average_position"]} for row in breakdown])
-        return {**base, "status": "ok", "metrics": {"current": combined("current"),
-                                                        "previous": combined("previous")},
+        metrics = {period: combined(period) for period in ("current", "previous")}
+        coverage = {"status": "ok"} if all(metrics.values()) else {
+            "status": "not_measured", "reason": "google_missing_country_or_window"}
+        return {**base, **coverage, "metrics": metrics,
                 "country_breakdown": breakdown, "position_unit": "one-based average position",
                 "ctr_unit": "fraction, 0 to 1"}
     except SourceError as error:
@@ -188,10 +203,14 @@ class _NoRedirect(HTTPRedirectHandler):
         raise SourceError("bing_redirect_refused")
 
 
-def _bing_fetch(key: str) -> list[dict]:
+def _bing_fetch(key: str, method: str = "GetRankAndTrafficStats") -> list[dict]:
     # The official Bing API authenticates this read-only method with a URL key.
     # Never log the URL, Request, HTTPError, or any body returned by this API.
-    endpoint = "https://ssl.bing.com/webmaster/api.svc/json/GetRankAndTrafficStats?"
+    if method not in ("GetRankAndTrafficStats", "GetQueryStats"):
+        raise SourceError("bing_invalid_method")
+    if not key or len(key) > 8192 or any(ord(char) < 32 for char in key):
+        raise SourceError("invalid_bing_key_format")
+    endpoint = f"https://ssl.bing.com/webmaster/api.svc/json/{method}?"
     url = endpoint + urlencode({"siteUrl": SITE, "apikey": key})
     request = Request(url, headers={"Accept": "application/json", "User-Agent": "DUNE-Daily-Search-Report/1.0"})
     try:
@@ -236,8 +255,6 @@ def _bing(key: str | None, current: dict, previous: dict) -> dict:
                         "Bing webmaster traffic is not a measurement of Copilot citations."]}
     if not key:
         return {**base, "status": "not_connected", "reason": "api_key_not_configured"}
-    if len(key) > 8192 or any(ord(char) < 32 for char in key):
-        return {**base, "status": "error", "reason": "invalid_bing_key_format"}
     try:
         records = _bing_fetch(key)
         periods = {"current": [], "previous": []}
@@ -282,7 +299,8 @@ def collect_sources(*, now: datetime | None = None, environ: Mapping[str, str] |
         raise ValueError("now must include a timezone")
     env = os.environ if environ is None else environ
     current, previous = _windows(now)
-    return {"google": _google(env.get("GSC_SERVICE_ACCOUNT_JSON"), current, previous),
+    return {"google": _google(env.get("GSC_SERVICE_ACCOUNT_JSON"), current, previous,
+                              env.get("GSC_PROPERTY") or SITE),
             "bing": _bing(env.get("BING_WEBMASTER_API_KEY"), current, previous),
             "ai": {"status": "not_measured", "reason": "no_authorized_live_answer_observation_source",
                    "platforms": ["ChatGPT search", "Google AI Mode/AI Overviews", "Gemini", "Copilot", "Perplexity"],
