@@ -10,6 +10,8 @@ from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://energydune.com'
+ENQUIRIES = ORIGIN + '/api/enquiries'
+ANALYTICS = ORIGIN + '/api/analytics'
 routes = json.loads((ROOT / 'site/routes.json').read_text())
 by_path = {item['path']: item for item in routes}
 assert len(by_path) == len(routes), 'Duplicate canonical route'
@@ -17,6 +19,14 @@ titles = set()
 descriptions = set()
 grade_links = {'en': {}, 'fr': {}}
 category_links = {'en': {}, 'fr': {}}
+
+# The loopback browser regression disables analytics. Check both published
+# clients here, independently of their generated script integrity hashes.
+for name, endpoint in (('app.js', ENQUIRIES), ('tracking.js', ANALYTICS)):
+    script = (ROOT / name).read_text()
+    assert endpoint in script and '.workers.dev' not in script, (name, 'unexpected API target')
+    assert "mode: 'same-origin'" in script and "redirect: 'error'" in script, (name, 'transport policy')
+assert html.parse(str(ROOT / 'site/mail.html')).xpath('//meta[@name="dune-enquiry-endpoint"]/@content') == [ENQUIRIES]
 
 
 def target(path):
@@ -26,9 +36,7 @@ def target(path):
 def check_security(doc, path):
     # Check published bytes independently of the generator, including the custom 404.
     mail = path in ('/mail/', '/fr/mail/')
-    worker = 'https://energydune-enquiries.tonygu0826.workers.dev/enquiries'
-    stats = 'https://energydune-insights.tonygu0826.workers.dev/events'
-    connect = (worker + ' ' + stats if mail else stats) if path.endswith('/') or path == '/404.html' else "'none'"
+    connect = (ENQUIRIES + ' ' + ANALYTICS if mail else ANALYTICS) if path.endswith('/') or path == '/404.html' else "'none'"
     expected = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
                 "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; "
                 f"connect-src {connect}")
@@ -37,7 +45,7 @@ def check_security(doc, path):
     assert doc.xpath('//meta[@http-equiv]') == [head[1]], path
     assert head[1].get('http-equiv') == 'Content-Security-Policy' and head[1].get('content') == expected, path
     assert doc.xpath('//meta[@name="referrer"]') == [head[2]] and head[2].get('content') == 'no-referrer', path
-    assert doc.xpath('//meta[@name="dune-enquiry-endpoint"]/@content') == ([worker] if mail else []), path
+    assert doc.xpath('//meta[@name="dune-enquiry-endpoint"]/@content') == ([ENQUIRIES] if mail else []), path
     assert not doc.xpath('//base | //object | //embed | //iframe | //style | //*[@style or @formaction]'), path
     assert not any(k.startswith('on') for el in doc.iter() for k in el.attrib), path
     assert all(action in ('/mail/', '/fr/mail/') for action in doc.xpath('//form/@action')), path

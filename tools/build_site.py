@@ -25,7 +25,8 @@ CONTENT = json.loads((ROOT / 'site/content.json').read_text())
 PILLAR = json.loads((ROOT / 'site/pillar.json').read_text())
 ENQUIRY_GRADES = json.loads((ROOT / 'site/enquiry-grades.json').read_text())
 ORIGIN = CONFIG['origin']
-ENQUIRY_ENDPOINT = 'https://energydune-enquiries.tonygu0826.workers.dev/enquiries'
+ENQUIRY_ENDPOINT = 'https://energydune.com/api/enquiries'
+ANALYTICS_ENDPOINT = 'https://energydune.com/api/analytics'
 VERSION = CONFIG['cache_version']
 PUBLISHED = CONFIG['updated']
 PAGE_UPDATES = CONFIG['page_updates']
@@ -122,8 +123,9 @@ def script_tag(name, attributes=''):
 
 def head(path, other, lang, title, description, structured, css=('styles.css', 'seo.css'), script=False, endpoint=False, index=True, catalogue_page=False):
     # A meta policy applies only to subsequent markup. Keep it before all loads.
-    stats = 'https://energydune-insights.tonygu0826.workers.dev/events'
-    connect = (ENQUIRY_ENDPOINT + ' ' + stats if endpoint else stats) if 'styles.css' in css else "'none'"
+    connect = ANALYTICS_ENDPOINT if 'styles.css' in css else "'none'"
+    if endpoint:
+        connect = ENQUIRY_ENDPOINT + ' ' + ANALYTICS_ENDPOINT
     policy = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
               "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; "
               f"connect-src {connect}")

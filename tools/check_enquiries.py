@@ -25,7 +25,8 @@ MOCK = r"""
   // The original fetch function is never invoked. Constructing a Response does no I/O.
   Object.defineProperty(window, 'fetch', {configurable:false, writable:false, value:async (url, options={}) => {
     const target = document.querySelector('meta[name="dune-enquiry-endpoint"]')?.content;
-    if (!target || String(url)!==target || !(new URL(target).pathname==='/enquiries') ||
+    if (target !== 'https://energydune.com/api/enquiries' || String(url) !== target ||
+        options.mode !== 'same-origin' || options.cache !== 'no-store' ||
         options.method !== 'POST' || options.credentials !== 'omit' || options.redirect !== 'error' ||
         new Headers(options.headers).get('content-type') !== 'application/json') {
       faults.push('Unexpected fetch target, method, credentials, redirect or headers.');

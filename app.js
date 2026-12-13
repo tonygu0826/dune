@@ -715,11 +715,8 @@ function prepareInquiryRequest() {
 
 function getInquiryEndpoint() {
   const configured = document.querySelector('meta[name="dune-enquiry-endpoint"]')?.content;
-  if (!configured) return null;
-  try {
-    const endpoint = new URL(configured);
-    return endpoint.protocol === 'https:' && !endpoint.username && !endpoint.password && endpoint.pathname === '/enquiries' && !endpoint.search && !endpoint.hash ? endpoint.href : null;
-  } catch { return null; }
+  // Only the exact public API route may receive the form, even on a mirrored page.
+  return configured === 'https://energydune.com/api/enquiries' ? configured : null;
 }
 
 async function submitInquiry() {
@@ -738,6 +735,7 @@ async function submitInquiry() {
     }
     const response = await fetch(endpoint, {
       method: 'POST',
+      mode: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(activeRequest),
       credentials: 'omit',

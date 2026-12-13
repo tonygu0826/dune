@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const site = 'https://energydune.com';
-  const endpoint = 'https://energydune-insights.tonygu0826.workers.dev/events';
+  const endpoint = 'https://energydune.com/api/analytics';
   if (location.origin !== site) return;
   const opt = 'dune.stats.off';
   const stamp = 'dune.stats.day';
@@ -112,7 +112,7 @@
       if (first) localStorage.setItem(stamp, day);
       const body = JSON.stringify({ event, source: day === initialDay ? source : 'direct', lang: lang(), page, product, first });
       // Fire once. No retries, queue, cookies, referrer or change to the enquiry transport.
-      void fetch(endpoint, { method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store',
+      void fetch(endpoint, { method: 'POST', mode: 'same-origin', credentials: 'omit', cache: 'no-store',
         redirect: 'error', keepalive: true, referrerPolicy: 'no-referrer',
         headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body }).catch(() => {});
     });
