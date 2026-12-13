@@ -121,6 +121,13 @@
   right: 13px;
 }
 
+.line-spec a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 .quote-line .line-spec {
   clear: both;
   color: var(--muted);
@@ -178,4 +185,86 @@
   .family:has(.pick-grade:not([hidden])) .grade-columns {
     padding-right: 50px;
   }
+}
+
+/* Compare the data-sheet values within a series, using the same grade order. */
+.grade-compare {
+  margin-top: 12px;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.grade-compare summary {
+  padding: 12px 0;
+  color: var(--accent-ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.grade-compare table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.grade-compare th, .grade-compare td {
+  text-align: center;
+  padding: 10px 3px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.grade-compare th:first-child {
+  width: 37%;
+  text-align: left;
+  padding-left: 8px;
+}
+
+.grade-compare thead, .grade-compare tbody tr:nth-child(even) {
+  background: var(--paper);
+}
+
+.grade-compare small, #message-limit {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.grade-compare .catalogue-note {
+  margin: 10px 0 12px;
+}
+
+.pick-hint a {
+  display: inline-block;
+  font-weight: 600;
+}
+
+textarea:invalid + #message-limit {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .finder button {
+    flex: 1 0 auto;
+    padding-inline: 10px;
+  }
+  .grade-compare {
+    font-size: 12px;
+  }
+  .grade-compare th:first-child {
+    padding-left: 3px;
+    width: 34%;
+  }
+}
+
+.grade-compare .pick-grade {
+  margin: auto;
+  width: min(44px, 100%);
+  background-color: var(--surface);
+}
+.grade-compare .pick-grade[aria-pressed="true"] {
+  background-color: var(--ink);
 }

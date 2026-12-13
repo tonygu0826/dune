@@ -17,7 +17,10 @@ if (finder) {
       let n = 0;
       for (const row of section.querySelectorAll('[data-keywords]')) {
         const text = normalize(row.dataset.keywords);
-        row.hidden = (series && series !== section.dataset.family) || !terms.every(term => text.includes(term));
+        // A grade such as NLGI 0 must not match the year in a standard on every row.
+        const numbers = row.dataset.keywords.match(/\d+/g) || [];
+        row.hidden = (series && series !== section.dataset.family) || !terms.every(term =>
+          /^\d+$/.test(term) ? numbers.includes(term) : text.includes(term));
         row.closest('.catalogue-choice').hidden = row.hidden;
         if (!row.hidden) n++;
       }
@@ -44,37 +47,50 @@ if (finder) {
   const picks = [...document.querySelectorAll('[data-pick]')];
   const bar = document.querySelector('.quote-bar');
   const review = bar.querySelector('[data-review]');
+  const jumps = document.querySelectorAll('[data-jump]');
+  const comparePicks = [...document.querySelectorAll('[data-compare-pick]')];
+  const controls = [...picks, ...comparePicks];
+  const codeFor = el => el.dataset.pick || el.dataset.comparePick;
+  const comparison = [...document.querySelectorAll('.grade-compare')].find(el => '#' + el.id === location.hash);
+  if (comparison) comparison.open = true;
   const allowed = new Map(picks.map(btn => [btn.dataset.pick, btn.dataset.grade]));
   const given = new URLSearchParams(location.search).get('items') || '';
   const selected = new Set(given.split(',').filter(code => allowed.has(code)));
   function syncSelection() {
-    for (const button of picks) {
-      const picked = selected.has(button.dataset.pick);
+    for (const button of controls) {
+      const code = codeFor(button);
+      const picked = selected.has(code);
       button.hidden = false;
       button.setAttribute('aria-pressed', String(picked));
       button.firstElementChild.textContent = picked ? '✓' : '+';
       const verb = picked ? (fr ? 'Retirer du devis' : 'Remove from quote')
                           : (fr ? 'Ajouter au devis' : 'Add to quote');
-      button.setAttribute('aria-label', verb + ' · ' + button.dataset.grade);
+      button.setAttribute('aria-label', verb + ' · ' + allowed.get(code));
     }
     const ids = [...selected];
     bar.hidden = !ids.length;
+    for (const jump of jumps) {
+      jump.hidden = !ids.length;
+      jump.querySelector('span').textContent = ids.length;
+    }
+    for (const prompt of document.querySelectorAll('[data-prompt]')) prompt.hidden = !!ids.length;
     bar.querySelector('[data-picked]').textContent = ids.map(id => allowed.get(id)).join(' · ');
     const query = ids.length ? '?' + new URLSearchParams({ items: ids.join(',') }) : '';
     review.href = (fr ? '/fr/mail/' : '/mail/') + query;
     const link = document.querySelector('[data-language-link]');
-    link.href = new URL(link.href).pathname + query;
+    link.href = new URL(link.href).pathname + query + (comparison ? '#' + comparison.id : '');
     const current = new URL(location.href);
     if (ids.length) current.searchParams.set('items', ids.join(','));
     else current.searchParams.delete('items');
     if (current.href !== location.href) history.replaceState(null, '', current);
     // Browsing a technical sheet must not lose any previously selected grades.
-    for (const row of document.querySelectorAll('[data-keywords]')) {
+    for (const row of document.querySelectorAll('[data-keywords], [data-model]')) {
       row.href = new URL(row.href).pathname + query;
     }
   }
-  for (const button of picks) button.addEventListener('click', () => {
-    const slug = button.dataset.pick;
+  for (const footer of document.querySelectorAll('.grade-compare tfoot')) footer.hidden = false;
+  for (const button of controls) button.addEventListener('click', () => {
+    const slug = codeFor(button);
     if (!selected.delete(slug)) selected.add(slug);
     syncSelection();
   });
@@ -129,7 +145,7 @@ if (quote) {
     alternative.searchParams.set(combined.length > 1 ? 'item' : 'items', currentId);
     multi.href = alternative.href;
     if (selected.length) params.set('items', selected.join(','));
-    for (const link of document.querySelectorAll('.series-grades a, [data-language-link]')) {
+    for (const link of document.querySelectorAll('.series-grades a, [data-model], [data-language-link]')) {
       const next = new URL(link.href);
       next.search = params.toString();
       link.href = next.pathname + next.search;
