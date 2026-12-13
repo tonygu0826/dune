@@ -134,7 +134,20 @@
     "packTote": "IBC tote",
     "packCartridge": "Cartridge",
     "packBulk": "Bulk",
-    "unknownProduct": "This product link is incomplete. Choose a category and enter the product reference on your label."
+    "unknownProduct": "This product link is incomplete. Choose a category and enter the product reference on your label.",
+    "listTitle": "Your quote request",
+    "listIntro": "Enter a quantity and size for each product. All products share one destination and the same document requests.",
+    "listHeading": "Products to quote",
+    "listRemove": "Remove",
+    "listAdd": "Add another product",
+    "listSelect": "Choose a SINOPEC grade",
+    "listNote": "Additional notes (optional)",
+    "listHint": "Equipment, delivery dates or other requirements",
+    "listShared": "Destination and documents",
+    "listMissing": "Some product references were not recognised. Check your list before sending.",
+    "listQuantity": "Quantity and size",
+    "listComment": "Notes",
+    "listEmpty": "Choose at least one product."
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -271,6 +284,19 @@
     "packTote": "Conteneur (GRV)",
     "packCartridge": "Cartouche",
     "packBulk": "Vrac",
-    "unknownProduct": "Ce lien produit est incomplet. Choisissez une catégorie et indiquez la référence qui figure sur votre étiquette."
+    "unknownProduct": "Ce lien produit est incomplet. Choisissez une catégorie et indiquez la référence qui figure sur votre étiquette.",
+    "listTitle": "Votre demande de devis",
+    "listIntro": "Indiquez la quantité et le format de chaque produit. La destination et les documents demandés sont communs à tous les produits.",
+    "listHeading": "Produits demandés",
+    "listRemove": "Retirer",
+    "listAdd": "Ajouter un produit",
+    "listSelect": "Choisir un grade SINOPEC",
+    "listNote": "Précisions (facultatif)",
+    "listHint": "Équipement, dates de livraison ou autres exigences",
+    "listShared": "Destination et documents",
+    "listMissing": "Certaines références sont inconnues. Vérifiez votre liste avant l’envoi.",
+    "listQuantity": "Quantité et format",
+    "listComment": "Remarques",
+    "listEmpty": "Choisissez au moins un produit."
   }
 }

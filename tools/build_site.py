@@ -145,6 +145,9 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
         if name == 'seo.css' and path in PAGE_UPDATES:
             version = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
         tags.append(f'<link rel="stylesheet" href="/{name}?v={version}">')
+    if endpoint or catalogue_page:
+        version = hashlib.sha256((ROOT / 'quote-list.css').read_bytes()).hexdigest()[:12]
+        tags.append(f'<link rel="stylesheet" href="/quote-list.css?v={version}">')
     if endpoint:
         tags.append('<meta name="dune-enquiry-endpoint" content="https://energydune-enquiries.tonygu0826.workers.dev/enquiries">')
     if script:

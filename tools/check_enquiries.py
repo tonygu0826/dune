@@ -202,6 +202,49 @@ def run_one(page, origin, lang, record, ui):
     return payload
 
 
+def run_list(page, origin, lang):
+    """Exercise the real list controls, with the same fetch mock as a single enquiry."""
+    prefix = '/fr/' if lang == 'fr' else '/'
+    page.goto(origin + prefix + 'products/sinopec/')
+    loc = page.locator
+    selected = [('aw-46', '3 × 200 L', 'drum'), ('tulux-t700-15w-40', '7 × 20 L', 'pail')]
+    for slug, _, _ in selected:
+        loc(f'[data-pick="{slug}"]').click()
+    with page.expect_navigation(wait_until='load'):
+        loc('[data-review]').click()
+    check(loc('[data-line]').count() == 2, lang, 'quote selection')
+    for slug, amount, pack in selected:
+        row = loc(f'[data-line="{slug}"]')
+        row.locator('[data-amount]').fill(amount)
+        row.locator('[data-packaging]').select_option(value=pack)
+    for field, value in [('name', 'Test'), ('email', 'buyer@example.invalid'), ('company', 'Offline QA')]:
+        loc(f'[name="{field}"]').fill(value)
+    loc('[name=documents]').first.check()
+    for _ in range(2):
+        loc('[data-language-link]').click()
+        check(set(parse_qs(urlsplit(page.url).query)) == {'items'}, 'unexpected draft parameters')
+        check(loc('[name=email]').input_value() == 'buyer@example.invalid', 'draft lost')
+    loc('[data-add-product]').select_option('aw-68')
+    loc('[data-line="aw-68"] button').click()
+    loc('#inquiry-form button[type=submit]').click()
+    loc('#inquiry-result[data-state=error]').wait_for()
+    loc('#send-inquiry').click()
+    loc('#inquiry-result[data-state=accepted]').wait_for()
+    calls = page.evaluate('window.__localMail.calls')
+    check(len(calls) == 2 and calls[0] == calls[1], lang, 'multi-item retry')
+    data = json.loads(calls[0])
+    check(data['interest'] == 'industrial' and data['documents'] == ['TDS / PDS'], lang, 'routing')
+    packs = ('Fût', 'Seau') if lang == 'fr' else ('Drum', 'Pail')
+    check(data['message'].count('SINOPEC') == 2 and 'AW 68' not in data['message'], 'stale line')
+    for i, (_, amount, _) in enumerate(selected):
+        check(amount + ' · ' + packs[i] in data['message'], lang, 'missing quantity or packaging')
+    check(data['message'] in loc('#inquiry-preview').text_content(), 'list preview')
+    loc('#edit-inquiry').click()
+    check(loc('[data-quote-list]').is_hidden() and not loc('[data-line]').count(), 'list reset')
+    check(loc('[name=message]').evaluate('el=>el.required && el.maxLength===5000'), 'single form restored')
+    print(f'PASS {lang} multi-product list, language switch, retry, preview and reset')
+
+
 def main():
     products = json.loads((ROOT / 'site/sinopec.json').read_text())
     trans = json.loads((ROOT / 'site/ui-copy.json').read_text())
@@ -240,6 +283,7 @@ def main():
                     page.on('pageerror', lambda exc: errors.append(str(exc)))
                     for lang in ('en','fr'):
                         page.set_viewport_size({'width':1366 if lang=='en' else 390,'height':920})
+                        run_list(page, origin, lang)
                         for record in products:
                             captured.append(run_one(page,origin,lang,record,trans[lang]))
                             check(not errors and not blocked_writes, 'browser error or unexpected network writes',errors,blocked_writes)

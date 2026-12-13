@@ -29,8 +29,9 @@
   <link rel="icon" type="image/svg+xml" href="/assets/dune-symbol.svg?v=oil-amber-1">
   <link rel="stylesheet" href="/styles.css?v=search-us-ca-20261102-1">
   <link rel="stylesheet" href="/mail.css?v=search-us-ca-20261102-1">
+  <link rel="stylesheet" href="/quote-list.css?v=548b3ffa99f7">
   <meta name="dune-enquiry-endpoint" content="https://energydune-enquiries.tonygu0826.workers.dev/enquiries">
-  <script src="/app.js?v=2d38871f895e" defer></script>
+  <script src="/app.js?v=9437d22015c1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://energydune.com/#organization","name":"DUNE ENERGY GLOBAL","legalName":"DUNE ENERGY GLOBAL INC.","url":"https://energydune.com/","email":"info@energydune.com","description":"Energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications. Availability and specifications confirmed by quotation.","logo":{"@type":"ImageObject","@id":"https://energydune.com/#logo","url":"https://energydune.com/assets/dune-logo.svg","width":520,"height":180},"contactPoint":{"@type":"ContactPoint","contactType":"sales enquiries","email":"info@energydune.com","availableLanguage":["English","French"]}},{"@type":"WebSite","@id":"https://energydune.com/#website","url":"https://energydune.com/","name":"DUNE ENERGY GLOBAL","inLanguage":["en","fr"],"publisher":{"@id":"https://energydune.com/#organization"}},{"@type":"ContactPage","@id":"https://energydune.com/fr/mail/#webpage","url":"https://energydune.com/fr/mail/","name":"Demande de prix | DUNE ENERGY GLOBAL","description":"Envoyez une demande de produits et d’approvisionnement à DUNE ENERGY GLOBAL.","inLanguage":"fr","isPartOf":{"@id":"https://energydune.com/#website"},"publisher":{"@id":"https://energydune.com/#organization"},"mainEntity":{"@id":"https://energydune.com/#organization"}}]}</script>
 </head>
 <body class="mail-page" data-inquiry-page>
@@ -53,15 +54,23 @@
       <noscript><p class="mail-noscript">Activez JavaScript pour envoyer ce formulaire, ou écrivez directement à info@energydune.com.</p></noscript>
       <form id="inquiry-form" method="post">
         <div class="inquiry-honeypot" aria-hidden="true"><label>Website<input type="text" name="website" autocomplete="off" tabindex="-1" maxlength="254"></label></div>
+        <section class="quote-lines" data-quote-list hidden aria-labelledby="list-heading">
+          <h2 id="list-heading" data-i18n="listHeading">Produits demandés</h2>
+          <p role="status" data-invalid-list data-i18n="listMissing" hidden>Certaines références sont inconnues. Vérifiez votre liste avant l’envoi.</p>
+          <div data-lines></div>
+          <label class="add-line"><span data-i18n="listAdd">Ajouter un produit</span>
+            <select data-add-product><option value="" data-i18n="listSelect">Choisir un grade SINOPEC</option></select>
+          </label>
+        </section>
         <div class="form-row"><label><span><span data-i18n="nameLabel">Nom</span></span><input type="text" name="name" autocomplete="name" maxlength="254" required></label><label><span><span data-i18n="companyLabel">Entreprise</span></span><input type="text" name="company" autocomplete="organization" maxlength="254" required></label></div>
-        <div class="form-row"><label><span><span data-i18n="emailLabel">Courriel</span></span><input type="email" name="email" autocomplete="email" maxlength="254" required></label><label><span data-i18n="interestLabel">Catégorie de produits</span><select name="interest" required><option value="passenger" data-i18n="product1Title">Huiles moteur véhicules légers</option><option value="commercial" data-i18n="product2Title">Huiles moteur poids lourds</option><option value="industrial" data-i18n="product3Title">Lubrifiants industriels</option><option value="driveline" data-i18n="product4Title">Huiles de transmission</option><option value="grease" data-i18n="product5Title">Graisses lubrifiantes</option><option value="energy" data-i18n="product6Title">Produits énergétiques</option></select></label></div>
-        <div class="form-row"><label><span><span data-i18n="brandLabel">Marque</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span><input type="text" name="preferredBrand" autocomplete="off" maxlength="254" data-i18n-placeholder="brandPlaceholder" placeholder="Nom de la marque" list="brand-options"></label><label><span><span data-i18n="referenceLabel">Produit / référence</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span><input type="text" name="productReference" autocomplete="off" maxlength="254" data-i18n-placeholder="referencePlaceholder" placeholder="Nom ou code sur l’étiquette"></label></div>
+        <div class="form-row"><label><span><span data-i18n="emailLabel">Courriel</span></span><input type="email" name="email" autocomplete="email" maxlength="254" required></label><label data-single><span data-i18n="interestLabel">Catégorie de produits</span><select name="interest" required><option value="passenger" data-i18n="product1Title">Huiles moteur véhicules légers</option><option value="commercial" data-i18n="product2Title">Huiles moteur poids lourds</option><option value="industrial" data-i18n="product3Title">Lubrifiants industriels</option><option value="driveline" data-i18n="product4Title">Huiles de transmission</option><option value="grease" data-i18n="product5Title">Graisses lubrifiantes</option><option value="energy" data-i18n="product6Title">Produits énergétiques</option></select></label></div>
+        <div class="form-row" data-single><label><span><span data-i18n="brandLabel">Marque</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span><input type="text" name="preferredBrand" autocomplete="off" maxlength="254" data-i18n-placeholder="brandPlaceholder" placeholder="Nom de la marque" list="brand-options"></label><label><span><span data-i18n="referenceLabel">Produit / référence</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span><input type="text" name="productReference" autocomplete="off" maxlength="254" data-i18n-placeholder="referencePlaceholder" placeholder="Nom ou code sur l’étiquette"></label></div>
         <datalist id="brand-options"><option value="SINOPEC"></option><option value="Great Wall Lubricants"></option></datalist>
         <label><span data-i18n="messageLabel">Vos besoins</span><textarea name="message" rows="3" maxlength="5000" data-i18n-placeholder="messagePlaceholder" placeholder="Produit, quantité et livraison souhaitée" required></textarea></label>
         <details class="inquiry-specs">
           <summary data-i18n="moreSpecifications">Grade, emballage et documents</summary>
-          <div class="form-row"><label><span><span data-i18n="viscosityLabel">Grade de viscosité / consistance</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span><input type="text" name="viscosity" autocomplete="off" maxlength="254" data-i18n-placeholder="viscosityPlaceholder" placeholder="SAE 5W-30 / ISO VG 46 / NLGI 2"></label><label><span><span data-i18n="specificationLabel">Norme / homologation</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span><input type="text" name="specification" autocomplete="off" maxlength="254" data-i18n-placeholder="specificationPlaceholder" placeholder="API / ACEA / exigence OEM"></label></div>
-          <div class="form-row">
+          <div class="form-row" data-single><label><span><span data-i18n="viscosityLabel">Grade de viscosité / consistance</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span><input type="text" name="viscosity" autocomplete="off" maxlength="254" data-i18n-placeholder="viscosityPlaceholder" placeholder="SAE 5W-30 / ISO VG 46 / NLGI 2"></label><label><span><span data-i18n="specificationLabel">Norme / homologation</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span><input type="text" name="specification" autocomplete="off" maxlength="254" data-i18n-placeholder="specificationPlaceholder" placeholder="API / ACEA / exigence OEM"></label></div>
+          <div class="form-row" data-single>
             <label><span><span data-i18n="amountLabel">Quantité et format</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span><input type="text" name="quantity" autocomplete="off" maxlength="230" data-i18n-placeholder="quantityPlaceholder" placeholder="Ex. 4 × 20 L"></label>
             <label><span><span data-i18n="packLabel">Emballage souhaité</span> <small class="optional-label" data-i18n="optional">Facultatif</small></span>
               <select name="packaging">
@@ -80,6 +89,21 @@
         <p class="form-note"><span data-i18n="formNote">Nous utilisons vos coordonnées pour traiter cette demande.</span> <a href="/privacy-fr.html" data-legal-page="privacy" data-i18n="privacy">Politique de confidentialité</a></p>
         <button class="button button-dark form-submit" type="submit" disabled><span data-i18n="prepareInquiry">Envoyer la demande</span><span aria-hidden="true">↗</span></button>
       </form>
+      <template id="quote-line">
+        <fieldset class="quote-line">
+          <legend></legend>
+          <button type="button" data-remove></button>
+          <p class="line-spec"></p>
+          <div class="form-row">
+            <label><span data-i18n="listQuantity">Quantité et format</span>
+              <input data-amount type="text" maxlength="60" required autocomplete="off" data-i18n-placeholder="quantityPlaceholder" placeholder="Ex. 4 × 20 L">
+            </label>
+            <label><span data-i18n="packLabel">Emballage souhaité</span>
+              <select data-packaging></select>
+            </label>
+          </div>
+        </fieldset>
+      </template>
       <section class="inquiry-result" id="inquiry-result" hidden aria-live="polite">
         <h3 id="inquiry-result-title" tabindex="-1" data-i18n="inquiryReady">Votre demande a été transmise.</h3><p id="inquiry-result-body" data-i18n="inquiryReadyBody">Merci d’avoir contacté DUNE ENERGY GLOBAL.</p>
         <pre id="inquiry-preview"></pre>

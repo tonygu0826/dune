@@ -83,6 +83,9 @@ def index(lang, mail):
     search = 'Rechercher un produit ou un grade' if fr else 'Search by product or grade'
     all_label = 'Toutes les séries' if fr else 'All series'
     clear = 'Réinitialiser' if fr else 'Reset'
+    add = 'Ajouter au devis' if fr else 'Add to quote'
+    hint = ('Sélectionnez un ou plusieurs grades avec le bouton + pour demander un seul devis.' if fr else
+            'Use the + buttons to request one quote for multiple grades.')
     filters = [('', all_label), ('diesel', 'TULUX T700'), ('hydraulic', 'AW / L-HM')]
     buttons = ''.join(f'<button type="button" data-series="{key}" aria-pressed="{str(not key).lower()}">{title_text}</button>'
                       for key, title_text in filters)
@@ -91,6 +94,7 @@ def index(lang, mail):
         f'<label>{search}<input type="search" maxlength="80" placeholder="T700, 15W-40, AW 46…" autocomplete="off"></label>',
         f'<div role="group" aria-label="{all_label}">{buttons}</div></div>',
         f'<p class="matches" role="status" hidden><span></span><button type="button" data-clear>{clear}</button></p>',
+        f'<p class="pick-hint" data-pick-hint hidden>{hint}</p>',
         '<div class="catalogue-grid">'
     ]
     for key, items in FAMILIES.items():
@@ -108,14 +112,28 @@ def index(lang, mail):
             keywords = ' '.join([item['name'], item['grade'], item['standard'], family_name('en', key), family_name('fr', key)])
             info = [item['grade'], *(f'{name} {value}' for name, _, value in m[:2])]
             parts.append(
+                '<div class="catalogue-choice">'
                 f'<a class="catalogue-row" data-keywords="{esc(keywords)}" href="{path(lang, item)}" aria-label="{esc(", ".join(info))}">'
                 f'<strong>{esc(item["grade"])}</strong><span>{number(lang, item["values"][0])}</span>'
                 f'<span>{number(lang, item["values"][1])}</span><span aria-hidden="true">→</span></a>'
+            )
+            grade_label = esc(item['grade'])
+            parts.append(
+                f'<button type="button" class="pick-grade" data-pick="{item["slug"]}" data-grade="{grade_label}" '
+                f'aria-label="{add} · {grade_label}" aria-pressed="false" hidden><span aria-hidden="true">+</span></button></div>'
             )
         caption = ('Viscosités typiques. Sélectionnez un grade pour consulter la fiche.' if fr else
                    'Typical viscosity values. Select a grade for the full data summary.')
         parts.append(f'<p class="catalogue-note">{caption}</p></section>')
     parts.append('</div>')
+    basket = 'Votre sélection' if fr else 'Your selection'
+    review = 'Préparer la demande' if fr else 'Review your quote request'
+    remove = 'Tout retirer' if fr else 'Clear selection'
+    parts.append(f'''<div class="quote-bar" hidden>
+<div class="quote-selected"><strong>{basket}</strong><span role="status" data-picked></span></div>
+<button type="button" data-empty>{remove}</button>
+<a class="button button-dark" href="{mail}" data-review>{review} <span aria-hidden="true">→</span></a>
+</div>''')
     more = 'Vous cherchez une autre référence ?' if fr else 'Looking for a different product?'
     ask = 'Précisez la référence sur l’étiquette' if fr else 'Enquire with the product code on your label'
     note = ('Le devis confirme le produit, le format et la disponibilité.' if fr else
@@ -166,6 +184,8 @@ def quote_panel(lang, item, mail, copy):
     sds = 'Fiche de données de sécurité (FDS)' if fr else 'Safety data sheet (SDS)'
     submit = 'Continuer' if fr else 'Continue to enquiry'
     note = 'Format et disponibilité à confirmer par devis.' if fr else 'Packaging and availability are confirmed by quotation.'
+    valid_ids = ','.join(product['slug'] for product in ITEMS)
+    multi = 'Demander plusieurs produits' if fr else 'Enquire about multiple products'
     packages = [('', 'packNone'), ('pail', 'packPail'), ('drum', 'packDrum'), ('tote', 'packTote'), ('bulk', 'packBulk')]
     options = ''.join(f'<option value="{code}">{esc(copy[key])}</option>' for code, key in packages)
     return f'''<aside class="content-aside quote-panel" id="request" tabindex="-1"><h2>{title}</h2>
@@ -178,4 +198,5 @@ def quote_panel(lang, item, mail, copy):
 <label><input type="checkbox" name="sds" value="1">{sds}</label>
 </fieldset>
 <button type="submit" class="button button-dark">{submit} <span aria-hidden="true">→</span></button>
-</form><p class="catalogue-note">{note}</p></aside>'''
+</form><a class="quote-more" data-many data-valid-items="{valid_ids}" href="{mail}?items={item['slug']}">{multi}</a>
+<p class="catalogue-note">{note}</p></aside>'''

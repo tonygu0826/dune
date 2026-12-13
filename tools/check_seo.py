@@ -123,6 +123,11 @@ for lang in ('en', 'fr'):
     catalogue = html.parse(str(target(base)))
     links = catalogue.xpath('//a[@data-keywords]/@href')
     assert links == [base + p['slug'] + '/' for p in products]
+    assert catalogue.xpath('//button/@data-pick') == [p['slug'] for p in products]
+    assert catalogue.xpath('//a[@data-review]/@href') == [prefix + '/mail/']
+    mail_doc = html.parse(str(target(prefix + '/mail/')))
+    assert mail_doc.xpath('//form[@id="inquiry-form"]//*[@data-quote-list]//select[@data-add-product]')
+    assert mail_doc.xpath('//template[@id="quote-line"]//input[@data-amount and @required]')
     assert all(p in by_path for p in [base, *links])
     for entry in ('/', '/products/', '/fr/lubrifiants/' if prefix else '/lubricants/'):
         start = entry if entry.startswith('/fr/') else prefix + entry
@@ -138,6 +143,7 @@ for lang in ('en', 'fr'):
         fields = detail.xpath('//form[@data-quote and @method="get" and @action=$mail]', mail=prefix + '/mail/')
         assert len(fields) == 1
         assert fields[0].xpath('.//*[@name="item"]/@value') == [product['slug']]
+        assert detail.xpath('//a[@data-many]/@href') == [prefix + '/mail/?items=' + product['slug']]
         assert set(fields[0].xpath('.//input/@name | .//select/@name')) == {'item', 'pack', 'pds', 'sds'}
         assert fields[0].xpath('.//select[@name="pack"]/option/@value') == ['', 'pail', 'drum', 'tote', 'bulk']
         assert detail.xpath('//dl/div/dd/text()')[0] == product['standard']

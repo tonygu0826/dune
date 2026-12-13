@@ -134,7 +134,20 @@ const translations = {
     "packTote": "IBC tote",
     "packCartridge": "Cartridge",
     "packBulk": "Bulk",
-    "unknownProduct": "This product link is incomplete. Choose a category and enter the product reference on your label."
+    "unknownProduct": "This product link is incomplete. Choose a category and enter the product reference on your label.",
+    "listTitle": "Your quote request",
+    "listIntro": "Enter a quantity and size for each product. All products share one destination and the same document requests.",
+    "listHeading": "Products to quote",
+    "listRemove": "Remove",
+    "listAdd": "Add another product",
+    "listSelect": "Choose a SINOPEC grade",
+    "listNote": "Additional notes (optional)",
+    "listHint": "Equipment, delivery dates or other requirements",
+    "listShared": "Destination and documents",
+    "listMissing": "Some product references were not recognised. Check your list before sending.",
+    "listQuantity": "Quantity and size",
+    "listComment": "Notes",
+    "listEmpty": "Choose at least one product."
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -270,7 +283,20 @@ const translations = {
     "packTote": "Conteneur (GRV)",
     "packCartridge": "Cartouche",
     "packBulk": "Vrac",
-    "unknownProduct": "Ce lien produit est incomplet. Choisissez une catégorie et indiquez la référence qui figure sur votre étiquette."
+    "unknownProduct": "Ce lien produit est incomplet. Choisissez une catégorie et indiquez la référence qui figure sur votre étiquette.",
+    "listTitle": "Votre demande de devis",
+    "listIntro": "Indiquez la quantité et le format de chaque produit. La destination et les documents demandés sont communs à tous les produits.",
+    "listHeading": "Produits demandés",
+    "listRemove": "Retirer",
+    "listAdd": "Ajouter un produit",
+    "listSelect": "Choisir un grade SINOPEC",
+    "listNote": "Précisions (facultatif)",
+    "listHint": "Équipement, dates de livraison ou autres exigences",
+    "listShared": "Destination et documents",
+    "listMissing": "Certaines références sont inconnues. Vérifiez votre liste avant l’envoi.",
+    "listQuantity": "Quantité et format",
+    "listComment": "Remarques",
+    "listEmpty": "Choisissez au moins un produit."
   }
 };
 const enquiryGrades = [
@@ -396,6 +422,7 @@ const result = document.querySelector('#inquiry-result');
 const preview = document.querySelector('#inquiry-preview');
 const status = document.querySelector('#copy-status');
 let inquiryText = '';
+let writeQuoteList = null;
 const sendInquiryButton = document.querySelector('#send-inquiry');
 const inquiryResultTitle = document.querySelector('#inquiry-result-title');
 const inquiryResultBody = document.querySelector('#inquiry-result-body');
@@ -438,6 +465,7 @@ function enquiryData() {
   // The mail service and text export share one quantity / packaging field.
   const quantity = String(data.get('quantity') || '').trim();
   data.set('quantity', [quantity, data.get('packaging')].filter(Boolean).join(' · '));
+  if (writeQuoteList) writeQuoteList(data);
   return data;
 }
 
@@ -635,6 +663,174 @@ function redirectLegacyRoute() {
 }
 window.addEventListener('hashchange', redirectLegacyRoute);
 
+function enableDraftSwitch(link, refresh, isFinished) {
+  // Switch the draft in memory. Never put buyer-entered text in a URL or browser storage.
+  link.addEventListener('click', event => {
+    if (isFinished() || !result.hidden || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const next = language === 'fr' ? 'en' : 'fr';
+    const selections = [...form.querySelectorAll('select')].map(el => [el, el.selectedIndex]);
+    history.replaceState(null, '', link.href);
+    setLanguage(next);
+    for (const [el, index] of selections) el.selectedIndex = index;
+    refresh();
+    const canonical = document.querySelector('link[rel="alternate"][hreflang="' + next + '"]').href;
+    document.querySelector('link[rel="canonical"]').href = canonical;
+    document.querySelector('meta[property="og:url"]').content = canonical;
+    document.querySelector('meta[name="twitter:title"]').content = document.title;
+    document.querySelector('meta[name="twitter:description"]').content = translations[next].enquiryPageDescription;
+    document.querySelector('meta[property="og:locale"]').content = next === 'fr' ? 'fr_FR' : 'en_US';
+    document.querySelector('meta[property="og:locale:alternate"]').content = next === 'fr' ? 'en_US' : 'fr_FR';
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    const data = JSON.parse(schema.textContent);
+    const contact = data['@graph'].find(node => node['@type'] === 'ContactPage');
+    Object.assign(contact, { '@id': canonical + '#webpage', url: canonical, inLanguage: next,
+      name: document.title, description: translations[next].enquiryPageDescription });
+    schema.textContent = JSON.stringify(data);
+  });
+}
+
+// Product slugs are public. Amounts, notes and contact details stay in the form.
+function initQuoteList() {
+  const section = form.querySelector('[data-quote-list]');
+  const lines = section.querySelector('[data-lines]');
+  const add = section.querySelector('[data-add-product]');
+  const { interest, message, packaging } = form.elements;
+  const link = document.querySelector('[data-language-link]');
+  const docs = [...form.querySelectorAll('[name=documents]')];
+  const choices = new Map(productChoices.map(p => [p.slug, p]));
+  const requested = pageParameters.getAll('items').flatMap(value => value.split(',')).filter(Boolean);
+  const ids = [...new Set(requested)].filter(id => choices.has(id));
+  const url = lang => lang === 'fr' ? '/fr/mail/' : '/mail/';
+  const fields = [
+    ['.mail-heading h1', 'listTitle'], ['.mail-description', 'listIntro'],
+    ['[data-i18n="messageLabel"]', 'listNote'], ['.inquiry-specs summary', 'listShared']
+  ].map(([selector, key]) => {
+    const el = document.querySelector(selector);
+    return { el, key, original: el.dataset.i18n };
+  });
+  const current = () => [...lines.children];
+  const details = form.querySelector('.inquiry-specs');
+
+  function layout(active) {
+    section.hidden = !active;
+    form.classList.toggle('list-active', active);
+    form.querySelectorAll('[data-single]').forEach(el => { el.hidden = active; });
+    for (const { el, key, original } of fields) {
+      el.dataset.i18n = active ? key : original;
+      el.textContent = translations[language][el.dataset.i18n];
+    }
+    message.required = !active;
+    // Reserve room for five full line items within the Worker's 5,000-character limit.
+    message.maxLength = active ? 3500 : 5000;
+    message.dataset.i18nPlaceholder = active ? 'listHint' : 'messagePlaceholder';
+    message.placeholder = translations[language][message.dataset.i18nPlaceholder];
+    details.open = active;
+  }
+
+  function update() {
+    const t = translations[language];
+    const rows = current();
+    const picked = rows.map(row => row.dataset.line);
+    const first = choices.get(picked[0]);
+    if (first) interest.value = first.category;
+    for (const row of rows) {
+      const p = choices.get(row.dataset.line);
+      const remove = row.querySelector('[data-remove]');
+      remove.textContent = t.listRemove;
+      remove.setAttribute('aria-label', t.listRemove + ' ' + p.reference);
+      row.querySelector('[data-amount]').placeholder = t.quantityPlaceholder;
+    }
+    add.replaceChildren(new Option(t.listSelect, ''));
+    for (const p of productChoices) {
+      if (!picked.includes(p.slug)) add.add(new Option(p.reference, p.slug));
+    }
+    add.closest('label').hidden = picked.length === choices.size;
+    add.required = !rows.length;
+    add.setCustomValidity(rows.length ? '' : t.listEmpty);
+    const params = new URLSearchParams({ items: picked.join(',') });
+    const other = language === 'fr' ? 'en' : 'fr';
+    link.lang = link.hreflang = other;
+    link.href = url(other) + '?' + params;
+    history.replaceState(null, '', url(language) + '?' + params);
+  }
+
+  function append(id, initialPack = '') {
+    if (!choices.has(id) || current().some(row => row.dataset.line === id)) return;
+    const p = choices.get(id);
+    const row = document.querySelector('#quote-line').content.firstElementChild.cloneNode(true);
+    row.dataset.line = id;
+    row.querySelector('legend').textContent = 'SINOPEC ' + p.reference;
+    row.querySelector('.line-spec').textContent = p.grade + ' · ' + p.standard;
+    for (const el of row.querySelectorAll('[data-i18n]')) el.textContent = translations[language][el.dataset.i18n];
+    const pack = row.querySelector('[data-packaging]');
+    for (const opt of packaging.options) {
+      if (opt.value && !opt.dataset.pack) continue;
+      const option = opt.cloneNode(true);
+      option.value = opt.dataset.pack || '';
+      pack.add(option);
+    }
+    if ([...pack.options].some(o => o.value === initialPack)) pack.value = initialPack;
+    const amount = row.querySelector('[data-amount]');
+    amount.addEventListener('input', () => { amount.setCustomValidity(''); });
+    row.querySelector('[data-remove]').addEventListener('click', () => {
+      const next = row.nextElementSibling || row.previousElementSibling;
+      row.remove();
+      update();
+      (next?.querySelector('[data-amount]') || add).focus();
+    });
+    lines.append(row);
+    return amount;
+  }
+
+  // The Worker has one set of top-level product fields. Keep them specific to
+  // the first row, and include the full itemised request in the shared message.
+  function serialize(data) {
+    const t = translations[language];
+    const rows = current();
+    const text = rows.map((row, index) => {
+      const p = choices.get(row.dataset.line);
+      const amount = row.querySelector('[data-amount]').value.trim();
+      const pack = row.querySelector('[data-packaging]').selectedOptions[0];
+      const qty = [amount, pack.value ? pack.textContent : ''].filter(Boolean).join(' · ');
+      if (index === 0) {
+        data.set('interest', p.category);
+        data.set('preferredBrand', 'SINOPEC');
+        data.set('productReference', p.reference + (rows.length > 1 ? ' (1/' + rows.length + ')' : ''));
+        data.set('viscosity', p.grade);
+        data.set('specification', p.standard);
+        data.set('quantity', qty);
+      }
+      return (index + 1) + '. SINOPEC ' + p.reference + ' | ' + p.grade + ' | ' + p.standard + '\n   ' + qty;
+    });
+    const notes = message.value.trim();
+    data.set('message', t.listHeading + ' (' + rows.length + ')\n' + text.join('\n') +
+      (notes ? '\n\n' + t.listComment + '\n' + notes : ''));
+  }
+
+  layout(true);
+  section.querySelector('[data-invalid-list]').hidden = requested.every(id => choices.has(id));
+  ids.forEach((id, index) => append(id, index === 0 ? pageParameters.get('pack') : ''));
+  for (const box of docs) box.checked = pageParameters.get(box.value === 'SDS' ? 'sds' : 'pds') === '1';
+  add.addEventListener('change', () => {
+    const input = append(add.value);
+    update();
+    input?.focus();
+  });
+  update();
+  writeQuoteList = serialize;
+  enableDraftSwitch(link, update, () => !writeQuoteList);
+  form.addEventListener('reset', () => {
+    writeQuoteList = null;
+    lines.replaceChildren();
+    add.required = false;
+    add.setCustomValidity('');
+    layout(false);
+    history.replaceState(null, '', url(language));
+    link.href = url(language === 'fr' ? 'en' : 'fr');
+  }, { once: true });
+}
+
 function initProductEnquiry() {
   const { interest, productReference, preferredBrand, viscosity, packaging } = form.elements;
   const item = productChoices.find(p => p.slug === pageParameters.get('item'));
@@ -694,30 +890,7 @@ function initProductEnquiry() {
   packaging.addEventListener('change', syncProductLinks);
   for (const box of documents) box.addEventListener('change', syncProductLinks);
 
-  // Switch the draft in memory. Never put buyer-entered text in a URL or browser storage.
-  link.addEventListener('click', event => {
-    if (finished || !result.hidden || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const next = other();
-    const packIndex = packaging.selectedIndex;
-    history.replaceState(null, '', link.href);
-    setLanguage(next);
-    packaging.selectedIndex = packIndex;
-    syncProductLinks();
-    const canonical = document.querySelector('link[rel="alternate"][hreflang="' + next + '"]').href;
-    document.querySelector('link[rel="canonical"]').href = canonical;
-    document.querySelector('meta[property="og:url"]').content = canonical;
-    document.querySelector('meta[name="twitter:title"]').content = document.title;
-    document.querySelector('meta[name="twitter:description"]').content = translations[next].enquiryPageDescription;
-    document.querySelector('meta[property="og:locale"]').content = next === 'fr' ? 'fr_FR' : 'en_US';
-    document.querySelector('meta[property="og:locale:alternate"]').content = next === 'fr' ? 'en_US' : 'fr_FR';
-    const schema = document.querySelector('script[type="application/ld+json"]');
-    const data = JSON.parse(schema.textContent);
-    const contact = data['@graph'].find(node => node['@type'] === 'ContactPage');
-    Object.assign(contact, { '@id': canonical + '#webpage', url: canonical, inLanguage: next,
-      name: document.title, description: translations[next].enquiryPageDescription });
-    schema.textContent = JSON.stringify(data);
-  });
+  enableDraftSwitch(link, syncProductLinks, () => finished);
 
   // Remove only untouched defaults when an edit makes the selected reference obsolete.
   function detachProduct(keys) {
@@ -761,7 +934,7 @@ function initGradeEnquiry(category) {
 }
 
 if (form) {
-  if (!pageParameters.has('item')) {
+  if (!pageParameters.has('item') && !pageParameters.has('items')) {
     const category = pageParameters.get('category');
     if ([...form.elements.interest.options].some(option => option.value === category)) {
       form.elements.interest.value = category;
@@ -834,5 +1007,6 @@ if (form) {
 const year = document.querySelector('#year');
 if (year) year.textContent = String(new Date().getFullYear());
 setLanguage(language);
-if (form && pageParameters.has('item')) initProductEnquiry();
+if (form && pageParameters.has('items')) initQuoteList();
+else if (form && pageParameters.has('item')) initProductEnquiry();
 redirectLegacyRoute();
