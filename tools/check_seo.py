@@ -57,10 +57,16 @@ for item in routes:
     headings = [' '.join(h.text_content().split()) for h in doc.xpath('//article/section/h2')]
     assert len(headings) == len(set(headings)), (path, 'duplicate section')
     prefix = '/fr' if language == 'fr' else ''
+    if path.endswith('/'):
+        assert doc.xpath('//header//a[@data-quote-link]/span[@data-quote-count]'), path
+        assert doc.xpath('//head/script[@data-quote-ids and @defer and starts-with(@src,"/quote-state.js?v=")]'), path
+        assert bool(doc.xpath('//a[@data-quote-float]')) == (path != prefix + '/mail/'), path
     pillar = '/fr/lubrifiants/' if prefix else '/lubricants/'
     industrial = prefix + ('/products/lubrifiants-industriels/' if prefix else '/products/industrial-lubricants/')
     guide = prefix + '/guides/lubricant-selection/'
     if path == prefix + '/':
+        assert doc.xpath('//*[@class="hero-actions"]/a[@data-quote-link]'), path
+        assert doc.xpath('//*[@id="mobile-nav"]/a[@data-quote-link]'), path
         assert doc.xpath('//a[@href=$href]', href=prefix + '/products/#by-grade'), path
         for menu in ['desktop-nav', 'mobile-nav']:
             assert doc.xpath('//nav[@class=$menu]/a[@href=$dest]', menu=menu, dest=pillar), path
@@ -121,6 +127,7 @@ for lang in ('en', 'fr'):
     prefix = '/fr' if lang == 'fr' else ''
     base = prefix + '/products/sinopec/'
     catalogue = html.parse(str(target(base)))
+    assert catalogue.xpath('//script/@data-quote-ids') == [','.join(p['slug'] for p in products)]
     links = catalogue.xpath('//a[@data-keywords]/@href')
     assert links == [base + p['slug'] + '/' for p in products]
     assert catalogue.xpath('//button/@data-pick') == [p['slug'] for p in products]
@@ -135,6 +142,7 @@ for lang in ('en', 'fr'):
     for product, path in zip(products, links, strict=True):
         detail = html.parse(str(target(path)))
         assert detail.findtext('.//h1') == product['name']
+        assert detail.xpath('//button/@data-quote-add') == [product['slug']], path
         assert detail.xpath('//*[@aria-current="page" and @href=$url]/text()', url=path) == [product['grade']]
         assert product['grade'] in choices[product['family']]['grades']
         assert detail.xpath('//*[@id="request"]') and detail.xpath('//a[@href="#request"]')

@@ -28,6 +28,8 @@ python3 -m http.server 8000 --bind 0.0.0.0 --directory /workspace/dune
 
 英法目录位于 `/products/sinopec/` 和 `/fr/products/sinopec/`。使用 `site/sinopec.json` 统一维护型号及各版 PDS 数据，更新时同时核对[资料来源及测试说明](docs/SINOPEC-CATALOGUE.md)。目录的搜索和系列筛选在浏览器内完成。6 个系列的比较表、产品详情、型号切换和 34 份 PDF 摘要均有静态链接。比较表可以直接选择多个型号，询价单按型号提供包装偏好和对应语言的摘要。
 
+首页和顶部导航可直达 `/mail/?items=` 或 `/fr/mail/?items=`。产品详情和比较表的选择共用同一份清单。手机端选品后显示浮动入口。本标签页仅保留型号、包装和资料勾选，不保存个人信息与数量。维护跨页逻辑时同时运行 `python3 -B tools/check_enquiries.py` 验证单品、多品、退回和切换语言。
+
 ## 品牌资产
 
 - 标准 Logo：`assets/dune-logo.svg`

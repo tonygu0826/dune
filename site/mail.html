@@ -38,7 +38,11 @@
       <form id="inquiry-form" method="post">
         <div class="inquiry-honeypot" aria-hidden="true"><label>Website<input type="text" name="website" autocomplete="off" tabindex="-1" maxlength="254"></label></div>
         <section class="quote-lines" data-quote-list hidden aria-labelledby="list-heading">
-          <h2 id="list-heading" data-i18n="listHeading">Products to quote</h2>
+          <div class="quote-tools">
+            <h2 id="list-heading" data-i18n="listHeading" tabindex="-1">Products to quote</h2>
+            <a href="/products/sinopec/" data-browse><span data-i18n="browseGrades">Browse the catalogue</span> →</a>
+          </div>
+          <p class="quote-scope" data-selection-note data-i18n="listScope" hidden>This tab remembers your products, packaging and document choices. Enter quantities and contact details after browsing.</p>
           <p role="status" data-invalid-list data-i18n="listMissing" hidden>Check the product list</p>
           <div data-lines></div>
           <label class="add-line"><span data-i18n="listAdd">Add another product</span>

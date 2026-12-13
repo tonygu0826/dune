@@ -277,7 +277,7 @@
     "description": "Send an energy-product enquiry with the exact product, specification, volume, delivery format and destination. Supply details are confirmed by quotation.",
     "file": "products/energy-products/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/guides/lubricant-selection/",
@@ -577,7 +577,7 @@
     "description": "Précisez produit énergétique, spécification, volume, mode de livraison et destination dans votre demande. Les conditions sont confirmées par devis.",
     "file": "fr/products/produits-energetiques/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-11-02"
+    "lastmod": "2026-12-12"
   },
   {
     "path": "/fr/guides/lubricant-selection/",

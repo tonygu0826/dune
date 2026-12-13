@@ -203,6 +203,58 @@ def run_one(page, origin, lang, record, ui):
     return payload
 
 
+def run_navigation(page, origin, lang):
+    """Start at the homepage and follow the same list through products and history."""
+    root = origin + ('/fr' if lang == 'fr' else '')
+    loc = page.locator
+    def follow(selector):
+        with page.expect_navigation(wait_until='load'):
+            loc(selector).first.click()
+
+    def count(n):
+        check(loc('.site-header [data-quote-count]').first.inner_text() == str(n), 'wrong badge', page.url)
+        mobile = page.viewport_size['width'] <= 740
+        check(loc('[data-quote-float]').is_visible() == (mobile and n > 0 and '/mail/' not in page.url),
+              'wrong floating link state', page.url)
+
+    page.goto(root + '/')
+    count(0)
+    follow('.hero-actions [data-quote-link]')
+    check(loc('[data-add-product]').is_visible() and not loc('[data-line]').count(), 'empty list picker')
+    follow('[data-browse]')
+    loc('[data-pick="aw-46"]').click()
+    count(1)
+    follow('.catalogue-row[href*="/ep-lithium-2/"]')
+    toggle = loc('[data-quote-add]')
+    for n in (2, 1, 2):
+        toggle.click()
+        count(n)
+    loc('[name=pack]').select_option('cartridge')
+    loc('[name=sds]').check()
+    page.reload()
+    count(2)
+    check(toggle.get_attribute('aria-pressed') == 'true', 'lost detail selection')
+    follow('.site-header .brand')
+    count(2)
+    follow('[data-quote-float]' if page.viewport_size['width'] <= 740 else '.site-header [data-quote-link]')
+    check(loc('[data-packaging]').last.input_value() == 'cartridge', 'lost grease packaging')
+    check(loc('input[value=SDS]').is_checked(), 'lost document preference')
+    loc('[data-remove]').first.click()
+    loc('[name=email]').fill('private@example.invalid')
+    loc('[data-amount]').fill('private amount')
+    loc('[name=message]').fill('private note')
+    saved = page.evaluate('JSON.stringify([sessionStorage,localStorage,location.href])')
+    check('private' not in saved and 'ep-lithium-2' in saved, 'private data in URL or storage')
+    page.go_back(wait_until='load')
+    count(1)
+    follow('.hero-actions [data-quote-link]')
+    check(loc('[data-line]').count() == 1 and loc('[data-line]').get_attribute('data-line') == 'ep-lithium-2',
+          'wrong product after back')
+    loc('[data-remove]').click()
+    count(0)
+    print(f'PASS {lang} homepage, detail toggle, header, list preferences, privacy and history')
+
+
 def run_comparison(page, origin, lang):
     """Go from the selection guide to a comparison, its data sheets and a mixed quote."""
     root = origin + ('/fr' if lang == 'fr' else '')
@@ -242,6 +294,10 @@ def run_comparison(page, origin, lang):
     check(notes.evaluate('el => el.validity.customError'), 'missing length guard')
     notes.fill('sample')
     check(notes.evaluate('el => el.validity.valid'), 'sticky length guard')
+    for _ in range(3):
+        loc('[data-remove]').first.click()
+    check(not loc('[data-line]').count() and not page.evaluate("sessionStorage.getItem('dune.quote.v1')"),
+          'empty selection was not cleared')
     print(f'PASS {lang} selection guide, grade comparison, hydraulic cross-links, packaging, PDF and notes')
 
 
@@ -271,8 +327,10 @@ def run_list(page, origin, lang):
     loc('[data-line="aw-68"] button').click()
     loc('#inquiry-form button[type=submit]').click()
     loc('#inquiry-result[data-state=error]').wait_for()
+    check(loc('[data-quote-count]').first.inner_text() == '2', 'failed request lost list')
     loc('#send-inquiry').click()
     loc('#inquiry-result[data-state=accepted]').wait_for()
+    check(loc('[data-quote-count]').first.inner_text() == '0', 'accepted list not cleared')
     calls = page.evaluate('window.__localMail.calls')
     check(len(calls) == 2 and calls[0] == calls[1], lang, 'multi-item retry')
     data = json.loads(calls[0])
@@ -326,6 +384,7 @@ def main():
                     page.on('pageerror', lambda exc: errors.append(str(exc)))
                     for lang in ('en','fr'):
                         page.set_viewport_size({'width':1366 if lang=='en' else 390,'height':920})
+                        run_navigation(page, origin, lang)
                         run_comparison(page, origin, lang)
                         run_list(page, origin, lang)
                         for record in products:

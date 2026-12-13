@@ -225,7 +225,10 @@ def detail(lang, item, category_path, category_name):
     rows = ''.join(f'<div><dt>{esc(metric)} <small>{method}</small></dt><dd>{esc(value)}</dd></div>'
                    for metric, method, value in metrics(item, lang))
     jump = 'Demander un devis' if fr else 'Request a quote'
-    body = f'''<div class="quick-quote"><a class="button button-dark" href="#request">{jump} ↓</a></div>
+    add = 'Ajouter au devis' if fr else 'Add to quote'
+    body = f'''<div class="quick-quote">
+<button type="button" class="button quote-add" data-quote-add="{item['slug']}" aria-pressed="false" hidden>{add}</button>
+<a class="button button-dark" href="#request">{jump} ↓</a></div>
 <section class="content-section product-data">
 <h2>{heading}</h2>{series_links(lang, key, item)}
 <dl><div><dt>{performance}</dt><dd>{esc(item["standard"])}</dd></div>{rows}</dl>
@@ -247,7 +250,6 @@ def quote_panel(lang, item, mail, copy):
     sds = 'Fiche de données de sécurité (FDS)' if fr else 'Safety data sheet (SDS)'
     submit = 'Continuer' if fr else 'Continue to enquiry'
     note = 'Format et disponibilité à confirmer par devis.' if fr else 'Packaging and availability are confirmed by quotation.'
-    valid_ids = ','.join(product['slug'] for product in ITEMS)
     multi = 'Demander plusieurs produits' if fr else 'Enquire about multiple products'
     packages = [('', 'packNone')] + [(code, 'pack' + code.title()) for code in packs(item)]
     options = ''.join(f'<option value="{code}">{esc(copy[key])}</option>' for code, key in packages)
@@ -261,5 +263,5 @@ def quote_panel(lang, item, mail, copy):
 <label><input type="checkbox" name="sds" value="1">{sds}</label>
 </fieldset>
 <button type="submit" class="button button-dark">{submit} <span aria-hidden="true">→</span></button>
-</form><a class="quote-more" data-many data-valid-items="{valid_ids}" href="{mail}?items={item['slug']}">{multi}</a>
+</form><a class="quote-more" data-many href="{mail}?items={item['slug']}">{multi}</a>
 <p class="catalogue-note">{note}</p></aside>'''

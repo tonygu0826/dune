@@ -145,9 +145,12 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
         if name == 'seo.css' and path in PAGE_UPDATES:
             version = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
         tags.append(f'<link rel="stylesheet" href="/{name}?v={version}">')
-    if endpoint or catalogue_page:
+    if 'styles.css' in css:
         version = hashlib.sha256((ROOT / 'quote-list.css').read_bytes()).hexdigest()[:12]
         tags.append(f'<link rel="stylesheet" href="/quote-list.css?v={version}">')
+        version = hashlib.sha256((ROOT / 'quote-state.js').read_bytes()).hexdigest()[:12]
+        ids = ','.join(item['slug'] for item in catalogue.ITEMS)
+        tags.append(f'<script src="/quote-state.js?v={version}" data-quote-ids="{ids}" defer></script>')
     if endpoint:
         tags.append('<meta name="dune-enquiry-endpoint" content="https://energydune-enquiries.tonygu0826.workers.dev/enquiries">')
     if script:
@@ -167,14 +170,29 @@ def register(path, other, lang, title, description, document, kind, modified=Tru
     ROUTES.append({'path': path, 'alternate': other, 'language': lang, 'title': title, 'description': description, 'file': file_for(path), 'kind': kind, 'lastmod': PAGE_UPDATES.get(path, PUBLISHED) if modified else None})
 
 
+def quote_entry(lang, placement='header'):
+    # A static catalogue link remains available if scripts are disabled.
+    icon = ('<svg width="19" height="20" viewBox="0 0 20 21" fill="none" stroke="currentColor" '
+            'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M6 3.5H3v16h14v-16h-3M6.5 8h7M6.5 12h7M6.5 16h4"/>'
+            '<rect x="6.5" y="1" width="7" height="4" rx="1"/></svg>')
+    key = 'multiQuote' if placement in ('hero', 'category') else 'quoteNav'
+    attrs = ' data-quote-float hidden' if placement == 'float' else ''
+    live = ' aria-live="polite"' if placement == 'header' else ''
+    badge = '' if placement == 'hero' else f'<span class="quote-count" data-quote-count{live}>0</span>'
+    return (f'<a class="quote-access quote-{placement}" href="{catalogue.path(lang)}" data-quote-link{attrs}>'
+            f'{icon}<span class="quote-label" data-i18n="{key}">{e(COPY[lang][key])}</span>{badge}</a>')
+
+
 def render_header(lang, other):
     ui = UI[lang]
     return f'''<a class="skip-link" href="#main">{e(COPY[lang]['skip'])}</a>
 <header class="site-header"><div class="content-header-inner">
 <a class="brand" href="{home(lang)}" aria-label="{e(COPY[lang]['home'])}"><img class="brand-logo" src="/assets/dune-logo-light.svg?v=logo-align-1" width="520" height="180" alt="DUNE ENERGY GLOBAL"></a>
 <nav class="content-nav" aria-label="{e(COPY[lang]['navLabel'])}"><a href="{route(PILLAR, lang)}">{'Lubrifiants' if lang == 'fr' else 'Lubricants'}</a><a href="{prefix(lang)}/products/">{e(ui['products'])}</a><a href="{route(GUIDE, lang)}">{e(ui['guide'])}</a><a href="{prefix(lang)}/about/">{e(ui['about'])}</a></nav>
+{quote_entry(lang)}
 <a class="content-language" data-language-link href="{other}" hreflang="{'fr' if lang == 'en' else 'en'}" lang="{'fr' if lang == 'en' else 'en'}" aria-label="{e(ui['language'])}">{'FR' if lang == 'en' else 'EN'}</a>
-</div></header>'''
+</div></header>{quote_entry(lang, 'float')}'''
 
 
 def footer(lang):
@@ -343,7 +361,13 @@ def render_category_or_guide(page, lang):
     if sources:
         body += '<section class="content-section"><h2>' + e(ui['references']) + '</h2><p>' + e(ui['reference_note']) + '</p><ul class="source-list">' + ''.join(f'<li id="reference-{e(source["id"])}"><a href="{e(source["url"])}">{e(source.get("title_" + lang, source.get("title", source["id"])))}</a></li>' for source in sources) + '</ul></section>'
     body += cta(lang, None if is_guide or is_pillar else page['id']) + related(lang, page['id'])
-    aside = '' if is_guide or is_pillar else '<aside class="content-aside"><h2>' + e(ui['summary']) + '</h2><p>' + e(text['summary']) + '</p><p>' + e(ui['specifications']) + '</p><a class="text-link" href="' + e(mail(lang, page['id'])) + '">' + e(ui['enquiry']) + '</a><p><a href="' + route(GUIDE, lang) + '">' + e(ui['guide']) + '</a></p></aside>'
+    aside = ''
+    if not is_guide and not is_pillar:
+        aside = (
+            f'<aside class="content-aside"><h2>{e(ui["summary"])}</h2><p>{e(text["summary"])}</p>'
+            f'<p>{e(ui["specifications"])}</p><a class="text-link" href="{e(mail(lang, page["id"]))}">{e(ui["enquiry"])}</a>'
+            f'{quote_entry(lang, "category")}<p><a href="{route(GUIDE, lang)}">{e(ui["guide"])}</a></p></aside>'
+        )
     extra = {'dateModified': updated}
     if is_pillar:
         extra['about'] = {'@type': 'Thing', 'name': text['title']}
@@ -475,7 +499,11 @@ def render_existing_template(lang, is_mail=False):
     switch.set('lang', other_lang)
     switch.set('data-language-link', '')
     switch.set('aria-label', COPY[lang]['switchLanguage'])
+    switch.addprevious(html.fragment_fromstring(quote_entry(lang)))
     if not is_mail:
+        body.find('header').addnext(html.fragment_fromstring(quote_entry(lang, 'float')))
+        body.xpath('//*[@id="mobile-nav"]')[0].append(html.fragment_fromstring(quote_entry(lang, 'menu')))
+        body.xpath('//*[@class="hero-actions"]')[0].append(html.fragment_fromstring(quote_entry(lang, 'hero')))
         for nav in body.xpath('//nav[@class="desktop-nav" or @id="mobile-nav"]'):
             link = etree.Element('a', href=route(PILLAR, lang))
             link.text = 'Lubrifiants' if lang == 'fr' else 'Lubricants'
@@ -506,7 +534,9 @@ def render_existing_template(lang, is_mail=False):
         products.append(strip)
         about = body.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," about-copy ")]')[0]
         about.append(html.fragment_fromstring('<a class="text-link" href="' + prefix(lang) + '/about/">' + e(UI[lang]['about']) + ' <span aria-hidden="true">↗</span></a>'))
-    elif lang == 'fr':
+    else:
+        body.xpath('//*[@data-browse]')[0].set('href', catalogue.path(lang))
+    if is_mail and lang == 'fr':
         for node in body.xpath('//noscript/p'):
             node.text = 'Activez JavaScript pour envoyer ce formulaire, ou écrivez directement à info@energydune.com.'
     title = COPY[lang]['enquiryPageTitle' if is_mail else 'pageTitle']

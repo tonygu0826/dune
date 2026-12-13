@@ -29,9 +29,10 @@
   <link rel="icon" type="image/svg+xml" href="/assets/dune-symbol.svg?v=oil-amber-1">
   <link rel="stylesheet" href="/styles.css?v=search-us-ca-20261102-1">
   <link rel="stylesheet" href="/mail.css?v=search-us-ca-20261102-1">
-  <link rel="stylesheet" href="/quote-list.css?v=8fc3baca9272">
+  <link rel="stylesheet" href="/quote-list.css?v=0ae18ea4ae79">
+  <script src="/quote-state.js?v=98fdd0250266" data-quote-ids="tulux-t700-10w-30,tulux-t700-15w-40,aw-32,aw-46,aw-68,l-hv-32,l-hv-46,l-ckd-150,l-ckd-220,l-ckd-320,ep-lithium-0,ep-lithium-1,ep-lithium-2,to-4-10w,to-4-30,to-4-50,to-4-60" defer></script>
   <meta name="dune-enquiry-endpoint" content="https://energydune-enquiries.tonygu0826.workers.dev/enquiries">
-  <script src="/app.js?v=325b7caf0288" defer></script>
+  <script src="/app.js?v=837f6e4ed1dd" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://energydune.com/#organization","name":"DUNE ENERGY GLOBAL","legalName":"DUNE ENERGY GLOBAL INC.","url":"https://energydune.com/","email":"info@energydune.com","description":"Energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications. Availability and specifications confirmed by quotation.","logo":{"@type":"ImageObject","@id":"https://energydune.com/#logo","url":"https://energydune.com/assets/dune-logo.svg","width":520,"height":180},"contactPoint":{"@type":"ContactPoint","contactType":"sales enquiries","email":"info@energydune.com","availableLanguage":["English","French"]}},{"@type":"WebSite","@id":"https://energydune.com/#website","url":"https://energydune.com/","name":"DUNE ENERGY GLOBAL","inLanguage":["en","fr"],"publisher":{"@id":"https://energydune.com/#organization"}},{"@type":"ContactPage","@id":"https://energydune.com/mail/#webpage","url":"https://energydune.com/mail/","name":"Product enquiry | DUNE ENERGY GLOBAL","description":"Send a product and supply enquiry to DUNE ENERGY GLOBAL.","inLanguage":"en","isPartOf":{"@id":"https://energydune.com/#website"},"publisher":{"@id":"https://energydune.com/#organization"},"mainEntity":{"@id":"https://energydune.com/#organization"}}]}</script>
 </head>
 <body class="mail-page" data-inquiry-page>
@@ -40,7 +41,7 @@
     <div class="mail-header-inner">
       <a class="brand" href="/" data-home-link aria-label="DUNE ENERGY GLOBAL — home"><img class="brand-logo" src="/assets/dune-logo-light.svg?v=logo-align-1" width="520" height="180" alt="DUNE ENERGY GLOBAL" decoding="async"></a>
       <a class="mail-back" href="/" data-home-link><span aria-hidden="true">←</span><span data-i18n="backToWebsite">Back to website</span></a>
-      <a class="language-switch" aria-label="Switch to French" href="/fr/mail/" hreflang="fr" lang="fr" data-language-link=""><span class="language-current">EN</span><span class="language-divider">/</span><span class="language-next">FR</span></a>
+      <a class="quote-access quote-header" href="/products/sinopec/" data-quote-link><svg width="19" height="20" viewbox="0 0 20 21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5H3v16h14v-16h-3M6.5 8h7M6.5 12h7M6.5 16h4"></path><rect x="6.5" y="1" width="7" height="4" rx="1"></rect></svg><span class="quote-label" data-i18n="quoteNav">Quote list</span><span class="quote-count" data-quote-count aria-live="polite">0</span></a><a class="language-switch" aria-label="Switch to French" href="/fr/mail/" hreflang="fr" lang="fr" data-language-link=""><span class="language-current">EN</span><span class="language-divider">/</span><span class="language-next">FR</span></a>
     </div>
   </header>
   <main class="mail-main" id="main">
@@ -55,7 +56,11 @@
       <form id="inquiry-form" method="post">
         <div class="inquiry-honeypot" aria-hidden="true"><label>Website<input type="text" name="website" autocomplete="off" tabindex="-1" maxlength="254"></label></div>
         <section class="quote-lines" data-quote-list hidden aria-labelledby="list-heading">
-          <h2 id="list-heading" data-i18n="listHeading">Products to quote</h2>
+          <div class="quote-tools">
+            <h2 id="list-heading" data-i18n="listHeading" tabindex="-1">Products to quote</h2>
+            <a href="/products/sinopec/" data-browse><span data-i18n="browseGrades">Browse the catalogue</span> →</a>
+          </div>
+          <p class="quote-scope" data-selection-note data-i18n="listScope" hidden>This tab remembers products, packaging and document choices. Enter quantities and contact details after browsing.</p>
           <p role="status" data-invalid-list data-i18n="listMissing" hidden>Some product references were not recognised. Check your list before sending.</p>
           <div data-lines></div>
           <label class="add-line"><span data-i18n="listAdd">Add another product</span>

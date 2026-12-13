@@ -120,6 +120,13 @@ async function submitInquiry() {
       throw new Error('Enquiry submission was not confirmed');
     }
     inquiryPhase = 'accepted';
+    if (writeQuoteList) {
+      // Clear only an accepted multi-product request. A failed attempt or
+      // an independent single-product enquiry leaves the list intact.
+      duneQuote.save([]);
+      history.replaceState(null, '', language === 'fr' ? '/fr/mail/' : '/mail/');
+      document.querySelector('[data-language-link]').href = language === 'fr' ? '/mail/' : '/fr/mail/';
+    }
   } catch {
     inquiryPhase = 'error';
   } finally {
@@ -266,6 +273,7 @@ function enableDraftSwitch(link, refresh, isFinished) {
     setLanguage(next);
     for (const [el, index] of selections) el.selectedIndex = index;
     refresh();
+    window.duneQuote?.paint();
     const canonical = document.querySelector('link[rel="alternate"][hreflang="' + next + '"]').href;
     document.querySelector('link[rel="canonical"]').href = canonical;
     document.querySelector('meta[property="og:url"]').content = canonical;
@@ -292,7 +300,6 @@ function initQuoteList() {
   const docs = [...form.querySelectorAll('[name=documents]')];
   const choices = new Map(productChoices.map(p => [p.slug, p]));
   const requested = pageParameters.getAll('items').flatMap(value => value.split(',')).filter(Boolean);
-  const ids = [...new Set(requested)].filter(id => choices.has(id));
   const url = lang => lang === 'fr' ? '/fr/mail/' : '/mail/';
   const fields = [
     ['.mail-heading h1', 'listTitle'], ['.mail-description', 'listIntro'],
@@ -313,6 +320,7 @@ function initQuoteList() {
       el.dataset.i18n = active ? key : original;
       el.textContent = translations[language][el.dataset.i18n];
     }
+    interest.required = !active;
     message.required = !active;
     limit.hidden = !active;
     message.setCustomValidity('');
@@ -321,12 +329,29 @@ function initQuoteList() {
     details.open = active;
   }
 
+  function storeSelection() {
+    const rows = current();
+    const packs = Object.fromEntries(rows.map(row => [row.dataset.line, row.querySelector('[data-packaging]').value]));
+    const checked = code => docs.some(box => box.value === code && box.checked);
+    duneQuote.save(rows.map(row => row.dataset.line), { packs, pds: checked('TDS / PDS'), sds: checked('SDS') });
+  }
+
   function update() {
     const t = translations[language];
     const rows = current();
     const picked = rows.map(row => row.dataset.line);
     const first = choices.get(picked[0]);
-    if (first) interest.value = first.category;
+    // The category belongs to the first row. A hidden, empty required select
+    // must not block validation of the visible product picker.
+    section.querySelector('[data-selection-note]').hidden = !first || !duneQuote.canSave;
+    interest.required = !!first;
+    interest.value = first?.category || '';
+    const intro = document.querySelector('.mail-description');
+    intro.dataset.i18n = first ? 'listIntro' : 'listIntroEmpty';
+    intro.textContent = t[intro.dataset.i18n];
+    const prompt = add.closest('label').querySelector('span');
+    prompt.dataset.i18n = first ? 'listAdd' : 'listFirst';
+    prompt.textContent = t[prompt.dataset.i18n];
     for (const row of rows) {
       const p = choices.get(row.dataset.line);
       const sheet = row.querySelector('[data-line-sheet]');
@@ -349,6 +374,7 @@ function initQuoteList() {
     link.lang = link.hreflang = other;
     link.href = url(other) + '?' + params;
     history.replaceState(null, '', url(language) + '?' + params);
+    storeSelection();
     checkLength();
   }
 
@@ -429,14 +455,36 @@ function initQuoteList() {
   form.addEventListener('change', checkLength);
   layout(true);
   section.querySelector('[data-invalid-list]').hidden = requested.every(id => choices.has(id));
-  ids.forEach((id, index) => append(id, index === 0 ? pageParameters.get('pack') : ''));
-  for (const box of docs) box.checked = pageParameters.get(box.value === 'SDS' ? 'sds' : 'pds') === '1';
+  function restoreList(initial) {
+    const saved = duneQuote.current;
+    const old = new Map(current().map(row => [row.dataset.line, row]));
+    for (const [id, row] of old) if (!saved.ids.includes(id)) row.remove();
+    saved.ids.forEach((id, index) => {
+      if (old.has(id)) lines.append(old.get(id));
+      else append(id);
+      const select = lines.lastElementChild.querySelector('[data-packaging]');
+      const code = (initial && !index && pageParameters.get('pack')) || saved.packs[id] || '';
+      select.value = [...select.options].some(opt => opt.value === code) ? code : '';
+    });
+    for (const box of docs) {
+      const key = box.value === 'SDS' ? 'sds' : 'pds';
+      box.checked = saved[key] || (initial && pageParameters.get(key) === '1');
+    }
+    update();
+  }
+  for (const box of docs) box.addEventListener('change', () => { if (writeQuoteList) storeSelection(); });
+  lines.addEventListener('change', event => {
+    if (event.target.matches('[data-packaging]')) storeSelection();
+  });
+  duneQuote.onRestore(() => {
+    if (writeQuoteList && result.hidden) restoreList(false);
+  });
   add.addEventListener('change', () => {
     const input = append(add.value);
     update();
     input?.focus();
   });
-  update();
+  restoreList(true);
   writeQuoteList = serialize;
   enableDraftSwitch(link, update, () => !writeQuoteList);
   form.addEventListener('reset', () => {
@@ -445,6 +493,7 @@ function initQuoteList() {
     add.required = false;
     add.setCustomValidity('');
     layout(false);
+    window.duneQuote?.paint();
     history.replaceState(null, '', url(language));
     link.href = url(language === 'fr' ? 'en' : 'fr');
   }, { once: true });
@@ -589,6 +638,7 @@ if (form) {
     preview.textContent = inquiryText;
     form.hidden = true;
     result.hidden = false;
+    window.duneQuote?.paint();
     status.textContent = '';
     result.scrollIntoView({ block: 'start' });
     try {
@@ -613,6 +663,7 @@ if (form) {
     inquiryError = '';
     result.hidden = true;
     form.hidden = false;
+    window.duneQuote?.paint();
     form.elements.name.focus();
   });
   document.querySelector('#copy-inquiry').addEventListener('click', async () => {
@@ -636,4 +687,5 @@ if (year) year.textContent = String(new Date().getFullYear());
 setLanguage(language);
 if (form && pageParameters.has('items')) initQuoteList();
 else if (form && pageParameters.has('item')) initProductEnquiry();
+window.duneQuote?.paint();
 redirectLegacyRoute();
