@@ -38,9 +38,9 @@
       {
         "url": "https://energydune.com/",
         "language": "en",
-        "title": "Multi-brand lubricants & energy | DUNE ENERGY GLOBAL",
-        "h1": "Energy & lubricants.",
-        "description": "Request a quote for multi-brand lubricants or energy products from DUNE ENERGY GLOBAL. Send your specifications, quantity and destination in English or French.",
+        "title": "Multi-brand Lubricants & energy | DUNE ENERGY GLOBAL",
+        "h1": "Energy & Lubricants.",
+        "description": "Request a quote for multi-brand Lubricants or energy products from DUNE ENERGY GLOBAL. Send your specifications, quantity and destination in English or French.",
         "before_characters": 169,
         "after_characters": 159,
         "required_links": [
@@ -53,8 +53,8 @@
         "url": "https://energydune.com/lubricants/",
         "language": "en",
         "title": "Multi-brand lubricant supplier | DUNE ENERGY GLOBAL",
-        "h1": "Automotive and industrial lubricants",
-        "description": "Compare engine oils, industrial lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
+        "h1": "Automotive and industrial Lubricants",
+        "description": "Compare engine oils, industrial Lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
         "before_characters": 155,
         "after_characters": 153,
         "required_links": [
@@ -66,8 +66,8 @@
       {
         "url": "https://energydune.com/products/industrial-lubricants/",
         "language": "en",
-        "title": "Industrial lubricants and hydraulic oils | DUNE ENERGY GLOBAL",
-        "h1": "Industrial lubricants",
+        "title": "Industrial Lubricants and hydraulic oils | DUNE ENERGY GLOBAL",
+        "h1": "Industrial Lubricants",
         "description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
         "before_characters": 150,
         "after_characters": 138,
@@ -232,8 +232,8 @@
         "url": "https://energydune.com/lubricants/",
         "language": "en",
         "title": "Multi-brand lubricant supplier | DUNE ENERGY GLOBAL",
-        "h1": "Automotive and industrial lubricants",
-        "description": "Compare engine oils, industrial lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
+        "h1": "Automotive and industrial Lubricants",
+        "description": "Compare engine oils, industrial Lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
         "required_links": [
           "https://energydune.com/products/industrial-lubricants/",
           "https://energydune.com/products/sinopec/aw-46/",
@@ -271,8 +271,8 @@
       {
         "url": "https://energydune.com/products/industrial-lubricants/",
         "language": "en",
-        "title": "Industrial lubricants and hydraulic oils | DUNE ENERGY GLOBAL",
-        "h1": "Industrial lubricants",
+        "title": "Industrial Lubricants and hydraulic oils | DUNE ENERGY GLOBAL",
+        "h1": "Industrial Lubricants",
         "description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
         "required_links": [
           "https://energydune.com/products/sinopec/aw-46/",
@@ -284,8 +284,8 @@
       {
         "url": "https://energydune.com/products/sinopec/",
         "language": "en",
-        "title": "SINOPEC lubricants | Compare oil and grease grades | DUNE ENERGY GLOBAL",
-        "h1": "SINOPEC lubricants",
+        "title": "SINOPEC Lubricants | Compare oil and grease grades | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC Lubricants",
         "description": "Compare diesel, hydraulic, gear and transmission oils and lithium greases by grade. Download technical summaries and request a quote for one or more products.",
         "required_links": [
           "https://energydune.com/products/industrial-lubricants/",
