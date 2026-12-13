@@ -15,7 +15,9 @@ indexnow-key.txt llms.txt robots.txt sitemap.xml legal.css mail.css quote-list.c
 seo.css styles.css""".split())
 KEEP = (".nojekyll", "CNAME", "indexnow-key.txt")
 ASSET = re.compile(r"assets/[a-z0-9-]+\.(?:svg|png|webp|jpg)|documents/sinopec/[a-z0-9-]+-(?:en|fr)\.pdf")
-HTML = re.compile(r"(?:[a-z0-9-]+/)*index\.html|(?:privacy|terms)(?:-fr)?\.html")
+APPROVAL = "site/release-paths.json"
+HTML = re.compile(r"(?:fr/)?(?:(?:about|guides|lubricants|lubrifiants|mail|products)/(?:[a-z0-9-]+/)*)?"
+                  r"index\.html|(?:privacy|terms)(?:-fr)?\.html")
 
 
 def require(condition, problem):
@@ -50,6 +52,31 @@ def public_names(source):
     return FIXED | pages | {p for p in source if ASSET.fullmatch(p)}
 
 
+def unique_keys(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs), f"Duplicate keys in {APPROVAL}")
+    return result
+
+
+def path_changes(source, old, names, parent):
+    """Authorize the exact delta from this production parent, never a wildcard."""
+    require(FIXED <= old.keys(), "Unexpected missing production control or asset")
+    require(all(p in FIXED or HTML.fullmatch(p) or ASSET.fullmatch(p) for p in old),
+            "Unexpected public path in production. Review before creating any backup")
+    added, removed = sorted(names - old.keys()), sorted(old.keys() - names)
+    if added or removed:
+        require(source.keys().isdisjoint(removed), "Remove retired files from the source checkout too")
+        require(APPROVAL in source, f"Commit {APPROVAL} with parent, added and removed lists")
+        # Read only the approval committed in the candidate, ignoring untracked local files.
+        try:
+            approval = json.loads(git("cat-file", "blob", source[APPROVAL]), object_pairs_hook=unique_keys)
+        except (ValueError, RecursionError):
+            raise SystemExit(f"Invalid JSON in {APPROVAL}") from None
+        expected = {"parent": parent, "added": added, "removed": removed}
+        require(approval == expected, f"Review {APPROVAL}: parent or sorted path lists differ")
+    return added, removed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", required=True, help="Exact SHA of the current gh-pages tip")
@@ -64,7 +91,7 @@ def main():
     source, old = tree(head), tree(parent)
     names = public_names(source)
     require(names <= source.keys(), f"Missing public files: {sorted(names - source.keys())}")
-    require(old.keys() == names, f"Review added/removed public paths separately: {sorted(names ^ old.keys())}")
+    added, removed = path_changes(source, old, names, parent)
     require(all(source[p] == old[p] for p in KEEP), "Review domain, Pages control or verification changes")
     require((ROOT / "CNAME").read_text().strip() == "energydune.com", "Unexpected custom domain")
     require(not (ROOT / ".nojekyll").read_bytes(), "Unexpected Pages marker")
@@ -74,20 +101,22 @@ def main():
     for name in sorted(names):
         if name.endswith(".js"):
             subprocess.run(["node", "--check", name], cwd=ROOT, check=True)
-    changed = [p for p in sorted(names) if source[p] != old[p]]
+    changed = [p for p in sorted(names | old.keys()) if source.get(p) != old.get(p)]
     out.mkdir(mode=0o700, parents=True)
     archive = out / f"gh-pages-{parent}.zip"
     subprocess.run(["git", "archive", "--format=zip", "-o", str(archive), parent], cwd=ROOT, check=True)
     candidate = {}
     with zipfile.ZipFile(archive) as saved:
-        require({p for p in saved.namelist() if not p.endswith("/")} == names, "Backup path mismatch")
-        for name in sorted(names):
+        require(sorted(p for p in saved.namelist() if not p.endswith("/")) == sorted(old), "Backup path mismatch")
+        for name in sorted(old):
             require(saved.read(name) == git("cat-file", "blob", old[name]), f"Backup mismatch: {name}")
-            data = git("cat-file", "blob", source[name])
-            require(data == (ROOT / name).read_bytes(), f"Checkout mismatch: {name}")
-            candidate[name] = sha(data)
+    for name in sorted(names):
+        data = git("cat-file", "blob", source[name])
+        require(data == (ROOT / name).read_bytes(), f"Checkout mismatch: {name}")
+        candidate[name] = sha(data)
     metadata = {"source": head, "parent": parent, "backup": archive.name,
-                "backup_sha256": sha(archive.read_bytes()), "changes": changed}
+                "backup_sha256": sha(archive.read_bytes()), "changes": changed,
+                "added": added, "removed": removed}
     (out / "release.json").write_text(json.dumps(metadata, indent=2) + "\n")
     (out / "published-sha256.json").write_text(json.dumps(candidate, indent=2) + "\n")
     (out / "deploy.paths").write_text("".join(p + "\n" for p in changed))

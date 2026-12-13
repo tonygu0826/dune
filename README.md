@@ -97,5 +97,22 @@ python3 -B tools/check_enquiries.py
 
 - 核对 release.json 所列源版本、父提交、ZIP 校验值和改动范围。公开路径增删、域名和验证配置变化需单独审核。脚本不发布文件。
 - 页面构建时自动生成 CSP、来源策略和带版本标识的 SHA-384 脚本摘要。只允许两种语言的询盘页连接既有邮件服务。仅用模拟收件方式进行交互回归。
-- 取最新的 gh-pages 作为父提交，仅从已检查的源提交复制 deploy.paths 所列文件。逐一比对暂存文件与 published-sha256.json。若期间正式分支有更新，重新核验并备份。普通推送后确认 Pages 成功，复查线上页面、资源及服务。
+- 取最新的 gh-pages 作为父提交，按 deploy.paths 从已检查的源提交同步文件，包括删除确认退役的路径。逐一比对暂存文件与 published-sha256.json。若期间正式分支有更新，重新核验并备份。普通推送后确认 Pages 成功，复查线上页面、资源及服务。
 - 如需回退，在最新 gh-pages 上用 git revert 撤销对应发布提交，复核域名和已知正常文件后正常推送。保留后续合法提交，禁止强推、删除分支或将 ZIP、清单与检查工具发布到站点。
+
+
+#### 增删公开页面或资料
+
+路径集合不变时无需审核单。扩充产品、发布新版资料或移除旧页面时，核对当前 gh-pages 的完整提交号。在源分支将 `site/release-paths.json` 与变更一起提交。以下示例中的父提交号应替换为本次核对值。
+
+```json
+{
+  "parent": "<gh-pages 的完整提交号>",
+  "added": ["documents/sinopec/example-en.pdf", "products/sinopec/example/index.html"],
+  "removed": []
+}
+```
+
+两个数组均必填，使用仓库相对路径，按字典序排列，不得重复。增删清单必须与本次实际差异完全一致。退役文件也须从源分支移除。文件范围限于既有公开栏目、指定静态资源和 SINOPEC 双语 PDF。新增顶级栏目时需单独审查并更新路径规则。审核单不进入网站。每次变更以核对过的父提交为准，旧审核单不能批准后续变更。
+
+ZIP 按上版正式文件逐一校验。release.json 单列 added、removed，deploy.paths 包含增加、修改、删除的全部路径。在指定父提交的干净发布工作区使用 `git restore --source="$source" --staged --worktree --pathspec-from-file="$out/deploy.paths"`，其中 source 为已核对的源提交号，out 为本次输出目录。默认同步会删除源提交里不存在的退役文件。清单为空时无需发布。提交前确认暂存区完整文件集合及哈希与 published-sha256.json 一致。
