@@ -2,9 +2,14 @@
 
 ## Running and reading
 
-The scheduled [daily workflow](../.github/workflows/daily-search-report.yml) runs public observations around 09:00 Toronto time. Two UTC crons plus a DST-aware gate choose exactly one daily observation. Cron delivery depends on GitHub Actions availability; inactive public repositories can have schedules disabled by GitHub after 60 days. Keep an eye on the workflow's latest successful observation date.
+The [daily workflow](../.github/workflows/daily-search-report.yml) targets **09:00 America/Toronto** year-round. It checks again at 09:17, 12:17, 17:17 and 21:17. GitHub can delay or drop scheduled runs and may disable schedules after 60 days of inactivity in a public repository.
 
-Read the **Summary** of a completed run, or download `dune-daily-report`. Reports contain only public technical observations and source-availability explanations. They have no visitor enquiries or API-derived search statistics. Artifacts are retained for 90 days; the latest baseline uses an Actions cache and may be evicted. Missing history is never presented as a valid day-over-day change.
+In **Actions → DUNE daily SEO and GEO report → Run workflow**, select `main` and choose a mode.
+
+- `daily` follows the same rules as scheduled runs. It uses the actual Toronto date and time, skips before 09:00 and checks for an uploaded `dune-daily-report-YYYY-MM-DD` from `main` before generating a report. A skipped run can succeed without creating a report.
+- `test` runs a separate check at any time. It leaves the official daily report and comparison baseline untouched.
+
+Read the producing run's **Summary** or download the dated artifact for `daily-report.md` and `daily-result.json`. Reports contain public observations only and are retained for 90 days. Earlier `dune-daily-report` artifacts can still supply a baseline. Check its timestamp before interpreting changes. Missing history is explicitly flagged.
 
 ```sh
 python -m unittest discover -s monitoring -p 'test_*.py' -v
@@ -57,6 +62,6 @@ The private JSON is written with restricted file permissions; all API-derived va
 
 4. For GEO, obtain authorized observations of actual web-grounded answers, with original query, platform/mode, time, language, observed region and citation URLs. Merely letting a crawler through, appearing in `llms.txt`, or being mentioned in a generated model response does not establish real search visibility. No fabricated AI citation score is produced.
 
-## Codex viewing and recurring-task handoff
+## Daily message
 
-The workflow page can be shown in Codex's browser panel, and individual Markdown files in its document panel. This task did not have a native Codex automation-creation tool. **A GitHub schedule does not automatically create daily messages in Codex.** For a future native recurring task, use the prepared [task instructions](codex-daily-task.md); check that the native task is actually enabled and has run before claiming automatic delivery.
+The independently scheduled [ChatGPT/Codex task](codex-daily-task.md) is the sole sender of the Chinese daily update. It targets 09:00 Toronto time even on healthy days. If today's report is missing, it requests a `daily` run on `main` and waits briefly. If GitHub is unavailable or the wait expires, it checks the live site and labels the fallback. Check the task result separately from the GitHub run. Neither platform guarantees exact timing or a recipient read receipt.

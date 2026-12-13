@@ -6,37 +6,41 @@ on:
       - 'monitoring/**'
       - '.github/workflows/daily-search-report.yml'
   schedule:
-    # 09:00 America/Toronto: one schedule runs, the other is skipped.
-    - cron: '0 13 * * *'
-    - cron: '0 14 * * *'
+    - cron: '0 9 * * *'
+      timezone: 'America/Toronto'
+    # Recovery only. Late or duplicate runs check today's actual archive first.
+    - cron: '17 9,12,17,21 * * *'
+      timezone: 'America/Toronto'
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: 'Daily if missing, or an isolated test without changing the daily baseline'
+        default: daily
+        options:
+          - daily
+          - test
 
 permissions:
   contents: read
 
+# Keep the archive check and upload in the same critical section. PRs and
+# isolated tests cannot replace a pending daily run.
 concurrency:
-  group: dune-daily-search-report
+  group: dune-daily-search-report-${{ (github.event_name == 'pull_request' || inputs.mode == 'test') && github.run_id || 'daily' }}
   cancel-in-progress: false
 
 jobs:
-  tests:
+  checks:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Monitor regression checks (no network)
-        run: python -m unittest discover -s monitoring -p 'test_*.py' -v
-
-  timing:
-    needs: tests
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 5
     outputs:
       run: ${{ steps.gate.outputs.run }}
+      day: ${{ steps.gate.outputs.day }}
+      mode: ${{ steps.gate.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,15 +48,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - id: gate
+      - name: Check Toronto time and published archives
+        id: gate
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+          REPORT_MODE: ${{ inputs.mode || 'daily' }}
         run: python monitoring/schedule.py
+      - name: Monitor regression checks (no network)
+        if: github.event_name == 'pull_request' || steps.gate.outputs.run == 'true'
+        run: python -m unittest discover -s monitoring -p 'test_*.py' -v
 
   report:
-    needs: timing
-    if: needs.timing.outputs.run == 'true'
+    needs: checks
+    if: needs.checks.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -71,26 +80,32 @@ jobs:
       - name: Read public website and prepare report
         id: observe
         continue-on-error: true
-        run: python monitoring/run.py --output daily-report --baseline .daily-baseline/daily-result.json
-      - name: Save current observation for comparison
-        if: always() && hashFiles('daily-report/daily-result.json') != ''
+        env:
+          REPORT_MODE: ${{ needs.checks.outputs.mode }}
+          REPORT_DAY: ${{ needs.checks.outputs.day }}
+        run: |
+          python monitoring/run.py --output daily-report --baseline .daily-baseline/daily-result.json \
+            --kind "$REPORT_MODE" --expected-date "$REPORT_DAY"
+      - name: Publish the dated archive
+        id: archive
+        if: steps.observe.outputs.archive != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.observe.outputs.archive }}
+          path: daily-report/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Save baseline only after a complete daily archive
+        if: steps.archive.outcome == 'success' && steps.observe.outputs.save_baseline == 'true'
         run: |
           mkdir -p .daily-baseline
           cp daily-report/daily-result.json .daily-baseline/daily-result.json
       - name: Persist baseline
-        if: always() && hashFiles('daily-report/daily-result.json') != ''
+        if: steps.archive.outcome == 'success' && steps.observe.outputs.save_baseline == 'true'
         uses: actions/cache/save@v4
         with:
           path: .daily-baseline
           key: dune-daily-baseline-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Keep dated daily report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dune-daily-report
-          path: daily-report/
-          retention-days: 90
-          if-no-files-found: error
-      - name: Flag a failed observation or regression
-        if: always() && steps.observe.outcome != 'success'
+      - name: Flag a failed observation or missing archive
+        if: always() && (steps.observe.outcome != 'success' || steps.archive.outcome != 'success')
         run: exit 1

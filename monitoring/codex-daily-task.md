@@ -1,10 +1,13 @@
 # DUNE daily report task instructions
 
-Suggested schedule: every day at 09:00 America/Toronto. This file is a ready task brief, **not evidence that a native Codex recurring task exists**.
+Use one native ChatGPT/Codex task scheduled daily at **09:00 America/Toronto**. Post one Chinese update for the Toronto date even when no issues are found. GitHub archives the report. It does not send this message. Platform queues may delay either step.
 
-Check the latest run of https://github.com/tonygu0826/dune/actions/workflows/daily-search-report.yml. Read the stored daily Markdown/JSON observation or, if no current report is available, perform a fresh read-only public-site observation. Do not start a second daily scheduler or submit contact forms. Identify any missing/late run explicitly.
+1. Check the [daily workflow](https://github.com/tonygu0826/dune/actions/workflows/daily-search-report.yml) for today's `dune-daily-report-YYYY-MM-DD` from `main`. Verify the Toronto date and observation time in `daily-result.json`. Ignore tests and skipped runs. A failed run may still contain a valid report with critical findings.
+2. If today's report is missing and no daily run is underway, request `daily-search-report.yml` on `main` once with `mode=daily`. Give the existing or new run a limited time to finish, then recheck the dated artifact. Never use `mode=test` for the daily message.
+3. If GitHub is unavailable or the wait expires, perform a fresh read-only check of https://energydune.com/ and label it “降级采集”. Explain any delay, missing data or collection failure. Never present a previous report as today's findings.
+4. Do not submit forms, create another schedule or send a second update when a late artifact arrives. Do not claim receipt without confirmation.
 
-Deliver a concise Chinese daily report in Codex covering:
+Include the following in the update.
 
 1. Observation date/time and report/run link; US/Canada, English/French scope.
 2. Public website technical findings and important changes from the last valid snapshot. Describe missing history accurately.

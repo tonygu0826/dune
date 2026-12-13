@@ -8,14 +8,38 @@ import json
 import os
 from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from audit import collect_site, compare
 from actions import evaluate
 from optimizations import verify as verify_optimizations
+from schedule import ZONE, target
 
 ROOT = Path(__file__).resolve().parent
-ZONE = ZoneInfo("America/Toronto")
+
+
+def archive_kind(kind, summary):
+    # Keep a diagnostic artifact when the collector could not observe the
+    # site. It must not suppress recovery or replace a useful baseline.
+    if kind == "daily" and (not summary["http_ok"] or summary["fallback_page_only"]):
+        return "incomplete"
+    return kind
+
+
+def timing(kind, now, previous):
+    result = {"kind": kind}
+    if kind == "daily":
+        result["trigger"] = os.environ.get("GITHUB_EVENT_NAME", "local")
+        result["target"] = target(now).isoformat()
+        result["delay_seconds"] = int((now - target(now)).total_seconds())
+    if previous:
+        try:
+            prior = datetime.fromisoformat(previous["checked_at"])
+            if prior.tzinfo is not None:
+                difference = (now.date() - prior.astimezone(ZONE).date()).days
+                result["intervening_dates"] = max(0, difference - 1)
+        except (ValueError, TypeError, KeyError):
+            pass
+    return result
 
 
 def measurement_status():
@@ -35,10 +59,21 @@ def render(data):
     site, delta, sources = data["technical"], data["changes"], data["search_sources"]
     summary = site["summary"]
     state = "发现需处理的问题" if summary["critical"] else "本次未发现技术阻断"
+    recorded = data.get("timing", {})
+    schedule_note = ""
+    if recorded.get("kind") == "daily":
+        minutes, seconds = divmod(recorded["delay_seconds"], 60)
+        hours, minutes = divmod(minutes, 60)
+        gap = (f"{hours} 小时 " if hours else "") + f"{minutes} 分 {seconds} 秒"
+        trigger = {"schedule": "定时采集", "workflow_dispatch": "按需补采"}.get(recorded.get("trigger"), "本地采集")
+        schedule_note = f"多伦多时间 09:00 计划采集。本次为{trigger}，实际启动与计划相差 {gap}。"
+    elif recorded.get("kind") == "test":
+        schedule_note = "这是独立测试，未占用正式日报日期或更新比较基线。"
     coverage = f"站点地图无有效结果；仅完成 {summary['pages_checked']} 个页面的回退检查，不能判定全站状态" if summary.get("fallback_page_only") else f"预期 {summary['pages_expected']}，已检查 {summary['pages_checked']}，HTTP 成功 {summary['http_ok']}"
     lines = [
         f"# DUNE SEO / GEO 日报 · {data['report_date']}", "",
         f"网站：https://energydune.com/　｜　采集：{data['generated_at']}（多伦多）", "",
+        *([schedule_note, ""] if schedule_note else []),
         f"**{state}。实际搜索排名与 AI 引用：尚未测量。**", "",
         "美国 / 加拿大；英文 / 法文。报告只反映注明范围内的实际观测。", "",
         "## 今日技术检查", "",
@@ -58,6 +93,8 @@ def render(data):
             lines.append(f"- {label}：{len(delta.get(key, []))}")
         lines.append("\n比较对象是可用的最近快照；报告注明基线日期，缺少某天时不称为严格昨日对比。")
         lines.append(f"基线采集时间：{safe_text(data.get('baseline_checked_at', '未知'))}")
+        if recorded.get("intervening_dates"):
+            lines.append(f"两次采集之间相隔 {recorded['intervening_dates']} 个完整的多伦多自然日，没有连续的逐日对比数据。")
     else:
         lines.append("首轮或历史快照不可用，已建立基线；本次不声称发生上升、下降或变化。")
     lines += ["", "## 爬虫访问权限", "", "| 搜索爬虫 | 允许 / 阻止 / 未知（URL 数） |", "| --- | --- |"]
@@ -103,6 +140,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=Path("reports"))
     parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--kind", choices=("manual", "daily", "test"), default="manual")
+    parser.add_argument("--expected-date", help="Toronto date selected by the workflow")
     parser.add_argument("--private-metrics", action="store_true", help="Opt in to authorized APIs; private JSON is never included in the public report.")
     parser.add_argument("--private-output", type=Path)
     args = parser.parse_args()
@@ -120,6 +159,10 @@ def main():
         except (ValueError, OSError, AttributeError, TypeError):
             pass
     now = datetime.now(ZONE)
+    if args.expected_date and args.expected_date != now.date().isoformat():
+        parser.error("Toronto date changed while queued. Do not backdate this observation.")
+    if args.kind == "daily" and now < target(now):
+        parser.error("Daily collection cannot start before 09:00 Toronto time")
     try:
         site = collect_site()
     except Exception:
@@ -142,7 +185,9 @@ def main():
         "search_sources": measurement_status(), "queries": queries,
         "action_plan": evaluate(site, queries),
         "optimization_checks": verify_optimizations(site, json.loads((ROOT / 'optimization-log.json').read_text()) if (ROOT / 'optimization-log.json').exists() else []),
-        "delivery": {"daily_generation": "GitHub Actions", "automatic_codex_delivery": "not_configured"},
+        "timing": timing(args.kind, now, previous),
+        "delivery": {"daily_generation": "GitHub Actions" if os.getenv("GITHUB_ACTIONS") else "local",
+                     "automatic_codex_delivery": "external_task" if args.kind == "daily" else "not_requested"},
     }
     for result in data['optimization_checks']:
         for check in result['checks']:
@@ -173,12 +218,17 @@ def main():
     (args.output / "daily-result.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     markdown = render(data)
     (args.output / "daily-report.md").write_text(markdown)
+    kind = archive_kind(args.kind, site["summary"])
+    if os.environ.get("GITHUB_OUTPUT") and args.kind in ("daily", "test"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+            print(f"archive=dune-{kind}-report-{data['report_date']}", file=stream)
+            print(f"save_baseline={str(kind == 'daily').lower()}", file=stream)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
             stream.write(markdown)
     print(f"Daily public report saved: {args.output / 'daily-report.md'}")
     print(f"Technical observations: {site['summary']['pages_checked']} pages; critical={site['summary']['critical']}, warning={site['summary']['warning']}. Search/AI data is not inferred.")
-    failed = (site["summary"]["critical"] or data['action_plan']['summary'].get('failed', 0)
+    failed = (kind == "incomplete" or site["summary"]["critical"] or data['action_plan']['summary'].get('failed', 0)
               or any(item['status'] == 'failed' for item in data['optimization_checks']))
     return 1 if failed else 0
 

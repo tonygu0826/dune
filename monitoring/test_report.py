@@ -1,24 +1,9 @@
 import unittest
 import json
 import tempfile
-from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 from run import main, render, measurement_status
-from schedule import should_run
-
-
-class ScheduleTests(unittest.TestCase):
-    def test_summer(self):
-        now = datetime(2026, 7, 1, 15, tzinfo=timezone.utc)
-        self.assertTrue(should_run("schedule", "0 13 * * *", now))
-        self.assertFalse(should_run("schedule", "0 14 * * *", now))
-
-    def test_winter_and_manual(self):
-        now = datetime(2026, 11, 20, 16, tzinfo=timezone.utc)
-        self.assertTrue(should_run("schedule", "0 14 * * *", now))
-        self.assertFalse(should_run("schedule", "0 13 * * *", now))
-        self.assertTrue(should_run("workflow_dispatch", "", now))
 
 
 class ReportTests(unittest.TestCase):
