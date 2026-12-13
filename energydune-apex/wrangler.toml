@@ -1,0 +1,16 @@
+name = "energydune-apex"
+main = "worker.mjs"
+compatibility_date = "2026-12-12"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[services]]
+binding = "ENQUIRIES"
+service = "energydune-enquiries"
+
+[[services]]
+binding = "INSIGHTS"
+service = "energydune-insights"
