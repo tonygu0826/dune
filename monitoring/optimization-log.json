@@ -155,5 +155,150 @@
       "enquiry_logic_unchanged": true,
       "mobile_and_desktop_checked": true
     }
+  },
+  {
+    "id": "2026-12-13-catalogue-discovery",
+    "title": "第一阶段双语产品总览、润滑油专题、工业选型和 SINOPEC 目录内链",
+    "published_at": "2026-12-13T17:09:19Z",
+    "commit_url": "https://github.com/tonygu0826/dune/commit/993c5d7266dd1c6d96c5cc0258143f7feee69505",
+    "source_commit_url": "https://github.com/tonygu0826/dune/commit/39e0bd9376a2203cb1058b0e29a81f7ec3fcb619",
+    "targets": [
+      {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "language": "fr",
+        "title": "Fournisseur de lubrifiants multimarques | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants automobiles et industriels",
+        "description": "Comparez huiles moteur, lubrifiants industriels et graisses. Demandez un devis pour le Canada ou les États-Unis en précisant le grade, le format et la quantité.",
+        "required_links": [
+          "https://energydune.com/fr/products/lubrifiants-industriels/",
+          "https://energydune.com/fr/products/sinopec/aw-46/",
+          "https://energydune.com/fr/products/sinopec/l-hv-46/",
+          "https://energydune.com/fr/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/",
+        "language": "fr",
+        "title": "Lubrifiants et produits énergétiques | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants et produits énergétiques",
+        "description": "Consultez les catégories adaptées à votre application, puis transmettez les spécifications, la quantité et la destination pour obtenir un devis.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/aw-32/",
+          "https://energydune.com/fr/products/sinopec/aw-46/",
+          "https://energydune.com/fr/products/sinopec/aw-68/",
+          "https://energydune.com/fr/products/sinopec/ep-lithium-0/",
+          "https://energydune.com/fr/products/sinopec/ep-lithium-1/",
+          "https://energydune.com/fr/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/fr/products/sinopec/l-ckd-150/",
+          "https://energydune.com/fr/products/sinopec/l-ckd-220/",
+          "https://energydune.com/fr/products/sinopec/l-ckd-320/",
+          "https://energydune.com/fr/products/sinopec/l-hv-32/",
+          "https://energydune.com/fr/products/sinopec/l-hv-46/",
+          "https://energydune.com/fr/products/sinopec/to-4-10w/",
+          "https://energydune.com/fr/products/sinopec/to-4-30/",
+          "https://energydune.com/fr/products/sinopec/to-4-50/",
+          "https://energydune.com/fr/products/sinopec/to-4-60/",
+          "https://energydune.com/fr/products/sinopec/tulux-t700-10w-30/",
+          "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
+        "language": "fr",
+        "title": "Lubrifiants industriels et huiles hydrauliques | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants industriels",
+        "description": "Demandez un devis pour une huile hydraulique, de réducteur ou de compresseur. Consultez un exemple de demande pour le grade ISO VG 46.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/aw-46/",
+          "https://energydune.com/fr/products/sinopec/l-hv-46/",
+          "https://energydune.com/fr/lubrifiants/",
+          "https://energydune.com/fr/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/sinopec/",
+        "language": "fr",
+        "title": "Lubrifiants SINOPEC | Huiles et graisses par grade | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants SINOPEC",
+        "description": "Comparez les huiles moteur, hydrauliques, pour réducteurs et transmissions, ainsi que les graisses. Consultez les fiches par grade et demandez un devis.",
+        "required_links": [
+          "https://energydune.com/fr/products/lubrifiants-industriels/",
+          "https://energydune.com/fr/lubrifiants/",
+          "https://energydune.com/fr/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/lubricants/",
+        "language": "en",
+        "title": "Multi-brand lubricant supplier | DUNE ENERGY GLOBAL",
+        "h1": "Automotive and industrial lubricants",
+        "description": "Compare engine oils, industrial lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
+        "required_links": [
+          "https://energydune.com/products/industrial-lubricants/",
+          "https://energydune.com/products/sinopec/aw-46/",
+          "https://energydune.com/products/sinopec/l-hv-46/",
+          "https://energydune.com/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/products/sinopec/tulux-t700-15w-40/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/",
+        "language": "en",
+        "title": "Lubricants and energy products | DUNE ENERGY GLOBAL",
+        "h1": "Lubricants and energy products",
+        "description": "Explore the product categories for your application, then send the specifications, quantity and destination needed for a quotation.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/aw-32/",
+          "https://energydune.com/products/sinopec/aw-46/",
+          "https://energydune.com/products/sinopec/aw-68/",
+          "https://energydune.com/products/sinopec/ep-lithium-0/",
+          "https://energydune.com/products/sinopec/ep-lithium-1/",
+          "https://energydune.com/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/products/sinopec/l-ckd-150/",
+          "https://energydune.com/products/sinopec/l-ckd-220/",
+          "https://energydune.com/products/sinopec/l-ckd-320/",
+          "https://energydune.com/products/sinopec/l-hv-32/",
+          "https://energydune.com/products/sinopec/l-hv-46/",
+          "https://energydune.com/products/sinopec/to-4-10w/",
+          "https://energydune.com/products/sinopec/to-4-30/",
+          "https://energydune.com/products/sinopec/to-4-50/",
+          "https://energydune.com/products/sinopec/to-4-60/",
+          "https://energydune.com/products/sinopec/tulux-t700-10w-30/",
+          "https://energydune.com/products/sinopec/tulux-t700-15w-40/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/industrial-lubricants/",
+        "language": "en",
+        "title": "Industrial lubricants and hydraulic oils | DUNE ENERGY GLOBAL",
+        "h1": "Industrial lubricants",
+        "description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/aw-46/",
+          "https://energydune.com/products/sinopec/l-hv-46/",
+          "https://energydune.com/lubricants/",
+          "https://energydune.com/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/sinopec/",
+        "language": "en",
+        "title": "SINOPEC lubricants | Compare oil and grease grades | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC lubricants",
+        "description": "Compare diesel, hydraulic, gear and transmission oils and lithium greases by grade. Download technical summaries and request a quote for one or more products.",
+        "required_links": [
+          "https://energydune.com/products/industrial-lubricants/",
+          "https://energydune.com/lubricants/",
+          "https://energydune.com/guides/lubricant-selection/"
+        ]
+      }
+    ],
+    "deployment_checks": {
+      "static_pages": 64,
+      "offline_enquiry_journeys": 34,
+      "production_read_only_journeys": 4,
+      "grade_targets": 34
+    }
   }
 ]

@@ -96,3 +96,7 @@ Use only the options for available inputs. Each window is reported separately. R
 ## Daily message
 
 The independently scheduled [ChatGPT/Codex task](codex-daily-task.md) is the sole sender of the Chinese daily update. It targets 09:00 Toronto time even on healthy days. If today's report is missing, it requests a `daily` run on `main` and waits briefly. If GitHub is unavailable or the wait expires, it checks the live site and labels the fallback. Check the task result separately from the GitHub run. Neither platform guarantees exact timing or a recipient read receipt.
+
+## DUNE Phase 1
+
+The [versioned scope](strategy/PLAN.md) and [64-page target map](strategy/pages.csv) complement the original 20 controls. See [daily delivery](codex-daily-task.md) for the private comparison of 300 Google Web pairs and the read-only index rotation. Public strategy checks reuse the same page requests, never search or prompt a model, and keep no full page bodies. Technical or plan failures are surfaced separately from vocabulary gaps. A failed or incomplete observation cannot establish a lost phrase.

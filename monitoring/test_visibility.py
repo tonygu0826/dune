@@ -98,3 +98,65 @@ class PrivateVisibilityTests(unittest.TestCase):
             for path in public.iterdir():
                 self.assertNotIn("PRIVATE_MARKER", path.read_text())
                 self.assertNotIn("visibility.json", path.read_text())
+
+
+class PrivateWebTests(unittest.TestCase):
+    """No connector requests. Only use simulated two-week country/query responses."""
+
+    def setUp(self):
+        self.current = {"siteUrl": "sc-domain:energydune.com", "ok": True, "startDate": "2026-12-04",
+                        "endDate": "2026-12-10", "dimensions": ["country", "query"], "hasMore": False,
+                        "rows": [{"keys": ["usa", "LUBRICANTS"], "position": 1, "clicks": 1, "impressions": 2},
+                                 {"keys": ["usa", "lubricants"], "position": 4, "clicks": 0, "impressions": 4},
+                                 {"keys": ["can", "lubricants"], "position": 3, "clicks": 0, "impressions": 13},
+                                 {"keys": ["can", "lubrifiants"], "position": 7, "clicks": 1, "impressions": 3},
+                                 {"keys": ["usa", "unrelated private phrase"], "clicks": 1, "impressions": 10}]}
+        self.previous = dict(self.current, startDate="2026-11-27", endDate="2026-12-03", rows=[])
+
+    def read(self, current, previous):
+        with tempfile.TemporaryDirectory() as folder:
+            paths = [Path(folder) / n for n in ("now.json", "before.json")]
+            for path, payload in zip(paths, (current, previous)):
+                path.write_text(json.dumps(payload))
+            return collect(QUERIES, NOW, {}, openseo_web=paths)
+
+    def test_keep_legacy_and_private_matches_separate(self):
+        data = self.read(self.current, self.previous)
+        self.assertEqual(len(data["google"]["queries"]), 20)
+        strategy = data["google_strategy"]
+        self.assertEqual(strategy["status"], "ok")
+        self.assertEqual(len(strategy["queries"]), 300)
+        self.assertEqual(strategy["current_matches"], 2)
+        self.assertEqual(strategy["previous_matches"], 0)
+        self.assertEqual(strategy["current_by_country"]["CA"], {"branded": 0, "nonbranded": 1})
+        entry = next(q for q in strategy["queries"] if q["query"] == "lubricants")
+        self.assertEqual(entry["current"]["average_position"], 3)
+        self.assertEqual(entry["current"]["impressions"], 6)
+        self.assertNotIn("clicks", entry["previous"])
+        self.assertNotIn("unrelated private", json.dumps(data))
+        self.assertIn("2/300", render(data))
+        self.assertNotIn("current_matches", collect(QUERIES, NOW, {})["google_strategy"])
+
+    def test_truncation_and_contiguous_pages(self):
+        first = dict(self.current, rows=self.current["rows"][:2], hasMore=True, nextStartRow=2)
+        result = self.read(first, self.previous)
+        self.assertEqual(result["google_strategy"]["status"], "partial")
+        self.assertIn("分页不完整", render(result))
+        rest = dict(self.current, rows=self.current["rows"][2:], startRow=2)
+        result = self.read([first, rest], self.previous)
+        self.assertEqual(result["google_strategy"]["status"], "ok")
+        self.assertEqual(result["google_strategy"]["current_matches"], 2)
+        missing = self.read([first, dict(rest, startRow=4)], self.previous)
+        self.assertEqual(missing["google_strategy"]["status"], "error")
+
+    def test_wrong_site_scope_and_windows_are_isolated(self):
+        for invalid in ({"siteUrl": "sc-domain:wrong.example"}, {"scope": "generativeAi"},
+                        {"type": "image"}, {"dataState": "all"}, {"dimensions": ["page", "query"]},
+                        {"startDate": "2026-12-05", "endDate": "2026-12-11"},
+                        {"startDate": "2026-12-03"}, {"endDate": "2028-12-10"},
+                        {"rows": self.current["rows"] * 2}):
+            result = self.read(dict(self.current, **invalid), self.previous)
+            self.assertEqual(result["google_strategy"]["status"], "error")
+            self.assertNotIn("unrelated private", json.dumps(result))
+            self.assertNotIn("wrong.example", json.dumps(result))
+            self.assertEqual(result["bing"]["status"], "not_connected")

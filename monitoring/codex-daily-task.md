@@ -20,3 +20,11 @@ Include the following in the update.
 7. Up to three actionable priorities, derived from evidence, not automatic filler or content invention.
 
 Use `lubricants` and `lubrifiants` plus the queries in monitoring/queries.csv; distinguish branded controls from nonbranded procurement queries. Do not invent positions, treat missing access as zero, expose credentials or customer data, publish private metrics to public artifacts, change content or buy monitoring services without authorization.
+
+## Agreed Phase 1 additions (2026-12-13)
+
+Keep the original task, the Toronto schedule, the 20 controls and all existing private and security checks. Read [the approved plan](strategy/PLAN.md). Use the public JSON strategy.banks for 300 unique keyword targets and 100 question targets. For each set distinguish technical checks, matched evidence, missing groups, unknowns and comparable changes. Report coverage of the original 64 paths, 60 commercial and four policy pages. A matched row establishes neither a complete answer nor a ranking, citation, or supplier commitment.
+
+Privately check the four fixed Google priority URLs plus the six rotating URLs in strategy.inspection_batch using only free OpenSEO inspect_urls for the verified domain. Check exact host and sitemap membership first. When an archive is pending, derive the same URLs with strategy_check.inspection_batch(strategy_check.load()[0]['paths'], toronto_date). The extra six rotate over ten days. Keep the two denominators separate. Do not extrapolate the sample to the entire site.
+
+Use existing unfiltered final Google Web performance data, dimensions country/query, startRow 0. For each of two adjacent complete seven-day PT windows, keep only the authorised energydune.com OpenSEO result object or ordered array of its pages in the new private temporary directory outside Git. Pass newest and previous files together to monitoring/visibility.py using --openseo-web CURRENT.json PREVIOUS.json. Read google_strategy from the private output. Report matched terms and important changes by market and brand separately. Never impute missing positions. Do not upload these files or expose raw rows. If the data or runtime is unavailable, preserve delivery and flag missing observations. Existing ranking and citation samples stay labelled with their actual dates. No new samples or credits.

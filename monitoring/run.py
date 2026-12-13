@@ -12,6 +12,7 @@ from pathlib import Path
 import publication
 import security_baseline
 import service_health
+import strategy_check
 from audit import collect_site, compare
 from actions import evaluate
 from optimizations import verify as verify_optimizations
@@ -67,6 +68,8 @@ def render(data):
             or checks.get("publication", {}).get("status") == "attention"
             or "attention" in checks.get("services", {}).values()):
         state += "，网站安全或服务状态需优先核对"
+    if data.get("strategy", {}).get("status") in {"attention", "partial", "unavailable"}:
+        state += "，扩展词库或页面覆盖需核查"
     recorded = data.get("timing", {})
     schedule_note = ""
     if recorded.get("kind") == "daily":
@@ -92,6 +95,7 @@ def render(data):
         *security_baseline.render(data.get("security")),
         *publication.render((data.get("security") or {}).get("publication")),
         *service_health.render((data.get("security") or {}).get("services")),
+        *strategy_check.render(data.get("strategy")),
         "## 搜索与 AI 引用", "",
         "| 数据源 | 状态 |", "| --- | --- |",
     ]
@@ -121,7 +125,7 @@ def render(data):
         lines.append(f"  - 操作：{safe_text(action['action'])}")
         lines.append(f"  - 验证：{safe_text(action['probe'])}")
     if not actions:
-        lines.append("本轮 SEO/GEO 检查没有产生需修复事项。网站安全基线和数据源限制单独列出。")
+        lines.append("原有技术检查未产生修复项。扩展词库的正文缺项、安全基线和数据源限制另列。")
     if len(actions) > 30:
         lines.append(f"其余 {len(actions)-30} 项详见同批 JSON。")
     optimizations = data.get("optimization_checks", [])
@@ -141,7 +145,7 @@ def render(data):
                 commit_notes.append(f"实施记录：[发布提交]({item['commit_url']})。")
         lines += [''] + commit_notes
         lines.append("\n复测通过只确认修改已在实际 HTML 生效。排名、流量和 AI 引用的变化需另行核对。")
-    lines += ["", "## 关键词对应页面自动测试", "",
+    lines += ["", "## 原有 20 项关键词与市场基线", "",
               "优先词：`lubricants`、`lubrifiants`；采购词与品牌词分别记录。每次自动检验目标页、语言、canonical、noindex、爬虫权限和内部入口。主题词只作为线索，不强行插入整条搜索词。", "",
               "| 查询 | 目标页 | 站内检测 |", "| --- | --- | --- |"]
     labels = {"passed": "通过", "failed": "发现问题", "unknown": "无法判定"}
@@ -170,12 +174,14 @@ def main():
     if args.private_metrics and (args.output.resolve() == args.private_output.resolve() or args.output.resolve() in args.private_output.resolve().parents):
         parser.error("Private metrics must be outside the public report folder")
     previous = None
+    prior_strategy = None
     if args.baseline and args.baseline.is_file() and args.baseline.stat().st_size <= 2_000_000:
         try:
             saved = json.loads(args.baseline.read_text())
             candidate = saved.get("technical", saved)
             if candidate.get("origin") == "https://energydune.com" and isinstance(candidate.get("pages"), list):
                 previous = candidate
+                prior_strategy = saved.get("strategy")
         except (ValueError, OSError, AttributeError, TypeError):
             pass
     now = datetime.now(ZONE)
@@ -183,8 +189,9 @@ def main():
         parser.error("Toronto date changed while queued. Do not backdate this observation.")
     if args.kind == "daily" and now < target(now):
         parser.error("Daily collection cannot start before 09:00 Toronto time")
+    main_text = {}
     try:
-        site = collect_site()
+        site = collect_site(main_text=main_text)
     except Exception:
         # Even an unexpected collector failure must leave a dated report.
         # Do not copy exceptions, proxy configuration or response bodies to logs.
@@ -210,6 +217,11 @@ def main():
         "delivery": {"daily_generation": "GitHub Actions" if os.getenv("GITHUB_ACTIONS") else "local",
                      "automatic_codex_delivery": "external_task" if args.kind == "daily" else "not_requested"},
     }
+    try:
+        data["strategy"] = strategy_check.assess(site, main_text, now.date(), prior_strategy)
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, csv.Error):
+        # A damaged plan or baseline must not take down the daily delivery.
+        data["strategy"] = {"status": "unavailable"}
     if args.release_check:
         data["security"]["publication"] = publication.inspect(site, previous)
     if args.service_health:
@@ -247,7 +259,8 @@ def main():
             stream.write(markdown)
     print(f"Daily public report saved: {args.output / 'daily-report.md'}")
     print(f"Technical observations: {site['summary']['pages_checked']} pages; critical={site['summary']['critical']}, warning={site['summary']['warning']}. Search/AI data is not inferred.")
-    failed = (kind == "incomplete" or site["summary"]["critical"] or data['action_plan']['summary'].get('failed', 0)
+    failed = (kind == "incomplete" or data["strategy"]["status"] in {"attention", "unavailable"}
+              or site["summary"]["critical"] or data['action_plan']['summary'].get('failed', 0)
               or any(item['status'] == 'failed' for item in data['optimization_checks']))
     return 1 if failed else 0
 

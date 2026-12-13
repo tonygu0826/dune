@@ -254,6 +254,7 @@ class _Document(HTMLParser):
         self.links = []
         self.schemas = []
         self.visible = []
+        self.main = []
         self.security = security_baseline.Markup()
         self._stack = []
         self._title = False
@@ -323,6 +324,9 @@ class _Document(HTMLParser):
             self._schema.append(data)
         if not self._stack or not self._stack[-1][1]:
             self.visible.append(data)
+            tags = {tag for tag, _ in self._stack}
+            if "main" in tags and tags.isdisjoint({"nav", "footer"}):
+                self.main.append(data)
             if self.headings and any(tag in {"h1", "h2", "h3", "h4", "h5", "h6"} for tag, _ in reversed(self._stack)):
                 # The homepage heading uses a separate span for each line.
                 self.headings[-1]["text"] += " " + data
@@ -377,6 +381,7 @@ def _page(resource: dict) -> dict:
     if html:
         page["security"].update(doc.security.checks(url))
         page["_pins"] = doc.security.pins
+        page["_main"] = " ".join(doc.main)
     text = " ".join(" ".join(doc.visible).split())
     page.update(title=" ".join("".join(doc.title_parts).split()), description=doc.description.strip(),
                 lang=doc.lang, canonical=doc.canonicals[0] if doc.canonicals else "",
@@ -457,7 +462,7 @@ def _public_resource(resource: dict) -> dict:
     return {key: value for key, value in resource.items() if key not in ("body", "security_headers")}
 
 
-def collect_site(origin: str = "https://energydune.com") -> dict:
+def collect_site(origin: str = "https://energydune.com", *, main_text=None) -> dict:
     """Collect observations, preserving unavailable data rather than inventing it."""
     origin = _origin(origin)
     names = {"robots": "/robots.txt", "sitemap": "/sitemap.xml", "llms": "/llms.txt"}
@@ -474,6 +479,9 @@ def collect_site(origin: str = "https://energydune.com") -> dict:
         # Never follow URLs from markup. Deduplicate version/hash pairs for fixed paths.
         pins = {name: set() for name in security_baseline.ASSETS}
         for page in pages:
+            body = page.pop("_main", "")
+            if main_text is not None:
+                main_text[page["url"]] = body
             for name, version, sri in page.pop("_pins", ()):
                 pins[name].add((version, sri))
         asset_checks = dict(zip(pins, pool.map(_check_script, pins, pins.values())))

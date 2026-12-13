@@ -10,7 +10,7 @@ GitHub Actions targets **09:00 America/Toronto** daily, with retries at 09:17, 1
 
 Open the run's **Summary** for the Chinese report or download `dune-daily-report-YYYY-MM-DD` for Markdown and JSON. Artifacts are kept for 90 days. Missing comparison history is flagged. Critical findings fail the run after the report is saved.
 
-The report executes 20 keyword target-page tests, generates evidence-based actions, and rechecks recorded published optimizations. The About search-summary improvement is implemented and tracked separately from its unmeasured ranking or AI-citation effects. Daily automatic production rewriting is not enabled.
+The [approved Phase 1 plan](monitoring/strategy/PLAN.md) covers 300 SEO phrases and 100 GEO questions across 60 commercial pages, with four legal pages monitored separately. Each report retains the 20 original target-page tests, flags evidence gaps and rechecks published optimizations. The About search-summary improvement is implemented and tracked separately from its unmeasured ranking or AI-citation effects. Daily automatic production rewriting is not enabled.
 
 This workflow uses public GET requests only. It does not modify the site or send enquiries. It has no Google, Bing, mail or AI credentials, and does not publish private search statistics. A [private collector](monitoring/README.md#private-rankings-and-ai-citations) checks Google and Bing query positions, Google AI search traffic and Bing AI Performance exports when authorized data is available.
 

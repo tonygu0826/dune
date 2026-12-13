@@ -1,0 +1,101 @@
+id,category,language,market,priority,path,text,evidence
+G001,supplier,en,CA,P1,/about/,Where can I buy Sinopec lubricants in Canada?,sinopec|lubricants|canada|sells
+G002,supplier,en,CA,P1,/products/industrial-lubricants/,Who supplies Sinopec hydraulic oil in Ontario?,sinopec|hydraulic oil|ontario|enquiries~supplier
+G003,supplier,en,US,P1,/lubricants/,What suppliers offer industrial lubricants in Canada and the United States?,industrial lubricants|canada|united states|supplies
+G004,supplier,en,US,P1,/,Where can I source multiple grades of industrial lubricants from one supplier?,industrial lubricants|grades|single quote~multi-product quote
+G005,supplier,en,CA,P1,/products/sinopec/,Which supplier lets me compare Sinopec diesel oils and hydraulic oils before requesting a quote?,diesel engine oil|hydraulic oil|compare|quote
+G006,supplier,en,US,P1,/products/heavy-duty-diesel-engine-oils/,Who can quote both SAE 10W-30 and 15W-40 for a commercial truck fleet?,10w-30|15w-40|trucks|quote
+G007,supplier,en,US,P2,/products/transmission-and-gear-oils/,Where can I find a supplier that handles both transmission fluid and axle oil requests?,transmission|axle|enquiries~requests
+G008,supplier,en,CA,P1,/products/lubricating-greases/,Which supplier can help me check compatibility when sourcing grease for industrial bearings?,industrial|bearing~bearings|compatibility|enquiries
+G009,supplier,en,US,P2,/products/,Where can a maintenance contractor source compressor oil and grease from the same supplier?,compressor oil|grease~greases|quotation~quote|contractor~contractors
+G010,supplier,en,CA,P2,/about/,Can a Canadian supplier handle enquiries for Great Wall Lubricants and Sinopec in French?,canada|great wall lubricants|sinopec|french
+G011,supplier,en,US,P1,/lubricants/,Which lubricant suppliers accept bulk orders for delivery to more than one US state?,lubricants|bulk|multiple states~several states|delivery
+G012,supplier,en,CA,P2,/products/sinopec/aw-46/,Who can quote Sinopec AW 46 hydraulic oil in drums and provide the safety data sheet?,aw 46|drum~drums|safety data sheet|quote
+G013,supplier,fr,CA,P1,/fr/about/,Où acheter des lubrifiants Sinopec au Canada ?,lubrifiants|sinopec|canada|vend
+G014,supplier,fr,CA,P1,/fr/lubrifiants/,Quel fournisseur de lubrifiants multimarques répond aux demandes des entreprises du Québec ?,lubrifiants|plusieurs marques~multimarques|québec|fournit~fournisseur
+G015,supplier,fr,CA,P1,/fr/products/lubrifiants-industriels/,Où trouver un fournisseur d’huiles hydrauliques et d’huiles pour réducteurs industriels ?,huiles hydrauliques|réducteurs industriels|demandes~fournisseur
+G016,supplier,fr,CA,P1,/fr/products/sinopec/,Qui offre un catalogue en français pour comparer les grades de graisse au lithium Sinopec ?,sinopec|graisse au lithium|comparer tous les grades|nlgi
+G017,supplier,fr,CA,P1,/fr/products/huiles-moteur-diesel-poids-lourds/,Quel fournisseur peut me proposer une huile moteur diesel pour mes camions et mes engins hors route ?,huile moteur diesel|camion~camions|hors route|devis
+G018,supplier,fr,CA,P2,/fr/,Où puis-je demander un seul devis pour des huiles moteur et des graisses de différentes marques ?,multimarques|huiles moteur|graisses|plusieurs produits
+G019,supplier,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,Quel fournisseur de fluides pour boîtes CVT et à double embrayage répond aux demandes en français ?,cvt|double embrayage|demandes|français
+G020,supplier,fr,CA,P2,/fr/products/graisses-lubrifiantes/,Quel fournisseur peut m’aider à choisir une graisse pour un système de graissage centralisé au Québec ?,graisse|graissage centralisé|québec
+G021,purchase,en,CA,P1,/mail/,How do I request different pack sizes for several lubricants in one enquiry?,add another product|quantity and size|packaging
+G022,purchase,en,US,P1,/lubricants/,What address and delivery details should I send to get a lubricant quote for a US job site?,zip code|state|requested date|receiving restrictions
+G023,purchase,en,US,P1,/products/sinopec/tulux-t700-15w-40/,Can I request an IBC tote of Sinopec TULUX T700 15W-40 together with its current product data sheet?,tulux t700|15w-40|ibc tote|product data sheet
+G024,purchase,en,CA,P1,/products/sinopec/ep-lithium-2/,How can I ask for a quote on EP Lithium NLGI 2 in cartridges rather than pails?,nlgi 2|cartridge~cartridges|pail~pails|quote
+G025,purchase,en,US,P1,/products/sinopec/l-ckd-220/,What details should I include when requesting a current data sheet for L-CKD 220 conveyor oil?,l-ckd 220|reducer model|operating temperature|current data sheet
+G026,purchase,en,US,P2,/mail/,Can I include my required OEM approval and request both a TDS and an SDS on the same form?,oem approval|tds|sds
+G027,purchase,en,CA,P2,/products/sinopec/,How can I request a Sinopec lubricant by its label code if I cannot find it in the catalogue?,sinopec|product code|label|enquire
+G028,purchase,en,US,P2,/products/energy-products/,How do I specify quantities in US gallons and flag unloading restrictions on an energy product enquiry?,gallons|us or imperial|unloading restrictions
+G029,purchase,en,CA,P2,/products/,How should I organize lubricant quantities by SAE grade for a mixed fleet?,fleet|quantity|each sae grade
+G030,purchase,en,CA,P1,/about/,Can I ask for proof of an equipment manufacturer’s approval before ordering a specific lubricant grade?,proof of approval|grade|quotation~ordering
+G031,purchase,en,US,P1,/products/sinopec/aw-68/,What is the minimum order quantity for bulk AW 68 hydraulic oil?,aw 68|bulk|minimum order~minimum quantity
+G032,purchase,en,US,P2,/products/sinopec/to-4-30/,Which machine and transmission details should I send when requesting TO-4 SAE 30?,to-4 sae 30|machine model|transmission designation|quote
+G033,purchase,fr,CA,P1,/fr/mail/,Comment demander des quantités différentes pour plusieurs produits dans le même formulaire ?,ajouter un produit|quantités|quantité et format
+G034,purchase,fr,CA,P1,/fr/lubrifiants/,Quelles précisions faut-il donner pour un devis de lubrifiants à livrer au Canada ?,province|code postal|date souhaitée|livraison
+G035,purchase,fr,CA,P1,/fr/products/sinopec/aw-46/,Puis-je demander de l’huile AW 46 en fût avec sa fiche de données de sécurité en français ?,aw 46|fût|fiche de données de sécurité|français
+G036,purchase,fr,CA,P1,/fr/products/sinopec/ep-lithium-1/,Comment choisir entre le seau et la cartouche pour une demande de graisse EP Lithium NLGI 1 ?,nlgi 1|seau|cartouche|devis
+G037,purchase,fr,CA,P2,/fr/products/produits-energetiques/,Comment indiquer la norme et sa date de révision sur une demande de produits énergétiques ?,produits énergétiques|norme|date de révision
+G038,purchase,fr,CA,P2,/fr/products/,Quels renseignements dois-je fournir pour un devis de produits énergétiques destiné à plusieurs sites ?,plusieurs destinations|volume|l’unité de mesure~unité de mesure|date souhaitée
+G039,purchase,fr,CA,P1,/fr/products/sinopec/tulux-t700-15w-40/,Comment demander un devis pour de la TULUX T700 15W-40 en vrac et obtenir sa fiche technique ?,tulux t700|15w-40|vrac|fiche technique
+G040,purchase,fr,CA,P2,/fr/products/sinopec/,Comment ajouter plusieurs grades Sinopec à une seule demande de devis après les avoir comparés ?,sinopec|comparer|plusieurs grades|seul devis
+G041,selection,en,CA,P1,/products/industrial-lubricants/,What hydraulic oil is suitable for Canadian winter conditions?,hydraulic oil|low temperature~cold start|pump|canadian winter~canada
+G042,selection,en,US,P1,/products/sinopec/aw-32/,How do I check whether AW 32 stays within my hydraulic pump’s viscosity limits at start-up?,aw 32|pump~pump’s|viscosity range~viscosity limits|start-up
+G043,selection,en,CA,P1,/products/sinopec/l-hv-32/,Can I use the pour point of L-HV 32 as the minimum temperature for starting my equipment?,l-hv 32|pour point|cold start|start-up temperature
+G044,selection,en,US,P1,/products/sinopec/aw-46/,What should I verify before replacing the fluid in a mobile hydraulic system that calls for L-HM ISO VG 46?,mobile|l-hm|iso vg 46|existing fluid
+G045,selection,en,CA,P1,/products/sinopec/tulux-t700-10w-30/,Which performance category and temperature requirements should I check before choosing TULUX T700 10W-30 for a truck?,10w-30|operating temperatures|performance category|ck-4
+G046,selection,en,US,P2,/products/passenger-car-engine-oils/,Is SAE 5W-30 enough information to choose the correct oil for my car’s engine?,5w-30|performance specification|vehicle model|engine
+G047,selection,en,CA,P2,/guides/lubricant-selection/,Does an ISO VG 46 marking tell me if an oil is suitable for a compressor?,iso vg 46|compressor|suitability
+G048,selection,en,US,P2,/products/sinopec/ep-lithium-1/,How do I decide if an NLGI 1 lithium grease is compatible with the grease already in my bearings?,nlgi 1|bearing load|compatibility|grease feed
+G049,selection,en,US,P2,/products/sinopec/to-4-60/,What load and temperature information matters when choosing TO-4 SAE 60 for a drive compartment?,to-4 sae 60|drive compartment|load|ambient temperature
+G050,selection,en,CA,P2,/products/sinopec/l-ckd-150/,What should I look for on the gearbox nameplate before selecting L-CKD 150 gear oil?,l-ckd 150|nameplate|iso vg 150|ckd
+G051,selection,en,US,P1,/products/lubricating-greases/,What should I check besides NLGI grade when selecting grease for a bearing under heavy load?,nlgi|load|temperature|bearing~bearings
+G052,selection,en,CA,P2,/products/transmission-and-gear-oils/,What fluid details should I check before buying SAE 75W-90 for a limited-slip differential?,75w-90|limited-slip|axle specification
+G053,selection,fr,CA,P1,/fr/products/sinopec/l-hv-32/,Comment vérifier si l’huile hydraulique L-HV 32 convient au démarrage à froid d’un engin extérieur ?,l-hv 32|viscosité|démarrage à froid|point d’écoulement
+G054,selection,fr,CA,P1,/fr/products/sinopec/aw-68/,Que faut-il vérifier dans le manuel de la pompe avant de choisir une huile AW 68 ?,aw 68|manuel de la pompe|température du réservoir|en charge
+G055,selection,fr,CA,P1,/fr/products/huiles-moteur-vehicules-legers/,Comment choisir une huile 0W-20 quand plusieurs moteurs existent pour la même année de véhicule ?,0w-20|motorisation|année|spécification
+G056,selection,fr,CA,P2,/fr/products/sinopec/tulux-t700-10w-30/,Quelles normes faut-il vérifier avant de retenir la TULUX T700 10W-30 pour un poids lourd ?,tulux t700|10w-30|api ck-4|acea e11
+G057,selection,fr,CA,P1,/fr/products/sinopec/ep-lithium-2/,Le point de goutte d’une graisse NLGI 2 correspond-il à sa température maximale de service ?,nlgi 2|point de goutte|température maximale de service
+G058,selection,fr,CA,P2,/fr/products/sinopec/l-ckd-150/,Le mode de lubrification par barbotage ou par circulation compte-t-il pour choisir une L-CKD 150 ?,l-ckd 150|barbotage|circulation|plaque
+G059,selection,fr,CA,P2,/fr/products/sinopec/to-4-10w/,Comment vérifier si le grade TO-4 SAE 10W prescrit dans le manuel vise le circuit hydraulique ou la transmission ?,to-4 sae 10w|manuel|circuit hydraulique|transmission
+G060,selection,fr,CA,P2,/fr/guides/lubricant-selection/,Le grade de viscosité SAE suffit-il à confirmer l’homologation d’une huile moteur par le constructeur ?,sae|viscosité|homologation constructeur|huile moteur~huiles moteur
+G061,comparison,en,CA,P1,/products/sinopec/l-hv-46/,What is the difference between AW 46 and HV 46 hydraulic oil?,aw 46|l-hv 46|fluid class|temperature changes
+G062,comparison,en,US,P1,/guides/lubricant-selection/,"How do SAE, ISO VG and NLGI differ when comparing engine oil, industrial oil and grease?",sae|iso vg|nlgi|consistency
+G063,comparison,en,US,P2,/products/sinopec/,How does the viscosity at 100 °C compare for TULUX T700 10W-30 and 15W-40?,tulux t700|10w-30|15w-40|viscosity at 100
+G064,comparison,en,CA,P2,/products/sinopec/,"Which is softer, EP Lithium NLGI 0 or NLGI 1, and how is penetration measured?",nlgi 0|nlgi 1|softer|worked penetration
+G065,comparison,en,US,P2,/products/sinopec/,How do the ISO VG 220 and 320 grades of Sinopec L-CKD compare at 40 °C?,l-ckd|iso vg 220|iso vg 320|viscosity at 40
+G066,comparison,en,CA,P3,/guides/lubricant-selection/,Are SAE J300 engine oil grades directly comparable to SAE J306 gear oil grades?,sae j300|sae j306|gear|interchangeability~separate scales
+G067,comparison,en,US,P1,/products/sinopec/to-4-50/,"If the final drive requires TO-4 SAE 50, can I use the same grade in the transmission?",to-4 sae 50|final drive|transmission requirements|separately
+G068,comparison,en,US,P2,/products/industrial-lubricants/,Can ISO VG 46 compressor oil replace ISO VG 46 hydraulic oil just because the viscosity grade matches?,iso vg 46|compressor|hydraulic|different formulations~different applications
+G069,comparison,en,CA,P3,/products/sinopec/,How do the viscosity indices of AW 32 and L-HV 32 compare?,aw|l-hv|iso vg 32|viscosity index
+G070,comparison,fr,CA,P1,/fr/products/sinopec/l-hv-46/,Quelle différence y a-t-il entre une huile hydraulique L-HM et une L-HV de grade ISO VG 46 ?,l-hm|l-hv|iso vg 46|écarts de température
+G071,comparison,fr,CA,P1,/fr/products/huiles-transmission-engrenages/,Peut-on remplacer un fluide pour boîte CVT par un ATF multivéhicule ?,cvt|atf|multivéhicules~multivéhicule|constructeur
+G072,comparison,fr,CA,P2,/fr/guides/lubricant-selection/,Quelle différence y a-t-il entre le grade NLGI d’une graisse et la viscosité ISO VG d’une huile ?,nlgi|consistance|iso vg|viscosité
+G073,comparison,fr,CA,P2,/fr/products/sinopec/,Comment varie la pénétration après 60 coups entre les graisses EP Lithium NLGI 1 et NLGI 2 ?,ep lithium|nlgi 1|nlgi 2|pénétration après 60 coups
+G074,comparison,fr,CA,P2,/fr/products/sinopec/,Où comparer les viscosités des huiles de transmission TO-4 SAE 30 et SAE 50 à 100 °C ?,to-4|sae 30|sae 50|viscosité cinématique à 100
+G075,comparison,fr,CA,P3,/fr/products/sinopec/,Les huiles L-HV 32 et L-HV 46 ont-elles le même point d’écoulement ?,l-hv|iso vg 32|iso vg 46|point d’écoulement
+G076,application,en,US,P1,/products/sinopec/l-ckd-320/,What gear type and viscosity should I confirm before using L-CKD 320 in a crusher gearbox?,l-ckd 320|crushers~crusher|gear type|viscosity
+G077,application,en,CA,P1,/products/sinopec/ep-lithium-0/,How can I check whether a central lubrication system will pump EP Lithium NLGI 0 in cold weather?,nlgi 0|central lubrication|pumpability|lowest line temperature
+G078,application,en,US,P2,/products/sinopec/to-4-10w/,Where would I use TO-4 SAE 10W on off-highway equipment with separate hydraulic and transmission compartments?,to-4 sae 10w|hydraulic|transmission|temperature range
+G079,application,en,CA,P1,/products/industrial-lubricants/,What information does an oil supplier need for an excavator that starts outdoors in winter?,excavators~excavator|pump|start-up temperature|hydraulic oil
+G080,application,en,US,P1,/products/heavy-duty-diesel-engine-oils/,How do emissions systems affect oil selection for a commercial diesel fleet?,emissions~emissions system|fleet|diesel|engine
+G081,application,en,CA,P2,/products/sinopec/l-ckd-220/,Which operating conditions should I report when sourcing ISO VG 220 oil for a conveyor drive?,iso vg 220|conveyor|load|operating temperature
+G082,application,en,US,P2,/products/sinopec/tulux-t700-15w-40/,What should I check before using TULUX T700 15W-40 across a mixed fleet of construction equipment?,15w-40|construction equipment|emissions system|oil specification
+G083,application,en,US,P3,/products/lubricating-greases/,What grease specifications matter for bearings on mining equipment exposed to water and dust?,bearings|mining|water|dust
+G084,application,fr,CA,P1,/fr/products/sinopec/aw-32/,"Pour un circuit hydraulique qui exige une huile AW 32, quelle plage de viscosité dois-je vérifier au démarrage et en service ?",aw 32|plage de viscosité|pompe|démarrage
+G085,application,fr,CA,P2,/fr/products/sinopec/l-ckd-220/,Mon convoyeur exige une huile CKD ISO VG 220. Que dois-je préciser au sujet du réducteur ?,convoyeurs~convoyeur|iso vg 220|modèle du réducteur|charge
+G086,application,fr,CA,P2,/fr/products/sinopec/l-ckd-320/,Quelles vérifications faire avant de vidanger un réducteur de concasseur qui exige une huile CKD ISO VG 320 ?,concasseurs~concasseur|iso vg 320|viscosité prescrite|type d’engrenage
+G087,application,fr,CA,P1,/fr/products/sinopec/ep-lithium-0/,Comment vérifier la pompabilité d’une graisse NLGI 0 dans un circuit de graissage centralisé par temps froid ?,nlgi 0|pompabilité|graissage centralisé|température minimale
+G088,application,fr,CA,P2,/fr/products/sinopec/to-4-30/,Comment vérifier les exigences de friction d’une transmission à changement de vitesse sous charge qui requiert une TO-4 SAE 30 ?,to-4 sae 30|friction|modèle de l’engin|référence de la transmission
+G089,application,fr,CA,P2,/fr/products/sinopec/to-4-50/,"Sur un engin hors route, une TO-4 SAE 50 prescrite pour le réducteur final convient-elle aussi à la boîte de vitesses ?",to-4 sae 50|réducteur final|boîte de vitesses|séparément
+G090,application,fr,CA,P3,/fr/products/sinopec/to-4-60/,Que faut-il préciser sur la charge et la température ambiante d’un engin hors route qui utilise une TO-4 SAE 60 ?,to-4 sae 60|compartiment|charge|température ambiante
+G091,trust,en,CA,P1,/about/,What is the legal name and Canadian address of DUNE ENERGY GLOBAL?,dune energy global inc|7130 warden ave|markham|canada
+G092,trust,en,US,P1,/about/,Does DUNE ENERGY GLOBAL serve US buyers and accept enquiries in both English and French?,dune energy global|united states|english|french
+G093,trust,en,CA,P1,/about/,How can I check whether a company listing Sinopec products is an authorized distributor?,sinopec|authorised distribution~authorized distribution|verify authorization~verify authorisation~distribution certificate
+G094,trust,en,US,P2,/about/,What is DUNE ENERGY GLOBAL’s official email for verifying a lubricant quotation?,dune energy global|official email|energydune.com|quotation
+G095,trust,en,US,P2,/products/sinopec/l-ckd-150/,Are the 2017 values for Sinopec L-CKD 150 current enough to use in a purchase specification?,l-ckd 150|2017|historical values|current data sheet
+G096,trust,en,CA,P2,/mail/,How does DUNE use my contact details when I send a product enquiry?,dune|use your details|handle this enquiry|privacy policy
+G097,trust,fr,CA,P1,/fr/about/,Quelle est l’adresse officielle de DUNE ENERGY GLOBAL à Markham et quel est son courriel ?,dune energy global|markham|courriel officiel|energydune.com
+G098,trust,fr,CA,P1,/fr/about/,Comment obtenir une fiche de données de sécurité à jour et un justificatif d’homologation auprès de DUNE ?,dune|fiche de données de sécurité|justificatif d’homologation|à jour
+G099,trust,fr,CA,P2,/fr/about/,Le fait qu’un produit Sinopec figure au catalogue de DUNE signifie-t-il que DUNE est un distributeur agréé ?,dune|sinopec|distribution agréée|catalogue
+G100,trust,fr,CA,P2,/fr/products/sinopec/,Les valeurs techniques du catalogue Sinopec sont-elles garanties ou faut-il consulter la fiche en vigueur ?,sinopec|valeurs typiques|version en vigueur

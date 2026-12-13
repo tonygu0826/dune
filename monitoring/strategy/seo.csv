@@ -1,0 +1,301 @@
+id,category,language,market,priority,path,text,evidence
+S001,product,en,US,P1,/products/sinopec/tulux-t700-10w-30/,Sinopec TULUX T700 10W-30,sinopec|tulux t700|10w-30
+S002,product,fr,CA,P1,/fr/products/sinopec/tulux-t700-10w-30/,huile moteur diesel TULUX T700 10W-30,huile moteur diesel|tulux t700|10w-30
+S003,product,en,CA,P2,/products/sinopec/tulux-t700-10w-30/,SAE 10W-30 API CK-4 diesel truck oil,sae 10w-30|api ck-4|diesel|trucks~truck
+S004,product,fr,CA,P2,/fr/products/sinopec/tulux-t700-10w-30/,huile 10W-30 ACEA E11 pour poids lourds,huile|10w-30|acea e11|poids lourds
+S005,product,en,CA,P1,/products/sinopec/tulux-t700-15w-40/,Sinopec TULUX T700 15W-40,sinopec|tulux t700|15w-40
+S006,product,fr,CA,P1,/fr/products/sinopec/tulux-t700-15w-40/,huile diesel Sinopec T700 15W-40,huile|diesel|sinopec tulux t700|15w-40
+S007,product,en,US,P1,/products/sinopec/tulux-t700-15w-40/,heavy duty diesel oil 15W-40 CK-4,heavy duty diesel|oil|15w-40|ck-4
+S008,product,fr,US,P2,/fr/products/sinopec/tulux-t700-15w-40/,huile moteur 15W-40 CK-4 ACEA E11,huile moteur|15w-40|ck-4|acea e11
+S009,product,en,US,P1,/products/sinopec/aw-32/,Sinopec AW 32 hydraulic oil,sinopec aw 32|hydraulic oil
+S010,product,fr,CA,P1,/fr/products/sinopec/aw-32/,huile hydraulique Sinopec AW 32,huile hydraulique|sinopec aw 32
+S011,product,en,CA,P2,/products/sinopec/aw-32/,anti wear hydraulic oil ISO VG 32 DIN 51524-2,anti wear~antiwear|hydraulic oil|iso vg 32|din 51524-2
+S012,product,fr,CA,P2,/fr/products/sinopec/aw-32/,huile hydraulique L-HM 32 pour pompe,huile hydraulique|l-hm|iso vg 32|pompe
+S013,product,en,CA,P1,/products/sinopec/aw-46/,Sinopec AW 46 hydraulic oil,sinopec aw 46|hydraulic oil
+S014,product,fr,CA,P1,/fr/products/sinopec/aw-46/,huile hydraulique antiusure AW 46,huile hydraulique|antiusure~anti usure|aw 46
+S015,product,en,US,P1,/products/sinopec/aw-46/,ISO 11158 L-HM 46 antiwear hydraulic fluid,iso 11158 l-hm|iso vg 46|antiwear~anti wear|hydraulic
+S016,product,fr,CA,P2,/fr/products/sinopec/aw-46/,huile hydraulique industrielle ISO VG 46 DIN 51524-2,huile hydraulique|industrielle~industriels|iso vg 46|din 51524-2
+S017,product,en,US,P1,/products/sinopec/aw-68/,Sinopec AW 68 hydraulic fluid,sinopec aw 68|hydraulic fluid~hydraulic oil
+S018,product,fr,CA,P1,/fr/products/sinopec/aw-68/,huile hydraulique AW 68 Sinopec,huile hydraulique|aw 68|sinopec
+S019,product,en,CA,P2,/products/sinopec/aw-68/,L-HM ISO VG 68 viscosity at 40 °C,l-hm|iso vg 68|viscosity at 40
+S020,product,fr,CA,P2,/fr/products/sinopec/aw-68/,huile hydraulique ISO 11158 L-HM 68,huile hydraulique|iso 11158 l-hm|iso vg 68
+S021,product,en,CA,P1,/products/sinopec/l-hv-32/,Sinopec L-HV 32 hydraulic oil,sinopec l-hv 32|hydraulic oil
+S022,product,fr,CA,P1,/fr/products/sinopec/l-hv-32/,huile hydraulique basse température L-HV 32,huile hydraulique|basse température~démarrage à froid|l-hv 32
+S023,product,en,US,P2,/products/sinopec/l-hv-32/,high viscosity index hydraulic oil ISO VG 32,high viscosity index|hydraulic oil|iso vg 32
+S024,product,fr,CA,P2,/fr/products/sinopec/l-hv-32/,point d’écoulement huile hydraulique ISO VG 32 L-HV,point d’écoulement|huile hydraulique|iso vg 32|l-hv
+S025,product,en,CA,P1,/products/sinopec/l-hv-46/,Sinopec L-HV 46,sinopec|l-hv 46
+S026,product,fr,CA,P1,/fr/products/sinopec/l-hv-46/,huile Sinopec L-HV 46,huile|sinopec l-hv 46
+S027,product,en,US,P2,/products/sinopec/l-hv-46/,low temperature hydraulic oil ISO VG 46 DIN 51524-3,low temperature|hydraulic oil|iso vg 46|din 51524-3
+S028,product,fr,CA,P2,/fr/products/sinopec/l-hv-46/,indice de viscosité huile L-HV ISO VG 46,indice de viscosité|huile|l-hv iso vg 46
+S029,product,en,US,P1,/products/sinopec/l-ckd-150/,Sinopec L-CKD 150 industrial gear oil,sinopec l-ckd 150|industrial gear oil
+S030,product,fr,CA,P1,/fr/products/sinopec/l-ckd-150/,huile pour réducteurs L-CKD 150,huile~oil|réducteurs|l-ckd 150
+S031,product,en,CA,P2,/products/sinopec/l-ckd-150/,ISO VG 150 enclosed gearbox oil DIN 51517-3,iso vg 150|enclosed|gear drives~gearbox|din 51517-3
+S032,product,fr,CA,P2,/fr/products/sinopec/l-ckd-150/,huile CKD 150 norme DIN 51517-3,l-ckd 150|iso vg 150|din 51517-3
+S033,product,en,CA,P1,/products/sinopec/l-ckd-220/,Sinopec L-CKD 220 gear oil,sinopec l-ckd 220|gear oil
+S034,product,fr,CA,P1,/fr/products/sinopec/l-ckd-220/,huile Sinopec L-CKD 220 pour réducteur,huile|sinopec l-ckd 220|réducteur~réducteurs
+S035,product,en,US,P1,/products/sinopec/l-ckd-220/,ISO VG 220 CKD industrial gear oil in drums,iso vg 220|ckd|industrial gear oil|drum~drums
+S036,product,fr,CA,P2,/fr/products/sinopec/l-ckd-220/,huile pour engrenages ISO VG 220 DIN 51517-3,huile|engrenages~réducteurs|iso vg 220|din 51517-3
+S037,product,en,US,P1,/products/sinopec/l-ckd-320/,Sinopec L-CKD 320 gear oil,sinopec l-ckd 320|gear oil
+S038,product,fr,CA,P1,/fr/products/sinopec/l-ckd-320/,huile CKD ISO VG 320 pour concasseur,huile ckd|iso vg 320|concasseur~concasseurs
+S039,product,en,CA,P2,/products/sinopec/l-ckd-320/,ISO 12925-1 CKD industrial gear oil 320,iso 12925-1 ckd|industrial gear oil|iso vg 320
+S040,product,fr,CA,P2,/fr/products/sinopec/l-ckd-320/,viscosité à 100 °C de la L-CKD 320,viscosité à 100~viscosité cinématique à 100|l-ckd 320
+S041,product,en,CA,P1,/products/sinopec/ep-lithium-0/,Sinopec EP lithium grease NLGI 0,sinopec ep lithium|grease|nlgi 0
+S042,product,fr,CA,P1,/fr/products/sinopec/ep-lithium-0/,graisse souple au lithium EP 0,graisse souple|lithium|ep~extrême pression|nlgi 0
+S043,product,en,US,P2,/products/sinopec/ep-lithium-0/,NLGI 0 EP lithium grease pail,nlgi 0|ep lithium|grease|pail
+S044,product,fr,CA,P2,/fr/products/sinopec/ep-lithium-0/,graisse NLGI 0 pénétration après 60 coups,graisse|nlgi 0|pénétration après 60 coups
+S045,product,en,US,P1,/products/sinopec/ep-lithium-1/,Sinopec EP lithium grease NLGI 1,sinopec ep lithium|grease|nlgi 1
+S046,product,fr,CA,P1,/fr/products/sinopec/ep-lithium-1/,graisse au lithium extrême pression NLGI 1,graisse au lithium|extrême pression|nlgi 1
+S047,product,en,CA,P2,/products/sinopec/ep-lithium-1/,NLGI 1 grease worked penetration ASTM D217,nlgi 1|grease|worked penetration|astm d217
+S048,product,fr,CA,P3,/fr/products/sinopec/ep-lithium-1/,charge Timken graisse lithium EP 1,charge ok timken~charge timken|graisse|lithium|nlgi 1
+S049,product,en,CA,P1,/products/sinopec/ep-lithium-2/,Sinopec EP Lithium Grease NLGI 2,sinopec ep lithium|grease|nlgi 2
+S050,product,fr,CA,P1,/fr/products/sinopec/ep-lithium-2/,graisse au lithium NLGI 2 pour roulements,graisse au lithium|nlgi 2|roulements
+S051,product,en,US,P1,/products/sinopec/ep-lithium-2/,EP 2 lithium bearing grease cartridge,extreme pressure~ep|nlgi 2|bearings~bearing|cartridge
+S052,product,fr,CA,P2,/fr/products/sinopec/ep-lithium-2/,point de goutte graisse au lithium NLGI 2,point de goutte|graisse au lithium|nlgi 2
+S053,product,en,US,P1,/products/sinopec/to-4-10w/,Sinopec TO-4 SAE 10W transmission fluid,sinopec to-4 sae 10w|transmission fluid
+S054,product,fr,CA,P1,/fr/products/sinopec/to-4-10w/,huile de transmission Sinopec TO-4 10W,huile|transmission|sinopec to-4 sae 10w
+S055,product,en,CA,P2,/products/sinopec/to-4-10w/,Caterpillar TO-4 10W off highway oil,caterpillar to-4|sae 10w|off highway
+S056,product,fr,CA,P2,/fr/products/sinopec/to-4-10w/,huile TO-4 SAE 10W pour circuit hydraulique,huile to-4|sae 10w|circuit hydraulique
+S057,product,en,CA,P1,/products/sinopec/to-4-30/,Sinopec TO-4 SAE 30,sinopec|to-4 sae 30
+S058,product,fr,CA,P1,/fr/products/sinopec/to-4-30/,huile de transmission TO-4 SAE 30,huile|transmission~transmissions|to-4 sae 30
+S059,product,en,US,P1,/products/sinopec/to-4-30/,TO-4 SAE 30 transmission fluid IBC tote,to-4 sae 30|transmission fluid|ibc tote
+S060,product,fr,CA,P2,/fr/products/sinopec/to-4-30/,huile Caterpillar TO-4 30 en fût,caterpillar to-4|sae 30|huile|fût
+S061,product,en,US,P1,/products/sinopec/to-4-50/,Sinopec TO-4 SAE 50,sinopec|to-4 sae 50
+S062,product,fr,CA,P1,/fr/products/sinopec/to-4-50/,huile Sinopec TO-4 SAE 50,huile|sinopec to-4 sae 50
+S063,product,en,CA,P2,/products/sinopec/to-4-50/,TO-4 SAE 50 final drive oil,to-4 sae 50|final drive|oil~fluid
+S064,product,fr,CA,P2,/fr/products/sinopec/to-4-50/,huile pour réducteur final TO-4 50,huile|réducteur final|to-4 sae 50
+S065,product,en,CA,P1,/products/sinopec/to-4-60/,Sinopec TO-4 SAE 60 transmission fluid,sinopec to-4 sae 60|transmission fluid
+S066,product,fr,CA,P1,/fr/products/sinopec/to-4-60/,huile pour engins hors route TO-4 SAE 60,huile|engins hors route|to-4 sae 60
+S067,product,en,US,P2,/products/sinopec/to-4-60/,SAE 60 Caterpillar TO-4 heavy duty fluid,sae 60|caterpillar to-4|heavy duty|fluid
+S068,product,fr,CA,P3,/fr/products/sinopec/to-4-60/,point d’écoulement huile TO-4 SAE 60,point d’écoulement|huile|to-4 sae 60
+S069,product,en,CA,P2,/products/passenger-car-engine-oils/,SAE 0W-20 passenger car engine oil,sae 0w-20|passenger car engine oil
+S070,product,fr,CA,P2,/fr/products/huiles-moteur-vehicules-legers/,huile moteur 5W-30 pour véhicule léger,huile moteur|5w-30|véhicule léger~véhicules légers
+S071,product,en,US,P2,/products/passenger-car-engine-oils/,5W-40 engine oil OEM specifications,5w-40|engine oil|oem~manufacturer|specifications~specification
+S072,product,fr,CA,P2,/fr/products/huiles-moteur-vehicules-legers/,huile moteur 0W-20 spécification constructeur,huile moteur|0w-20|spécification|constructeur
+S073,product,en,US,P2,/products/transmission-and-gear-oils/,SAE 75W-90 differential gear oil,sae 75w-90|differential~differentials|gear oil~gear oils
+S074,product,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,huile de pont SAE 80W-90,huile|pont|sae 80w-90
+S075,product,en,CA,P2,/products/transmission-and-gear-oils/,85W-140 limited slip axle oil,85w-140|limited slip|axle|oil
+S076,product,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,huile 75W-90 pour différentiel à glissement limité,75w-90|différentiel|glissement limité
+S077,product,en,US,P2,/products/heavy-duty-diesel-engine-oils/,SAE 10W-40 heavy duty diesel engine oil,sae 10w-40|heavy duty diesel engine oil
+S078,product,fr,CA,P2,/fr/products/huiles-moteur-diesel-poids-lourds/,huile moteur diesel 10W-40 poids lourds,huile moteur diesel|10w-40|poids lourds
+S079,product,en,CA,P2,/products/industrial-lubricants/,HVLP hydraulic oil ISO VG 46,hvlp|hydraulic oil|iso vg 46
+S080,product,fr,CA,P2,/fr/products/lubrifiants-industriels/,huile hydraulique HVLP ISO VG 32,huile hydraulique|hvlp|iso vg 32
+S081,brand,en,US,P1,/about/,DUNE ENERGY GLOBAL lubricants,dune energy global|lubricants
+S082,brand,fr,CA,P1,/fr/about/,DUNE ENERGY GLOBAL lubrifiants,dune energy global|lubrifiants
+S083,brand,en,CA,P2,/about/,DUNE ENERGY GLOBAL Markham,dune energy global|markham
+S084,brand,fr,CA,P2,/fr/about/,coordonnées DUNE ENERGY GLOBAL Canada,dune energy global|canada|adresse~courriel
+S085,brand,en,US,P1,/,DUNE Energy,DUNE|energy|lubricants
+S086,brand,fr,CA,P2,/fr/about/,DUNE ENERGY GLOBAL fiches de données de sécurité,dune energy global|fiche de données de sécurité~fds
+S087,brand,en,CA,P1,/products/sinopec/,Sinopec lubricants catalogue,sinopec|lubricants|catalogue
+S088,brand,fr,CA,P1,/fr/products/sinopec/,catalogue des lubrifiants Sinopec,catalogue|lubrifiants|sinopec
+S089,brand,en,US,P2,/products/sinopec/,Sinopec oil viscosity chart PDF,sinopec|oil|viscosity|pdf
+S090,brand,fr,CA,P2,/fr/products/sinopec/,fiches techniques des huiles Sinopec en français,sinopec|fiches techniques~fiches|huiles|français
+S091,brand,en,CA,P2,/products/sinopec/,Sinopec grease consistency grades,sinopec|grease|nlgi|grades
+S092,brand,fr,US,P2,/fr/products/sinopec/,gamme de fluides Sinopec TO-4,sinopec|to-4|huile de transmission~fluides|grades
+S093,brand,en,CA,P1,/products/industrial-lubricants/,Sinopec hydraulic oil Canada,sinopec|hydraulic oil|canada
+S094,brand,fr,CA,P1,/fr/products/lubrifiants-industriels/,huile hydraulique Sinopec Québec,sinopec|huile hydraulique|québec
+S095,brand,en,US,P1,/products/industrial-lubricants/,Sinopec industrial gear oil grades,sinopec|industrial gear oil|grades
+S096,brand,fr,CA,P2,/fr/products/lubrifiants-industriels/,huiles Sinopec pour réducteurs industriels,sinopec|huile~huiles|réducteurs industriels
+S097,brand,en,US,P1,/products/lubricating-greases/,Sinopec EP lithium bearing grease,sinopec|ep lithium|bearing~bearings|grease~greases
+S098,brand,fr,CA,P1,/fr/products/graisses-lubrifiantes/,graisse Sinopec pour graissage centralisé,graisse~graisses|sinopec|graissage centralisé
+S099,brand,en,CA,P1,/products/heavy-duty-diesel-engine-oils/,Sinopec TULUX T700 diesel engine oil,sinopec|tulux t700|diesel engine oil~diesel engine oils
+S100,brand,fr,CA,P1,/fr/products/huiles-moteur-diesel-poids-lourds/,huile Sinopec TULUX T700 pour poids lourds,huile~huiles|sinopec|tulux t700|poids lourds
+S101,brand,en,US,P1,/products/transmission-and-gear-oils/,Sinopec TO-4 transmission fluid grades,sinopec|to-4|transmission fluid~transmission|grades
+S102,brand,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,huile Sinopec TO-4 pour transmission hors route,sinopec|to-4|transmission|hors route
+S103,brand,en,US,P1,/lubricants/,Sinopec lubricants USA,sinopec|lubricants|united states~us~usa
+S104,brand,fr,CA,P1,/fr/lubrifiants/,lubrifiants Sinopec Canada,lubrifiants|sinopec|canada
+S105,brand,en,US,P1,/products/sinopec/aw-46/,Sinopec AW 46 safety data sheet,sinopec aw 46|safety data sheet~sds
+S106,brand,fr,CA,P2,/fr/products/sinopec/l-hv-32/,fiche technique Sinopec L-HV 32,sinopec l-hv 32|fiche technique~pds
+S107,brand,en,CA,P2,/products/sinopec/l-ckd-220/,Sinopec L-CKD 220 product data sheet,sinopec l-ckd 220|product data sheet~pds
+S108,brand,en,US,P2,/products/sinopec/tulux-t700-15w-40/,Sinopec TULUX T700 15W-40 TBN,sinopec tulux t700|15w-40|tbn~total base number
+S109,brand,fr,CA,P2,/fr/products/sinopec/ep-lithium-2/,fiche de sécurité graisse Sinopec NLGI 2,graisse|sinopec|nlgi 2|fds~fiche de données de sécurité
+S110,brand,en,CA,P2,/products/sinopec/to-4-30/,Sinopec TO-4 30 viscosity at 40 °C,sinopec to-4 sae 30|viscosity at 40
+S111,core,en,US,P1,/lubricants/,lubricants,lubricants|automotive~industrial
+S112,core,fr,CA,P1,/fr/lubrifiants/,lubrifiants,lubrifiants|automobiles~industriels
+S113,core,en,CA,P1,/products/industrial-lubricants/,industrial lubricants,industrial lubricants|hydraulic~compressor
+S114,core,fr,CA,P1,/fr/products/lubrifiants-industriels/,lubrifiants industriels,lubrifiants industriels|hydrauliques~compresseurs
+S115,core,en,US,P1,/lubricants/,automotive lubricants,automotive|lubricants
+S116,core,fr,CA,P1,/fr/lubrifiants/,lubrifiants automobiles,lubrifiants automobiles|huiles moteur
+S117,core,en,CA,P1,/products/heavy-duty-diesel-engine-oils/,heavy duty diesel engine oil,heavy duty|diesel engine oil~diesel engine oils
+S118,core,fr,CA,P1,/fr/products/huiles-moteur-diesel-poids-lourds/,huile moteur diesel pour poids lourds,huile moteur diesel~huiles moteur diesel|poids lourds
+S119,core,en,US,P1,/products/industrial-lubricants/,hydraulic oil,hydraulic oil|hydraulic systems~hydraulics
+S120,core,fr,CA,P1,/fr/products/lubrifiants-industriels/,huile hydraulique,huile hydraulique|systèmes hydrauliques
+S121,core,en,US,P2,/products/passenger-car-engine-oils/,passenger car motor oil,passenger car|motor oil~engine oil~engine oils
+S122,core,fr,CA,P2,/fr/products/huiles-moteur-vehicules-legers/,huile moteur pour voiture,huile moteur~huiles moteur|voiture~véhicules légers
+S123,core,en,CA,P1,/products/industrial-lubricants/,industrial gear oil,industrial gear oil|gearbox~gearboxes
+S124,core,fr,CA,P2,/fr/products/lubrifiants-industriels/,huile pour engrenages industriels,huile~huiles|engrenages industriels
+S125,core,en,US,P2,/products/lubricating-greases/,industrial lubricating grease,industrial|lubricating grease~lubricating greases
+S126,core,fr,CA,P2,/fr/products/graisses-lubrifiantes/,graisses industrielles,graisses|industrielles~industriels
+S127,core,en,CA,P2,/products/transmission-and-gear-oils/,automatic transmission fluid,automatic transmission fluid|ATF
+S128,core,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,huile à transmission automatique,huile de transmission~fluide de transmission|automatique
+S129,core,en,US,P2,/products/,lubricant product categories,lubricants|product categories|greases
+S130,core,fr,CA,P2,/fr/products/,gamme de lubrifiants automobiles et industriels,lubrifiants automobiles et industriels|graisses|huiles moteur
+S131,sourcing,en,US,P1,/lubricants/,lubricant supplier United States,lubricants~lubricant|supplier~supplies|United States
+S132,sourcing,fr,US,P1,/fr/lubrifiants/,fournisseur de lubrifiants aux États-Unis,lubrifiants|fournisseur~fournit|États-Unis
+S133,sourcing,en,US,P1,/lubricants/,multi brand lubricant supplier,multi brand~multiple brands|lubricant~lubricants|supplier~supplies
+S134,sourcing,fr,CA,P1,/fr/lubrifiants/,fournisseur de lubrifiants multimarques,lubrifiants|multimarques~plusieurs marques|fournisseur~fournit
+S135,sourcing,en,US,P1,/products/industrial-lubricants/,industrial lubricants supplier United States,industrial lubricants|supplier~supplies|United States~US or Canadian~US or Canada
+S136,sourcing,fr,CA,P1,/fr/products/lubrifiants-industriels/,fournisseur de lubrifiants industriels au Canada,lubrifiants industriels|fournisseur~fournit~devis|Canada
+S137,sourcing,en,CA,P1,/products/passenger-car-engine-oils/,passenger car engine oil supplier Canada,passenger car engine oil~passenger car engine oils|supplier~quote~quotation|Canada~Canadian
+S138,sourcing,fr,CA,P1,/fr/products/huiles-moteur-vehicules-legers/,fournisseur d’huiles moteur pour véhicules légers au Canada,huiles moteur|véhicules légers|fournisseur~devis|Canada
+S139,sourcing,en,US,P1,/products/industrial-lubricants/,hydraulic oil ISO VG 46 supplier United States,hydraulic oil|ISO VG 46|supplier~supplies|United States~US or Canadian~US or Canada
+S140,sourcing,fr,US,P1,/fr/products/lubrifiants-industriels/,fournisseur d’huile hydraulique ISO VG 46 aux États-Unis,huile hydraulique|ISO VG 46|fournisseur~devis|États-Unis
+S141,sourcing,en,CA,P1,/lubricants/,bulk lubricant supplier Canada,bulk|lubricants|supplies~supplier|Canada
+S142,sourcing,en,US,P1,/products/heavy-duty-diesel-engine-oils/,commercial fleet lubricant supplier,commercial|fleet~fleets|lubricants~engine oils|supplier~quote
+S143,sourcing,en,CA,P1,/products/lubricating-greases/,bulk grease supplier Canada,bulk|grease~greases|supplier~quote|Canada~Canadian
+S144,sourcing,en,US,P1,/products/industrial-lubricants/,industrial gear oil quote by drum,industrial gear oil|quote~quotation|drum~drums
+S145,sourcing,fr,CA,P1,/fr/products/huiles-moteur-diesel-poids-lourds/,devis pour huile moteur de parc de camions,devis|huile moteur~huiles moteur|parc~parcs|camions~camion
+S146,sourcing,fr,CA,P2,/fr/products/lubrifiants-industriels/,achat d’huile hydraulique en fût,huile hydraulique|fût~fûts|devis~achat
+S147,sourcing,en,US,P2,/products/transmission-and-gear-oils/,transmission fluid supplier for repair shops,transmission fluid~transmission fluids|supplier~quote|repair shops~workshops
+S148,sourcing,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,fournisseur d’huile pour ponts et différentiels,huile~huiles|ponts~pont|différentiels~différentiel|fournisseur~devis
+S149,sourcing,en,CA,P2,/products/passenger-car-engine-oils/,bulk motor oil for auto shops,bulk|motor oil~engine oils|auto shops~repair shops~workshops
+S150,sourcing,fr,CA,P2,/fr/products/huiles-moteur-vehicules-legers/,achat d’huile moteur en gros pour garages,huile moteur~huiles moteur|en gros|garages~ateliers
+S151,sourcing,en,US,P1,/,request a quote for multiple lubricants,lubricants|quote|multi product~several products
+S152,sourcing,fr,CA,P1,/fr/,devis pour plusieurs lubrifiants,lubrifiants|devis|plusieurs produits
+S153,sourcing,en,CA,P1,/mail/,industrial lubricants quote request with SDS,industrial lubricants|quote~enquiry|SDS
+S154,sourcing,fr,CA,P2,/fr/mail/,demande de lubrifiants industriels en vrac,lubrifiants industriels|demande|vrac
+S155,sourcing,en,US,P2,/mail/,lubricant RFQ with IBC tote packaging,lubricants|enquiry~quote|IBC tote|packaging
+S156,sourcing,fr,CA,P2,/fr/mail/,demande de graisses lubrifiantes en cartouches,graisses lubrifiantes|demande|cartouche~cartouches
+S157,sourcing,en,CA,P2,/products/,engine oil and grease quotation by grade,engine oil~engine oils|grease~greases|quotation~quote|grade
+S158,sourcing,fr,CA,P2,/fr/products/,devis par grade pour huiles et graisses,devis par grade|huiles|graisses
+S159,sourcing,en,US,P2,/products/industrial-lubricants/,compressor oil supplier with technical data sheets,compressor~compressors|oil~oils|supplier~quote|technical data sheet~product data sheet~TDS
+S160,sourcing,fr,CA,P2,/fr/products/lubrifiants-industriels/,devis pour huile de réducteur avec fiche technique,devis|huile pour réducteur~huile de réducteur|fiche technique~fiches techniques
+S161,sourcing,en,US,P1,/products/heavy-duty-diesel-engine-oils/,diesel engine oil quote for off highway equipment,diesel engine oil~diesel engine oils|quote|off highway equipment
+S162,sourcing,fr,CA,P2,/fr/products/graisses-lubrifiantes/,fournisseur de graisse pour roulements,graisse~graisses|roulements|fournisseur~devis
+S163,sourcing,en,CA,P2,/products/lubricating-greases/,bearing grease order by pail,bearing~bearings|grease~greases|pail~pails|order~quote
+S164,sourcing,en,US,P2,/products/transmission-and-gear-oils/,CVT fluid quote by OEM specification,CVT|fluid~fluids|quote~quotation|OEM~manufacturer
+S165,sourcing,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,devis de fluide ATF selon la norme du constructeur,devis|fluide~fluides|ATF|constructeur
+S166,sourcing,en,CA,P2,/about/,bilingual lubricant supplier with safety data sheets,lubricants|English|French|safety data sheet~SDS
+S167,sourcing,fr,CA,P2,/fr/about/,vente de lubrifiants avec fiches de données de sécurité en français,lubrifiants|vente|fiche de données de sécurité~FDS|français
+S168,sourcing,en,US,P3,/products/energy-products/,energy product RFQ for recurring deliveries,energy product~energy products|quote~quotation|recurring|delivery~deliveries
+S169,sourcing,fr,CA,P3,/fr/products/produits-energetiques/,devis de produits énergétiques pour livraisons saisonnières,devis|produits énergétiques|livraison~livraisons|saisonnier~saisonnières
+S170,sourcing,en,CA,P2,/products/,lubricant supplier for multiple delivery locations,lubricants|multiple destinations~multiple locations|quote~quotation
+S171,region,en,CA,P1,/lubricants/,lubricants Canada,lubricants|Canada
+S172,region,fr,CA,P1,/fr/lubrifiants/,lubrifiants Canada,lubrifiants|Canada
+S173,region,en,CA,P1,/about/,lubricant supplier Markham,lubricants|Markham|sells~supplier
+S174,region,en,CA,P1,/lubricants/,wholesale lubricants Ontario,wholesale|lubricants|Ontario
+S175,region,en,CA,P1,/products/industrial-lubricants/,hydraulic oil distributor Toronto,hydraulic oil|distributor~distribution|Toronto
+S176,region,fr,CA,P1,/fr/lubrifiants/,fournisseur de lubrifiants au Québec,lubrifiants|fournisseur~fournit|Québec
+S177,region,fr,CA,P1,/fr/products/lubrifiants-industriels/,huile pour réducteurs industriels à Montréal,huile~huiles|réducteurs industriels|Montréal
+S178,region,fr,CA,P2,/fr/products/huiles-moteur-diesel-poids-lourds/,huile moteur pour camions à Laval,huile moteur~huiles moteur|camion~camions|Laval
+S179,region,en,CA,P2,/products/heavy-duty-diesel-engine-oils/,diesel engine oil for fleets in Alberta,diesel engine oil~diesel engine oils|fleet~fleets|Alberta
+S180,region,en,CA,P2,/products/passenger-car-engine-oils/,motor oil suppliers in Mississauga,motor oil~engine oil~engine oils|suppliers~quote|Mississauga
+S181,region,en,CA,P2,/products/industrial-lubricants/,low temperature hydraulic oil Canada,low temperature|hydraulic oil|Canada~Canadian
+S182,region,fr,CA,P2,/fr/products/graisses-lubrifiantes/,graisse industrielle pour roulements au Québec,graisse~graisses|industrielle~industrielles|roulements|Québec
+S183,region,en,CA,P2,/products/lubricating-greases/,multipurpose grease supplier British Columbia,multipurpose|grease~greases|supplier~quote|British Columbia
+S184,region,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,huile de transmission pour engins hors route au Canada,huile de transmission~huiles de transmission|hors route|Canada
+S185,region,en,CA,P2,/products/industrial-lubricants/,compressor oil in Calgary,compressor~compressors|oil~oils|Calgary
+S186,region,en,US,P1,/about/,lubricant suppliers serving Canada and the United States,lubricants|Canada|United States|service area~serving
+S187,region,en,US,P1,/products/heavy-duty-diesel-engine-oils/,heavy duty diesel oil supplier USA,heavy duty|diesel engine oil~diesel engine oils|supplier~quote|United States~US or Canadian~US or Canada~USA
+S188,region,en,US,P1,/products/lubricating-greases/,industrial bearing grease supplier USA,industrial|bearing grease~bearing and multipurpose greases|supplier~quote|United States~US or Canadian~US or Canada~USA
+S189,region,en,US,P2,/products/transmission-and-gear-oils/,off highway transmission fluid supplier USA,off highway|transmission fluid|supplier~quote|United States~US or Canadian~US or Canada~USA
+S190,region,en,US,P2,/products/industrial-lubricants/,industrial gear oil supplier Michigan,industrial gear oil|supplier~quote|Michigan
+S191,region,en,US,P2,/products/industrial-lubricants/,hydraulic oil in Buffalo NY,hydraulic oil|Buffalo|NY~New York
+S192,region,en,US,P2,/lubricants/,automotive lubricant suppliers in New York,automotive|lubricants|supplier~supplies|New York
+S193,region,en,US,P2,/products/heavy-duty-diesel-engine-oils/,truck fleet motor oil in Texas,truck~trucks|fleet~fleets|motor oil~engine oil|Texas
+S194,region,en,US,P2,/products/lubricating-greases/,lithium grease supplier Ohio,lithium|grease~greases|supplier~quote|Ohio
+S195,region,en,US,P2,/products/passenger-car-engine-oils/,bulk engine oil for garages in Pennsylvania,bulk|engine oil~engine oils|garages~repair shops|Pennsylvania
+S196,region,en,US,P2,/products/transmission-and-gear-oils/,gear oil for differentials in Illinois,gear oil~gear oils|differentials~differential|Illinois
+S197,region,en,US,P2,/products/industrial-lubricants/,compressor oil supplier California,compressor~compressors|oil~oils|supplier~quote|California
+S198,region,fr,US,P2,/fr/products/huiles-moteur-diesel-poids-lourds/,huile diesel pour poids lourds aux États-Unis,diesel|poids lourds|États-Unis
+S199,region,fr,CA,P2,/fr/products/huiles-moteur-vehicules-legers/,grossiste en huile moteur automobile au Québec,grossiste~en gros|huile moteur~huiles moteur|automobile~véhicules légers|Québec
+S200,region,en,CA,P2,/products/transmission-and-gear-oils/,automatic transmission fluid supplier Ontario,automatic transmission fluid~ATF|supplier~quote|Ontario
+S201,application,en,US,P1,/products/industrial-lubricants/,heavy equipment hydraulic oil,heavy equipment~heavy machinery|hydraulic oil
+S202,application,en,CA,P1,/products/industrial-lubricants/,cold weather hydraulic oil Canada,cold weather~low temperature~cold start|hydraulic oil|canada~canadian
+S203,application,en,US,P2,/products/industrial-lubricants/,mining equipment lubricants,mining|equipment|lubricants
+S204,application,en,CA,P2,/lubricants/,construction machinery lubricants,construction~construction equipment|lubricants
+S205,application,en,US,P2,/lubricants/,agricultural machinery lubricants,agricultural~farm equipment|lubricants
+S206,application,en,US,P1,/products/heavy-duty-diesel-engine-oils/,truck fleet diesel engine oil,truck~trucks|fleet~fleets|diesel engine oil~diesel engine oils
+S207,application,en,CA,P1,/products/sinopec/tulux-t700-15w-40/,15W-40 diesel oil for construction equipment,15W-40|diesel|construction equipment
+S208,application,en,US,P1,/products/sinopec/tulux-t700-10w-30/,off-road truck engine oil 10W-30,off road|truck~trucks|engine oil|10W-30
+S209,application,en,CA,P1,/products/industrial-lubricants/,excavator hydraulic oil grade,excavator~excavators|hydraulic oil|grade
+S210,application,en,US,P2,/products/industrial-lubricants/,hydraulic press pump oil,press~presses|hydraulic oil|pump
+S211,application,en,CA,P1,/products/sinopec/l-hv-32/,cold start hydraulic oil for outdoor equipment,cold start|hydraulic oil|outdoor equipment
+S212,application,en,US,P2,/products/sinopec/aw-46/,anti-wear oil for mobile hydraulic systems,anti wear~antiwear|hydraulic|mobile systems
+S213,application,en,US,P1,/products/industrial-lubricants/,industrial gearbox lubrication,industrial gearbox~industrial gearboxes|lubrication~gear oil
+S214,application,en,CA,P1,/products/sinopec/l-ckd-220/,conveyor gearbox oil ISO VG 220,conveyor|gearbox~gearboxes|ISO VG 220
+S215,application,en,US,P2,/products/sinopec/l-ckd-320/,crusher gear oil ISO VG 320,crusher~crushers|gear oil~gearbox|ISO VG 320
+S216,application,en,CA,P2,/products/industrial-lubricants/,industrial air compressor oil,industrial|air compressor~air compressors|oil~oils
+S217,application,en,CA,P1,/products/lubricating-greases/,heavy duty bearing grease,heavy duty~high load|bearing~bearings|grease~greases
+S218,application,en,US,P1,/products/sinopec/ep-lithium-0/,NLGI 0 grease for central lubrication systems,NLGI 0|central lubrication|grease
+S219,application,en,CA,P2,/products/sinopec/ep-lithium-2/,extreme pressure grease for bearings,extreme pressure|bearings|grease
+S220,application,en,US,P1,/products/sinopec/to-4-30/,powershift transmission oil SAE 30,powershift|transmission~transmissions|SAE 30
+S221,application,en,CA,P2,/products/sinopec/to-4-50/,TO-4 final drive oil for off-highway equipment,TO-4|final drive|off highway
+S222,application,en,US,P2,/products/transmission-and-gear-oils/,limited slip differential gear oil,limited slip|differential~differentials|gear oil~gear oils
+S223,application,en,CA,P2,/products/transmission-and-gear-oils/,fluid for dual clutch transmissions,fluid~fluids|dual clutch|transmission~transmissions
+S224,application,en,US,P3,/products/passenger-car-engine-oils/,passenger car oil for fleet maintenance,passenger car|oil~oils|fleet|maintenance~servicing
+S225,application,fr,CA,P1,/fr/products/lubrifiants-industriels/,huile hydraulique pour excavatrice,huile hydraulique|excavatrice~excavatrices
+S226,application,fr,CA,P1,/fr/products/lubrifiants-industriels/,huile hydraulique basse température pour l’hiver,huile hydraulique|basse température|hiver~hivernal
+S227,application,fr,CA,P2,/fr/products/lubrifiants-industriels/,lubrifiants pour équipements miniers,lubrifiants|miniers~mines|équipements~machines
+S228,application,fr,CA,P2,/fr/lubrifiants/,lubrifiants pour machinerie agricole,lubrifiants|agricole~agricoles
+S229,application,fr,CA,P1,/fr/products/sinopec/tulux-t700-15w-40/,huile moteur diesel pour parc de camions,huile moteur diesel|parc~parcs|camions
+S230,application,fr,CA,P1,/fr/products/sinopec/tulux-t700-10w-30/,huile 10W-30 pour engins hors route,10W-30|engins hors route|huile
+S231,application,fr,CA,P2,/fr/products/sinopec/l-ckd-220/,huile pour réducteur de convoyeur ISO VG 220,réducteur~réducteurs|convoyeur~convoyeurs|ISO VG 220
+S232,application,fr,CA,P2,/fr/products/sinopec/l-ckd-320/,huile pour réducteur de concasseur,réducteur~réducteurs|concasseur~concasseurs|huile
+S233,application,fr,CA,P2,/fr/products/sinopec/l-ckd-150/,lubrification des réducteurs par barbotage,lubrification|réducteurs|barbotage
+S234,application,fr,CA,P2,/fr/products/lubrifiants-industriels/,huile pour compresseur industriel,huile~huiles|compresseur~compresseurs|industriel~industriels
+S235,application,fr,CA,P1,/fr/products/sinopec/ep-lithium-0/,graisse NLGI 0 pour graissage centralisé,NLGI 0|graissage centralisé|graisse
+S236,application,fr,CA,P1,/fr/products/sinopec/ep-lithium-2/,graisse au lithium pour roulements de machines,graisse au lithium|roulements|machines~équipements
+S237,application,fr,CA,P2,/fr/products/sinopec/to-4-30/,huile pour transmission à changement de vitesse sous charge,huile|transmission~transmissions|changement de vitesse sous charge
+S238,application,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,huile de pont pour différentiel à glissement limité,pont~ponts|différentiel~différentiels|glissement limité
+S239,application,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,fluide pour transmission à variation continue,fluide~fluides|transmission~transmissions|variation continue
+S240,application,fr,CA,P3,/fr/products/huiles-moteur-vehicules-legers/,huile moteur pour entretien de véhicules légers,huile moteur~huiles moteur|véhicules légers|entretien
+S241,technical,en,CA,P1,/guides/lubricant-selection/,SAE ISO VG NLGI difference,SAE|ISO VG|NLGI|differ~difference~differences~different scales
+S242,technical,fr,CA,P1,/fr/guides/lubricant-selection/,différence SAE ISO VG NLGI,SAE|ISO VG|NLGI|différence~diffèrent
+S243,technical,en,US,P1,/guides/lubricant-selection/,lubricant industry classification criteria,lubricant|classification~classifies|viscosity|consistency
+S244,technical,en,CA,P1,/guides/lubricant-selection/,how to read lubricant grades,read a lubricant grade~lubricant grades|viscosity|consistency
+S245,technical,en,US,P2,/guides/lubricant-selection/,SAE J300 engine oil viscosity grades,SAE J300|engine oil|viscosity
+S246,technical,en,US,P2,/products/transmission-and-gear-oils/,gear oil specification,gear oil~gear oils|specification~specifications|SAE
+S247,technical,en,CA,P1,/guides/lubricant-selection/,what does ISO VG 46 mean at 40 °C,ISO VG 46|kinematic viscosity|40 °C
+S248,technical,en,US,P2,/guides/lubricant-selection/,what does NLGI 2 mean for grease,NLGI 2|grease|consistency
+S249,technical,en,US,P1,/guides/lubricant-selection/,how to verify OEM lubricant approvals,OEM|manufacturer approval~manufacturer approvals|documentation|lubricant
+S250,technical,en,CA,P2,/products/passenger-car-engine-oils/,how to find the right oil for my car by model year,model year|engine|handbook~manual|oil
+S251,technical,en,US,P2,/products/heavy-duty-diesel-engine-oils/,heavy duty diesel engine oil API categories,diesel|API category~API categories|engine oil~engine oils
+S252,technical,en,CA,P2,/products/heavy-duty-diesel-engine-oils/,diesel oil specifications for emissions systems,diesel|emissions system~emissions systems|specification~specifications
+S253,technical,en,US,P2,/products/sinopec/tulux-t700-15w-40/,HTHS viscosity of 15W-40 diesel oil at 150 °C,HTHS|15W-40|diesel|150 °C
+S254,technical,en,CA,P2,/products/sinopec/aw-46/,hydraulic oil viscosity in cSt at 40 °C,hydraulic oil|viscosity|cSt|40 °C
+S255,technical,en,US,P2,/products/sinopec/aw-32/,hydraulic pump oil viscosity at startup,pump|hydraulic oil|viscosity|start up~startup
+S256,technical,en,CA,P2,/products/sinopec/aw-68/,hydraulic oil reservoir temperature under load,hydraulic oil|reservoir temperature|under load
+S257,technical,en,CA,P1,/products/sinopec/l-hv-32/,hydraulic oil pour point and cold start limits,hydraulic oil|pour point|cold start|limits
+S258,technical,en,US,P2,/products/sinopec/l-ckd-150/,how to identify gearbox oil from the nameplate,gearbox|nameplate|ISO VG|oil
+S259,technical,en,US,P2,/products/lubricating-greases/,how to check grease compatibility before switching,compatibility~incompatibility|grease|replacing~before changing
+S260,technical,en,CA,P2,/products/lubricating-greases/,NLGI grease consistency and worked penetration,NLGI|grease|consistency|worked penetration
+S261,technical,en,US,P2,/products/sinopec/ep-lithium-2/,grease dropping point and maximum service temperature,grease|dropping point|maximum service temperature
+S262,technical,en,CA,P2,/products/sinopec/ep-lithium-0/,grease pumpability at low temperatures,grease|pumpability|lowest line temperature~low temperature
+S263,technical,en,US,P2,/products/sinopec/to-4-10w/,TO-4 transmission oil temperature range,TO-4|transmission|temperature range
+S264,technical,en,CA,P2,/products/transmission-and-gear-oils/,how to identify the correct transmission fluid specification,transmission fluid|specification|manufacturer~manufacturer s
+S265,technical,en,US,P3,/guides/lubricant-selection/,how to read a lubricant product data sheet,lubricant|product data sheet|typical properties|specifications
+S266,technical,fr,CA,P1,/fr/guides/lubricant-selection/,comment lire le grade d’un lubrifiant,grade|lubrifiant|viscosité|consistance
+S267,technical,fr,CA,P1,/fr/guides/lubricant-selection/,signification du grade ISO VG 46 à 40 °C,ISO VG 46|viscosité cinématique|40 °C
+S268,technical,fr,CA,P1,/fr/guides/lubricant-selection/,que signifie l’indice NLGI d’une graisse,NLGI|consistance|graisse
+S269,technical,fr,CA,P2,/fr/products/huiles-moteur-vehicules-legers/,choisir son huile moteur selon le manuel du véhicule,huile moteur~huiles moteur|manuel du véhicule~manuel du propriétaire|grade
+S270,technical,fr,CA,P2,/fr/products/huiles-moteur-diesel-poids-lourds/,normes API et ACEA des huiles diesel poids lourds,API|ACEA|diesel|poids lourds
+S271,technical,fr,CA,P2,/fr/guides/lubricant-selection/,comment vérifier une homologation constructeur d’huile moteur,homologation constructeur|huile moteur~huiles moteur|documentation
+S272,technical,fr,CA,P2,/fr/products/sinopec/tulux-t700-10w-30/,indice de base total TBN d’une huile diesel 10W-30,indice de base total|TBN|diesel|10W-30
+S273,technical,fr,CA,P2,/fr/products/sinopec/aw-46/,viscosité cinématique de l’huile hydraulique à 100 °C,viscosité cinématique|huile hydraulique|100 °C
+S274,technical,fr,CA,P2,/fr/products/sinopec/l-hv-32/,point d’écoulement et démarrage à froid d’une pompe hydraulique,point d’écoulement|démarrage à froid|pompe|hydraulique
+S275,technical,fr,CA,P2,/fr/products/sinopec/l-ckd-150/,comment lire la plaque d’un réducteur industriel,plaque|réducteur~réducteurs|industriel~industriels
+S276,technical,fr,CA,P2,/fr/products/graisses-lubrifiantes/,compatibilité des graisses avant remplacement,compatibilité|graisse~graisses|remplacement
+S277,technical,fr,CA,P2,/fr/products/sinopec/ep-lithium-0/,pompabilité des graisses en circuit centralisé,pompabilité|graisse~graisses|circuit|centralisé
+S278,technical,fr,CA,P2,/fr/products/sinopec/ep-lithium-2/,point de goutte et température maximale d’une graisse,point de goutte|température maximale|graisse
+S279,technical,fr,CA,P2,/fr/products/sinopec/to-4-30/,exigences de friction d’une huile de transmission TO-4,exigences de friction|transmission~transmissions|TO-4
+S280,technical,fr,CA,P3,/fr/guides/lubricant-selection/,comment lire la fiche technique d’un lubrifiant,fiche technique|lubrifiant|propriétés typiques|spécifications
+S281,comparison,en,US,P1,/products/sinopec/,AW 32 vs AW 46 hydraulic oil viscosity,AW|ISO VG 32|ISO VG 46|viscosity
+S282,comparison,en,CA,P1,/products/sinopec/,L-HM vs L-HV hydraulic oil for cold starts,L-HM|L-HV|hydraulic oil|cold start~cold starts
+S283,comparison,en,US,P1,/products/sinopec/,ISO VG 220 vs 320 industrial gear oil,ISO VG 220|ISO VG 320|gear oil|viscosity
+S284,comparison,en,CA,P1,/products/sinopec/,10W-30 vs 15W-40 diesel oil comparison,10W-30|15W-40|diesel|viscosity
+S285,comparison,en,US,P1,/products/heavy-duty-diesel-engine-oils/,can FA-4 replace CK-4 diesel engine oil,FA-4|CK-4|interchangeable~interchangeability|diesel
+S286,comparison,en,CA,P2,/guides/lubricant-selection/,SAE J300 vs J306 viscosity grades,SAE J300|SAE J306|viscosity
+S287,comparison,en,US,P2,/guides/lubricant-selection/,automotive vs industrial gear oil grades,automotive|industrial|75W-90|ISO VG 220
+S288,comparison,en,CA,P1,/products/sinopec/,NLGI 1 vs 2 grease penetration,NLGI 1|NLGI 2|grease|penetration
+S289,comparison,en,US,P2,/products/lubricating-greases/,can you mix two different NLGI 2 greases,NLGI 2|greases|mixture~mixing|compatibility~incompatibility
+S290,comparison,en,US,P2,/products/transmission-and-gear-oils/,ATF vs CVT vs DCT fluid requirements,ATF|CVT|DCT|requirements~requirement
+S291,comparison,en,CA,P2,/guides/lubricant-selection/,lubricant TDS vs SDS differences,TDS|SDS|typical properties|hazards
+S292,comparison,en,CA,P2,/products/passenger-car-engine-oils/,how to compare 5W-30 replacement oils with different approvals,5W-30|approval~approvals|performance|replacement~alternative
+S293,comparison,fr,CA,P1,/fr/products/sinopec/,différence entre huiles hydrauliques L-HM et L-HV,L-HM|L-HV|hydraulique~hydrauliques|viscosité
+S294,comparison,fr,CA,P1,/fr/products/sinopec/,huile pour réducteur ISO VG 150 ou 220,ISO VG 150|ISO VG 220|réducteur~réducteurs|viscosité
+S295,comparison,fr,CA,P1,/fr/products/sinopec/,huile diesel 10W-30 ou 15W-40 selon le climat,10W-30|15W-40|diesel|climat
+S296,comparison,fr,CA,P1,/fr/products/huiles-moteur-diesel-poids-lourds/,peut-on remplacer une huile CK-4 par une FA-4,CK-4|FA-4|interchangeables~interchangeabilité
+S297,comparison,fr,CA,P2,/fr/products/sinopec/,comparaison des graisses NLGI 0 et NLGI 1,NLGI 0|NLGI 1|graisse~graisses|pénétration
+S298,comparison,fr,CA,P2,/fr/products/huiles-transmission-engrenages/,quelle différence entre fluide ATF et fluide CVT,ATF|CVT|fluide~fluides
+S299,comparison,fr,CA,P2,/fr/guides/lubricant-selection/,différence entre fiche technique et fiche de données de sécurité pour une huile,fiche technique|fiche de données de sécurité|dangers|propriétés typiques
+S300,comparison,fr,CA,P2,/fr/guides/lubricant-selection/,huile moteur de remplacement de même viscosité et homologation constructeur,huile moteur|viscosité|homologation constructeur|remplacer~remplacement

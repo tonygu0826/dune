@@ -1,0 +1,65 @@
+url,language,scope,seo_count,geo_count,seo_ids,geo_ids
+https://energydune.com/,en,business,2,1,S085 S151,G004
+https://energydune.com/mail/,en,business,2,3,S153 S155,G021 G026 G096
+https://energydune.com/lubricants/,en,business,11,3,S103 S111 S115 S131 S133 S141 S171 S174 S192 S204 S205,G003 G011 G022
+https://energydune.com/products/,en,business,3,2,S129 S157 S170,G009 G029
+https://energydune.com/products/sinopec/,en,business,8,6,S087 S089 S091 S281 S282 S283 S284 S288,G005 G027 G063 G064 G065 G069
+https://energydune.com/products/sinopec/tulux-t700-10w-30/,en,business,3,1,S001 S003 S208,G045
+https://energydune.com/products/sinopec/tulux-t700-15w-40/,en,business,5,2,S005 S007 S108 S207 S253,G023 G082
+https://energydune.com/products/sinopec/aw-32/,en,business,3,1,S009 S011 S255,G042
+https://energydune.com/products/sinopec/aw-46/,en,business,5,2,S013 S015 S105 S212 S254,G012 G044
+https://energydune.com/products/sinopec/aw-68/,en,business,3,1,S017 S019 S256,G031
+https://energydune.com/products/sinopec/l-hv-32/,en,business,4,1,S021 S023 S211 S257,G043
+https://energydune.com/products/sinopec/l-hv-46/,en,business,2,1,S025 S027,G061
+https://energydune.com/products/sinopec/l-ckd-150/,en,business,3,2,S029 S031 S258,G050 G095
+https://energydune.com/products/sinopec/l-ckd-220/,en,business,4,2,S033 S035 S107 S214,G025 G081
+https://energydune.com/products/sinopec/l-ckd-320/,en,business,3,1,S037 S039 S215,G076
+https://energydune.com/products/sinopec/ep-lithium-0/,en,business,4,1,S041 S043 S218 S262,G077
+https://energydune.com/products/sinopec/ep-lithium-1/,en,business,2,1,S045 S047,G048
+https://energydune.com/products/sinopec/ep-lithium-2/,en,business,4,1,S049 S051 S219 S261,G024
+https://energydune.com/products/sinopec/to-4-10w/,en,business,3,1,S053 S055 S263,G078
+https://energydune.com/products/sinopec/to-4-30/,en,business,4,1,S057 S059 S110 S220,G032
+https://energydune.com/products/sinopec/to-4-50/,en,business,3,1,S061 S063 S221,G067
+https://energydune.com/products/sinopec/to-4-60/,en,business,2,1,S065 S067,G049
+https://energydune.com/products/passenger-car-engine-oils/,en,business,10,1,S069 S071 S121 S137 S149 S180 S195 S224 S250 S292,G046
+https://energydune.com/products/heavy-duty-diesel-engine-oils/,en,business,12,2,S077 S099 S117 S142 S161 S179 S187 S193 S206 S251 S252 S285,G006 G080
+https://energydune.com/products/industrial-lubricants/,en,business,23,4,S079 S093 S095 S113 S119 S123 S135 S139 S144 S159 S175 S181 S185 S190 S191 S197 S201 S202 S203 S209 S210 S213 S216,G002 G041 G068 G079
+https://energydune.com/products/transmission-and-gear-oils/,en,business,14,2,S073 S075 S101 S127 S147 S164 S189 S196 S200 S222 S223 S246 S264 S290,G007 G052
+https://energydune.com/products/lubricating-greases/,en,business,11,3,S097 S125 S143 S163 S183 S188 S194 S217 S259 S260 S289,G008 G051 G083
+https://energydune.com/products/energy-products/,en,business,1,1,S168,G028
+https://energydune.com/guides/lubricant-selection/,en,business,11,3,S241 S243 S244 S245 S247 S248 S249 S265 S286 S287 S291,G047 G062 G066
+https://energydune.com/about/,en,business,5,7,S081 S083 S166 S173 S186,G001 G010 G030 G091 G092 G093 G094
+https://energydune.com/fr/,fr,business,1,1,S152,G018
+https://energydune.com/fr/mail/,fr,business,2,1,S154 S156,G033
+https://energydune.com/fr/lubrifiants/,fr,business,8,2,S104 S112 S116 S132 S134 S172 S176 S228,G014 G034
+https://energydune.com/fr/products/,fr,business,2,1,S130 S158,G038
+https://energydune.com/fr/products/sinopec/,fr,business,7,6,S088 S090 S092 S293 S294 S295 S297,G016 G040 G073 G074 G075 G100
+https://energydune.com/fr/products/sinopec/tulux-t700-10w-30/,fr,business,4,1,S002 S004 S230 S272,G056
+https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/,fr,business,3,1,S006 S008 S229,G039
+https://energydune.com/fr/products/sinopec/aw-32/,fr,business,2,1,S010 S012,G084
+https://energydune.com/fr/products/sinopec/aw-46/,fr,business,3,1,S014 S016 S273,G035
+https://energydune.com/fr/products/sinopec/aw-68/,fr,business,2,1,S018 S020,G054
+https://energydune.com/fr/products/sinopec/l-hv-32/,fr,business,4,1,S022 S024 S106 S274,G053
+https://energydune.com/fr/products/sinopec/l-hv-46/,fr,business,2,1,S026 S028,G070
+https://energydune.com/fr/products/sinopec/l-ckd-150/,fr,business,4,1,S030 S032 S233 S275,G058
+https://energydune.com/fr/products/sinopec/l-ckd-220/,fr,business,3,1,S034 S036 S231,G085
+https://energydune.com/fr/products/sinopec/l-ckd-320/,fr,business,3,1,S038 S040 S232,G086
+https://energydune.com/fr/products/sinopec/ep-lithium-0/,fr,business,4,1,S042 S044 S235 S277,G087
+https://energydune.com/fr/products/sinopec/ep-lithium-1/,fr,business,2,1,S046 S048,G036
+https://energydune.com/fr/products/sinopec/ep-lithium-2/,fr,business,5,1,S050 S052 S109 S236 S278,G057
+https://energydune.com/fr/products/sinopec/to-4-10w/,fr,business,2,1,S054 S056,G059
+https://energydune.com/fr/products/sinopec/to-4-30/,fr,business,4,1,S058 S060 S237 S279,G088
+https://energydune.com/fr/products/sinopec/to-4-50/,fr,business,2,1,S062 S064,G089
+https://energydune.com/fr/products/sinopec/to-4-60/,fr,business,2,1,S066 S068,G090
+https://energydune.com/fr/products/huiles-moteur-vehicules-legers/,fr,business,8,1,S070 S072 S122 S138 S150 S199 S240 S269,G055
+https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/,fr,business,8,1,S078 S100 S118 S145 S178 S198 S270 S296,G017
+https://energydune.com/fr/products/lubrifiants-industriels/,fr,business,15,1,S080 S094 S096 S114 S120 S124 S136 S140 S146 S160 S177 S225 S226 S227 S234,G015
+https://energydune.com/fr/products/huiles-transmission-engrenages/,fr,business,10,2,S074 S076 S102 S128 S148 S165 S184 S238 S239 S298,G019 G071
+https://energydune.com/fr/products/graisses-lubrifiantes/,fr,business,5,1,S098 S126 S162 S182 S276,G020
+https://energydune.com/fr/products/produits-energetiques/,fr,business,1,1,S169,G037
+https://energydune.com/fr/guides/lubricant-selection/,fr,business,8,2,S242 S266 S267 S268 S271 S280 S299 S300,G060 G072
+https://energydune.com/fr/about/,fr,business,4,4,S082 S084 S086 S167,G013 G097 G098 G099
+https://energydune.com/privacy.html,en,policy,0,0,,
+https://energydune.com/privacy-fr.html,fr,policy,0,0,,
+https://energydune.com/terms.html,en,policy,0,0,,
+https://energydune.com/terms-fr.html,fr,policy,0,0,,

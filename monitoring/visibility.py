@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 from bing_visibility import collect_bing, read_ai_timeline
 from google_visibility import collect_google
+from private_keywords import read_openseo_web
 from sources import SourceError, _windows
 
 ROOT = Path(__file__).resolve().parent
@@ -29,19 +30,21 @@ def _import(reader, path, *args):
         return {"status": "error", "reason": "unreadable_export"}
 
 
-def collect(queries, now, env, *, gsc_exports=(), bing_ai=None):
+def collect(queries, now, env, *, gsc_exports=(), bing_ai=None, openseo_web=None):
     if now.tzinfo is None:
         raise ValueError("A timezone is required")
     now = now.astimezone(TORONTO)
     current, previous = _windows(now)
+    today_pt = now.astimezone(ZoneInfo("America/Los_Angeles")).date()
     exports = []
     if gsc_exports:
         from gsc_export import read_export
-        exports = [_import(read_export, path, queries, now.astimezone(ZoneInfo("America/Los_Angeles")).date())
+        exports = [_import(read_export, path, queries, today_pt)
                    for path in gsc_exports]
     return {"checked_at": now.isoformat(timespec="seconds"),
             "google": collect_google(env, current, previous, queries),
             "google_exports": exports,
+            "google_strategy": read_openseo_web(openseo_web, today_pt),
             "bing": collect_bing(env.get("BING_WEBMASTER_API_KEY"), queries, now.date()),
             "bing_ai": _import(read_ai_timeline, bing_ai, now.date())}
 
@@ -75,6 +78,20 @@ def render(data):
             cur, prev = row["current"], row["previous"]
             imp, clicks = (f"{cur['impressions']:g}", f"{cur['clicks']:g}") if cur["status"] == "ok" else ("—", "—")
             lines.append(f"| {row['country']} | {row['query']} | {imp} | {clicks} | {_position(cur)} | {_position(prev)} |")
+    strategy = data.get("google_strategy", {"status": "not_connected"})
+    lines += ["", "### 扩展词库 · Google Web 美加词与市场组合", ""]
+    if strategy["status"] in ("ok", "partial"):
+        window, prior = strategy["data_window"], strategy["comparison_window"]
+        lines.append(f"太平洋时间 {window['start']} 至 {window['end']} 有 {strategy['current_matches']}"
+                     f"/{strategy['tracked']} 项匹配记录，对比 {prior['start']} 至 {prior['end']} 的 "
+                     f"{strategy['previous_matches']} 项。缺行未计零，原有 20 项不与词库相加。")
+        if strategy["status"] == "partial":
+            lines.append("分页不完整，仅列已读取的记录。")
+        for row in strategy["queries"]:
+            if row["current"]["status"] == "ok":
+                lines.append(_line(row["country"] + " " + row["query"], row["current"]))
+    else:
+        lines.append("扩展词库未核实，本次没有可用的 OpenSEO 美加分词数据。")
     for export in data["google_exports"]:
         if export["status"] != "ok":
             lines.append(f"\n导出文件读取失败（{export['reason']}）。")
@@ -113,8 +130,9 @@ def save(directory, name, text):
     os.replace(tmp.name, directory / name)
 
 
-def write_report(directory, queries, now, *, gsc_exports=(), bing_ai=None):
-    data = collect(queries, now, os.environ, gsc_exports=gsc_exports, bing_ai=bing_ai)
+def write_report(directory, queries, now, *, gsc_exports=(), bing_ai=None, openseo_web=None):
+    data = collect(queries, now, os.environ, gsc_exports=gsc_exports, bing_ai=bing_ai,
+                   openseo_web=openseo_web)
     save(directory, "visibility.json", json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     save(directory, "visibility.md", render(data))
 
@@ -124,6 +142,8 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("private-reports"))
     parser.add_argument("--gsc-export", type=Path, action="append", default=[], help="DUNE Web performance CSV ZIP")
     parser.add_argument("--bing-ai", type=Path, help="DUNE Bing AI Performance daily totals CSV")
+    parser.add_argument("--openseo-web", type=Path, nargs=2, metavar=("CURRENT", "PREVIOUS"),
+                        help="Private DUNE OpenSEO final Web country/query JSON, adjacent PT weeks, newest first")
     args = parser.parse_args()
     if os.getenv("GITHUB_ACTIONS"):
         parser.error("Use a private runtime outside public GitHub Actions")
@@ -131,7 +151,8 @@ def main():
         parser.error("Use a private directory outside daily-report")
     with (ROOT / "queries.csv").open(newline="", encoding="utf-8") as stream:
         queries = list(csv.DictReader(stream))
-    write_report(args.output, queries, datetime.now(TORONTO), gsc_exports=args.gsc_export, bing_ai=args.bing_ai)
+    write_report(args.output, queries, datetime.now(TORONTO), gsc_exports=args.gsc_export, bing_ai=args.bing_ai,
+                 openseo_web=args.openseo_web)
 
 
 if __name__ == "__main__":
