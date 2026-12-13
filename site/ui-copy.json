@@ -133,7 +133,8 @@
     "packDrum": "Drum",
     "packTote": "IBC tote",
     "packCartridge": "Cartridge",
-    "packBulk": "Bulk"
+    "packBulk": "Bulk",
+    "unknownProduct": "This product link is incomplete. Choose a category and enter the product reference on your label."
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -269,6 +270,7 @@
     "packDrum": "Fût",
     "packTote": "Conteneur (GRV)",
     "packCartridge": "Cartouche",
-    "packBulk": "Vrac"
+    "packBulk": "Vrac",
+    "unknownProduct": "Ce lien produit est incomplet. Choisissez une catégorie et indiquez la référence qui figure sur votre étiquette."
   }
 }

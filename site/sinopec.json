@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "tulux-t700-10w-30",
+    "family": "diesel",
+    "name": "SINOPEC TULUX T700 E11/CK-4 10W-30",
+    "grade": "SAE 10W-30",
+    "standard": "API CK-4 · ACEA E11",
+    "issued": "2025-03",
+    "source": "SINOPEC TULUX T700 E11/CK-4 10W-30 Diesel Engine Oil",
+    "values": ["12.1", "3.56", "9.55", "230"],
+    "en": "Heavy-duty diesel engine oil for trucks and off-road equipment. Check that the engine manual lists SAE 10W-30 for your operating temperatures and the required performance category.",
+    "fr": "Huile moteur diesel pour poids lourds et engins hors route. Vérifiez dans le manuel que le grade SAE 10W-30 convient aux températures de service et que la catégorie de performance correspond."
+  },
+  {
+    "slug": "tulux-t700-15w-40",
+    "family": "diesel",
+    "name": "SINOPEC TULUX T700 E11/CK-4 15W-40",
+    "grade": "SAE 15W-40",
+    "standard": "API CK-4 · ACEA E11",
+    "issued": "2025-03",
+    "source": "SINOPEC TULUX T700 E11/CK-4 15W-40 Diesel Engine Oil",
+    "values": ["14.65", "4.15", "9.6", "233"],
+    "en": "Heavy-duty diesel engine oil for fleets and construction equipment. Check the engine maker’s SAE 15W-40 requirement, emissions system and oil specification for each vehicle.",
+    "fr": "Huile moteur diesel pour parcs de camions et engins de chantier. Pour chaque véhicule, vérifiez le grade SAE 15W-40 exigé par le motoriste, le système antipollution et la norme d’huile."
+  },
+  {
+    "slug": "aw-32",
+    "family": "hydraulic",
+    "name": "SINOPEC AW 32 (L-HM)",
+    "grade": "ISO VG 32",
+    "standard": "ISO 11158 L-HM · DIN 51524-2",
+    "issued": "2017-03",
+    "source": "Sinopec Antiwear Hydraulic Oil L-HM",
+    "values": ["32.13", "5.43", "103", "228"],
+    "en": "Anti-wear hydraulic oil for systems specifying L-HM in ISO VG 32. Check the pump’s permitted viscosity range at start-up and at the normal operating temperature.",
+    "fr": "Huile hydraulique antiusure pour les circuits exigeant une huile L-HM de grade ISO VG 32. Vérifiez la plage de viscosité admise par la pompe au démarrage et en service."
+  },
+  {
+    "slug": "aw-46",
+    "family": "hydraulic",
+    "name": "SINOPEC AW 46 (L-HM)",
+    "grade": "ISO VG 46",
+    "standard": "ISO 11158 L-HM · DIN 51524-2",
+    "issued": "2017-03",
+    "source": "Sinopec Antiwear Hydraulic Oil L-HM",
+    "values": ["45.88", "6.77", "102", "230"],
+    "en": "Anti-wear hydraulic oil for industrial or mobile systems specifying L-HM in ISO VG 46. For a replacement, check the existing fluid type and the pump manufacturer’s requirements.",
+    "fr": "Huile hydraulique antiusure pour les circuits industriels ou mobiles exigeant une huile L-HM de grade ISO VG 46. Avant la vidange, vérifiez le fluide en place et les exigences du fabricant de la pompe."
+  },
+  {
+    "slug": "aw-68",
+    "family": "hydraulic",
+    "name": "SINOPEC AW 68 (L-HM)",
+    "grade": "ISO VG 68",
+    "standard": "ISO 11158 L-HM · DIN 51524-2",
+    "issued": "2017-03",
+    "source": "Sinopec Antiwear Hydraulic Oil L-HM",
+    "values": ["68.16", "8.83", "103", "234"],
+    "en": "Anti-wear hydraulic oil for equipment specifying L-HM in ISO VG 68. Check the grade against the pump manual and the actual reservoir temperature under load.",
+    "fr": "Huile hydraulique antiusure pour les équipements exigeant une huile L-HM de grade ISO VG 68. Vérifiez le grade dans le manuel de la pompe et la température du réservoir en charge."
+  }
+]

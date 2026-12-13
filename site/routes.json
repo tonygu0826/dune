@@ -40,6 +40,66 @@
     "lastmod": "2026-12-12"
   },
   {
+    "path": "/products/sinopec/",
+    "alternate": "/fr/products/sinopec/",
+    "language": "en",
+    "title": "SINOPEC TULUX T700 diesel oil and AW hydraulic oil | DUNE ENERGY GLOBAL",
+    "description": "Compare grades within each series. Choose the grade specified in your manual to see its technical data and request a quote.",
+    "file": "products/sinopec/index.html",
+    "kind": "CollectionPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/tulux-t700-10w-30/",
+    "alternate": "/fr/products/sinopec/tulux-t700-10w-30/",
+    "language": "en",
+    "title": "SINOPEC TULUX T700 E11/CK-4 10W-30 | Diesel engine oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TULUX T700 E11/CK-4 10W-30 — diesel engine oil, SAE 10W-30. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/tulux-t700-10w-30/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/tulux-t700-15w-40/",
+    "alternate": "/fr/products/sinopec/tulux-t700-15w-40/",
+    "language": "en",
+    "title": "SINOPEC TULUX T700 E11/CK-4 15W-40 | Diesel engine oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TULUX T700 E11/CK-4 15W-40 — diesel engine oil, SAE 15W-40. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/tulux-t700-15w-40/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/aw-32/",
+    "alternate": "/fr/products/sinopec/aw-32/",
+    "language": "en",
+    "title": "SINOPEC AW 32 (L-HM) | Anti-wear hydraulic oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC AW 32 (L-HM) — anti-wear hydraulic oil, ISO VG 32. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/aw-32/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/aw-46/",
+    "alternate": "/fr/products/sinopec/aw-46/",
+    "language": "en",
+    "title": "SINOPEC AW 46 (L-HM) | Anti-wear hydraulic oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC AW 46 (L-HM) — anti-wear hydraulic oil, ISO VG 46. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/aw-46/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/products/sinopec/aw-68/",
+    "alternate": "/fr/products/sinopec/aw-68/",
+    "language": "en",
+    "title": "SINOPEC AW 68 (L-HM) | Anti-wear hydraulic oil | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC AW 68 (L-HM) — anti-wear hydraulic oil, ISO VG 68. Compare viscosities, download technical data and enquire about packaging and availability.",
+    "file": "products/sinopec/aw-68/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
     "path": "/products/passenger-car-engine-oils/",
     "alternate": "/fr/products/huiles-moteur-vehicules-legers/",
     "language": "en",
@@ -157,6 +217,66 @@
     "description": "Consultez les catégories adaptées à votre application, puis transmettez les spécifications, la quantité et la destination pour obtenir un devis.",
     "file": "fr/products/index.html",
     "kind": "CollectionPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/",
+    "alternate": "/products/sinopec/",
+    "language": "fr",
+    "title": "Huiles diesel TULUX T700 et hydrauliques AW | SINOPEC | DUNE ENERGY GLOBAL",
+    "description": "Comparez les grades d’une même série. Ouvrez la fiche du grade indiqué dans votre manuel pour consulter les données techniques et demander un devis.",
+    "file": "fr/products/sinopec/index.html",
+    "kind": "CollectionPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/tulux-t700-10w-30/",
+    "alternate": "/products/sinopec/tulux-t700-10w-30/",
+    "language": "fr",
+    "title": "SINOPEC TULUX T700 E11/CK-4 10W-30 | Huile moteur diesel | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TULUX T700 E11/CK-4 10W-30 — huile moteur diesel, SAE 10W-30. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/tulux-t700-10w-30/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/tulux-t700-15w-40/",
+    "alternate": "/products/sinopec/tulux-t700-15w-40/",
+    "language": "fr",
+    "title": "SINOPEC TULUX T700 E11/CK-4 15W-40 | Huile moteur diesel | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC TULUX T700 E11/CK-4 15W-40 — huile moteur diesel, SAE 15W-40. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/tulux-t700-15w-40/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/aw-32/",
+    "alternate": "/products/sinopec/aw-32/",
+    "language": "fr",
+    "title": "SINOPEC AW 32 (L-HM) | Huile hydraulique antiusure | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC AW 32 (L-HM) — huile hydraulique antiusure, ISO VG 32. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/aw-32/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/aw-46/",
+    "alternate": "/products/sinopec/aw-46/",
+    "language": "fr",
+    "title": "SINOPEC AW 46 (L-HM) | Huile hydraulique antiusure | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC AW 46 (L-HM) — huile hydraulique antiusure, ISO VG 46. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/aw-46/index.html",
+    "kind": "ItemPage",
+    "lastmod": "2026-12-12"
+  },
+  {
+    "path": "/fr/products/sinopec/aw-68/",
+    "alternate": "/products/sinopec/aw-68/",
+    "language": "fr",
+    "title": "SINOPEC AW 68 (L-HM) | Huile hydraulique antiusure | DUNE ENERGY GLOBAL",
+    "description": "SINOPEC AW 68 (L-HM) — huile hydraulique antiusure, ISO VG 68. Comparez les viscosités, téléchargez le résumé technique et demandez un devis.",
+    "file": "fr/products/sinopec/aw-68/index.html",
+    "kind": "ItemPage",
     "lastmod": "2026-12-12"
   },
   {

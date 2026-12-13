@@ -1,6 +1,7 @@
 'use strict';
 const translations = __UI_TRANSLATIONS__;
 const enquiryGrades = __ENQUIRY_GRADES__;
+const productChoices = __PRODUCT_CHOICES__;
 
 let language = document.documentElement.lang === 'fr' ? 'fr' : 'en';
 const pageParameters = new URLSearchParams(window.location.search);
@@ -252,6 +253,107 @@ function redirectLegacyRoute() {
 }
 window.addEventListener('hashchange', redirectLegacyRoute);
 
+function initProductEnquiry() {
+  const { interest, productReference, preferredBrand, viscosity, packaging } = form.elements;
+  const item = productChoices.find(p => p.slug === pageParameters.get('item'));
+  const link = document.querySelector('[data-language-link]');
+  const intro = document.querySelector('.mail-description');
+  const base = lang => lang === 'fr' ? '/fr/mail/' : '/mail/';
+  const other = () => language === 'fr' ? 'en' : 'fr';
+  const documents = [...form.querySelectorAll('input[name="documents"]')];
+  const cleanLink = () => {
+    link.href = base(other());
+    history.replaceState(null, '', base(language));
+    intro.textContent = translations[language].inquiryDescription;
+  };
+  form.addEventListener('reset', cleanLink);
+  // Product pages send a single, immutable item identifier. Do not merge conflicting presets.
+  if (!item || pageParameters.getAll('item').length !== 1 || pageParameters.has('preset')
+      || (pageParameters.has('category') && pageParameters.get('category') !== item.category)
+      || (pageParameters.has('brand') && pageParameters.get('brand') !== 'SINOPEC')) {
+    interest.selectedIndex = -1;
+    intro.textContent = translations[language].unknownProduct;
+    return;
+  }
+  const defaults = { productReference: item.reference, preferredBrand: 'SINOPEC',
+                     viscosity: item.grade, specification: item.standard };
+  interest.value = item.category;
+  for (const [key, value] of Object.entries(defaults)) form.elements[key].value = value;
+  const pack = [...packaging.options].find(option => option.dataset.pack === pageParameters.get('pack'));
+  if (pack) pack.selected = true;
+  for (const box of documents) box.checked = pageParameters.get(box.value === 'SDS' ? 'sds' : 'pds') === '1';
+  form.querySelector('.inquiry-specs').open = true;
+
+  let selected = true;
+  let finished = false;
+  function syncProductLinks() {
+    if (finished) return;
+    link.lang = link.hreflang = other();
+    if (!selected) {
+      link.href = base(other()) + '?category=' + interest.value;
+      return;
+    }
+    const choices = new URLSearchParams();
+    const code = packaging.selectedOptions[0]?.dataset.pack;
+    if (code) choices.set('pack', code);
+    for (const box of documents) {
+      if (box.checked) choices.set(box.value === 'SDS' ? 'sds' : 'pds', '1');
+    }
+    const back = document.createElement('a');
+    back.href = (language === 'fr' ? '/fr' : '') + '/products/sinopec/' + item.slug + '/'
+      + (choices.size ? '?' + choices : '');
+    back.textContent = 'SINOPEC ' + item.reference;
+    back.className = 'text-link';
+    intro.replaceChildren(back);
+    choices.set('item', item.slug);
+    link.href = base(other()) + '?' + choices;
+  }
+  syncProductLinks();
+  packaging.addEventListener('change', syncProductLinks);
+  for (const box of documents) box.addEventListener('change', syncProductLinks);
+
+  // Switch the draft in memory. Never put buyer-entered text in a URL or browser storage.
+  link.addEventListener('click', event => {
+    if (finished || !result.hidden || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const next = other();
+    const packIndex = packaging.selectedIndex;
+    history.replaceState(null, '', link.href);
+    setLanguage(next);
+    packaging.selectedIndex = packIndex;
+    syncProductLinks();
+    const canonical = document.querySelector('link[rel="alternate"][hreflang="' + next + '"]').href;
+    document.querySelector('link[rel="canonical"]').href = canonical;
+    document.querySelector('meta[property="og:url"]').content = canonical;
+    document.querySelector('meta[name="twitter:title"]').content = document.title;
+    document.querySelector('meta[name="twitter:description"]').content = translations[next].enquiryPageDescription;
+    document.querySelector('meta[property="og:locale"]').content = next === 'fr' ? 'fr_FR' : 'en_US';
+    document.querySelector('meta[property="og:locale:alternate"]').content = next === 'fr' ? 'en_US' : 'fr_FR';
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    const data = JSON.parse(schema.textContent);
+    const contact = data['@graph'].find(node => node['@type'] === 'ContactPage');
+    Object.assign(contact, { '@id': canonical + '#webpage', url: canonical, inLanguage: next,
+      name: document.title, description: translations[next].enquiryPageDescription });
+    schema.textContent = JSON.stringify(data);
+  });
+
+  // Remove only untouched defaults when an edit makes the selected reference obsolete.
+  function detachProduct(keys) {
+    if (finished) return;
+    for (const key of keys) {
+      if (form.elements[key].value === defaults[key]) form.elements[key].value = '';
+    }
+    selected = false;
+    cleanLink();
+    syncProductLinks();
+  }
+  interest.addEventListener('change', () => detachProduct(Object.keys(defaults)));
+  preferredBrand.addEventListener('change', () => detachProduct(['productReference', 'specification']));
+  viscosity.addEventListener('change', () => detachProduct(['productReference']));
+  productReference.addEventListener('change', () => detachProduct([]));
+  form.addEventListener('reset', () => { finished = true; });
+}
+
 function initGradeEnquiry(category) {
   const { interest, productReference, viscosity } = form.elements;
   const preset = pageParameters.get('preset');
@@ -277,15 +379,18 @@ function initGradeEnquiry(category) {
 }
 
 if (form) {
-  const category = pageParameters.get('category');
-  if ([...form.elements.interest.options].some(option => option.value === category)) {
-    form.elements.interest.value = category;
-  }
-  initGradeEnquiry(category);
-  const brand = pageParameters.get('brand');
-  if (brand) {
-    form.elements.preferredBrand.value = brand.slice(0, 254);
-    if (category) form.querySelector('.inquiry-specs').open = true;
+  if (!pageParameters.has('item')) {
+    const category = pageParameters.get('category');
+    if ([...form.elements.interest.options].some(option => option.value === category)) {
+      form.elements.interest.value = category;
+    }
+    initGradeEnquiry(category);
+    const brand = pageParameters.get('brand');
+    if (brand) {
+      form.elements.preferredBrand.value = brand.slice(0, 254);
+      if (category) form.querySelector('.inquiry-specs').open = true;
+      else form.elements.interest.selectedIndex = -1;
+    }
   }
   form.addEventListener('invalid', event => {
     const input = event.target;
@@ -347,4 +452,5 @@ if (form) {
 const year = document.querySelector('#year');
 if (year) year.textContent = String(new Date().getFullYear());
 setLanguage(language);
+if (form && pageParameters.has('item')) initProductEnquiry();
 redirectLegacyRoute();

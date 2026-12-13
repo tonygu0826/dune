@@ -24,6 +24,10 @@ python3 -m http.server 8000 --bind 0.0.0.0 --directory /workspace/dune
 
 询盘页只会从与品类匹配的 `preset` 自动带入品名和等级。包装偏好与数量合并写入原有 `quantity` 字段，邮件服务接口保持不变。修改等级后运行 `python3 tools/build_site.py` 和 `python3 tools/check_seo.py`，核对两种语言及分类入口是否一致。
 
+## SINOPEC 型号目录
+
+英法目录位于 `/products/sinopec/` 和 `/fr/products/sinopec/`。使用 `site/sinopec.json` 统一维护型号及各版 PDS 数据，更新时同时核对[资料来源及测试说明](docs/SINOPEC-CATALOGUE.md)。目录的搜索和系列筛选在浏览器内完成。产品详情、型号切换和 PDF 下载均有静态链接。
+
 ## 品牌资产
 
 - 标准 Logo：`assets/dune-logo.svg`
@@ -46,7 +50,7 @@ python3 -m http.server 8000 --bind 0.0.0.0 --directory /workspace/dune
 
 ## 发布
 
-公开抓取配置：根目录 `robots.txt` 明确允许 Meta-WebIndexer、facebookexternalhit，并保持其他爬虫的默认公开访问；其中声明 `https://energydune.com/sitemap.xml`。站点地图列出 28 个规范页面：首页、询盘页、润滑油专题、分类总览、六类产品详情、选型指南、公司介绍的双语版本及四个法律页面，均提供双向语言替代链接；产品、品牌、公司简介、联系信息和法律正文在原始 HTML 中可读。每种语言使用独立规范地址，不把页面片段或查询参数加入 sitemap。允许抓取并不保证任何平台收录、排名或引用。
+公开抓取配置：根目录 `robots.txt` 明确允许 Meta-WebIndexer、facebookexternalhit，并保持其他爬虫的默认公开访问；其中声明 `https://energydune.com/sitemap.xml`。站点地图列出 40 个规范页面，包括首页、询盘页、润滑油专题、分类总览、六类产品详情、SINOPEC 目录和五个具体型号、选型指南、公司介绍的双语版本及四个法律页面，均提供双向语言替代链接；产品、品牌、公司简介、联系信息和法律正文在原始 HTML 中可读。每种语言使用独立规范地址，不把页面片段或查询参数加入 sitemap。允许抓取并不保证任何平台收录、排名或引用。
 
 GitHub Pages 从远端 `gh-pages` 分支根目录发布，必须保留该分支已有的 `CNAME`（`energydune.com`）和 `.nojekyll`。发布前先读取最新远端提交，以其为父提交，明确选择网站文件；不要上传 `.local/`、询盘导出、测试结果或 `.git/`。不要以本地初始 `work` 分支强推覆盖线上分支。
 

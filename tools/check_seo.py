@@ -113,6 +113,38 @@ for item in routes:
 choices = json.loads((ROOT / 'site/enquiry-grades.json').read_text())
 assert len(grade_links['en']) == sum(len(g['grades']) for g in choices.values())
 assert grade_links['en'] == grade_links['fr'] and category_links == grade_links
+# A usable catalogue needs one canonical pair, linked files, a matching reference,
+# and a native GET using only public choices before the customer fills in the form.
+products = json.loads((ROOT / 'site/sinopec.json').read_text())
+assert products and len({p['slug'] for p in products}) == len(products)
+for lang in ('en', 'fr'):
+    prefix = '/fr' if lang == 'fr' else ''
+    base = prefix + '/products/sinopec/'
+    catalogue = html.parse(str(target(base)))
+    links = catalogue.xpath('//a[@data-keywords]/@href')
+    assert links == [base + p['slug'] + '/' for p in products]
+    assert all(p in by_path for p in [base, *links])
+    for entry in ('/', '/products/', '/fr/lubrifiants/' if prefix else '/lubricants/'):
+        start = entry if entry.startswith('/fr/') else prefix + entry
+        assert html.parse(str(target(start))).xpath('//a[@href=$url]', url=base), start
+    for product, path in zip(products, links, strict=True):
+        detail = html.parse(str(target(path)))
+        assert detail.findtext('.//h1') == product['name']
+        assert detail.xpath('//*[@aria-current="page" and @href=$url]/text()', url=path) == [product['grade']]
+        assert product['grade'] in choices[product['family']]['grades']
+        assert detail.xpath('//*[@id="request"]') and detail.xpath('//a[@href="#request"]')
+        sheet = '/documents/sinopec/' + product['slug'] + '-' + lang + '.pdf'
+        assert detail.xpath('//a[@download]/@href') == [sheet] and target(sheet).read_bytes().startswith(b'%PDF-')
+        fields = detail.xpath('//form[@data-quote and @method="get" and @action=$mail]', mail=prefix + '/mail/')
+        assert len(fields) == 1
+        assert fields[0].xpath('.//*[@name="item"]/@value') == [product['slug']]
+        assert set(fields[0].xpath('.//input/@name | .//select/@name')) == {'item', 'pack', 'pds', 'sds'}
+        assert fields[0].xpath('.//select[@name="pack"]/option/@value') == ['', 'pail', 'drum', 'tote', 'bulk']
+        assert detail.xpath('//dl/div/dd/text()')[0] == product['standard']
+        values = detail.xpath('//dl/div/dd/text()')[1:]
+        assert [v.split()[0].replace(',', '.') for v in values] == product['values'], path
+        assert ORIGIN + path in (ROOT / 'llms.txt').read_text()
+
 namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 entries = ET.parse(ROOT / 'sitemap.xml').findall('s:url', namespace)
 listed = [node.findtext('s:loc', namespaces=namespace) for node in entries]

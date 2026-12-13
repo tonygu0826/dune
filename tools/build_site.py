@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ET
 
 from lxml import html, etree
 
+import catalogue
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / 'site/config.json').read_text())
 COPY = json.loads((ROOT / 'site/ui-copy.json').read_text())
@@ -104,7 +106,7 @@ def schema(path, lang, title, description, kind='WebPage', crumbs=None, extra=No
     return {'@context': 'https://schema.org', '@graph': graph}
 
 
-def head(path, other, lang, title, description, structured, css=('styles.css', 'seo.css'), script=False, endpoint=False, index=True):
+def head(path, other, lang, title, description, structured, css=('styles.css', 'seo.css'), script=False, endpoint=False, index=True, catalogue_page=False):
     tags = [
         '<meta charset="UTF-8">', '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
         '<meta name="theme-color" content="#092C34">',
@@ -148,6 +150,9 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
     if script:
         version = hashlib.sha256(OUTPUTS['app.js'].encode()).hexdigest()[:12]
         tags.append(f'<script src="/app.js?v={version}" defer></script>')
+    if catalogue_page:
+        version = hashlib.sha256((ROOT / 'catalogue.js').read_bytes()).hexdigest()[:12]
+        tags.append(f'<script defer src="/catalogue.js?v={version}"></script>')
     if structured:
         data = json.dumps(structured, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
         tags.append('<script type="application/ld+json">' + data + '</script>')
@@ -194,15 +199,46 @@ def related(lang, exclude=None):
     return '<section class="content-section"><h2>' + e(UI[lang]['related']) + '</h2><div class="related-grid">' + cards + '</div></section>'
 
 
-def page_shell(path, other, lang, title, description, heading, summary, body, crumbs, kind='WebPage', aside='', extra=None, heading_cta=False):
+def page_shell(path, other, lang, title, description, heading, summary, body, crumbs, kind='WebPage', aside='', extra=None, heading_cta=False, catalogue_page=False):
     data = schema(path, lang, title, description, kind, crumbs, extra)
-    document = f'<!doctype html>\n<html lang="{lang}">\n' + head(path, other, lang, title, description, data) + f'\n<body class="content-page">\n' + render_header(lang, other)
+    meta = head(path, other, lang, title, description, data, catalogue_page=catalogue_page)
+    body_cls = 'content-page catalogue-page' if catalogue_page else 'content-page'
+    document = f'<!doctype html>\n<html lang="{lang}">\n{meta}\n<body class="{body_cls}">\n' + render_header(lang, other)
     document += '<main class="content-main" id="main">' + breadcrumb(crumbs, lang) + f'<header class="content-heading"><p class="eyebrow">DUNE ENERGY GLOBAL</p><h1>{e(heading)}</h1><p class="content-summary">{e(summary)}</p>'
     if heading_cta:
         document += f'<a class="button button-dark" href="{mail(lang)}">{e(COPY[lang]["startConversation"])}</a>'
     document += '</header>'
     document += '<div class="content-layout"><article class="content-article">' + body + '</article>' + aside + '</div></main>' + footer(lang) + '</body></html>'
     register(path, other, lang, title, description, document, kind)
+
+
+def render_catalogue(lang):
+    root = catalogue.path(lang)
+    opposite = 'fr' if lang == 'en' else 'en'
+    title, heading, intro, body = catalogue.index(lang, mail(lang))
+    base = [(UI[lang]['home'], home(lang)), (UI[lang]['products'], prefix(lang) + '/products/')]
+    crumbs = base + [(catalogue.label(lang), root)]
+    entries = [{'@type': 'ListItem', 'position': i, 'name': p['name'], 'url': absolute(catalogue.path(lang, p))}
+               for i, p in enumerate(catalogue.ITEMS, 1)]
+    extra = {'dateModified': PAGE_UPDATES[root], 'mainEntity': {'@type': 'ItemList', 'itemListElement': entries}}
+    page_shell(root, catalogue.path(opposite), lang, title + ' | DUNE ENERGY GLOBAL', intro, heading, intro,
+               body, crumbs, 'CollectionPage', extra=extra, catalogue_page=True)
+    for item in catalogue.ITEMS:
+        path = catalogue.path(lang, item)
+        category = BY_ID[ENQUIRY_GRADES[item['family']]['category']]
+        title, desc, content = catalogue.detail(lang, item, route(category, lang), category[lang]['title'])
+        aside = catalogue.quote_panel(lang, item, mail(lang), COPY[lang])
+        # Reference pages support enquiries. There is no live offer, review or rating feed.
+        extra = {
+            'dateModified': PAGE_UPDATES[path],
+            'about': {'@type': 'Thing', 'name': item['name'], 'description': item[lang]},
+            'citation': {'@type': 'CreativeWork', 'name': item['source'], 'datePublished': item['issued']},
+            'mainEntity': {'@type': 'DigitalDocument', 'name': item['name'] + ' · DUNE',
+                           'url': absolute(catalogue.sheet(lang, item)), 'encodingFormat': 'application/pdf',
+                           'description': item[lang], 'inLanguage': lang, 'publisher': {'@id': absolute('/#organization')}},
+        }
+        page_shell(path, catalogue.path(opposite, item), lang, title + ' | DUNE ENERGY GLOBAL', desc, item['name'],
+                   item[lang], content, crumbs + [(item['grade'], path)], 'ItemPage', aside, extra, catalogue_page=True)
 
 
 def grade_index_link(lang):
@@ -274,8 +310,11 @@ def render_category_or_guide(page, lang):
         body += '<section class="content-section"><h2>' + e(ui['applications']) + '</h2><ul>' + ''.join('<li>' + e(item) + '</li>' for item in text['applications']) + '</ul></section>'
     if is_guide or is_pillar:
         href, label = grade_index_link(lang)
-        body += f'<p><a href="{href}">{e(label)}</a></p>'
+        body += f'<div class="resource-links"><a href="{href}">{e(label)}</a><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a></div>'
     else:
+        for family in catalogue.FAMILIES:
+            if ENQUIRY_GRADES[family]['category'] == page['id']:
+                body += catalogue.category_entry(lang, family)
         body += render_grade_choices(lang, page['id'])
     for section in text.get('sections', []):
         body += '<section class="content-section"><h2>' + e(section['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in section['paragraphs'])
@@ -341,7 +380,7 @@ def render_hub(lang):
     heading = 'Lubricants and energy products' if lang == 'en' else 'Lubrifiants et produits énergétiques'
     summary = 'Explore the product categories for your application, then send the specifications, quantity and destination needed for a quotation.' if lang == 'en' else 'Consultez les catégories adaptées à votre application, puis transmettez les spécifications, la quantité et la destination pour obtenir un devis.'
     href, label = grade_index_link(lang)
-    body = f'<p><a href="{href}">{e(label)} ↓</a></p>' + related(lang) + render_grade_choices(lang) + '<p>' + e(ui['brand']) + '</p>' + cta(lang)
+    body = f'<div class="resource-links"><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a><a href="{href}">{e(label)} ↓</a></div>' + related(lang) + render_grade_choices(lang) + '<p>' + e(ui['brand']) + '</p>' + cta(lang)
     extra = {'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES)]}}
     page_shell(path, other, lang, heading + ' | DUNE ENERGY GLOBAL', summary, heading, summary, body, [(ui['home'], home(lang)), (ui['products'], path)], 'CollectionPage', extra=extra)
 
@@ -449,6 +488,7 @@ def render_existing_template(lang, is_mail=False):
         resources = [
             (route(PILLAR, lang), PILLAR[lang]['title']),
             (prefix(lang) + '/products/', UI[lang]['all_products']),
+            (catalogue.path(lang), catalogue.label(lang)),
             grade_index_link(lang),
             (route(GUIDE, lang), 'Comparer SAE, ISO VG et NLGI' if lang == 'fr' else 'Compare SAE, ISO VG and NLGI'),
         ]
@@ -513,6 +553,9 @@ def render_discovery():
     lines = ['# DUNE ENERGY GLOBAL', '', '> Energy products and multi-brand lubricants for automotive, commercial vehicle and industrial applications. Official website: https://energydune.com/.', '', 'DUNE ENERGY GLOBAL INC. is the legal company name. Contact: info@energydune.com. Availability and specifications are confirmed by quotation. SINOPEC and Great Wall Lubricants identify requested products; their listing does not imply authorised distribution. This website publishes category-level information, not live inventory, prices, SKU-level approvals or confirmed lead times.', '', '## Company and enquiries', '', '- [Company profile](https://energydune.com/about/): Public company identity, scope and quotation process.', '- [Send an enquiry](https://energydune.com/mail/): Direct enquiry form.', '- [French homepage](https://energydune.com/fr/): Site en français.', '- [French company profile](https://energydune.com/fr/about/): Informations sur l’entreprise.', '', '## Product information', '']
     for lang in LANGUAGES:
         lines.append(f'- [{PILLAR[lang]["title"]}]({absolute(route(PILLAR, lang))}) — {PILLAR[lang]["meta_description"]}')
+        lines.append(f'- [{catalogue.label(lang)}]({absolute(catalogue.path(lang))})')
+        for item in catalogue.ITEMS:
+            lines.append(f'- [{item["name"]} · {item["grade"]} ({lang.upper()})]({absolute(catalogue.path(lang, item))}) — {catalogue.family_name(lang, item["family"])}')
         href, label = grade_index_link(lang)
         note = 'Exemples de grades pour les demandes de devis. Disponibilité à confirmer.' if lang == 'fr' else 'Example grades for enquiries. Availability is confirmed by quotation.'
         lines.append(f'- [{label}]({absolute(href)}) — {note}')
@@ -534,9 +577,14 @@ def build(check=False):
              names={lang: group[lang]['name'] for lang in LANGUAGES})
         for key, group in ENQUIRY_GRADES.items()
     ]
+    product_choices = [
+        dict(slug=p['slug'], category=ENQUIRY_GRADES[p['family']]['category'], reference=catalogue.short_name(p),
+             grade=p['grade'], standard=p['standard']) for p in catalogue.ITEMS
+    ]
     OUTPUTS['app.js'] = (
         (ROOT / 'site/app.template.js').read_text()
         .replace('__UI_TRANSLATIONS__', json.dumps(client_copy, ensure_ascii=False, indent=2))
+        .replace('__PRODUCT_CHOICES__', json.dumps(product_choices, ensure_ascii=False, indent=2))
         .replace('__ENQUIRY_GRADES__', json.dumps(presets, ensure_ascii=False, indent=2))
     )
     for lang in LANGUAGES:
@@ -544,6 +592,7 @@ def build(check=False):
         render_existing_template(lang, True)
         render_category_or_guide(PILLAR, lang)
         render_hub(lang)
+        render_catalogue(lang)
         for page in PAGES:
             render_category_or_guide(page, lang)
         render_about(lang)
