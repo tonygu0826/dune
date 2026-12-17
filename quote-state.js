@@ -36,7 +36,13 @@ window.duneQuote = (() => {
     const params = new URLSearchParams({ items: state.ids.join(',') });
     const onList = document.querySelector('#inquiry-form.list-active:not([hidden])');
     for (const el of links) {
-      el.href = onList ? '#list-heading' : base + '/mail/?' + params;
+      // Example links add grades without dropping earlier choices. An explicit
+      // shared URL still opens exactly the list the sender shared.
+      const extra = el.dataset.quoteInclude?.split(',').filter(id => allowed.has(id));
+      const target = extra?.length
+        ? new URLSearchParams({ items: [...new Set([...state.ids, ...extra])].join(',') })
+        : params;
+      el.href = onList ? '#list-heading' : base + '/mail/?' + target;
       const count = el.querySelector('[data-quote-count]');
       if (count) count.textContent = state.ids.length;
       if (el.matches('[data-quote-float], [data-feature-review]')) el.hidden = !state.ids.length;
