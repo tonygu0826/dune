@@ -23,9 +23,6 @@ let inquiryError = '';
 let requestInFlight = false;
 let activeRequest = null;
 let activeRequestSignature = '';
-let activeInquiryRoute = null;
-const dnsTransitionEnd = Date.parse('2026-12-16T05:00:00Z');
-const originalInquiryRoute = 'https://energydune-enquiries.tonygu0826.workers.dev/enquiries';
 
 function updateInquiryState() {
   if (!form) return;
@@ -74,7 +71,6 @@ function prepareInquiryRequest() {
   const signature = JSON.stringify(payload);
   if (!activeRequest || signature !== activeRequestSignature) {
     activeRequest = { ...payload, requestId: createInquiryRequestId() };
-    activeInquiryRoute = null;
     inquiryGeneration++;
     activeRequestSignature = signature;
   }
@@ -82,33 +78,8 @@ function prepareInquiryRequest() {
 
 function getInquiryEndpoint() {
   const configured = document.querySelector('meta[name="dune-enquiry-endpoint"]')?.content;
+  // Only the exact public API route may receive the form, even on a mirrored page.
   return configured === 'https://energydune.com/api/enquiries' ? configured : null;
-}
-
-function inDnsTransition() {
-  return location.origin === 'https://energydune.com' &&
-    (location.pathname === '/mail/' || location.pathname === '/fr/mail/') &&
-    Date.now() < dnsTransitionEnd;
-}
-
-// Resolve once per request ID, before any form data leaves the browser.
-async function chooseInquiryRoute(endpoint) {
-  if (!inDnsTransition()) return endpoint;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 1800);
-  try {
-    const probe = await fetch(endpoint, {
-      method: 'HEAD', mode: 'same-origin', credentials: 'omit', cache: 'no-store',
-      redirect: 'error', referrerPolicy: 'no-referrer', signal: controller.signal,
-    });
-    if (probe.status === 404 && probe.url === endpoint && !probe.redirected &&
-        probe.headers.get('X-GitHub-Request-Id')?.trim() && !probe.headers.has('CF-Ray') &&
-        !controller.signal.aborted && inDnsTransition()) {
-      return originalInquiryRoute;
-    }
-  } catch { /* An inconclusive probe keeps the primary route. */ }
-  finally { clearTimeout(timer); }
-  return endpoint;
 }
 
 async function submitInquiry() {
@@ -119,19 +90,15 @@ async function submitInquiry() {
   updateInquiryState();
   const endpoint = getInquiryEndpoint();
   const controller = new AbortController();
-  let timer;
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
     if (!endpoint) {
       inquiryError = 'service_unavailable';
       throw new Error('Enquiry endpoint is not configured');
     }
-    if (!activeInquiryRoute) activeInquiryRoute = await chooseInquiryRoute(endpoint);
-    if (getInquiryEndpoint() !== endpoint) throw new Error('Enquiry endpoint changed');
-    const useOriginal = activeInquiryRoute === originalInquiryRoute && inDnsTransition();
-    timer = setTimeout(() => controller.abort(), 15000);
-    const response = await fetch(useOriginal ? originalInquiryRoute : endpoint, {
+    const response = await fetch(endpoint, {
       method: 'POST',
-      mode: useOriginal ? 'cors' : 'same-origin',
+      mode: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(activeRequest),
       credentials: 'omit',

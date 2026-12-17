@@ -123,8 +123,6 @@ ZIP 按上版正式文件逐一校验。release.json 单列 added、removed，de
 
 通用询价、批量清单与直接发邮件各自独立。询盘库、邮件状态和匿名汇总统计由 `codex/enquiry-email-service` 上的两个独立 Worker 处理。网站分支只包含浏览器代码。提交失败保留重试、复制、下载及直接联系入口。
 
-英法询盘页默认向 `https://energydune.com/api/enquiries` 提交表单，汇总统计仅发往 `https://energydune.com/api/analytics`。在 2026-12-16 05:00 UTC 前，每次新询盘首次提交时向主域询盘接口发送无正文的 HEAD 请求。仅当确认原站 GitHub Pages 直接返回 404，且响应有 GitHub 请求 ID、没有 CF-Ray 时，改用原询盘 Worker。其他情况及探测超时均选主域。每次用户提交仅发送一次 POST，不自动重投。
-
-用 `python3 -B tools/check_dns_transition.py` 离线核验过渡逻辑。截止后浏览器自动停止探测和使用旧地址，仍需在发布版本中删除临时逻辑和两页 CSP 中的旧地址，并同步更新相关检查。
+英法询盘页仅向 `https://energydune.com/api/enquiries` 提交表单，汇总统计仅发往 `https://energydune.com/api/analytics`。浏览器限定同源请求，不跟随重定向，也不向旧服务重复发送。发布前确认根域 DNS 和两个 API 路由均已就绪，且 www 访问会先转到根域。
 
 更改统计或接收端点时同步核对英法隐私页面、CSP、构建检查及 main 分支的安全监测。统计服务故障不能拦截询盘。请勿向公开报告或仓库写入真实询价、访问统计及密钥。
