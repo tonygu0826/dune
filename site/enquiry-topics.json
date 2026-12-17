@@ -1,0 +1,81 @@
+{
+  "maintenance": {
+    "category": "industrial",
+    "en": {
+      "label": "Request both products",
+      "reference": "Compressor oil and grease",
+      "hint": "Use one line for each product. Include its specification, quantity and pack size, then add the delivery destination."
+    },
+    "fr": {
+      "label": "Demander un devis pour les deux produits",
+      "reference": "Huile pour compresseur et graisse",
+      "hint": "Une ligne par produit avec sa spécification, la quantité et le format. Ajoutez ensuite la destination."
+    }
+  },
+  "compressor": {
+    "category": "industrial",
+    "en": {
+      "label": "Enquire about air compressor oil",
+      "reference": "Air compressor oil",
+      "hint": "Compressor make and model, oil specification from the manual, current oil and quantity"
+    },
+    "fr": {
+      "label": "Demander une huile pour compresseur d’air",
+      "reference": "Huile pour compresseur d’air",
+      "hint": "Marque et modèle du compresseur, spécification du manuel, huile en service et quantité"
+    }
+  },
+  "cvt": {
+    "category": "driveline",
+    "en": {
+      "label": "Enquire about CVT fluid",
+      "reference": "CVT fluid",
+      "hint": "Vehicle year, make and model, CVT code, exact fluid specification and quantity"
+    },
+    "fr": {
+      "label": "Demander un fluide CVT",
+      "reference": "Fluide pour transmission à variation continue (CVT)",
+      "hint": "Année, marque et modèle du véhicule, code de la boîte CVT, spécification exacte du fluide et quantité"
+    }
+  },
+  "dct": {
+    "category": "driveline",
+    "en": {
+      "label": "Enquire about DCT fluid",
+      "reference": "Dual-clutch transmission fluid (DCT)",
+      "hint": "Vehicle year, make and model, DCT code, exact fluid specification and quantity"
+    },
+    "fr": {
+      "label": "Demander un fluide DCT",
+      "reference": "Fluide pour boîte à double embrayage (DCT)",
+      "hint": "Année, marque et modèle du véhicule, code de la boîte DCT, spécification exacte du fluide et quantité"
+    }
+  },
+  "bulk-engine": {
+    "category": "passenger",
+    "pack": "bulk",
+    "en": {
+      "label": "Request bulk engine oil",
+      "reference": "Passenger car engine oil",
+      "hint": "List the SAE grade, performance specification and volume per delivery for each oil."
+    },
+    "fr": {
+      "label": "Demander une huile moteur en vrac",
+      "reference": "Huile moteur pour véhicule léger",
+      "hint": "Pour chaque huile, indiquez le grade SAE, la norme de performance et le volume par livraison."
+    }
+  },
+  "central-grease": {
+    "category": "grease",
+    "en": {
+      "label": "Enquire about central lubrication grease",
+      "reference": "Grease for a central lubrication system",
+      "hint": "Pump model, specified NLGI grade, lowest line temperature, grease in use and quantity"
+    },
+    "fr": {
+      "label": "Demander une graisse pour graissage centralisé",
+      "reference": "Graisse pour système de graissage centralisé",
+      "hint": "Modèle de pompe, grade NLGI prescrit, température minimale des conduites, graisse en service et quantité"
+    }
+  }
+}

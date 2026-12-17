@@ -423,6 +423,87 @@ const enquiryGrades = [
     }
   }
 ];
+const enquiryTopics = {
+  "maintenance": {
+    "category": "industrial",
+    "en": {
+      "label": "Request both products",
+      "reference": "Compressor oil and grease",
+      "hint": "Use one line for each product. Include its specification, quantity and pack size, then add the delivery destination."
+    },
+    "fr": {
+      "label": "Demander un devis pour les deux produits",
+      "reference": "Huile pour compresseur et graisse",
+      "hint": "Une ligne par produit avec sa spécification, la quantité et le format. Ajoutez ensuite la destination."
+    }
+  },
+  "compressor": {
+    "category": "industrial",
+    "en": {
+      "label": "Enquire about air compressor oil",
+      "reference": "Air compressor oil",
+      "hint": "Compressor make and model, oil specification from the manual, current oil and quantity"
+    },
+    "fr": {
+      "label": "Demander une huile pour compresseur d’air",
+      "reference": "Huile pour compresseur d’air",
+      "hint": "Marque et modèle du compresseur, spécification du manuel, huile en service et quantité"
+    }
+  },
+  "cvt": {
+    "category": "driveline",
+    "en": {
+      "label": "Enquire about CVT fluid",
+      "reference": "CVT fluid",
+      "hint": "Vehicle year, make and model, CVT code, exact fluid specification and quantity"
+    },
+    "fr": {
+      "label": "Demander un fluide CVT",
+      "reference": "Fluide pour transmission à variation continue (CVT)",
+      "hint": "Année, marque et modèle du véhicule, code de la boîte CVT, spécification exacte du fluide et quantité"
+    }
+  },
+  "dct": {
+    "category": "driveline",
+    "en": {
+      "label": "Enquire about DCT fluid",
+      "reference": "Dual-clutch transmission fluid (DCT)",
+      "hint": "Vehicle year, make and model, DCT code, exact fluid specification and quantity"
+    },
+    "fr": {
+      "label": "Demander un fluide DCT",
+      "reference": "Fluide pour boîte à double embrayage (DCT)",
+      "hint": "Année, marque et modèle du véhicule, code de la boîte DCT, spécification exacte du fluide et quantité"
+    }
+  },
+  "bulk-engine": {
+    "category": "passenger",
+    "pack": "bulk",
+    "en": {
+      "label": "Request bulk engine oil",
+      "reference": "Passenger car engine oil",
+      "hint": "List the SAE grade, performance specification and volume per delivery for each oil."
+    },
+    "fr": {
+      "label": "Demander une huile moteur en vrac",
+      "reference": "Huile moteur pour véhicule léger",
+      "hint": "Pour chaque huile, indiquez le grade SAE, la norme de performance et le volume par livraison."
+    }
+  },
+  "central-grease": {
+    "category": "grease",
+    "en": {
+      "label": "Enquire about central lubrication grease",
+      "reference": "Grease for a central lubrication system",
+      "hint": "Pump model, specified NLGI grade, lowest line temperature, grease in use and quantity"
+    },
+    "fr": {
+      "label": "Demander une graisse pour graissage centralisé",
+      "reference": "Graisse pour système de graissage centralisé",
+      "hint": "Modèle de pompe, grade NLGI prescrit, température minimale des conduites, graisse en service et quantité"
+    }
+  }
+};
 const productChoices = [
   {
     "slug": "tulux-t700-10w-30",
@@ -861,15 +942,6 @@ function setLanguage(nextLanguage) {
   });
   document.querySelectorAll('[data-home-link]').forEach(link => { link.href = language === 'fr' ? '/fr/' : '/'; });
   if (form) {
-    document.querySelectorAll('[data-language-link]').forEach(link => {
-      const target = new URL(link.href);
-      for (const key of ['category', 'brand', 'preset']) {
-        if (pageParameters.has(key)) target.searchParams.set(key, pageParameters.get(key));
-      }
-      link.href = target.pathname + target.search;
-    });
-  }
-  if (form) {
     status.textContent = '';
     form.querySelectorAll('input, textarea, select').forEach(input => input.setCustomValidity(''));
     if (!result.hidden) { inquiryText = formatInquiry(); preview.textContent = inquiryText; }
@@ -1212,28 +1284,77 @@ function initProductEnquiry() {
   form.addEventListener('reset', () => { finished = true; });
 }
 
-function initGradeEnquiry(category) {
-  const { interest, productReference, viscosity } = form.elements;
-  const preset = pageParameters.get('preset');
-  const group = enquiryGrades.find(item => item.category === category && Object.hasOwn(item.grades, preset));
-  if (group) {
-    productReference.value = group.names[language];
-    viscosity.value = group.grades[preset];
-    form.querySelector('.inquiry-specs').open = true;
+function initOrdinaryEnquiry(params) {
+  const { interest, preferredBrand, productReference, viscosity, packaging } = form.elements;
+  const link = document.querySelector('[data-language-link]');
+  const intro = document.querySelector('.mail-description');
+  const base = lang => lang === 'fr' ? '/fr/mail/' : '/mail/';
+  const single = key => params.getAll(key).length === 1 ? params.get(key) : '';
+  let category = single('category');
+  if (![...interest.options].some(opt => opt.value === category)) category = '';
+  if (category) interest.value = category;
+  const preset = single('preset');
+  const topicId = single('topic');
+  let group = !params.has('topic') && enquiryGrades.find(item =>
+    item.category === category && Object.hasOwn(item.grades, preset));
+  const candidate = Object.hasOwn(enquiryTopics, topicId) && enquiryTopics[topicId];
+  let topic = !params.has('preset') && candidate && candidate.category === category && candidate;
+  let brand = single('brand');
+  if (brand) {
+    preferredBrand.value = brand.slice(0, 254);
+    if (!category) interest.selectedIndex = -1;
   }
 
+  // Only fixed public presets can travel in a link. All buyer edits stay in the form.
+  function syncLink() {
+    const other = language === 'fr' ? 'en' : 'fr';
+    const query = new URLSearchParams();
+    if (category) query.set('category', category);
+    if (group) query.set('preset', preset);
+    if (topic) query.set('topic', topicId);
+    if (brand && [...preferredBrand.list.options].some(opt => opt.value === brand)) query.set('brand', brand);
+    link.lang = link.hreflang = other;
+    link.href = base(other) + (query.size ? '?' + query : '');
+  }
+
+  let autoReference = Boolean(group || topic);
+  let autoGrade = Boolean(group);
+  let autoPack = Boolean(topic?.pack);
+  if (autoGrade) viscosity.value = group.grades[preset];
+  if (autoPack) {
+    const choice = [...packaging.options].find(opt => opt.dataset.pack === topic.pack);
+    if (choice) choice.selected = true;
+  }
+  if (group || topic || (brand && category)) form.querySelector('.inquiry-specs').open = true;
+  function refresh() {
+    if (autoReference) productReference.value = group ? group.names[language] : topic[language].reference;
+    intro.textContent = topic ? topic[language].hint : translations[language].inquiryDescription;
+    syncLink();
+  }
+  productReference.addEventListener('input', () => { autoReference = false; });
+  viscosity.addEventListener('input', () => { autoGrade = false; });
+  packaging.addEventListener('change', () => { autoPack = false; });
+  preferredBrand.addEventListener('input', () => { brand = ''; syncLink(); });
+  function clearSuggestions() {
+    if (autoReference) productReference.value = '';
+    if (autoGrade) viscosity.value = '';
+    if (autoPack) packaging.selectedIndex = 0;
+    autoReference = autoGrade = autoPack = false;
+    group = topic = null;
+    refresh();
+  }
   interest.addEventListener('change', () => {
-    // Remove stale suggestions when changing applications. Keep the buyer's own text.
-    if (group) {
-      if (productReference.value === group.names[language]) productReference.value = '';
-      if (viscosity.value === group.grades[preset]) viscosity.value = '';
-    }
-    const link = document.querySelector('[data-language-link]');
-    const target = new URL(link.href);
-    target.searchParams.delete('preset');
-    target.searchParams.set('category', interest.value);
-    link.href = target.pathname + target.search;
+    category = interest.value;
+    clearSuggestions();
+    history.replaceState(null, '', base(language) + link.search);
   });
+  form.addEventListener('reset', () => {
+    category = brand = '';
+    clearSuggestions();
+    history.replaceState(null, '', base(language));
+  });
+  refresh();
+  enableDraftSwitch(link, refresh, () => false);
 }
 
 if (form) {
@@ -1241,19 +1362,6 @@ if (form) {
   const startList = form.querySelector('[data-list-start]');
   startList.hidden = ['item', 'preset', 'brand', 'category'].some(key => pageParameters.has(key));
   form.addEventListener('reset', () => { startList.hidden = false; });
-  if (!pageParameters.has('item') && !pageParameters.has('items')) {
-    const category = pageParameters.get('category');
-    if ([...form.elements.interest.options].some(option => option.value === category)) {
-      form.elements.interest.value = category;
-    }
-    initGradeEnquiry(category);
-    const brand = pageParameters.get('brand');
-    if (brand) {
-      form.elements.preferredBrand.value = brand.slice(0, 254);
-      if (category) form.querySelector('.inquiry-specs').open = true;
-      else form.elements.interest.selectedIndex = -1;
-    }
-  }
   form.addEventListener('invalid', event => {
     const input = event.target;
     if (!input.value.trim()) input.setCustomValidity(translations[language].requiredField);
@@ -1316,7 +1424,15 @@ if (form) {
 const year = document.querySelector('#year');
 if (year) year.textContent = String(new Date().getFullYear());
 setLanguage(language);
-if (form && pageParameters.has('items')) initQuoteList();
-else if (form && pageParameters.has('item')) initProductEnquiry();
+if (form) {
+  if (pageParameters.has('items') || pageParameters.has('item')) {
+    if (pageParameters.has('items')) initQuoteList();
+    else initProductEnquiry();
+    // A new enquiry after a successful submission starts from a blank form.
+    form.addEventListener('reset', () => initOrdinaryEnquiry(new URLSearchParams()), { once: true });
+  } else {
+    initOrdinaryEnquiry(pageParameters);
+  }
+}
 window.duneQuote?.paint();
 redirectLegacyRoute();

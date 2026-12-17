@@ -191,7 +191,17 @@
           "text": "Send your brand, vehicle requirement, quantity and destination to info@energydune.com.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Send the vehicle model, engine and model year with the SAE grade and API, ACEA or manufacturer requirement."
+        "enquiry_tip": "Send the vehicle model, engine and model year with the SAE grade and API, ACEA or manufacturer requirement.",
+        "buyer_request": {
+          "id": "workshop-oil",
+          "heading": "How can repair shops request bulk motor oil?",
+          "paragraphs": [
+            "List each SAE grade with its API, ACEA or vehicle manufacturer requirement. If two engines use 5W-30 but require different approvals, list them separately. For a bulk request, specify the volume per tank and delivery. For drums, include the size and count."
+          ],
+          "topics": [
+            "bulk-engine"
+          ]
+        }
       },
       "fr": {
         "title": "Huiles moteur pour véhicules légers",
@@ -254,7 +264,17 @@
           "text": "Envoyez la marque, les exigences du véhicule, la quantité et la destination à info@energydune.com.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Indiquez le modèle, le moteur et l’année du véhicule, le grade SAE et la norme API, ACEA ou du constructeur."
+        "enquiry_tip": "Indiquez le modèle, le moteur et l’année du véhicule, le grade SAE et la norme API, ACEA ou du constructeur.",
+        "buyer_request": {
+          "id": "workshop-oil",
+          "heading": "Comment commander de l’huile moteur en gros pour un garage ?",
+          "paragraphs": [
+            "Pour les garages qui utilisent plusieurs huiles, consacrez une ligne à chaque grade SAE et à chaque norme API, ACEA ou constructeur. Indiquez le volume par livraison et par cuve. Pour des fûts, précisez la contenance et le nombre de fûts."
+          ],
+          "topics": [
+            "bulk-engine"
+          ]
+        }
       }
     },
     {
@@ -497,7 +517,17 @@
           "email": "info@energydune.com"
         },
         "search_title": "Industrial Lubricants and hydraulic oils",
-        "enquiry_tip": "For hydraulic, gear or compressor oil, pair the ISO VG grade with the equipment model and the specification in its manual."
+        "enquiry_tip": "For hydraulic, gear or compressor oil, pair the ISO VG grade with the equipment model and the specification in its manual.",
+        "buyer_request": {
+          "id": "air-compressor",
+          "heading": "How do I specify air compressor oil?",
+          "paragraphs": [
+            "Copy the make and model from the compressor nameplate. Include the oil specification from its manual and the oil currently in use. If the manual gives only a part number, send that number. An ISO VG grade alone cannot identify a suitable replacement."
+          ],
+          "topics": [
+            "compressor"
+          ]
+        }
       },
       "fr": {
         "title": "Lubrifiants industriels",
@@ -578,7 +608,17 @@
           "email": "info@energydune.com"
         },
         "search_title": "Lubrifiants industriels et huiles hydrauliques",
-        "enquiry_tip": "Pour une huile hydraulique, de réducteur ou de compresseur, indiquez le grade ISO VG, le modèle de la machine et la norme du manuel."
+        "enquiry_tip": "Pour une huile hydraulique, de réducteur ou de compresseur, indiquez le grade ISO VG, le modèle de la machine et la norme du manuel.",
+        "buyer_request": {
+          "id": "air-compressor",
+          "heading": "Quelle huile demander pour un compresseur d’air ?",
+          "paragraphs": [
+            "Relevez la marque et le modèle sur la plaque du compresseur. Recopiez la référence d’huile ou la spécification du manuel et indiquez le produit en service. Si le manuel indique uniquement une référence, transmettez-la telle quelle. Le grade ISO VG seul ne permet pas de choisir une huile de remplacement."
+          ],
+          "topics": [
+            "compressor"
+          ]
+        }
       }
     },
     {
@@ -660,7 +700,18 @@
           "text": "Send the unit specification, product reference, quantity and destination to info@energydune.com. Availability and specifications are confirmed by quotation.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Identify the transmission or axle and copy the fluid specification from the service manual."
+        "enquiry_tip": "Identify the transmission or axle and copy the fluid specification from the service manual.",
+        "buyer_request": {
+          "id": "cvt-dct",
+          "heading": "Which transmission fluid should a repair shop request?",
+          "paragraphs": [
+            "Repair shops can request a quote by transmission code. Include the vehicle year, make and model and copy the exact fluid designation from the service manual. Choose CVT for a continuously variable transmission or DCT for a dual-clutch transmission."
+          ],
+          "topics": [
+            "cvt",
+            "dct"
+          ]
+        }
       },
       "fr": {
         "title": "Huiles de transmission et d’engrenages",
@@ -722,7 +773,18 @@
           "text": "Envoyez la spécification de l’organe, la référence, la quantité et la destination à info@energydune.com. Disponibilité et spécifications sont confirmées par devis.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Identifiez la boîte de vitesses ou le pont et reprenez la spécification du fluide dans le manuel d’entretien."
+        "enquiry_tip": "Identifiez la boîte de vitesses ou le pont et reprenez la spécification du fluide dans le manuel d’entretien.",
+        "buyer_request": {
+          "id": "cvt-dct",
+          "heading": "Quel fluide demander pour une boîte CVT ou à double embrayage ?",
+          "paragraphs": [
+            "DUNE répond en français aux demandes des ateliers. Indiquez l’année, la marque et le modèle du véhicule, le code de la boîte et la référence exacte du fluide prescrite par le constructeur. Choisissez CVT pour une boîte à variation continue ou DCT pour une boîte à double embrayage."
+          ],
+          "topics": [
+            "cvt",
+            "dct"
+          ]
+        }
       }
     },
     {
@@ -813,7 +875,17 @@
           "text": "Send the grease reference, equipment requirement, quantity and destination to info@energydune.com. Availability and specifications are confirmed by quotation.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Include the NLGI grade and the grease currently in use so you can check compatibility before changing products."
+        "enquiry_tip": "Include the NLGI grade and the grease currently in use so you can check compatibility before changing products.",
+        "buyer_request": {
+          "id": "central-lubrication",
+          "heading": "What should I check for a central lubrication system?",
+          "paragraphs": [
+            "Include the pump model, the specified NLGI grade and the grease in service. Ask the manufacturer to confirm pumpability at the lowest line temperature and compatibility with the existing grease. For a site in Quebec, specify whether you need the safety data sheet in French."
+          ],
+          "topics": [
+            "central-grease"
+          ]
+        }
       },
       "fr": {
         "title": "Graisses lubrifiantes",
@@ -887,7 +959,17 @@
           "text": "Envoyez la référence, les exigences de l’équipement, la quantité et la destination à info@energydune.com. Disponibilité et spécifications sont confirmées par devis.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Indiquez le grade NLGI et la graisse en place pour pouvoir vérifier la compatibilité avant de changer de produit."
+        "enquiry_tip": "Indiquez le grade NLGI et la graisse en place pour pouvoir vérifier la compatibilité avant de changer de produit.",
+        "buyer_request": {
+          "id": "central-lubrication",
+          "heading": "Quelle graisse demander pour un système de graissage centralisé ?",
+          "paragraphs": [
+            "Indiquez le modèle de la pompe, le grade NLGI prescrit et la graisse en service. Demandez au fabricant de vérifier la pompabilité à la température minimale des conduites et la compatibilité avec la graisse en place. Pour un site au Québec, précisez si vous souhaitez la fiche de données de sécurité en français."
+          ],
+          "topics": [
+            "central-grease"
+          ]
+        }
       }
     },
     {

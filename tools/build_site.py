@@ -24,6 +24,7 @@ COPY = json.loads((ROOT / 'site/ui-copy.json').read_text())
 CONTENT = json.loads((ROOT / 'site/content.json').read_text())
 PILLAR = json.loads((ROOT / 'site/pillar.json').read_text())
 ENQUIRY_GRADES = json.loads((ROOT / 'site/enquiry-grades.json').read_text())
+ENQUIRY_TOPICS = json.loads((ROOT / 'site/enquiry-topics.json').read_text())
 ORIGIN = CONFIG['origin']
 ENQUIRY_ENDPOINT = 'https://energydune.com/api/enquiries'
 ANALYTICS_ENDPOINT = 'https://energydune.com/api/analytics'
@@ -453,6 +454,20 @@ def render_grade_choices(lang, category=None):
     )
 
 
+def topic_link(lang, key):
+    """Open an ordinary enquiry with a public category and a fixed prompt only."""
+    topic = ENQUIRY_TOPICS[key]
+    params = urlencode({'category': topic['category'], 'topic': key})
+    return f'<a href="{mail(lang)}?{e(params)}">{e(topic[lang]["label"])}</a>'
+
+
+def buyer_request(lang, section):
+    paragraphs = ''.join(f'<p>{e(line)}</p>' for line in section['paragraphs'])
+    links = ''.join(topic_link(lang, key) for key in section['topics'])
+    return (f'<section class="content-section" id="{e(section["id"])}"><h2>{e(section["heading"])}</h2>'
+            f'{paragraphs}<div class="resource-links">{links}</div></section>')
+
+
 def render_category_or_guide(page, lang):
     text, ui = page[lang], UI[lang]
     path, other = route(page, lang), route(page, 'fr' if lang == 'en' else 'en')
@@ -485,6 +500,8 @@ def render_category_or_guide(page, lang):
         href, label = grade_index_link(lang)
         body += f'<div class="resource-links"><a href="{href}">{e(label)}</a><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a></div>'
     else:
+        if request := text.get('buyer_request'):
+            body += buyer_request(lang, request)
         for family in catalogue.FAMILIES:
             if ENQUIRY_GRADES[family]['category'] == page['id']:
                 body += catalogue.category_entry(lang, family)
@@ -561,11 +578,18 @@ def render_comparison(lang):
             for header, value in zip(headers[1:], values, strict=True)
         )
         records.append(f'<tr role="row"><th scope="row" role="rowheader">{e(label)}</th>{cells}</tr>')
+    criteria = ('Pour classer un lubrifiant, commencez par l’organe à lubrifier. Relevez ensuite la viscosité de l’huile ou la consistance de la graisse, puis la norme de performance. Par exemple, deux huiles ISO VG 46 peuvent appartenir à des classes hydrauliques différentes.'
+                if lang == 'fr' else 'Start with the component. Then check the oil viscosity or grease consistency and the performance specification. For example, the same ISO VG 46 viscosity grade can apply to two different hydraulic oil classes.')
+    links = ((route(PILLAR, lang) + '#equipment', 'Identifier les points de lubrification' if lang == 'fr' else 'Identify the lubrication points'),
+             (route(BY_ID['industrial'], lang) + '#iso-vg-46', 'Comparer L-HM et L-HV ISO VG 46' if lang == 'fr' else 'Compare ISO VG 46 L-HM and L-HV oils'))
+    examples = ''.join(f'<a href="{path}">{label}</a>' for path, label in links)
     return (
         f'<section class="content-section"><h2 id="grade-comparison">{e(title)}</h2>'
+        f'<p>{e(criteria)}</p>'
         '<div class="table-scroll"><table class="comparison-table" role="table" aria-labelledby="grade-comparison">'
         f'<thead role="rowgroup"><tr role="row">{columns}</tr></thead>'
-        f'<tbody role="rowgroup">{"".join(records)}</tbody></table></div></section>'
+        f'<tbody role="rowgroup">{"".join(records)}</tbody></table></div>'
+        f'<div class="resource-links">{examples}</div></section>'
     )
 
 
@@ -575,7 +599,20 @@ def render_hub(lang):
     heading = 'Lubricants and energy products' if lang == 'en' else 'Lubrifiants et produits énergétiques'
     summary = 'Explore the product categories for your application, then send the specifications, quantity and destination needed for a quotation.' if lang == 'en' else 'Consultez les catégories adaptées à votre application, puis transmettez les spécifications, la quantité et la destination pour obtenir un devis.'
     href, label = grade_index_link(lang)
-    body = f'<div class="resource-links"><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a><a href="{href}">{e(label)} ↓</a></div>' + related(lang) + product_directory(lang) + render_grade_choices(lang) + '<p>' + e(ui['brand']) + '</p>' + cta(lang)
+    fr = lang == 'fr'
+    question = ('Comment demander une huile pour compresseur et une graisse ensemble ?' if fr
+                else 'Can a maintenance contractor request compressor oil and grease together?')
+    detail = ('Pour un même site, indiquez les deux produits dans une seule demande. Sur la première ligne, précisez le modèle du compresseur et la référence d’huile. Sur la deuxième, indiquez le point de graissage et le grade NLGI. Ajoutez la quantité et le format de chaque produit.' if fr
+              else 'For one site, use a single quote request. On the first line, list the compressor model and oil reference. On the second, list the grease application and NLGI grade. Give a quantity and pack size for each product.')
+    industrial = route(BY_ID['industrial'], lang) + '#air-compressor'
+    grease = route(BY_ID['grease'], lang)
+    links = (f'<a href="{industrial}">{"Huile pour compresseur" if fr else "Compressor oil"}</a>'
+             f'<a href="{grease}">{"Graisses" if fr else "Greases"}</a>' + topic_link(lang, 'maintenance'))
+    body = (f'<div class="resource-links"><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a>'
+            f'<a href="{href}">{e(label)} ↓</a><a href="#maintenance">{"Huile et graisse dans un même devis" if fr else "Request oil and grease together"} ↓</a></div>'
+            + related(lang) + f'<section class="content-section" id="maintenance"><h2>{e(question)}</h2><p>{e(detail)}</p>'
+            f'<div class="resource-links">{links}</div></section>'
+            + product_directory(lang) + render_grade_choices(lang) + '<p>' + e(ui['brand']) + '</p>' + cta(lang))
     extra = {'dateModified': PAGE_UPDATES[path], 'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES)]}}
     page_shell(path, other, lang, heading + ' | DUNE ENERGY GLOBAL', summary, heading, summary, body, [(ui['home'], home(lang)), (ui['products'], path)], 'CollectionPage', extra=extra)
 
@@ -817,6 +854,7 @@ def build(check=False):
         .replace('__UI_TRANSLATIONS__', json.dumps(client_copy, ensure_ascii=False, indent=2))
         .replace('__PRODUCT_CHOICES__', json.dumps(product_choices, ensure_ascii=False, indent=2))
         .replace('__ENQUIRY_GRADES__', json.dumps(presets, ensure_ascii=False, indent=2))
+        .replace('__ENQUIRY_TOPICS__', json.dumps(ENQUIRY_TOPICS, ensure_ascii=False, indent=2))
     )
     for lang in LANGUAGES:
         render_existing_template(lang)

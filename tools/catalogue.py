@@ -239,6 +239,10 @@ def index(lang, mail):
 
 
 ENQUIRY_TIPS = {
+    'l-hv-32': {
+        'en': 'For a cold start, include the pump model, lowest expected start-up temperature and maximum starting viscosity from the pump manual. Ask for the data sheet to check these limits.',
+        'fr': 'Pour un démarrage à froid, indiquez le modèle de la pompe, la température minimale prévue et la viscosité maximale au démarrage prescrite par le fabricant. Demandez la fiche technique pour vérifier ces limites.',
+    },
     'aw-46': {
         'en': 'For AW 46 in drums, select Drum and check SDS. On the next page, specify the number of drums and the language you need for the safety data sheet.',
         'fr': 'Pour l’AW 46 en fût, choisissez « Fût » et cochez la case FDS. À l’étape suivante, indiquez le nombre de fûts et demandez la fiche de données de sécurité en français.',

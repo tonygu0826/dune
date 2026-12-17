@@ -19,6 +19,8 @@ titles = set()
 descriptions = set()
 grade_links = {'en': {}, 'fr': {}}
 category_links = {'en': {}, 'fr': {}}
+topic_links = {'en': set(), 'fr': set()}
+topics = json.loads((ROOT / 'site/enquiry-topics.json').read_text())
 
 # The loopback browser regression disables analytics. Check both published
 # clients here, independently of their generated script integrity hashes.
@@ -159,6 +161,15 @@ for item in routes:
         assert pillar + '#delivery-details' in doc.xpath('//article//a/@href'), path
     if path == guide:
         assert industrial + '#hydraulic-enquiry' in doc.xpath('//article//a/@href'), path
+        assert {pillar + '#equipment', industrial + '#iso-vg-46'} <= set(doc.xpath('//article/section[1]//a/@href')), path
+    for link in doc.xpath('//article//a[contains(@href, "topic=")]'):
+        url = urlsplit(link.get('href'))
+        query = parse_qs(url.query, strict_parsing=True)
+        key, = query['topic']
+        assert not url.netloc and url.path == prefix + '/mail/', path
+        assert query == {'category': [topics[key]['category']], 'topic': [key]}, path
+        assert link.text == topics[key][language]['label'] and key not in topic_links[language], path
+        topic_links[language].add(key)
     if path in (pillar, industrial):
         section = 'delivery-details' if path == pillar else 'iso-vg-46'
         ids = 'aw-46,ep-lithium-2' if path == pillar else 'aw-46,l-hv-46'
@@ -201,6 +212,7 @@ for item in routes:
             assert linked.xpath('//*[@id=$identifier]', identifier=unquote(parts.fragment)), (path, url)
 
 choices = json.loads((ROOT / 'site/enquiry-grades.json').read_text())
+assert topic_links['en'] == topic_links['fr'] == set(topics), topic_links
 assert len(grade_links['en']) == sum(len(g['grades']) for g in choices.values())
 assert grade_links['en'] == grade_links['fr'] and category_links == grade_links
 # A usable catalogue needs one canonical pair, linked files, a matching reference,

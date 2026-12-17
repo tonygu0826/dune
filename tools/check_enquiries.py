@@ -242,6 +242,101 @@ def run_controls(page, origin, lang):
     print('PASS', lang, 'responsive header, menu and email validation')
 
 
+def run_generic_drafts(page, origin, lang, translations):
+    """Preserve ordinary and grade-based enquiries in memory across EN/FR switches."""
+    mail = {'en': '/mail/', 'fr': '/fr/mail/'}
+    other = 'fr' if lang == 'en' else 'en'
+    grade = json.loads((ROOT / 'site/enquiry-grades.json').read_text())['passenger']
+    loc = page.locator
+    fields = {
+        'name': 'draft-qa buyer', 'company': 'draft-qa shop', 'email': 'draft-qa@example.invalid',
+        'preferredBrand': 'draft-qa brand', 'message': 'draft-qa huile\nsecond line',
+        'quantity': 'draft-qa 3 × 20 L', 'destination': 'draft-qa Montréal',
+        'specification': 'draft-qa OEM',
+    }
+    for query in ('', '?category=industrial', '?category=driveline',
+                  '?category=passenger&preset=passenger-5w-30'):
+        page.goto(origin + mail[lang] + query)
+        params = parse_qs(query.lstrip('?'))
+        category = params.get('category', [loc('[name=interest]').input_value()])[0]
+        preset = 'preset' in params
+        if not loc('.inquiry-specs').evaluate('el => el.open'):
+            loc('.inquiry-specs summary').click()
+        expected = fields.copy()
+        if not preset:
+            expected.update(productReference='draft-qa reference', viscosity='draft-qa grade')
+        for name, value in expected.items():
+            loc(f'[name="{name}"]').fill(value)
+        loc('[name=packaging]').select_option(label=translations[lang]['packDrum'])
+        loc('input[value=SDS]').check()
+        for code in (other, lang):
+            loc('[data-language-link]').click()
+            check(urlsplit(page.url).path == mail[code] and loc('html').get_attribute('lang') == code,
+                  query, 'wrong language after switch')
+            check(loc('[name=interest]').input_value() == category, query, 'category changed')
+            check(loc('[name=packaging] option:checked').get_attribute('data-pack') == 'drum'
+                  and loc('input[value=SDS]').is_checked(), query, 'lost packaging or documents')
+            if preset and code == other:
+                expected.update(productReference=grade[code]['name'], viscosity='SAE 5W-30')
+            for name, value in expected.items():
+                check(loc(f'[name="{name}"]').input_value() == value, query, 'draft lost', name)
+            if preset and code == other:
+                category = 'grease'
+                loc('[name=interest]').select_option(category)
+                expected.update(productReference='', viscosity='')
+            if preset:
+                link = loc('[data-language-link]').get_attribute('href')
+                check('preset' not in parse_qs(urlsplit(link).query), 'discarded preset in language link')
+                if code == lang:
+                    check('preset' not in parse_qs(urlsplit(page.url).query), 'discarded preset restored')
+            exposed = page.evaluate("""JSON.stringify([location.href, sessionStorage, localStorage,
+                ...Array.from(document.links, link => link.href)])""")
+            check('draft-qa' not in exposed, query, 'draft leaked into a URL or storage')
+            check(not page.evaluate('window.__localMail.calls.length'), query, 'unexpected submission')
+    print(f'PASS {lang} ordinary and preset drafts, language, category changes and privacy')
+
+
+def run_topic_drafts(page, origin, lang):
+    """Follow every published non-catalogue shortcut without submitting a request."""
+    routes = json.loads((ROOT / 'site/content.json').read_text())['pages']
+    topics = json.loads((ROOT / 'site/enquiry-topics.json').read_text())
+    sources = {'maintenance': ''}
+    for category in routes:
+        for topic in category[lang].get('buyer_request', {}).get('topics', []):
+            sources[topic] = category['slugs'][lang] + '/'
+    check(topics.keys() == sources.keys(), 'missing enquiry link')
+    prefix = '/fr/' if lang == 'fr' else '/'
+    loc = page.locator
+    for key, info in topics.items():
+        page.goto(origin + prefix + 'products/' + sources[key])
+        with page.expect_navigation(wait_until='load'):
+            loc(f'article a[href$="&topic={key}"]').click()
+        check(urlsplit(page.url).path == prefix + 'mail/', 'wrong form for', key)
+        check(loc('[name=interest]').input_value() == info['category'], 'category', key)
+        check(loc('[name=productReference]').input_value() == info[lang]['reference'], 'reference', key)
+        check(loc('[name=packaging] option:checked').get_attribute('data-pack') == info.get('pack'), 'pack', key)
+        loc('[name=message]').fill('draft-qa first line\ndraft-qa second line')
+        loc('[data-language-link]').click()
+        other = 'en' if lang == 'fr' else 'fr'
+        check(loc('[name=productReference]').input_value() == info[other]['reference'], 'translation', key)
+        check(loc('.mail-description').inner_text() == info[other]['hint'], 'prompt', key)
+        check(loc('[name=message]').input_value() == 'draft-qa first line\ndraft-qa second line', 'draft', key)
+        loc('[name=productReference]').fill('draft-qa reference')
+        loc('[data-language-link]').click()
+        check(loc('[name=productReference]').input_value() == 'draft-qa reference', 'overwrote edit', key)
+        loc('[name=interest]').select_option('energy')
+        check(loc('[name=productReference]').input_value() == 'draft-qa reference', 'lost buyer reference', key)
+        check(not loc('[name=packaging]').input_value(), 'stale suggested pack', key)
+        check('topic=' not in page.url and 'topic=' not in loc('[data-language-link]').get_attribute('href'), key)
+        check(not page.evaluate("JSON.stringify([location.href,localStorage,sessionStorage]).includes('draft-qa')"),
+              'draft leak', key)
+    for query in ('category=industrial&topic=cvt', 'category=industrial&topic=compressor&topic=cvt',
+                  'category=industrial&topic=compressor&preset=hydraulic-46'):
+        page.goto(origin + prefix + 'mail/?' + query)
+        check(not loc('[name=productReference]').input_value(), 'conflicting suggestions', query)
+    print(f'PASS {lang} {len(topics)} enquiry shortcuts, custom text and conflicting categories')
+
+
 def run_navigation(page, origin, lang):
     """Start at the homepage and follow the same list through products and history."""
     root = origin + ('/fr' if lang == 'fr' else '')
@@ -462,6 +557,8 @@ def main():
                     for lang in ('en','fr'):
                         page.set_viewport_size({'width':1366 if lang=='en' else 390,'height':920})
                         run_controls(page, origin, lang)
+                        run_generic_drafts(page, origin, lang, trans)
+                        run_topic_drafts(page, origin, lang)
                         run_navigation(page, origin, lang)
                         run_comparison(page, origin, lang)
                         run_delivery_shortcuts(page, origin, lang)
