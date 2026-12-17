@@ -307,6 +307,13 @@ def product_directory(lang):
     return f'<section id="technical-summaries" class="content-section"><h2>{title}</h2><p>{summary}</p><ul>{"".join(rows)}</ul></section>'
 
 
+def quote_pair(lang, slugs, label):
+    """Offer the two references as additions to the buyer's current selection."""
+    ids = ','.join(slugs)
+    href = mail(lang) + '?' + urlencode({'items': ids})
+    return f'<a href="{href}" data-quote-link data-quote-include="{ids}">{e(label)}</a>'
+
+
 def equipment_examples(lang):
     fr = lang == 'fr'
     items = {item['slug']: item for item in catalogue.ITEMS}
@@ -316,7 +323,7 @@ def equipment_examples(lang):
         return f'<a href="{catalogue.path(lang, product)}">{e(product["name"])}</a>'
 
     if fr:
-        heading = 'Quels lubrifiants prévoir pour un engin de chantier ?'
+        heading = 'Quels lubrifiants vérifier sur un engin de chantier ou un tracteur agricole ?'
         examples = [
             f'Moteur diesel. Si le manuel exige une huile SAE 15W-40 API CK-4, consultez la fiche de {detail("tulux-t700-15w-40")}.',
             f'Circuit hydraulique. Pour un grade ISO VG 46, vérifiez si la pompe exige une huile de classe L-HM comme {detail("aw-46")} ou une huile de classe L-HV comme {detail("l-hv-46")}.',
@@ -324,7 +331,7 @@ def equipment_examples(lang):
         ]
         action = 'Comparer les huiles hydrauliques L-HM et L-HV'
     else:
-        heading = 'Which Lubricants does a piece of construction equipment need?'
+        heading = 'Which Lubricants should I check on construction or farm equipment?'
         examples = [
             f'Diesel engine. If the manual calls for SAE 15W-40 and API CK-4, review the specifications for {detail("tulux-t700-15w-40")}.',
             f'Hydraulic system. For ISO VG 46, check whether the pump calls for an L-HM oil such as {detail("aw-46")} or an L-HV oil such as {detail("l-hv-46")}.',
@@ -344,7 +351,7 @@ def hydraulic_comparison(lang):
                else 'How do L-HM and L-HV hydraulic oils differ at ISO VG 46?')
     intro = ('Les deux huiles ont le même grade de viscosité à 40 °C. Un indice de viscosité plus élevé indique que la viscosité varie moins avec la température.'
              if fr else 'Both oils share the same viscosity grade at 40 °C. A higher viscosity index means viscosity changes less as temperature changes.')
-    note = ('Ces indices sont des valeurs typiques des fiches indiquées. Pour un démarrage à froid, relevez la température minimale prévue et vérifiez la classe du fluide et la viscosité maximale admise par le fabricant de la pompe. Le point d’écoulement ne fixe pas la température de démarrage.'
+    note = ('Ces indices sont des valeurs typiques des fiches indiquées. Pour un démarrage à froid en hiver, relevez la température minimale prévue et vérifiez la classe du fluide et la viscosité maximale admise par le fabricant de la pompe. Le point d’écoulement ne fixe pas la température de démarrage.'
             if fr else 'These are typical figures from the dated data sheets. For winter operation, record the lowest expected start-up temperature and check the fluid class and maximum starting viscosity in the pump manual. The pour point alone cannot establish a safe start-up temperature.')
     rows = []
     for item in catalogue.ITEMS:
@@ -352,9 +359,10 @@ def hydraulic_comparison(lang):
             continue
         label = 'indice de viscosité' if fr else 'viscosity index'
         rows.append(f'<li><a href="{catalogue.path(lang, item)}">{e(item["name"])}</a> · {e(item["standard"])} · {label} {e(item["values"][2])} (ASTM D2270, {e(item["issued"])}).</li>')
-    action = 'Préparer une demande pour les deux huiles' if fr else 'Prepare an enquiry for both oils'
+    action = 'Ajouter les deux huiles à la liste de devis' if fr else 'Add both oils to the quote list'
+    link = quote_pair(lang, ('aw-46', 'l-hv-46'), action)
     return (f'<section id="iso-vg-46" class="content-section"><h2>{heading}</h2><p>{intro}</p>'
-            f'<ul>{"".join(rows)}</ul><p>{note}</p><p><a href="{mail(lang)}?items=aw-46%2Cl-hv-46">{action}</a></p></section>')
+            f'<ul>{"".join(rows)}</ul><p>{note}</p><p>{link}</p></section>')
 
 
 def catalogue_references(lang):
@@ -486,9 +494,18 @@ def render_category_or_guide(page, lang):
     if page['id'] == 'industrial':
         body += hydraulic_comparison(lang)
     for section in text.get('sections', []):
-        body += '<section class="content-section"><h2>' + e(section['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in section['paragraphs'])
+        anchor = f' id="{e(section["id"])}"' if section.get('id') else ''
+        body += f'<section class="content-section"{anchor}><h2>' + e(section['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in section['paragraphs'])
+        if is_pillar and section.get('id') == 'delivery-details':
+            example = ('Ajouter AW 46 et EP Lithium NLGI 2 à la liste' if lang == 'fr'
+                       else 'Add AW 46 and EP Lithium NLGI 2 to the list')
+            pair = quote_pair(lang, ('aw-46', 'ep-lithium-2'), example)
+            body += (f'<div class="resource-links"><a href="{catalogue.path(lang)}" data-quote-link>'
+                     f'{e(COPY[lang]["openGradeList"])}</a>{pair}</div>')
         if link := section.get('link'):
             href = route(BY_ID[link['page']], lang)
+            if fragment := link.get('fragment'):
+                href += '#' + fragment
             body += f'<p><a href="{href}">{e(link["label"])}</a></p>'
         cited = [SOURCES[s] for s in section.get('source_ids', []) if s in SOURCES and SOURCES[s].get('publish', True)]
         if cited:
@@ -598,9 +615,13 @@ def render_about(lang):
     body += (f'<section class="content-section"><h2>{e(ui["process"])}</h2><p>{e(catalogue_summary(lang))}</p>'
              f'<div class="resource-links"><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a>'
              f'<a href="{mail(lang)}">{other_brand}</a></div>'
-             + ''.join('<p>' + e(p) + '</p>' for p in paragraphs) + '<p>' + e(ui['brand']) + '</p></section>')
+             + ''.join('<p>' + e(p) + '</p>' for p in paragraphs) + '</section>')
+    heading_verify = 'Comment vérifier le statut d’un distributeur ?' if lang == 'fr' else 'How can I check a distributor’s credentials?'
+    verify = ('Pour vérifier le statut d’un distributeur, demandez au fabricant de confirmer par écrit la raison sociale du vendeur, la gamme de produits, le territoire et la période de validité.'
+              if lang == 'fr' else 'To verify authorization, ask the manufacturer to confirm the seller’s legal name, product range, territory and validity dates in writing.')
     destination = next(s for s in PILLAR[lang]['sections'] if s.get('id') == 'delivery-details')
-    body += '<section class="content-section"><h2>' + e(destination['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in destination['paragraphs']) + '</section>'
+    body += (f'<section class="content-section"><h2>{e(heading_verify)}</h2><p>{e(ui["brand"])} {e(verify)}</p>'
+             f'<p><a href="{route(PILLAR, lang)}#delivery-details">{e(destination["heading"])}</a></p></section>')
     body += cta(lang) + related(lang)
     page_shell(path, other, lang, heading, description, heading, summary, body, [(ui['home'], home(lang)), (ui['about'], path)], 'AboutPage', extra={'mainEntity': {'@id': absolute('/#organization')}})
 
@@ -696,6 +717,7 @@ def render_existing_template(lang, is_mail=False):
         about.append(html.fragment_fromstring('<a class="text-link" href="' + prefix(lang) + '/about/">' + e(UI[lang]['about']) + ' <span aria-hidden="true">↗</span></a>'))
     else:
         body.xpath('//*[@data-browse]')[0].set('href', catalogue.path(lang))
+        body.xpath('//*[@data-list-start]/a')[0].set('href', catalogue.path(lang))
     title = COPY[lang]['enquiryPageTitle' if is_mail else 'pageTitle']
     desc = COPY[lang]['enquiryPageDescription' if is_mail else 'metaDescription']
     extra = {'mainEntity': {'@id': absolute('/#organization')}} if is_mail else {'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES)]}}

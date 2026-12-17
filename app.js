@@ -32,7 +32,7 @@ const translations = {
     "emailLabel": "Email",
     "interestLabel": "Product category",
     "messageLabel": "Your requirements",
-    "formNote": "We use your details to handle this enquiry.",
+    "formNote": "At DUNE, we use your details to handle this enquiry and reply to you.",
     "prepareInquiry": "Send enquiry",
     "inquiryReady": "Your enquiry has been submitted.",
     "inquiryReadyBody": "Thank you for contacting DUNE ENERGY GLOBAL.",
@@ -158,7 +158,9 @@ const translations = {
     "listRemaining": "Characters left for notes",
     "listShorten": "Shorten your notes by this many characters",
     "listComment": "Notes",
-    "listEmpty": "Choose at least one product."
+    "listEmpty": "Choose at least one product.",
+    "openGradeList": "Open the SINOPEC quote list",
+    "gradeListHelp": "Choose a grade, then “Add another product”. Set the quantity and packaging for each line."
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -192,7 +194,7 @@ const translations = {
     "emailLabel": "Courriel",
     "interestLabel": "Catégorie de produits",
     "messageLabel": "Vos besoins",
-    "formNote": "Nous utilisons vos coordonnées pour traiter cette demande.",
+    "formNote": "DUNE utilise vos coordonnées pour traiter votre demande et vous répondre.",
     "prepareInquiry": "Envoyer la demande",
     "inquiryReady": "Votre demande a été transmise.",
     "inquiryReadyBody": "Merci d’avoir contacté DUNE ENERGY GLOBAL.",
@@ -318,7 +320,9 @@ const translations = {
     "listRemaining": "Caractères disponibles pour les précisions",
     "listShorten": "Nombre de caractères à retirer des précisions",
     "listComment": "Remarques",
-    "listEmpty": "Choisissez au moins un produit."
+    "listEmpty": "Choisissez au moins un produit.",
+    "openGradeList": "Ouvrir la liste de devis SINOPEC",
+    "gradeListHelp": "Choisissez un grade, puis « Ajouter un produit ». Indiquez les quantités et les formats ligne par ligne."
   }
 };
 const enquiryGrades = [
@@ -1233,6 +1237,10 @@ function initGradeEnquiry(category) {
 }
 
 if (form) {
+  // Keep the list shortcut on the blank form, away from prefilled requests.
+  const startList = form.querySelector('[data-list-start]');
+  startList.hidden = ['item', 'preset', 'brand', 'category'].some(key => pageParameters.has(key));
+  form.addEventListener('reset', () => { startList.hidden = false; });
   if (!pageParameters.has('item') && !pageParameters.has('items')) {
     const category = pageParameters.get('category');
     if ([...form.elements.interest.options].some(option => option.value === category)) {

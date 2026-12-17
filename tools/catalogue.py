@@ -176,8 +176,8 @@ def index(lang, mail):
     all_label = 'Toutes les séries' if fr else 'All series'
     clear = 'Réinitialiser' if fr else 'Reset'
     add = 'Ajouter au devis' if fr else 'Add to quote'
-    hint = ('Sélectionnez un ou plusieurs grades avec le bouton + pour demander un seul devis.' if fr else
-            'Use the + buttons to request one quote for multiple grades.')
+    hint = ('Ouvrez une fiche du catalogue pour lire le résumé en français. Avec les boutons +, regroupez plusieurs grades dans un seul devis.' if fr else
+            'Open a catalogue entry for its technical summary. Use the + buttons to request one quote for multiple grades.')
     filters = [('', all_label)] + [(key, SERIES[key][0]) for key in FAMILIES]
     buttons = ''.join(f'<button type="button" data-series="{key}" aria-pressed="{str(not key).lower()}">{title_text}</button>'
                       for key, title_text in filters)
@@ -186,7 +186,7 @@ def index(lang, mail):
         f'<label>{search}<input type="search" maxlength="80" placeholder="AW 46, L-CKD 220, NLGI 2…" autocomplete="off"></label>',
         f'<div role="group" aria-label="{all_label}">{buttons}</div></div>',
         f'<p class="matches" role="status" hidden><span></span><button type="button" data-clear>{clear}</button></p>',
-        f'<p class="pick-hint" data-pick-hint hidden>{hint} <a href="#selection" data-jump hidden>{"Votre sélection" if fr else "Your selection"} (<span></span>) ↓</a></p>',
+        f'<p class="pick-hint" data-pick-hint>{hint} <a href="#selection" data-jump hidden>{"Votre sélection" if fr else "Your selection"} (<span></span>) ↓</a></p>',
         '<div class="catalogue-grid">'
     ]
     for key, items in FAMILIES.items():
@@ -238,6 +238,22 @@ def index(lang, mail):
     return title, heading, intro, ''.join(parts)
 
 
+ENQUIRY_TIPS = {
+    'aw-46': {
+        'en': 'For AW 46 in drums, select Drum and check SDS. On the next page, specify the number of drums and the language you need for the safety data sheet.',
+        'fr': 'Pour l’AW 46 en fût, choisissez « Fût » et cochez la case FDS. À l’étape suivante, indiquez le nombre de fûts et demandez la fiche de données de sécurité en français.',
+    },
+    'aw-68': {
+        'en': 'If you select Bulk, enter the volume per delivery and destination on the next page. Ask whether a minimum order applies to that location.',
+        'fr': 'Si vous choisissez « Vrac », indiquez le volume par livraison et la destination à l’étape suivante. Demandez si une quantité minimale s’applique.',
+    },
+    'ep-lithium-2': {
+        'en': 'For machine bearings, check which cartridges fit your grease gun. Select Cartridge, then specify the size and quantity on the next page.',
+        'fr': 'Pour les roulements de machines, vérifiez le format adapté à votre pistolet à graisse. Choisissez « Cartouche », puis indiquez le format et la quantité à l’étape suivante.',
+    },
+}
+
+
 def detail(lang, item, category_path, category_name):
     fr = lang == 'fr'
     key = item['family']
@@ -273,6 +289,11 @@ def detail(lang, item, category_path, category_name):
                    for metric, method, value in metrics(item, lang))
     jump = 'Demander un devis' if fr else 'Request a quote'
     add = 'Ajouter au devis' if fr else 'Add to quote'
+    delivery = ''
+    if item['slug'] in ENQUIRY_TIPS:
+        hub = '/fr/lubrifiants/' if fr else '/lubricants/'
+        label = 'Informations de livraison à fournir' if fr else 'Delivery details to include'
+        delivery = f'<a href="{hub}#delivery-details">{label}</a>'
     body = f'''<div class="quick-quote">
 <button type="button" class="button quote-add" data-quote-add="{item['slug']}" aria-pressed="false" hidden>{add}</button>
 <a class="button button-dark" href="#request">{jump} ↓</a></div>
@@ -283,7 +304,7 @@ def detail(lang, item, category_path, category_name):
 {peer}
 <a class="sheet-download" href="{sheet(lang, item)}" download>{download} <span aria-hidden="true">↓</span></a>
 </section>
-<div class="resource-links"><a href="{path(lang)}#compare-{key}">{more}</a><a href="{category_path}">{esc(category_name)}</a></div>'''
+<div class="resource-links"><a href="{path(lang)}#compare-{key}">{more}</a><a href="{category_path}">{esc(category_name)}</a>{delivery}</div>'''
     return title, description, body
 
 
@@ -292,6 +313,8 @@ def quote_panel(lang, item, mail, copy):
     title = 'Demander un devis' if fr else 'Request a quote'
     intro = ('Indiquez vos préférences. Vous pourrez ajouter la quantité et la destination à l’étape suivante.' if fr else
              'Choose your preferences, then add the quantity and destination on the enquiry form.')
+    if item['slug'] in ENQUIRY_TIPS:
+        intro = ENQUIRY_TIPS[item['slug']][lang]
     documents = 'Documents à demander' if fr else 'Documents to request'
     pds = 'Fiche technique (PDS)' if fr else 'Product data sheet (PDS)'
     sds = 'Fiche de données de sécurité (FDS)' if fr else 'Safety data sheet (SDS)'
@@ -301,7 +324,7 @@ def quote_panel(lang, item, mail, copy):
     packages = [('', 'packNone')] + [(code, 'pack' + code.title()) for code in packs(item)]
     options = ''.join(f'<option value="{code}">{esc(copy[key])}</option>' for code, key in packages)
     return f'''<aside class="content-aside quote-panel" id="request" tabindex="-1"><h2>{title}</h2>
-<p>{intro}</p>
+<p>{esc(intro)}</p>
 <form data-quote method="get" action="{mail}">
 <input type="hidden" name="item" value="{item["slug"]}">
 <label>{esc(copy["packLabel"])}<select name="pack">{options}</select></label>

@@ -453,14 +453,16 @@
           {
             "heading": "Example request for ISO VG 46 hydraulic oil",
             "paragraphs": [
-              "“Please quote four 20 L pails of ISO VG 46 hydraulic oil for delivery to [city, state and ZIP code]. The equipment is [make and model]. The manual requires [specification]. Please include the technical data sheet and safety data sheet.”",
-              "Replace the bracketed details and adjust the quantity and packaging to your needs. The quotation confirms available pack sizes and delivery terms."
+              "“Our heavy equipment shop in Toronto, Ontario, needs four 20 L pails of ISO VG 46 hydraulic oil for [make and model]. The manual calls for [specification]. Please include the technical data sheet and safety data sheet.”",
+              "Use your own destination and quantities. To request industrial gear oil by the drum as well, list its ISO VG grade, drum size and count on a separate line. If your purchasing policy requires an authorized distributor, ask for written confirmation covering the product line and territory."
             ],
             "source_ids": [],
             "link": {
               "page": "lubricants",
-              "label": "Prepare a multi-brand lubricant enquiry for the US or Canada"
-            }
+              "label": "Prepare a multi-brand lubricant enquiry for the US or Canada",
+              "fragment": "delivery-details"
+            },
+            "id": "hydraulic-enquiry"
           }
         ],
         "checklist_heading": "Include in your enquiry",
@@ -530,16 +532,18 @@
             ]
           },
           {
-            "heading": "Exemple de demande de prix pour une huile hydraulique ISO VG 46",
+            "heading": "Exemple de demande pour une huile hydraulique ISO VG 46",
             "paragraphs": [
-              "« Je souhaite un devis pour quatre seaux de 20 L d’huile hydraulique ISO VG 46 à destination de [ville, province et code postal]. La machine est un modèle [marque et modèle]. Le manuel exige [spécification]. Merci de joindre la fiche technique et la fiche de données de sécurité. »",
-              "Adaptez la quantité et les renseignements entre crochets à vos besoins. Le devis confirme les formats disponibles et les modalités de livraison."
+              "« Notre atelier de Montréal, au Québec, souhaite un devis pour quatre seaux de 20 L d’huile hydraulique ISO VG 46 pour [marque et modèle]. Le manuel exige [spécification]. Merci de joindre la fiche technique et la fiche de données de sécurité. »",
+              "Remplacez la destination et les quantités par les vôtres. Pour ajouter une huile pour réducteurs industriels en fût, indiquez sur une ligne distincte son grade ISO VG, la contenance et le nombre de fûts. Si votre entreprise exige un distributeur agréé, demandez un justificatif pour la gamme et le territoire concernés."
             ],
             "source_ids": [],
             "link": {
               "page": "lubricants",
-              "label": "Préparer une demande de lubrifiants multimarques pour le Canada ou les États-Unis"
-            }
+              "label": "Préparer une demande de lubrifiants multimarques pour le Canada ou les États-Unis",
+              "fragment": "delivery-details"
+            },
+            "id": "hydraulic-enquiry"
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
@@ -765,6 +769,18 @@
               "nlgi-glossary",
               "mobil-product-faq"
             ]
+          },
+          {
+            "heading": "Should you request cartridges, pails or bulk grease?",
+            "paragraphs": [
+              "For a grease gun, check the cartridge size and list the number of cartridges. For a pail pump, give the weight per pail and the number of pails. For a bulk grease enquiry, describe how you fill the reservoir and how much you need per delivery."
+            ],
+            "link": {
+              "page": "lubricants",
+              "fragment": "delivery-details",
+              "label": "Include packaging and delivery details"
+            },
+            "source_ids": []
           }
         ],
         "checklist_heading": "Include in your enquiry",
@@ -827,6 +843,18 @@
               "nlgi-glossary",
               "mobil-product-faq"
             ]
+          },
+          {
+            "heading": "Cartouche, seau ou vrac pour votre installation ?",
+            "paragraphs": [
+              "Pour un pistolet à graisse, vérifiez le format des cartouches et précisez leur nombre. Pour une pompe montée sur un seau, indiquez la masse par seau et le nombre de seaux. Pour une demande en vrac, précisez la quantité par livraison et le mode de remplissage du réservoir."
+            ],
+            "link": {
+              "page": "lubricants",
+              "fragment": "delivery-details",
+              "label": "Préciser la destination et le conditionnement"
+            },
+            "source_ids": []
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
@@ -1059,18 +1087,20 @@
             ],
             "link": {
               "page": "industrial",
-              "label": "See an example enquiry for ISO VG 46 hydraulic oil"
+              "label": "See an example enquiry for ISO VG 46 hydraulic oil",
+              "fragment": "hydraulic-enquiry"
             }
           },
           {
             "heading": "5. Complete the purchasing details",
             "paragraphs": [
-              "Add the preferred brand, quantity with units, pack size, destination and requested date. Indicate whether an exact product is required or an alternative may be reviewed. An enquiry is a request for consideration; availability, specifications and commercial terms need confirmation in the quotation."
+              "For several products going to one site, choose each grade in the catalogue. Enter a quantity and pack size on each line, then add the destination and requested date. Say whether you would consider an alternative."
             ],
             "source_ids": [],
             "link": {
               "page": "lubricants",
-              "label": "Request a lubricant quote for a US or Canadian destination"
+              "label": "Check delivery details and open the quote list",
+              "fragment": "delivery-details"
             }
           }
         ],
@@ -1165,18 +1195,20 @@
             ],
             "link": {
               "page": "industrial",
-              "label": "Voir un exemple de demande pour une huile hydraulique ISO VG 46"
+              "label": "Voir un exemple de demande pour une huile hydraulique ISO VG 46",
+              "fragment": "hydraulic-enquiry"
             }
           },
           {
             "heading": "5. Compléter les détails d’achat",
             "paragraphs": [
-              "Ajoutez la marque souhaitée, la quantité avec ses unités, le format, la destination et la date demandée. Indiquez si une référence exacte est nécessaire ou si une alternative peut être examinée. Une demande ouvre l’examen du besoin ; disponibilité, spécifications et conditions commerciales restent à confirmer par devis."
+              "Pour plusieurs produits destinés au même site, choisissez chaque grade dans le catalogue. Indiquez la quantité et le format sur chaque ligne, puis la destination et la date souhaitée. Précisez si vous acceptez une autre référence."
             ],
             "source_ids": [],
             "link": {
               "page": "lubricants",
-              "label": "Préparer une demande de prix pour le Canada ou les États-Unis"
+              "label": "Vérifier les renseignements de livraison et ouvrir la liste de devis",
+              "fragment": "delivery-details"
             }
           }
         ],

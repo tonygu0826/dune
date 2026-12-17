@@ -100,6 +100,19 @@
   font-size: .9375rem;
 }
 
+.mail-panel [data-list-start] {
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+
+.mail-panel [data-list-start] a {
+  display: block;
+  width: fit-content;
+  margin-bottom: 4px;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
 .mail-panel button:disabled {
   cursor: wait;
   opacity: .62;

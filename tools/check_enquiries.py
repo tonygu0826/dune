@@ -340,6 +340,44 @@ def run_comparison(page, origin, lang):
     print(f'PASS {lang} selection guide, grade comparison, hydraulic cross-links, packaging, PDF and notes')
 
 
+def run_delivery_shortcuts(page, origin, lang):
+    """Check real anchors, list merging, preserved preferences and explicit shared lists."""
+    root = origin + ('/fr' if lang == 'fr' else '')
+    loc = page.locator
+
+    def follow(selector):
+        with page.expect_navigation(wait_until='load'):
+            loc(selector).click()
+
+    def expect_ids(*slugs):
+        found = loc('[data-line]').evaluate_all('rows=>rows.map(r=>r.dataset.line)')
+        check(found == list(slugs), 'unexpected list after navigation', found)
+
+    page.goto(root + '/mail/')
+    follow('[data-list-start] a')
+    check(loc('[data-list-start]').is_hidden(), 'starter still shown on active list')
+    loc('[data-add-product]').select_option('aw-68')
+    loc('[data-packaging]').select_option('drum')
+    loc('input[value=SDS]').check()
+    page.goto(root + '/guides/lubricant-selection/')
+    follow('article a[href$="#hydraulic-enquiry"]')
+    check(page.evaluate('location.hash') == '#hydraulic-enquiry', 'wrong example')
+    follow('#hydraulic-enquiry a[href$="#delivery-details"]')
+    follow('#delivery-details [data-quote-include]')
+    expect_ids('aw-68', 'aw-46', 'ep-lithium-2')
+    category = '/products/lubrifiants-industriels/' if lang == 'fr' else '/products/industrial-lubricants/'
+    for _ in range(2):
+        page.goto(root + category)
+        follow('#iso-vg-46 [data-quote-include]')
+        expect_ids('aw-68', 'aw-46', 'ep-lithium-2', 'l-hv-46')
+        check(loc('[data-packaging]').first.input_value() == 'drum', 'packaging lost')
+        check(loc('input[value=SDS]').is_checked(), 'document request lost')
+    page.goto(root + '/mail/?items=aw-32')
+    expect_ids('aw-32')
+    loc('[data-remove]').click()
+    print(f'PASS {lang} guide, delivery anchors, quote list merge and shared URL')
+
+
 def run_list(page, origin, lang):
     """Exercise the real list controls, with the same fetch mock as a single enquiry."""
     prefix = '/fr/' if lang == 'fr' else '/'
@@ -426,6 +464,7 @@ def main():
                         run_controls(page, origin, lang)
                         run_navigation(page, origin, lang)
                         run_comparison(page, origin, lang)
+                        run_delivery_shortcuts(page, origin, lang)
                         run_list(page, origin, lang)
                         for record in products:
                             captured.append(run_one(page,origin,lang,record,trans[lang]))

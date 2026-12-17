@@ -155,6 +155,15 @@ for item in routes:
     if path == industrial:
         targets = doc.xpath('//*[@id="iso-vg-46"]//a/@href')
         assert {brand_root + 'aw-46/', brand_root + 'l-hv-46/', prefix + '/mail/?items=aw-46%2Cl-hv-46'} <= set(targets), path
+    if path in (guide, industrial):
+        assert pillar + '#delivery-details' in doc.xpath('//article//a/@href'), path
+    if path == guide:
+        assert industrial + '#hydraulic-enquiry' in doc.xpath('//article//a/@href'), path
+    if path in (pillar, industrial):
+        section = 'delivery-details' if path == pillar else 'iso-vg-46'
+        ids = 'aw-46,ep-lithium-2' if path == pillar else 'aw-46,l-hv-46'
+        pairs = doc.xpath('//*[@id=$anchor]//a[@data-quote-link and @data-quote-include=$ids]', anchor=section, ids=ids)
+        assert len(pairs) == 1 and unquote(pairs[0].get('href')) == prefix + '/mail/?items=' + ids, path
     if path in (brand_root, pillar):
         assert industrial + '#iso-vg-46' in doc.xpath('//article//a/@href'), path
     if path in (guide, pillar, industrial):

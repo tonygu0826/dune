@@ -17,7 +17,7 @@
     "description": "Send a product and supply enquiry to DUNE ENERGY GLOBAL.",
     "file": "mail/index.html",
     "kind": "ContactPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/lubricants/",
@@ -27,7 +27,7 @@
     "description": "Compare engine oils, industrial Lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
     "file": "lubricants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/products/",
@@ -47,7 +47,7 @@
     "description": "Compare diesel, hydraulic, gear and transmission oils and lithium greases by grade. Download technical summaries and request a quote for one or more products.",
     "file": "products/sinopec/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/products/sinopec/tulux-t700-10w-30/",
@@ -87,7 +87,7 @@
     "description": "SINOPEC AW 46 (L-HM) — anti-wear hydraulic oil, ISO VG 46. Compare grades, download technical data and enquire about packaging and availability.",
     "file": "products/sinopec/aw-46/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/products/sinopec/aw-68/",
@@ -97,7 +97,7 @@
     "description": "SINOPEC AW 68 (L-HM) — anti-wear hydraulic oil, ISO VG 68. Compare grades, download technical data and enquire about packaging and availability.",
     "file": "products/sinopec/aw-68/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/products/sinopec/l-hv-32/",
@@ -177,7 +177,7 @@
     "description": "SINOPEC EP Lithium NLGI 2 — extreme-pressure lithium grease, NLGI 2. Compare grades, download technical data and enquire about packaging and availability.",
     "file": "products/sinopec/ep-lithium-2/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/products/sinopec/to-4-10w/",
@@ -247,7 +247,7 @@
     "description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
     "file": "products/industrial-lubricants/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/products/transmission-and-gear-oils/",
@@ -267,7 +267,7 @@
     "description": "Request bearing and multipurpose greases by NLGI consistency, application and equipment requirement. Include the existing grease, quantity and destination.",
     "file": "products/lubricating-greases/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/products/energy-products/",
@@ -287,7 +287,7 @@
     "description": "Compare SAE 5W-30 and 75W-90, ISO VG 46 and NLGI 2. See which grade describes engine oil, gear oil, industrial oil or grease and what to check in the manual.",
     "file": "guides/lubricant-selection/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/about/",
@@ -297,7 +297,7 @@
     "description": "About DUNE ENERGY GLOBAL: multi-brand lubricant and energy product sales, purchasing requirements and official contact details.",
     "file": "about/index.html",
     "kind": "AboutPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/",
@@ -317,7 +317,7 @@
     "description": "Envoyez une demande de produits et d’approvisionnement à DUNE ENERGY GLOBAL.",
     "file": "fr/mail/index.html",
     "kind": "ContactPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/lubrifiants/",
@@ -327,7 +327,7 @@
     "description": "Comparez huiles moteur, lubrifiants industriels et graisses. Demandez un devis pour le Canada ou les États-Unis en précisant le grade, le format et la quantité.",
     "file": "fr/lubrifiants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/products/",
@@ -347,7 +347,7 @@
     "description": "Comparez les huiles moteur, hydrauliques, pour réducteurs et transmissions, ainsi que les graisses. Consultez les fiches par grade et demandez un devis.",
     "file": "fr/products/sinopec/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/products/sinopec/tulux-t700-10w-30/",
@@ -387,7 +387,7 @@
     "description": "SINOPEC AW 46 (L-HM) — huile hydraulique antiusure, ISO VG 46. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
     "file": "fr/products/sinopec/aw-46/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/products/sinopec/aw-68/",
@@ -397,7 +397,7 @@
     "description": "SINOPEC AW 68 (L-HM) — huile hydraulique antiusure, ISO VG 68. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
     "file": "fr/products/sinopec/aw-68/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/products/sinopec/l-hv-32/",
@@ -477,7 +477,7 @@
     "description": "SINOPEC EP Lithium NLGI 2 — graisse au lithium extrême pression, NLGI 2. Comparez les grades, téléchargez le résumé technique et demandez un devis.",
     "file": "fr/products/sinopec/ep-lithium-2/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/products/sinopec/to-4-10w/",
@@ -547,7 +547,7 @@
     "description": "Demandez un devis pour une huile hydraulique, de réducteur ou de compresseur. Consultez un exemple de demande pour le grade ISO VG 46.",
     "file": "fr/products/lubrifiants-industriels/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-13"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/products/huiles-transmission-engrenages/",
@@ -567,7 +567,7 @@
     "description": "Demandez des graisses pour roulements et usages multiples selon la consistance NLGI et l’équipement. Précisez produit en place, quantité et destination.",
     "file": "fr/products/graisses-lubrifiantes/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/products/produits-energetiques/",
@@ -587,7 +587,7 @@
     "description": "Comparez SAE 5W-30 et 75W-90, ISO VG 46 et NLGI 2. Distinguez la viscosité des huiles de la consistance des graisses et vérifiez les exigences du fabricant.",
     "file": "fr/guides/lubricant-selection/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/fr/about/",
@@ -597,7 +597,7 @@
     "description": "DUNE ENERGY GLOBAL : vente de lubrifiants multimarques et de produits énergétiques. Découvrez l’entreprise et préparez votre demande de devis.",
     "file": "fr/about/index.html",
     "kind": "AboutPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-17"
   },
   {
     "path": "/privacy.html",

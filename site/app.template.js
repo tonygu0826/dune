@@ -596,6 +596,10 @@ function initGradeEnquiry(category) {
 }
 
 if (form) {
+  // Keep the list shortcut on the blank form, away from prefilled requests.
+  const startList = form.querySelector('[data-list-start]');
+  startList.hidden = ['item', 'preset', 'brand', 'category'].some(key => pageParameters.has(key));
+  form.addEventListener('reset', () => { startList.hidden = false; });
   if (!pageParameters.has('item') && !pageParameters.has('items')) {
     const category = pageParameters.get('category');
     if ([...form.elements.interest.options].some(option => option.value === category)) {
