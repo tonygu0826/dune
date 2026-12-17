@@ -1,0 +1,17 @@
+name = "energydune-apex"
+main = "worker.mjs"
+compatibility_date = "2026-12-12"
+workers_dev = false
+routes = [{ pattern = "https://energydune.com/api/*", zone_name = "energydune.com" }]
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[services]]
+binding = "ENQUIRIES"
+service = "energydune-enquiries"
+
+[[services]]
+binding = "INSIGHTS"
+service = "energydune-insights"

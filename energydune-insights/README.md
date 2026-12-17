@@ -1,0 +1,27 @@
+# DUNE aggregate website measurements
+
+This independent Cloudflare Worker has no mail credentials, outbound mail access or MCP dependency. The public interface exposes no report or counter values. The browser treats all measurement activity as optional.
+
+## Integration
+
+- Apply `schema.sql` once to a dedicated D1 database. Bind it as `STATS`. Bind a separate rate limiter as `STATS_LIMITER` (e.g. 60 per 60 seconds). Configure the Worker module `worker.mjs` with a daily UTC Cron trigger such as `15 8 * * *`. Keep request logging and payload tracing off. The schema's trigger also expires old counters on insertion. Do not mix analytics data with enquiry services.
+- Load `tracking.js` from the codex/seo-geo-source branch as a deferred same-origin script with SRI after the app and quote scripts. Allow the exact HTTPS events URL in CSP on pages with measurements. The privacy pages require the script for preference controls only. Do not loosen the enquiry allowlist. The message handler reads `#inquiry-result[data-state][data-attempt]`. The attempt is a local sequence incremented each time the app prepares a new logical enquiry. Never expose or send the enquiry identifier.
+- Both privacy pages should have a labelled checkbox `[data-stats-opt-out]` and `[data-stats-status]` status region. JS updates the checked and disabled states. A checked box disables measurements. Hide or disable unusable controls if JavaScript is off.
+- Test with `node --test worker.test.mjs` (Node with built-in SQLite) and `python3 -B check_tracking.py --site /path/to/built/site` (Playwright and Chromium). Browser test requests are fulfilled or blocked locally, including both Workers.
+
+## Public interface
+
+- `GET /health` checks the bindings and reads the D1 table using a constant projection. It returns success or unavailable without exposing customer information.
+- `POST /events` is restricted to Origin `https://energydune.com`. The browser sends UTF-8 JSON using a simple `text/plain` CORS request with credentials omitted and no referrer. Body size is limited to 384 bytes. No redirects or automatic retries. The server returns an empty 204 for valid events. Invalid bodies or unknown dimensions do not enter D1. `OPTIONS /events` permits only the same origin and POST.
+- Exactly six fields are accepted. `event` is one of `view`, `document`, `add`, `start`, `submit`, `accepted`, `failed`. `first` is boolean, true only on the browser's first measured page view that Toronto calendar day. A first view increments both `view` and `visitor` in one D1 batch. The other fields are `page`, `product`, `lang` and `source`.
+- DNT and GPC suppress requests in the client and writes in the Worker. A blocked storage API prevents client measurements. The limiter uses a transient per-minute bucket derived from the connection address. No address, hash, timestamp, browser fingerprint, URL, free text, form data or identifier is saved to D1. As with any HTTPS request the infrastructure processes a network address. Cloudflare infrastructure retention is governed separately.
+
+## Private reporting
+
+Use authorised D1 access only. `daily_counts` contains seven text dimensions `day, market, lang, source, page, product, event` and an integer `count`, with one row per combination and 90 Toronto calendar dates including today. The server supplies the date (YYYY-MM-DD) and market from the connection's country (CA, US, other). The other dimensions are allowlisted.
+
+- Languages are `en` and `fr`. Sources are `google`, `bing`, `ai`, `social`, `referral`, `internal` and `direct` (direct or unknown). A coarse category can be carried through internal navigation for the same tab and Toronto date. Referrer limitations mean that attribution is approximate. AI referrals do not measure AI citations.
+- Pages are `home`, `about`, `guide`, `products`, `lubricants`, `catalogue`, `product`, `mail`, `passenger`, `diesel`, `industrial`, `transmission`, `grease` or `energy`. Detail pages and relevant events carry the public grade slug. Multi-product forms use `multi`, unspecified products use `none`. No list of products is sent. Privacy, terms and unknown pages do not send events.
+- `document` counts clicks on public product PDF links, not completed downloads. `add` counts explicit additions. `start` represents interaction with the form. `submit`, `failed` and `accepted` count each state once per logical enquiry within the page. A failed attempt followed by a successful retry can contribute to both outcomes. Browser acceptance means the app acknowledged the Worker response, not confirmed email delivery. Counts are unauthenticated estimates and should never be used as an order or delivery ledger.
+- The site stores `dune.stats.off` (opt-out flag) and `dune.stats.day` (date marker) in local storage. The latter is replaced on another measured day and cleared on opt-out. `dune.stats.source` in session storage contains only the date and coarse channel. No cross-day identity is generated. The visitor estimate is best-effort browser storage per Toronto day. Separate browsers, resets, concurrent tabs, blocked requests and offline failures affect it. Do not sum daily visitors as distinct people across multiple days.
+- Report yesterday's completed Toronto day separately from today's partial numbers. An absent row alone cannot distinguish zero observations from a collection outage. Use aggregated dimensions, suppress small groups when sharing and keep reports private.

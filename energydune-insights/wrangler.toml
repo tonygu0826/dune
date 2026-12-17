@@ -1,0 +1,21 @@
+name = "energydune-insights"
+main = "worker.mjs"
+compatibility_date = "2026-12-12"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "STATS"
+database_name = "dune-site-insights"
+database_id = "dc19f7b4-29c2-4a90-aa0f-6d955fbe26e4"
+
+[[ratelimits]]
+name = "STATS_LIMITER"
+namespace_id = "2026121207"
+simple = { limit = 60, period = 60 }
+
+[triggers]
+crons = ["15 8 * * *"]
