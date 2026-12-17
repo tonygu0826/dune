@@ -9,8 +9,6 @@ LEGAL = PRIVACY | TERMS
 MAIL = {ORIGIN + "/mail/", ORIGIN + "/fr/mail/"}
 ENDPOINT = ORIGIN + "/api/enquiries"
 EVENTS = ORIGIN + "/api/analytics"
-# Temporary mail-page CSP only. The form metadata and health checks stay on the apex.
-COMPAT_ENQUIRY = "https://energydune-enquiries.tonygu0826.workers.dev/enquiries"
 CSP = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
        "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; connect-src ")
 PAGE = {"https": "HTTPS 200", "csp": "页面 CSP", "referrer": "no-referrer",
@@ -87,7 +85,7 @@ class Markup:
         mail = url in MAIL
         connect = "'none'" if url in LEGAL else EVENTS
         if mail:
-            connect = f"{ENDPOINT} {EVENTS} {COMPAT_ENQUIRY}"
+            connect = ENDPOINT + " " + EVENTS
         checks = {"csp": self.policy == [CSP + connect],
                   "referrer": self.referrer == ["no-referrer"], "scripts": self.scripts}
         if url not in TERMS or self.has_script:
