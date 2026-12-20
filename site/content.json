@@ -196,7 +196,8 @@
           "id": "workshop-oil",
           "heading": "How can repair shops request bulk motor oil?",
           "paragraphs": [
-            "List each SAE grade with its API, ACEA or vehicle manufacturer requirement. If two engines use 5W-30 but require different approvals, list them separately. For a bulk request, specify the volume per tank and delivery. For drums, include the size and count."
+            "List each SAE grade with its API, ACEA or vehicle manufacturer requirement. If two engines use 5W-30 but require different approvals, list them separately. For a bulk request, specify the volume per tank and delivery. For drums, include the size and count.",
+            "If you buy motor oil for garages in Mississauga and Québec, send a separate request for each site with its postal code and monthly usage. For a bulk delivery to a Pennsylvania garage, specify how much room is left in each tank on the delivery date."
           ],
           "topics": [
             "bulk-engine"
@@ -269,7 +270,8 @@
           "id": "workshop-oil",
           "heading": "Comment commander de l’huile moteur en gros pour un garage ?",
           "paragraphs": [
-            "Pour les garages qui utilisent plusieurs huiles, consacrez une ligne à chaque grade SAE et à chaque norme API, ACEA ou constructeur. Indiquez le volume par livraison et par cuve. Pour des fûts, précisez la contenance et le nombre de fûts."
+            "Pour les garages qui utilisent plusieurs huiles, consacrez une ligne à chaque grade SAE et à chaque norme API, ACEA ou constructeur. Indiquez le volume par livraison et par cuve. Pour des fûts, précisez la contenance et le nombre de fûts.",
+            "Si vous achetez de l’huile moteur en gros pour des garages à Mississauga et au Québec, envoyez une demande par atelier avec son code postal et sa consommation mensuelle. Pour une livraison en vrac en Pennsylvanie, indiquez le volume libre prévu dans chaque cuve le jour de la livraison."
           ],
           "topics": [
             "bulk-engine"
@@ -322,6 +324,15 @@
             "source_ids": [
               "api-oil-categories"
             ]
+          },
+          {
+            "id": "fleet-order",
+            "heading": "How much diesel engine oil should a fleet request?",
+            "paragraphs": [
+              "For a truck fleet in Laval, group the trucks due for service by engine model and oil specification. For each group, multiply the refill volume for an oil and filter change by the number of trucks. List any extra oil for top-ups separately.",
+              "If you also manage depots in Alberta and Texas, check the engine manufacturer’s viscosity chart against the starting temperatures at each depot. Give the grade and quantity for each destination."
+            ],
+            "source_ids": []
           }
         ],
         "checklist_heading": "Include in your enquiry",
@@ -384,6 +395,15 @@
             "source_ids": [
               "api-oil-categories"
             ]
+          },
+          {
+            "id": "fleet-order",
+            "heading": "Quelle quantité d’huile moteur prévoir pour un parc de camions ?",
+            "paragraphs": [
+              "Pour un parc de camions à Laval, regroupez les véhicules à entretenir par modèle de moteur et par spécification d’huile. Pour chaque groupe, multipliez le volume prévu pour une vidange avec changement de filtre par le nombre de camions. Comptez séparément les réserves pour les appoints.",
+              "Si vous gérez aussi des dépôts en Alberta et au Texas, consultez le tableau de viscosité du motoriste en fonction des températures de démarrage de chaque site. Précisez le grade et la quantité par destination."
+            ],
+            "source_ids": []
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
@@ -451,7 +471,8 @@
           {
             "heading": "Match the oil to the application",
             "paragraphs": [
-              "A hydraulic system, an enclosed gearbox and a compressor place different demands on their lubricant. State the equipment make and model, oil type required by its manufacturer, operating conditions and existing product where known. Manufacturer product data separates applications, specifications and typical properties; those details matter when reviewing a proposed alternative."
+              "A hydraulic system, an enclosed gearbox and a compressor place different demands on their lubricant. State the equipment make and model, oil type required by its manufacturer, operating conditions and existing product where known. Manufacturer product data separates applications, specifications and typical properties; those details matter when reviewing a proposed alternative.",
+              "For example, a Michigan plant requesting industrial gear oil for a conveyor can send the gearbox model and the oil reference on its nameplate. For a hydraulic press in Buffalo, New York, include the pump model, required fluid class and lowest start-up temperature."
             ],
             "source_ids": [
               "mobil-gear-pds",
@@ -483,6 +504,19 @@
               "fragment": "delivery-details"
             },
             "id": "hydraulic-enquiry"
+          },
+          {
+            "id": "mining-equipment",
+            "heading": "How do I specify Lubricants for mining equipment?",
+            "paragraphs": [
+              "Use the lubrication chart to identify each fill point. For a crusher gearbox, record the gear type, load and required oil grade. For its hydraulic power unit, list the pump specification and reservoir volume separately. Give each bearing its own grease requirement if the chart calls for grease."
+            ],
+            "source_ids": [],
+            "link": {
+              "page": "grease",
+              "fragment": "mining-bearings",
+              "label": "Check bearing grease requirements for water and dust exposure"
+            }
           }
         ],
         "checklist_heading": "Include in your enquiry",
@@ -522,7 +556,8 @@
           "id": "air-compressor",
           "heading": "How do I specify air compressor oil?",
           "paragraphs": [
-            "Copy the make and model from the compressor nameplate. Include the oil specification from its manual and the oil currently in use. If the manual gives only a part number, send that number. An ISO VG grade alone cannot identify a suitable replacement."
+            "Copy the make and model from the compressor nameplate. Include the oil specification from its manual and the oil currently in use. If the manual gives only a part number, send that number. An ISO VG grade alone cannot identify a suitable replacement.",
+            "For a compressor oil change at a Calgary workshop, give the refill volume from the service manual. For a plant in California with several compressors, group units by oil specification and total the volume for each group."
           ],
           "topics": [
             "compressor"
@@ -542,7 +577,8 @@
           {
             "heading": "Associer l’huile à l’application",
             "paragraphs": [
-              "Un système hydraulique, un réducteur fermé et un compresseur imposent des exigences différentes au lubrifiant. Indiquez la marque et le modèle de l’équipement, le type d’huile prescrit, les conditions de service et le produit en place, si connu. Les fiches fabricant distinguent applications, spécifications et propriétés typiques ; ces informations comptent pour examiner une solution de remplacement."
+              "Un système hydraulique, un réducteur fermé et un compresseur imposent des exigences différentes au lubrifiant. Indiquez la marque et le modèle de l’équipement, le type d’huile prescrit, les conditions de service et le produit en place, si connu. Les fiches fabricant distinguent applications, spécifications et propriétés typiques ; ces informations comptent pour examiner une solution de remplacement.",
+              "Pour un convoyeur dans une usine du Michigan, relevez le modèle du réducteur et la référence de l’huile inscrite sur sa plaque. Pour une presse hydraulique à Buffalo, dans l’État de New York, indiquez le modèle de la pompe, la classe de fluide prescrite et la température minimale au démarrage."
             ],
             "source_ids": [
               "mobil-gear-pds",
@@ -574,6 +610,19 @@
               "fragment": "delivery-details"
             },
             "id": "hydraulic-enquiry"
+          },
+          {
+            "id": "mining-equipment",
+            "heading": "Comment préciser les lubrifiants pour les équipements miniers ?",
+            "paragraphs": [
+              "Repérez chaque point sur le plan de lubrification. Pour le réducteur d’un concasseur, relevez le type d’engrenage, la charge et le grade d’huile prescrit. Pour la centrale hydraulique, indiquez séparément la spécification de la pompe et le volume du réservoir. Si le plan prévoit un graissage des roulements, précisez la graisse prescrite pour chacun."
+            ],
+            "source_ids": [],
+            "link": {
+              "page": "grease",
+              "fragment": "mining-bearings",
+              "label": "Vérifier la graisse des roulements exposés à l’eau et à la poussière"
+            }
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
@@ -613,7 +662,8 @@
           "id": "air-compressor",
           "heading": "Quelle huile demander pour un compresseur d’air ?",
           "paragraphs": [
-            "Relevez la marque et le modèle sur la plaque du compresseur. Recopiez la référence d’huile ou la spécification du manuel et indiquez le produit en service. Si le manuel indique uniquement une référence, transmettez-la telle quelle. Le grade ISO VG seul ne permet pas de choisir une huile de remplacement."
+            "Relevez la marque et le modèle sur la plaque du compresseur. Recopiez la référence d’huile ou la spécification du manuel et indiquez le produit en service. Si le manuel indique uniquement une référence, transmettez-la telle quelle. Le grade ISO VG seul ne permet pas de choisir une huile de remplacement.",
+            "Pour la vidange d’un compresseur dans un atelier de Calgary, indiquez le volume de remplissage prévu dans le manuel d’entretien. Pour une usine en Californie équipée de plusieurs compresseurs, regroupez les appareils par spécification d’huile et additionnez les volumes de chaque groupe."
           ],
           "topics": [
             "compressor"
@@ -668,6 +718,15 @@
               "saemobilus-j300",
               "saemobilus-j306-current"
             ]
+          },
+          {
+            "id": "axle-order",
+            "heading": "What details distinguish an ATF request from a differential oil request?",
+            "paragraphs": [
+              "An Ontario workshop ordering automatic transmission fluid can give the transmission code, the required ATF designation and the volume for the planned service. Check whether the manual lists separate volumes for a drain and refill and a completely dry unit.",
+              "For a truck fleet in Illinois ordering gear oil for differentials, list the axle model, gear oil grade and manufacturer specification. Identify any limited-slip units and include their friction requirements."
+            ],
+            "source_ids": []
           }
         ],
         "checklist_heading": "Include in your enquiry",
@@ -741,6 +800,15 @@
               "saemobilus-j300",
               "saemobilus-j306-current"
             ]
+          },
+          {
+            "id": "axle-order",
+            "heading": "Que préciser pour un devis de fluide ATF ou d’huile de différentiel ?",
+            "paragraphs": [
+              "Un atelier en Ontario peut indiquer le code de la boîte automatique, la désignation du fluide ATF exigé et le volume nécessaire à l’entretien prévu. Vérifiez si le manuel distingue le volume d’une vidange de celui du remplissage à sec.",
+              "Pour les différentiels d’un parc de camions en Illinois, indiquez le modèle du pont, le grade d’huile pour engrenages et la spécification du constructeur. Identifiez les différentiels à glissement limité et précisez les exigences de friction."
+            ],
+            "source_ids": []
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
@@ -835,7 +903,8 @@
           {
             "heading": "Should you request cartridges, pails or bulk grease?",
             "paragraphs": [
-              "For a grease gun, check the cartridge size and list the number of cartridges. For a pail pump, give the weight per pail and the number of pails. For a bulk grease enquiry, describe how you fill the reservoir and how much you need per delivery."
+              "For a grease gun, check the cartridge size and list the number of cartridges. For a pail pump, give the weight per pail and the number of pails. For a bulk grease enquiry, describe how you fill the reservoir and how much you need per delivery.",
+              "For example, a service crew in British Columbia can request multipurpose grease by the cartridge and give the number needed per truck. An Ohio plant switching to a lithium grease can include the current product name and the pail size that fits its pump."
             ],
             "link": {
               "page": "lubricants",
@@ -843,6 +912,20 @@
               "label": "Include packaging and delivery details"
             },
             "source_ids": []
+          },
+          {
+            "id": "mining-bearings",
+            "heading": "Which grease properties matter when mining equipment bearings face water and dust?",
+            "paragraphs": [
+              "Check the bearing manufacturer’s requirements for NLGI consistency and base oil viscosity at the operating speed, load and temperature. Where water reaches the bearings, ask for water washout and corrosion protection test results. Compare results obtained under the same test conditions.",
+              "If dust gets past the seals, check their condition and review the relubrication procedure with the equipment manufacturer. Include the existing grease and the way you apply it so the supplier can check compatibility and pumpability."
+            ],
+            "source_ids": [],
+            "link": {
+              "page": "industrial",
+              "fragment": "mining-equipment",
+              "label": "List oils for the gearbox and hydraulic system"
+            }
           }
         ],
         "checklist_heading": "Include in your enquiry",
@@ -919,7 +1002,8 @@
           {
             "heading": "Cartouche, seau ou vrac pour votre installation ?",
             "paragraphs": [
-              "Pour un pistolet à graisse, vérifiez le format des cartouches et précisez leur nombre. Pour une pompe montée sur un seau, indiquez la masse par seau et le nombre de seaux. Pour une demande en vrac, précisez la quantité par livraison et le mode de remplissage du réservoir."
+              "Pour un pistolet à graisse, vérifiez le format des cartouches et précisez leur nombre. Pour une pompe montée sur un seau, indiquez la masse par seau et le nombre de seaux. Pour une demande en vrac, précisez la quantité par livraison et le mode de remplissage du réservoir.",
+              "Une équipe d’entretien en Colombie-Britannique peut demander de la graisse multiusage en cartouches et indiquer le nombre de cartouches par camion. Une usine de l’Ohio qui envisage une graisse au lithium peut préciser la référence de la graisse en place et le format de seau adapté à sa pompe."
             ],
             "link": {
               "page": "lubricants",
@@ -927,6 +1011,20 @@
               "label": "Préciser la destination et le conditionnement"
             },
             "source_ids": []
+          },
+          {
+            "id": "mining-bearings",
+            "heading": "Quelle graisse choisir pour des roulements de mine exposés à l’eau et à la poussière ?",
+            "paragraphs": [
+              "Vérifiez la consistance NLGI et la viscosité de l’huile de base prescrites par le fabricant des roulements selon la vitesse, la charge et la température de service. En présence d’eau, demandez les résultats des essais de résistance au délavage et de protection contre la corrosion. Comparez les résultats obtenus dans les mêmes conditions.",
+              "Si la poussière traverse les joints, vérifiez leur état et revoyez la procédure de regraissage avec le constructeur. Indiquez la graisse en place et son mode d’application pour que le fournisseur puisse vérifier la compatibilité et la pompabilité."
+            ],
+            "source_ids": [],
+            "link": {
+              "page": "industrial",
+              "fragment": "mining-equipment",
+              "label": "Préciser les huiles du réducteur et du circuit hydraulique"
+            }
           }
         ],
         "checklist_heading": "À préciser dans votre demande",

@@ -226,6 +226,11 @@ for lang in ('en', 'fr'):
     assert catalogue.xpath('//script/@data-quote-ids') == [','.join(p['slug'] for p in products)]
     links = catalogue.xpath('//a[@data-keywords]/@href')
     assert links == [base + p['slug'] + '/' for p in products]
+    guide = html.parse(str(target(prefix + '/guides/lubricant-selection/')))
+    examples = guide.xpath('//*[@id="grade-examples"]//a/@href')
+    comparisons = {base + '#compare-' + product['family'] for product in products}
+    assert sorted(examples) == sorted([*links, *comparisons]), lang
+    questions = set()
     assert catalogue.xpath('//button/@data-pick') == [p['slug'] for p in products]
     assert catalogue.xpath('//a[@data-review]/@href') == [prefix + '/mail/']
     mail_doc = html.parse(str(target(prefix + '/mail/')))
@@ -238,6 +243,11 @@ for lang in ('en', 'fr'):
     for product, path in zip(products, links, strict=True):
         detail = html.parse(str(target(path)))
         assert detail.findtext('.//h1') == product['name']
+        question, = detail.xpath('//*[@id="grade-check"]/h2/text()')
+        assert question.strip() and question not in questions, path
+        questions.add(question)
+        peer, = detail.xpath('//*[@id="grade-check"]/p/a[@data-model]/@href')
+        assert peer in links and peer != path, path
         assert detail.xpath('//button/@data-quote-add') == [product['slug']], path
         assert detail.xpath('//*[@aria-current="page" and @href=$url]/text()', url=path) == [product['grade']]
         assert product['grade'] in choices[product['family']]['grades']

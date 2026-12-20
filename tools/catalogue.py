@@ -5,9 +5,13 @@ import json
 from pathlib import Path
 
 import featured
-from properties import PROPERTIES
+from properties import HTHS, KV40, KV100, PEN60, PROPERTIES, VI
 
 ITEMS = json.loads((Path(__file__).resolve().parents[1] / 'site/sinopec.json').read_text())
+BY_SLUG = {product['slug']: product for product in ITEMS}
+CHECKS = json.loads((Path(__file__).resolve().parents[1] / 'site/grade-checks.json').read_text())
+if CHECKS.keys() != BY_SLUG.keys():
+    raise ValueError('Every grade needs a bilingual selection check')
 FAMILIES = defaultdict(list)
 for product in ITEMS:
     FAMILIES[product['family']].append(product)
@@ -106,7 +110,8 @@ def series_links(lang, key, current=None):
     links = []
     for item in FAMILIES[key]:
         attr = 'aria-current="page"' if item == current else 'data-peer'
-        links.append(f'<a {attr} href="{path(lang, item)}">{esc(item["grade"])}</a>')
+        label = item['grade'] if current else short_name(item).replace(' E11/CK-4 ', ' ')
+        links.append(f'<a {attr} href="{path(lang, item)}">{esc(label)}</a>')
     return '<div class="series-grades">' + ''.join(links) + '</div>'
 
 
@@ -114,7 +119,7 @@ def category_entry(lang, key):
     return (
         '<section class="content-section series-entry">'
         f'<h2>SINOPEC {series_title(key)}</h2>'
-        f'<p>{"Fiches techniques par grade" if lang == "fr" else "Product data by grade"}</p>'
+        f'<p>{esc(SERIES[key][5 if lang == "fr" else 4])}</p>'
         f'{series_links(lang, key)}<a href="{path(lang)}#compare-{key}">'
         f'{"Comparer les grades" if lang == "fr" else "Compare grades"} · {esc(SERIES[key][0])}</a></section>'
     )
@@ -258,14 +263,36 @@ ENQUIRY_TIPS = {
 }
 
 
+def grade_check(lang, item):
+    """Compare the same test and units, using the values printed on the two sheets."""
+    check = CHECKS[item['slug']]
+    peer = BY_SLUG[check['peer']]
+    pair = {item['family'], peer['family']}
+    same_iso_grade = pair == {'hydraulic', 'hvi'} and item['grade'] == peer['grade']
+    if item == peer or (len(pair) != 1 and not same_iso_grade):
+        raise ValueError(f'Incompatible comparison for {item["slug"]}')
+    tests = {'KV40': KV40, 'KV100': KV100, 'VI': VI, 'HTHS': HTHS, 'PEN60': PEN60}
+    test = tests[check['metric']]
+
+    def reading(product):
+        i = PROPERTIES[product['family']].index(test)
+        return esc(list(metrics(product, lang))[i][2])
+
+    heading, explanation = check[lang]
+    link = f'<a data-model href="{path(lang, peer)}">{esc(short_name(peer))}</a>'
+    text = esc(explanation).format(value=reading(item), peer=link, other=reading(peer))
+    return f'<section class="content-section" id="grade-check"><h2>{esc(heading)}</h2><p>{text}</p></section>'
+
+
 def detail(lang, item, category_path, category_name):
     fr = lang == 'fr'
     key = item['family']
     grade = item['grade']
     name = item['name']
     title = name + ' | ' + family_name(lang, key)
-    description = (f'{name} — {family_name(lang, key).lower()}, {grade}. Comparez les grades, téléchargez le résumé technique et demandez un devis.'
-                   if fr else f'{name} — {family_name(lang, key).lower()}, {grade}. Compare grades, download technical data and enquire about packaging and availability.')
+    question = CHECKS[item['slug']][lang][0]
+    grade_note = f', {grade}' if grade.startswith('ISO VG') else ''
+    description = f'{name} · {family_name(lang, key)}{grade_note}. {question}'
     heading = 'Données techniques' if fr else 'Technical data'
     source_date = item['issued'].split('-')
     month = (('janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre') if fr else
@@ -281,14 +308,6 @@ def detail(lang, item, category_path, category_name):
                    'Historical values from 2017. Verify the viscosity index and standards against the current data sheet before ordering.')
     download = 'Télécharger le résumé DUNE (PDF)' if fr else 'Download DUNE summary (PDF)'
     more = 'Comparer les grades' if fr else 'Compare grades'
-    peer = ''
-    if key in ('hydraulic', 'hvi'):
-        other = 'hydraulic' if key == 'hvi' else 'hvi'
-        for p in FAMILIES[other]:
-            if p['grade'] == grade:
-                hint = 'Même grade, autre classe' if fr else 'Same grade, different fluid class'
-                peer = f'<p class="catalogue-note">{hint} · <a data-model href="{path(lang, p)}">{esc(short_name(p))}</a></p>'
-                break
     rows = ''.join(f'<div><dt>{esc(metric)} <small>{method}</small></dt><dd>{esc(value)}</dd></div>'
                    for metric, method, value in metrics(item, lang))
     jump = 'Demander un devis' if fr else 'Request a quote'
@@ -305,10 +324,10 @@ def detail(lang, item, category_path, category_name):
 <h2>{heading}</h2>{series_links(lang, key, item)}
 <dl><div><dt>{performance}</dt><dd>{esc(item["standard"])}</dd></div>{rows}</dl>
 <p class="catalogue-note">Sinopec PDS · <cite>{source}</cite>. {caution}</p>
-{peer}
 <a class="sheet-download" href="{sheet(lang, item)}" download>{download} <span aria-hidden="true">↓</span></a>
 </section>
-<div class="resource-links"><a href="{path(lang)}#compare-{key}">{more}</a><a href="{category_path}">{esc(category_name)}</a>{delivery}</div>'''
+{grade_check(lang, item)}
+<div class="resource-links"><a href="{path(lang)}#compare-{key}">{more} · {esc(SERIES[key][0])}</a><a href="{category_path}">{esc(category_name)}</a>{delivery}</div>'''
     return title, description, body
 
 

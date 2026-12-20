@@ -47,6 +47,7 @@
         "heading": "How to request a quote for the United States or Canada",
         "paragraphs": [
           "For a wholesale enquiry in Canada, include the city, province or territory and postal code. For example, a shop in Ontario can specify whether it needs a liftgate for drums. For a US delivery, include the city, state and ZIP code.",
+          "For example, a New York repair shop comparing suppliers of automotive Lubricants can list engine oil by the case and transmission fluid by the drum. Give the volume per container and the number of containers for each product.",
           "For bulk delivery, specify the volume per delivery and the tank connection. For sites in multiple states or provinces, send one request per destination with its own quantities, requested date and receiving restrictions."
         ],
         "source_ids": [],
@@ -179,6 +180,7 @@
         "heading": "Comment demander un devis pour le Canada ou les États-Unis ?",
         "paragraphs": [
           "Pour une demande en gros au Canada, indiquez la ville, la province ou le territoire et le code postal. Par exemple, un atelier au Québec peut préciser s’il faut un hayon élévateur pour décharger les fûts. Aux États-Unis, précisez la ville, l’État et le code ZIP. Ajoutez la date souhaitée et les contraintes de réception.",
+          "Par exemple, un garage de l’État de New York qui compare les offres de lubrifiants automobiles peut demander de l’huile moteur en caisses et du fluide de transmission en fûts. Pour chaque produit, précisez le volume par contenant et le nombre de contenants.",
           "Pour une livraison en vrac, indiquez le volume par livraison et le type de raccord de la cuve. Si vos sites se trouvent dans plusieurs États ou provinces, envoyez une demande par destination. Vous pourrez ainsi préciser les quantités et les dates propres à chaque site."
         ],
         "source_ids": [],

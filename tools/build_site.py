@@ -328,6 +328,8 @@ def equipment_examples(lang):
         examples = [
             f'Moteur diesel. Si le manuel exige une huile SAE 15W-40 API CK-4, consultez la fiche de {detail("tulux-t700-15w-40")}.',
             f'Circuit hydraulique. Pour un grade ISO VG 46, vérifiez si la pompe exige une huile de classe L-HM comme {detail("aw-46")} ou une huile de classe L-HV comme {detail("l-hv-46")}.',
+            f'Démarrage à froid. Si le manuel demande une huile ISO VG 32, comparez les indices de viscosité de l’{detail("aw-32")} et de la {detail("l-hv-32")}. Vérifiez la limite de démarrage de la pompe.',
+            f'Transmission. Lorsque le plan de lubrification prescrit une huile TO-4 SAE 30, consultez la fiche {detail("to-4-30")} et vérifiez séparément le grade des réducteurs finaux.',
             f'Graisseurs. Si le constructeur prescrit une graisse EP au lithium NLGI 2, vérifiez la compatibilité de {detail("ep-lithium-2")} avec la graisse en place.',
         ]
         action = 'Comparer les huiles hydrauliques L-HM et L-HV'
@@ -336,6 +338,8 @@ def equipment_examples(lang):
         examples = [
             f'Diesel engine. If the manual calls for SAE 15W-40 and API CK-4, review the specifications for {detail("tulux-t700-15w-40")}.',
             f'Hydraulic system. For ISO VG 46, check whether the pump calls for an L-HM oil such as {detail("aw-46")} or an L-HV oil such as {detail("l-hv-46")}.',
+            f'Cold starts. For a pump specifying ISO VG 32, compare the viscosity indices of {detail("aw-32")} and {detail("l-hv-32")}. Check the pump’s starting limit.',
+            f'Transmission. If the lubrication chart calls for TO-4 SAE 30, check {detail("to-4-30")} and look up the final drive grade separately.',
             f'Grease points. If the manual specifies NLGI 2 lithium EP grease, check the compatibility of {detail("ep-lithium-2")} with the grease in service.',
         ]
         action = 'Compare L-HM and L-HV hydraulic oils'
@@ -468,6 +472,22 @@ def buyer_request(lang, section):
             f'{paragraphs}<div class="resource-links">{links}</div></section>')
 
 
+def guide_examples(lang):
+    """Keep specific grades and their comparison tables reachable directly from the guide."""
+    fr = lang == 'fr'
+    heading = 'Comparer les grades SINOPEC' if fr else 'Compare SINOPEC grades'
+    intro = ('Repérez le type de lubrifiant indiqué dans le manuel. Ouvrez une fiche par grade ou comparez les valeurs de la série.'
+             if fr else 'Find the fluid or grease specified in the manual. Open a grade for its data sheet or compare the figures across the series.')
+    rows = []
+    for family in catalogue.FAMILIES:
+        compare = ('Comparer' if fr else 'Compare') + ' ' + catalogue.SERIES[family][0]
+        rows.append(f'<li><strong>{e(catalogue.family_name(lang, family))}</strong><br>'
+                    f'<a href="{catalogue.path(lang)}#compare-{family}">{e(compare)}</a>'
+                    f'{catalogue.series_links(lang, family)}</li>')
+    return (f'<section id="grade-examples" class="content-section series-entry"><h2>{heading}</h2>'
+            f'<p>{intro}</p><ul>{"".join(rows)}</ul></section>')
+
+
 def render_category_or_guide(page, lang):
     text, ui = page[lang], UI[lang]
     path, other = route(page, lang), route(page, 'fr' if lang == 'en' else 'en')
@@ -482,12 +502,7 @@ def render_category_or_guide(page, lang):
     body = '<p class="content-updated">' + e(updated_label(updated, lang)) + '</p>'
     if is_guide:
         body += render_comparison(lang)
-        title_compare = 'Comparer les grades SINOPEC' if lang == 'fr' else 'Compare SINOPEC grades'
-        links = ''.join(
-            f'<a href="{catalogue.path(lang)}#compare-{key}">{e(catalogue.series_title(key))}</a>'
-            for key in catalogue.FAMILIES
-        )
-        body += f'<section class="content-section series-entry"><h2>{title_compare}</h2><div class="series-grades">{links}</div></section>'
+        body += guide_examples(lang)
     elif is_pillar:
         choices = ''.join(
             f'<li><a href="{route(BY_ID[key], lang)}">{e(label)}</a></li>'
