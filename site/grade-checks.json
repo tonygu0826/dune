@@ -15,13 +15,23 @@
     "peer": "tulux-t700-10w-30",
     "metric": "HTHS",
     "en": [
-      "Can one 15W-40 order cover a mixed fleet?",
-      "Group engines by required specification, permitted SAE grade and emissions system. The typical high-temperature, high-shear viscosity at 150 °C is {value} for 15W-40 and {other} for {peer}. Keep separate order lines when the requirements differ. For a tote, choose IBC tote and request the current product data sheet."
+      "TULUX T700 15W-40 or 10W-30 for a diesel fleet?",
+      "Use 15W-40 only where the engine manual allows that grade and the oil meets all required specifications. At 150 °C, typical high-temperature, high-shear (HTHS) viscosity is {value} for 15W-40 and {other} for {peer}. The higher reading alone does not establish suitability. If the engines require different grades, request a separate quantity for each."
     ],
     "fr": [
-      "Une seule commande de 15W-40 convient-elle à tout le parc ?",
-      "Regroupez les moteurs par norme, grade SAE admis et système antipollution. La viscosité typique à haute température et à haut taux de cisaillement à 150 °C est de {value} pour la 15W-40 et de {other} pour la {peer}. Prévoyez une ligne de commande par groupe si les exigences diffèrent. Pour un grand récipient pour vrac, choisissez « Conteneur (GRV) » et demandez la fiche technique à jour."
-    ]
+      "TULUX T700 15W-40 ou 10W-30 pour un parc de camions ?",
+      "Utilisez la 15W-40 seulement si le motoriste autorise ce grade et si l’huile répond à toutes les normes exigées. À 150 °C, la viscosité typique à haute température et à haut taux de cisaillement (HTHS) est de {value} pour la 15W-40 et de {other} pour la {peer}. La valeur la plus élevée ne suffit pas pour choisir. Si les moteurs exigent des grades différents, précisez la quantité de chaque grade."
+    ],
+    "search": {
+      "en": {
+        "title": "SINOPEC TULUX T700 15W-40 Diesel Oil | API CK-4",
+        "description": "Check API CK-4 and ACEA E11 specifications for SINOPEC TULUX T700 15W-40, compare 10W-30 and request a drum, IBC tote or bulk quote for Canada or the US."
+      },
+      "fr": {
+        "title": "SINOPEC TULUX T700 15W-40 | Huile diesel API CK-4",
+        "description": "Vérifiez les normes API CK-4 et ACEA E11 de la TULUX T700 15W-40, comparez la 10W-30 et demandez un devis en fût, en GRV ou en vrac au Canada ou aux États-Unis."
+      }
+    }
   },
   "aw-32": {
     "peer": "l-hv-32",

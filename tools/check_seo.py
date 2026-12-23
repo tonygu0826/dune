@@ -230,6 +230,12 @@ for lang in ('en', 'fr'):
     examples = guide.xpath('//*[@id="grade-examples"]//a/@href')
     comparisons = {base + '#compare-' + product['family'] for product in products}
     assert sorted(examples) == sorted([*links, *comparisons]), lang
+    fleet, = guide.xpath('//section[@id="fleet-oil"]')
+    grades = 'tulux-t700-15w-40,tulux-t700-10w-30'
+    assert fleet.xpath('.//a[@href=$href]', href=base + 'tulux-t700-15w-40/'), lang
+    assert fleet.xpath('.//a[@href=$href]', href=base + '#compare-diesel'), lang
+    bundle, = fleet.xpath('.//a[@data-quote-link and @data-quote-include=$grades]', grades=grades)
+    assert unquote(bundle.get('href')) == prefix + '/mail/?items=' + grades, lang
     questions = set()
     assert catalogue.xpath('//button/@data-pick') == [p['slug'] for p in products]
     assert catalogue.xpath('//a[@data-review]/@href') == [prefix + '/mail/']
@@ -243,6 +249,10 @@ for lang in ('en', 'fr'):
     for product, path in zip(products, links, strict=True):
         detail = html.parse(str(target(path)))
         assert detail.findtext('.//h1') == product['name']
+        if product['slug'] == 'tulux-t700-15w-40':
+            assert detail.xpath('//a[@href=$href]', href=prefix + '/guides/lubricant-selection/#fleet-oil'), path
+            assert 'TULUX T700 15W-40' in detail.findtext('.//title')
+            assert 'ACEA E11' in detail.xpath('//meta[@name="description"]/@content')[0]
         question, = detail.xpath('//*[@id="grade-check"]/h2/text()')
         assert question.strip() and question not in questions, path
         questions.add(question)

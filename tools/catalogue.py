@@ -244,6 +244,10 @@ def index(lang, mail):
 
 
 ENQUIRY_TIPS = {
+    'tulux-t700-15w-40': {
+        'en': 'For an IBC tote or bulk delivery, select IBC tote or Bulk and check Product data sheet (PDS) to request the current sheet. On the next page, enter the volume and delivery postal or ZIP code.',
+        'fr': 'Choisissez « Conteneur (GRV) » ou « Vrac » et cochez « Fiche technique (PDS) » pour demander la fiche à jour. À l’étape suivante, indiquez le volume et le code postal de livraison.',
+    },
     'l-hv-32': {
         'en': 'For a cold start, include the pump model, lowest expected start-up temperature and maximum starting viscosity from the pump manual. Ask for the data sheet to check these limits.',
         'fr': 'Pour un démarrage à froid, indiquez le modèle de la pompe, la température minimale prévue et la viscosité maximale au démarrage prescrite par le fabricant. Demandez la fiche technique pour vérifier ces limites.',
@@ -293,6 +297,8 @@ def detail(lang, item, category_path, category_name):
     question = CHECKS[item['slug']][lang][0]
     grade_note = f', {grade}' if grade.startswith('ISO VG') else ''
     description = f'{name} · {family_name(lang, key)}{grade_note}. {question}'
+    if search := CHECKS[item['slug']].get('search'):
+        title, description = search[lang]['title'], search[lang]['description']
     heading = 'Données techniques' if fr else 'Technical data'
     source_date = item['issued'].split('-')
     month = (('janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre') if fr else

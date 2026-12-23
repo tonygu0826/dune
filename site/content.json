@@ -1302,8 +1302,8 @@
             ]
           },
           {
-            "question": "Does this guide confirm a product is approved or in stock?",
-            "answer": "No. It explains how to describe a request. Individual product suitability, approval status and supply must be checked for the specific enquiry and confirmed in the relevant documentation and quotation.",
+            "question": "How do I compare two suppliers’ oil quotes?",
+            "answer": "Match the product code, SAE grade and required manufacturer approval against each current product data sheet. Ask for evidence of any required approval. Then compare the volume per container, container count and delivery location. Ask each supplier to confirm availability for that quantity.",
             "source_ids": []
           }
         ],
@@ -1410,8 +1410,8 @@
             ]
           },
           {
-            "question": "Ce guide confirme-t-il une homologation ou du stock ?",
-            "answer": "Non. Il explique comment décrire une demande. L’adéquation du produit, ses homologations et sa disponibilité doivent être vérifiées pour le besoin précis et confirmées dans la documentation et le devis correspondants.",
+            "question": "Comment comparer deux devis pour une huile moteur ?",
+            "answer": "Vérifiez la référence, le grade SAE et l’homologation constructeur exigée dans chaque fiche technique à jour. Demandez un justificatif de toute homologation requise. Comparez ensuite le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité pour cette quantité.",
             "source_ids": []
           }
         ],

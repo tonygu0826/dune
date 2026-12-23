@@ -394,6 +394,10 @@ def render_catalogue(lang):
         path = catalogue.path(lang, item)
         category = BY_ID[ENQUIRY_GRADES[item['family']]['category']]
         title, desc, content = catalogue.detail(lang, item, route(category, lang), category[lang]['title'])
+        if item['slug'] == 'tulux-t700-15w-40':
+            label = ('Choisir une huile pour véhicules légers et poids lourds' if lang == 'fr' else
+                     'How to check oil requirements for cars and heavy-duty trucks')
+            content += f'<p><a href="{route(GUIDE, lang)}#fleet-oil">{label}</a></p>'
         aside = catalogue.quote_panel(lang, item, mail(lang), COPY[lang])
         # Reference pages support enquiries. There is no live offer, review or rating feed.
         extra = {
@@ -488,6 +492,34 @@ def guide_examples(lang):
             f'<p>{intro}</p><ul>{"".join(rows)}</ul></section>')
 
 
+def fleet_example(lang):
+    """Turn two manual entries into a grade check and an optional combined enquiry."""
+    fr = lang == 'fr'
+    diesel = catalogue.BY_SLUG['tulux-t700-15w-40']
+    peer = catalogue.BY_SLUG[catalogue.CHECKS[diesel['slug']]['peer']]
+    if fr:
+        heading = 'Guide des lubrifiants pour véhicules légers et poids lourds'
+        car = 'Pour une voiture, relevez dans le manuel le grade SAE, la catégorie de performance et le code d’homologation du constructeur. Deux huiles 5W-30 peuvent répondre à des exigences différentes.'
+        truck = 'Pour un camion diesel, si le manuel exige SAE 15W-40 et API CK-4, vérifiez ces deux mentions sur la fiche technique. Vérifiez aussi les exigences du motoriste pour le système antipollution.'
+        order = 'Si un autre moteur exige de la 10W-30, indiquez les deux grades sur des lignes distinctes avec le volume et le format de chacun. Précisez la ville et le code postal de livraison.'
+        label = 'Voir la fiche de référence'
+        compare = 'Comparer 15W-40 et 10W-30'
+        quote = 'Ajouter les deux grades T700 au devis'
+    else:
+        heading = 'Sourcing Lubricants for cars and heavy-duty trucks'
+        car = 'For a passenger car, copy the SAE grade, performance category and manufacturer approval code from the manual. Two 5W-30 oils can meet different lubricant specifications.'
+        truck = 'For a diesel truck that requires SAE 15W-40 and API CK-4, find both designations on the product data sheet. Check the engine maker’s requirements for the emissions system as well.'
+        order = 'If a second engine calls for 10W-30, list each grade separately with its volume and pack size. Include the delivery city and postal or ZIP code.'
+        label = 'Check the example product'
+        compare = 'Compare 15W-40 and 10W-30'
+        quote = 'Add both T700 grades to the quote'
+    pair = quote_pair(lang, (diesel['slug'], peer['slug']), quote)
+    return (f'<section class="content-section" id="fleet-oil"><h2>{heading}</h2>'
+            f'<p>{car}</p><p>{truck} <a href="{catalogue.path(lang, diesel)}">{label} · {e(diesel["name"])}</a></p>'
+            f'<p>{order}</p><div class="resource-links">'
+            f'<a href="{catalogue.path(lang)}#compare-{diesel["family"]}">{compare}</a>{pair}</div></section>')
+
+
 def render_category_or_guide(page, lang):
     text, ui = page[lang], UI[lang]
     path, other = route(page, lang), route(page, 'fr' if lang == 'en' else 'en')
@@ -502,6 +534,7 @@ def render_category_or_guide(page, lang):
     body = '<p class="content-updated">' + e(updated_label(updated, lang)) + '</p>'
     if is_guide:
         body += render_comparison(lang)
+        body += fleet_example(lang)
         body += guide_examples(lang)
     elif is_pillar:
         choices = ''.join(
