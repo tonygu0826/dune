@@ -18,12 +18,16 @@ HEADERS = {"strict-transport-security": "max-age=300; includeSubDomains",
            "permissions-policy": "camera=(), microphone=()"}
 
 
-def html(mail=False, legal=False, privacy=False):
+def html(mail=False, legal=False, privacy=False, guide=False):
     target = "'none'" if legal else (ENDPOINT + " " if mail else "") + EVENTS
     endpoint = f'<meta name="dune-enquiry-endpoint" content="{ENDPOINT}">' if mail else ''
-    script = '' if legal else f'<script src="/app.js?v=1234567890ab" integrity="sha384-{"a" * 64}"></script>'
+    names = [] if legal else ["app.js"]
+    if guide:
+        names = ["quote-state.js", "equipment.js"]
     if not legal or privacy:
-        script += f'<script src="/tracking.js?v=1234567890ab" integrity="sha384-{"a" * 64}"></script>'
+        names.append("tracking.js")
+    script = ''.join(f'<script src="/{name}?v=1234567890ab" integrity="sha384-{"a" * 64}"></script>'
+                     for name in names)
     return (f'<html><head><meta http-equiv="Content-Security-Policy" content="{POLICY}{target}">'
             f'<meta name="referrer" content="no-referrer">{endpoint}{script}'
             '<script type="application/ld+json">{"@type":"WebPage"}</script></head></html>')
@@ -46,12 +50,14 @@ class SecurityTests(unittest.TestCase):
         digest = base64.b64encode(hashlib.sha384(payload).digest()).decode("ascii")
         js = "".join(f'<script src="/{name}?v={version}" integrity="sha384-{digest}"></script>'
                      for name in ("catalogue.js", "quote-state.js"))
-        paths = ("/", "/mail/", "/fr/mail/")
+        paths = ("/", "/mail/", "/fr/mail/", "/guides/lubricant-selection/", "/fr/guides/lubricant-selection/")
         xml = "<urlset>" + "".join(f"<url><loc>{ORIGIN}{p}</loc></url>" for p in paths) + "</urlset>"
 
         def fetch(url, origin):
-            body = html(url.endswith("/mail/")).replace('1234567890ab', version).replace('a' * 64, digest)
-            body = body.replace("</head>", js + "</head>")
+            guide = url in security.GUIDES
+            body = html(url.endswith("/mail/"), guide=guide).replace('1234567890ab', version).replace('a' * 64, digest)
+            if not guide:
+                body = body.replace("</head>", js + "</head>")
             return {"url": url, "status": 200, "headers": {"content-type": "text/html"},
                     "body": xml if url.endswith(".xml") else body}
 
@@ -74,8 +80,10 @@ class SecurityTests(unittest.TestCase):
             self.assertEqual(current["asset_checks"], dict.fromkeys(security.ASSETS, True))
             previous = security.summarize(current, None)
             self.assertEqual(previous["status"], "ok")
-            self.assertEqual(previous["assets"]["ok"], 4)
-            self.assertIn("匹配 4/4", "\n".join(security.render(previous)))
+            self.assertEqual(previous["assets"]["ok"], 5)
+            self.assertIn("匹配 5/5", "\n".join(security.render(previous)))
+            self.assertFalse(audit._check_script("equipment.js", {(version, "sha384-" + "a" * 64)}))
+            self.assertFalse(audit._check_script("equipment.js", {("0" * 12, "sha384-" + digest)}))
             self.assertFalse(audit._check_script("app.js", {(version, "sha384-" + "1" * 64)}))
             self.assertFalse(audit._check_script("app.js", {("0" * 12, "sha384-" + digest)}))
             changed = dict(current, asset_checks={"app.js": False})
@@ -89,6 +97,36 @@ class SecurityTests(unittest.TestCase):
             self.assertEqual(unavailable["assets"]["status"], "unknown")
             self.assertEqual(unavailable["assets"]["regressions"], [])
             self.assertNotIn("private", json.dumps(unavailable))
+
+    def test_equipment_script_is_required_in_order_on_both_guides_only(self):
+        guide = html(guide=True)
+        for path in ("/guides/lubricant-selection/", "/fr/guides/lubricant-selection/"):
+            with self.subTest(path=path):
+                good = page(path, guide)
+                self.assertTrue(good["security"]["integrity"])
+                self.assertTrue(good["security"]["csp"])
+                old = html().replace("app.js", "quote-state.js")
+                self.assertFalse(page(path, old)["security"]["integrity"])
+                swapped = guide.replace("quote-state.js", "tmp.js").replace(
+                    "equipment.js", "quote-state.js").replace("tmp.js", "equipment.js")
+                self.assertFalse(page(path, swapped)["security"]["integrity"])
+                bad = guide.replace("equipment.js?v=1234567890ab", "equipment.js?v=wrong")
+                change = security.summarize(site(page(path, bad)), site(good))
+                self.assertEqual(change["regressions"], {"integrity": 1})
+        for other in ("/", "/fr/products/sinopec/", "/mail/", "/privacy.html", "/terms.html"):
+            self.assertFalse(page(other, guide)["security"]["integrity"])
+
+    def test_equipment_conflicting_pins_fail_without_network_and_raise_regression(self):
+        pins = {("a" * 12, "sha384-" + "a" * 64), ("a" * 12, "sha384-" + "b" * 64)}
+        with patch("audit.build_opener") as opener:
+            check = audit._check_script("equipment.js", pins)
+            self.assertFalse(check)
+            opener.assert_not_called()
+        previous = {"asset_checks": dict.fromkeys(security.ASSETS, True)}
+        changed = {"asset_checks": {**previous["asset_checks"], "equipment.js": check}}
+        result = security.summarize(changed, previous)
+        self.assertEqual(result["status"], "attention")
+        self.assertEqual(result["assets"]["regressions"], ["equipment.js"])
 
     def test_script_requests_are_bounded_and_confined(self):
         pins = {("1" * 12, "sha384-" + "a" * 64)}

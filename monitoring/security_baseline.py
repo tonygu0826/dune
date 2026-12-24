@@ -7,13 +7,14 @@ PRIVACY = {ORIGIN + "/privacy.html", ORIGIN + "/privacy-fr.html"}
 TERMS = {ORIGIN + "/terms.html", ORIGIN + "/terms-fr.html"}
 LEGAL = PRIVACY | TERMS
 MAIL = {ORIGIN + "/mail/", ORIGIN + "/fr/mail/"}
+GUIDES = {ORIGIN + "/guides/lubricant-selection/", ORIGIN + "/fr/guides/lubricant-selection/"}
 ENDPOINT = ORIGIN + "/api/enquiries"
 EVENTS = ORIGIN + "/api/analytics"
 CSP = ("default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; "
        "style-src 'self'; img-src 'self'; worker-src 'none'; form-action 'self'; connect-src ")
 PAGE = {"https": "HTTPS 200", "csp": "页面 CSP", "referrer": "no-referrer",
         "scripts": "无跨源或内联执行脚本", "integrity": "脚本完整性标记", "enquiry": "询盘目标"}
-ASSETS = ("app.js", "catalogue.js", "quote-state.js", "tracking.js")
+ASSETS = ("app.js", "catalogue.js", "quote-state.js", "tracking.js", "equipment.js")
 SCRIPT = re.compile(r"/([a-z.-]+)\?v=([a-f0-9]{12})")
 HEADERS = {"hsts": "HSTS", "framing": "防嵌入", "nosniff": "nosniff", "permissions": "Permissions-Policy"}
 
@@ -90,9 +91,14 @@ class Markup:
                   "referrer": self.referrer == ["no-referrer"], "scripts": self.scripts}
         if url not in TERMS or self.has_script:
             names = [name for name, _, _ in self.pins]
-            # Privacy pages load only the consent controls. Terms have no scripts.
-            expected = names == ["tracking.js"] if url in PRIVACY else (
-                url not in TERMS and names.count("tracking.js") == 1 and len(names) > 1)
+            # The equipment selector consumes quote state on the two guides only.
+            if url in GUIDES:
+                expected = names == ["quote-state.js", "equipment.js", "tracking.js"]
+            elif url in PRIVACY:
+                expected = names == ["tracking.js"]
+            else:
+                expected = (url not in TERMS and "equipment.js" not in names
+                            and names.count("tracking.js") == 1 and len(names) > 1)
             checks["integrity"] = self.integrity and expected
         if mail or self.endpoint:
             checks["enquiry"] = mail and self.endpoint == [ENDPOINT]
