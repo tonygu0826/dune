@@ -4,11 +4,27 @@
 
 Official website: https://energydune.com/. Contact: info@energydune.com. Address: 7130 Warden Ave, Markham, ON L3R 1S2. Service area: Canada and the United States. Enquiries in English and French.
 
+## Search, citation and AI training / Recherche, citation et entraînement de modèles d’IA
+
+Under the linked terms, DUNE permits crawling, search, retrieval, quotation and AI model training for original public text and published company and product information it has the right to license. Direct quotations require attribution to DUNE and a link to the original page. This permission excludes third-party materials, including supplier documents and data tables, as well as trademarks, logos, images and private data.
+
+Selon les conditions indiquées en lien, DUNE autorise l’exploration, la recherche, la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure un lien vers la page d’origine. Les contenus de tiers, dont les documents et tableaux de données des fournisseurs, ainsi que les marques, logos, images et données privées sont exclus de cette autorisation.
+
+- [Terms of use](https://energydune.com/terms.html#ai-use)
+- [Conditions d’utilisation](https://energydune.com/terms-fr.html#ai-use)
+
+## Bilingual knowledge base / Base de connaissances bilingue
+
+- [Full text / Texte intégral](https://energydune.com/llms-full.txt)
+- [Products and selection / Produits et sélection](https://energydune.com/products.json)
+- [Questions and answers / Foire aux questions](https://energydune.com/faq.json)
+- [Company / Entreprise](https://energydune.com/company.json)
+
 The catalogue covers 17 SINOPEC products across 6 series. For Great Wall Lubricants or another brand, send the product reference you need.
 
 Le catalogue présente 17 produits SINOPEC répartis en 6 séries. Pour Great Wall Lubricants ou toute autre marque, indiquez la référence souhaitée dans votre demande.
 
-DUNE publishes bilingual technical summaries based on manufacturer data sheets. Typical values do not establish product approvals. Brand listings do not imply authorised distribution. Product specifications, availability, price and delivery terms are confirmed by quotation.
+DUNE publishes bilingual technical summaries based on manufacturer data sheets. Typical values do not establish product approvals. Brand listings do not imply authorised distribution. Product specifications, availability and delivery terms are confirmed by quotation.
 
 ## Company and enquiries
 

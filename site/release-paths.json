@@ -1,32 +1,10 @@
 {
-  "parent": "bbf132e2f6de9b1729a1caefb8f8bd48fc21a9ba",
+  "parent": "71b8e9ec5ce9599b842fc38e8dd04bb09ead9ea5",
   "added": [
-    "assets/sinopec/aw-32.jpg",
-    "assets/sinopec/aw-46.jpg",
-    "assets/sinopec/aw-68.jpg",
-    "assets/sinopec/ep-lithium-0.jpg",
-    "assets/sinopec/ep-lithium-1.jpg",
-    "assets/sinopec/ep-lithium-2.jpg",
-    "assets/sinopec/l-ckd-150.jpg",
-    "assets/sinopec/l-ckd-220.jpg",
-    "assets/sinopec/l-ckd-320.jpg",
-    "assets/sinopec/l-hv-32.jpg",
-    "assets/sinopec/l-hv-46.jpg",
-    "assets/sinopec/to-4-10w.jpg",
-    "assets/sinopec/to-4-30.jpg",
-    "assets/sinopec/to-4-50.jpg",
-    "assets/sinopec/to-4-60.jpg",
-    "assets/sinopec/tulux-t700-10w-30.jpg",
-    "assets/sinopec/tulux-t700-15w-40.jpg",
-    "featured.css",
-    "tracking.js"
+    "company.json",
+    "faq.json",
+    "llms-full.txt",
+    "products.json"
   ],
-  "removed": [
-    "assets/dune-landscape.png",
-    "assets/great-wall-lubricants-logo.jpg",
-    "assets/great-wall-lubricants-logo.png",
-    "assets/lubricants-hero.png",
-    "assets/sinopec-logo.png",
-    "assets/sinopec-logo.svg"
-  ]
+  "removed": []
 }

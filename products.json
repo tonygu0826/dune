@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "publisher": "DUNE ENERGY GLOBAL",
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "terms": {
+    "en": "https://energydune.com/terms.html#ai-use",
+    "fr": "https://energydune.com/terms-fr.html#ai-use"
+  },
+  "ai_use": {
+    "en": "Under the linked terms, DUNE permits crawling, search, retrieval, quotation and AI model training for original public text and published company and product information it has the right to license. Direct quotations require attribution to DUNE and a link to the original page. This permission excludes third-party materials, including supplier documents and data tables, as well as trademarks, logos, images and private data.",
+    "fr": "Selon les conditions indiquées en lien, DUNE autorise l’exploration, la recherche, la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure un lien vers la page d’origine. Les contenus de tiers, dont les documents et tableaux de données des fournisseurs, ainsi que les marques, logos, images et données privées sont exclus de cette autorisation."
+  },
+  "selection_note": {
+    "en": "Compare grades against the equipment manual. A comparison does not establish interchangeability or manufacturer approval. DUNE confirms availability by quotation.",
+    "fr": "Comparez les grades aux exigences du manuel de l’équipement. Une comparaison ne garantit ni l’interchangeabilité ni l’homologation du fabricant. DUNE confirme la disponibilité par devis."
+  },
+  "products": [
+    {
+      "slug": "tulux-t700-10w-30",
+      "name": "SINOPEC TULUX T700 E11/CK-4 10W-30",
+      "grade": "SAE 10W-30",
+      "series": "TULUX T700 E11/CK-4",
+      "compare_with": "tulux-t700-15w-40",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/tulux-t700-10w-30/",
+        "description": "Heavy-duty diesel engine oil for trucks and off-road equipment. Check that the engine manual lists SAE 10W-30 for your operating temperatures and the required performance category.",
+        "category": "Diesel engine oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-diesel",
+        "selection": "Check the engine specification and the SAE grade for your climate."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/tulux-t700-10w-30/",
+        "description": "Huile moteur diesel pour poids lourds et engins hors route. Vérifiez dans le manuel que le grade SAE 10W-30 convient aux températures de service et que la catégorie de performance correspond.",
+        "category": "Huile moteur diesel",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-diesel",
+        "selection": "Vérifiez la norme du moteur et le grade SAE adapté au climat."
+      }
+    },
+    {
+      "slug": "tulux-t700-15w-40",
+      "name": "SINOPEC TULUX T700 E11/CK-4 15W-40",
+      "grade": "SAE 15W-40",
+      "series": "TULUX T700 E11/CK-4",
+      "compare_with": "tulux-t700-10w-30",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/tulux-t700-15w-40/",
+        "description": "Heavy-duty diesel engine oil for fleets and construction equipment. Check the engine maker’s SAE 15W-40 requirement, emissions system and oil specification for each vehicle.",
+        "category": "Diesel engine oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-diesel",
+        "selection": "Check the engine specification and the SAE grade for your climate."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/",
+        "description": "Huile moteur diesel pour parcs de camions et engins de chantier. Pour chaque véhicule, vérifiez le grade SAE 15W-40 exigé par le motoriste, le système antipollution et la norme d’huile.",
+        "category": "Huile moteur diesel",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-diesel",
+        "selection": "Vérifiez la norme du moteur et le grade SAE adapté au climat."
+      }
+    },
+    {
+      "slug": "aw-32",
+      "name": "SINOPEC AW 32 (L-HM)",
+      "grade": "ISO VG 32",
+      "series": "AW · L-HM",
+      "compare_with": "l-hv-32",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/aw-32/",
+        "description": "Anti-wear hydraulic oil for systems specifying L-HM in ISO VG 32. Check the pump’s permitted viscosity range at start-up and at the normal operating temperature.",
+        "category": "Anti-wear hydraulic oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-hydraulic",
+        "selection": "Check for L-HM on the pump specification. L-HV oils can share the same ISO grade."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/aw-32/",
+        "description": "Huile hydraulique antiusure pour les circuits exigeant une huile L-HM de grade ISO VG 32. Vérifiez la plage de viscosité admise par la pompe au démarrage et en service.",
+        "category": "Huile hydraulique antiusure",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-hydraulic",
+        "selection": "Vérifiez si la pompe exige une huile L-HM. Une L-HV peut avoir le même grade ISO."
+      }
+    },
+    {
+      "slug": "aw-46",
+      "name": "SINOPEC AW 46 (L-HM)",
+      "grade": "ISO VG 46",
+      "series": "AW · L-HM",
+      "compare_with": "l-hv-46",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/aw-46/",
+        "description": "Anti-wear hydraulic oil for industrial or mobile systems specifying L-HM in ISO VG 46. For a replacement, check the existing fluid type and the pump manufacturer’s requirements.",
+        "category": "Anti-wear hydraulic oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-hydraulic",
+        "selection": "Check for L-HM on the pump specification. L-HV oils can share the same ISO grade."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/aw-46/",
+        "description": "Huile hydraulique antiusure pour les circuits industriels ou mobiles exigeant une huile L-HM de grade ISO VG 46. Avant la vidange, vérifiez le fluide en place et les exigences du fabricant de la pompe.",
+        "category": "Huile hydraulique antiusure",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-hydraulic",
+        "selection": "Vérifiez si la pompe exige une huile L-HM. Une L-HV peut avoir le même grade ISO."
+      }
+    },
+    {
+      "slug": "aw-68",
+      "name": "SINOPEC AW 68 (L-HM)",
+      "grade": "ISO VG 68",
+      "series": "AW · L-HM",
+      "compare_with": "aw-46",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/aw-68/",
+        "description": "Anti-wear hydraulic oil for equipment specifying L-HM in ISO VG 68. Check the grade against the pump manual and the actual reservoir temperature under load.",
+        "category": "Anti-wear hydraulic oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-hydraulic",
+        "selection": "Check for L-HM on the pump specification. L-HV oils can share the same ISO grade."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/aw-68/",
+        "description": "Huile hydraulique antiusure pour les équipements exigeant une huile L-HM de grade ISO VG 68. Vérifiez le grade dans le manuel de la pompe et la température du réservoir en charge.",
+        "category": "Huile hydraulique antiusure",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-hydraulic",
+        "selection": "Vérifiez si la pompe exige une huile L-HM. Une L-HV peut avoir le même grade ISO."
+      }
+    },
+    {
+      "slug": "l-hv-32",
+      "name": "SINOPEC L-HV 32",
+      "grade": "ISO VG 32",
+      "series": "L-HV · HVLP",
+      "compare_with": "aw-32",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/l-hv-32/",
+        "description": "High viscosity index hydraulic oil for outdoor equipment specifying L-HV in ISO VG 32. Check pump viscosity limits at cold start. The pour point is not a start-up temperature.",
+        "category": "Low-temperature hydraulic oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-hvi",
+        "selection": "Check cold-start viscosity limits with the pump maker. The pour point is not a starting temperature."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/l-hv-32/",
+        "description": "Huile hydraulique à indice de viscosité élevé pour engins extérieurs exigeant une L-HV ISO VG 32. Vérifiez la viscosité au démarrage à froid. Le point d’écoulement ne fixe pas cette limite.",
+        "category": "Huile hydraulique basse température",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-hvi",
+        "selection": "Vérifiez la viscosité admise à froid par le fabricant de la pompe. Le point d’écoulement ne fixe pas la température de démarrage."
+      }
+    },
+    {
+      "slug": "l-hv-46",
+      "name": "SINOPEC L-HV 46",
+      "grade": "ISO VG 46",
+      "series": "L-HV · HVLP",
+      "compare_with": "aw-46",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/l-hv-46/",
+        "description": "For hydraulic systems exposed to large temperature changes and requiring L-HV in ISO VG 46. Confirm the pump’s start-up limits and fluid class before replacing an L-HM oil.",
+        "category": "Low-temperature hydraulic oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-hvi",
+        "selection": "Check cold-start viscosity limits with the pump maker. The pour point is not a starting temperature."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/l-hv-46/",
+        "description": "Pour les circuits soumis à de grands écarts de température et exigeant une huile L-HV ISO VG 46. Vérifiez les limites de démarrage de la pompe et la classe requise avant de remplacer une L-HM.",
+        "category": "Huile hydraulique basse température",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-hvi",
+        "selection": "Vérifiez la viscosité admise à froid par le fabricant de la pompe. Le point d’écoulement ne fixe pas la température de démarrage."
+      }
+    },
+    {
+      "slug": "l-ckd-150",
+      "name": "SINOPEC L-CKD 150",
+      "grade": "ISO VG 150",
+      "series": "L-CKD",
+      "compare_with": "l-ckd-220",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/l-ckd-150/",
+        "description": "For enclosed industrial gear drives specifying ISO VG 150 and CKD performance. Check the gearbox nameplate and confirm whether lubrication is by splash or circulation.",
+        "category": "Industrial gear oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-industrial-gear",
+        "selection": "For enclosed gear drives. Confirm the CKD class and viscosity on the gearbox nameplate."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/l-ckd-150/",
+        "description": "Pour les réducteurs industriels fermés exigeant le grade ISO VG 150 et la classe CKD. Vérifiez la plaque du réducteur et le mode de lubrification, par barbotage ou par circulation.",
+        "category": "Huile pour réducteurs industriels",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-industrial-gear",
+        "selection": "Pour réducteurs fermés. Vérifiez la classe CKD et la viscosité sur la plaque du réducteur."
+      }
+    },
+    {
+      "slug": "l-ckd-220",
+      "name": "SINOPEC L-CKD 220",
+      "grade": "ISO VG 220",
+      "series": "L-CKD",
+      "compare_with": "l-ckd-320",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/l-ckd-220/",
+        "description": "For enclosed gearboxes such as conveyor drives that call for ISO VG 220 CKD oil. Include the reducer model, load and operating temperature when asking for the current data sheet.",
+        "category": "Industrial gear oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-industrial-gear",
+        "selection": "For enclosed gear drives. Confirm the CKD class and viscosity on the gearbox nameplate."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/l-ckd-220/",
+        "description": "Pour les réducteurs fermés de convoyeurs exigeant une huile CKD ISO VG 220. Précisez le modèle du réducteur, la charge et la température de service pour obtenir la fiche à jour.",
+        "category": "Huile pour réducteurs industriels",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-industrial-gear",
+        "selection": "Pour réducteurs fermés. Vérifiez la classe CKD et la viscosité sur la plaque du réducteur."
+      }
+    },
+    {
+      "slug": "l-ckd-320",
+      "name": "SINOPEC L-CKD 320",
+      "grade": "ISO VG 320",
+      "series": "L-CKD",
+      "compare_with": "l-ckd-220",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/l-ckd-320/",
+        "description": "For enclosed industrial drives such as crushers requiring ISO VG 320 CKD oil. Confirm the specified viscosity and gear type with the gearbox manufacturer before changing oil.",
+        "category": "Industrial gear oil",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-industrial-gear",
+        "selection": "For enclosed gear drives. Confirm the CKD class and viscosity on the gearbox nameplate."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/l-ckd-320/",
+        "description": "Pour les réducteurs fermés de concasseurs exigeant une huile CKD ISO VG 320. Avant la vidange, confirmez la viscosité prescrite et le type d’engrenage auprès du fabricant.",
+        "category": "Huile pour réducteurs industriels",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-industrial-gear",
+        "selection": "Pour réducteurs fermés. Vérifiez la classe CKD et la viscosité sur la plaque du réducteur."
+      }
+    },
+    {
+      "slug": "ep-lithium-0",
+      "name": "SINOPEC EP Lithium NLGI 0",
+      "grade": "NLGI 0",
+      "series": "EP Lithium",
+      "compare_with": "ep-lithium-1",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/ep-lithium-0/",
+        "description": "Soft extreme-pressure lithium grease for equipment specifying NLGI 0. For a central lubrication system, confirm pumpability at the lowest line temperature and check thickener compatibility.",
+        "category": "Extreme-pressure lithium grease",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-grease",
+        "selection": "A lower NLGI grade indicates a softer grease. Check thickener compatibility before changing products."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/ep-lithium-0/",
+        "description": "Graisse souple au lithium extrême pression de grade NLGI 0. Pour un graissage centralisé, vérifiez la pompabilité à la température minimale du circuit et la compatibilité des épaississants.",
+        "category": "Graisse au lithium extrême pression",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-grease",
+        "selection": "Un grade NLGI plus bas indique une graisse plus souple. Vérifiez la compatibilité des épaississants avant tout changement."
+      }
+    },
+    {
+      "slug": "ep-lithium-1",
+      "name": "SINOPEC EP Lithium NLGI 1",
+      "grade": "NLGI 1",
+      "series": "EP Lithium",
+      "compare_with": "ep-lithium-2",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/ep-lithium-1/",
+        "description": "Extreme-pressure lithium grease for lubrication points specifying NLGI 1. Check the bearing load, grease feed method and compatibility with the grease already in service.",
+        "category": "Extreme-pressure lithium grease",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-grease",
+        "selection": "A lower NLGI grade indicates a softer grease. Check thickener compatibility before changing products."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/ep-lithium-1/",
+        "description": "Graisse au lithium extrême pression pour les points de graissage exigeant le grade NLGI 1. Vérifiez la charge du roulement, le mode de graissage et la compatibilité avec la graisse en place.",
+        "category": "Graisse au lithium extrême pression",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-grease",
+        "selection": "Un grade NLGI plus bas indique une graisse plus souple. Vérifiez la compatibilité des épaississants avant tout changement."
+      }
+    },
+    {
+      "slug": "ep-lithium-2",
+      "name": "SINOPEC EP Lithium NLGI 2",
+      "grade": "NLGI 2",
+      "series": "EP Lithium",
+      "compare_with": "ep-lithium-1",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/ep-lithium-2/",
+        "description": "Extreme-pressure lithium grease for bearings specifying NLGI 2. Check speed, load and relubrication intervals. The dropping point does not establish the maximum service temperature.",
+        "category": "Extreme-pressure lithium grease",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-grease",
+        "selection": "A lower NLGI grade indicates a softer grease. Check thickener compatibility before changing products."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/ep-lithium-2/",
+        "description": "Graisse au lithium extrême pression pour roulements exigeant le grade NLGI 2. Vérifiez la vitesse, la charge et la fréquence de graissage. Le point de goutte ne fixe pas la température maximale de service.",
+        "category": "Graisse au lithium extrême pression",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-grease",
+        "selection": "Un grade NLGI plus bas indique une graisse plus souple. Vérifiez la compatibilité des épaississants avant tout changement."
+      }
+    },
+    {
+      "slug": "to-4-10w",
+      "name": "SINOPEC TO-4 SAE 10W",
+      "grade": "SAE 10W",
+      "series": "TO-4",
+      "compare_with": "to-4-30",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/to-4-10w/",
+        "description": "For off-highway equipment specifying TO-4 SAE 10W. Confirm the transmission or hydraulic compartment and the permitted temperature range in the machine manual.",
+        "category": "Off-highway transmission fluid",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-transmission",
+        "selection": "Check the specified grade for each compartment. TO-4 is for heavy equipment, not passenger car ATF."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/to-4-10w/",
+        "description": "Pour les engins hors route exigeant une huile TO-4 SAE 10W. Vérifiez dans le manuel le compartiment visé, transmission ou circuit hydraulique, et la plage de température admise.",
+        "category": "Huile de transmission hors route",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-transmission",
+        "selection": "Vérifiez le grade de chaque compartiment. Une huile TO-4 pour engins lourds ne remplace pas une huile ATF pour voitures."
+      }
+    },
+    {
+      "slug": "to-4-30",
+      "name": "SINOPEC TO-4 SAE 30",
+      "grade": "SAE 30",
+      "series": "TO-4",
+      "compare_with": "to-4-50",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/to-4-30/",
+        "description": "For heavy-duty powershift transmissions specifying TO-4 SAE 30. Include the machine model and transmission designation so the requested friction requirements can be checked.",
+        "category": "Off-highway transmission fluid",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-transmission",
+        "selection": "Check the specified grade for each compartment. TO-4 is for heavy equipment, not passenger car ATF."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/to-4-30/",
+        "description": "Pour les transmissions à changement de vitesse sous charge exigeant une huile TO-4 SAE 30. Précisez le modèle de l’engin et la référence de la transmission pour vérifier les exigences de friction.",
+        "category": "Huile de transmission hors route",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-transmission",
+        "selection": "Vérifiez le grade de chaque compartiment. Une huile TO-4 pour engins lourds ne remplace pas une huile ATF pour voitures."
+      }
+    },
+    {
+      "slug": "to-4-50",
+      "name": "SINOPEC TO-4 SAE 50",
+      "grade": "SAE 50",
+      "series": "TO-4",
+      "compare_with": "to-4-30",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/to-4-50/",
+        "description": "For off-highway drives specifying TO-4 SAE 50. Check the final drive and transmission requirements separately, even when both compartments are on the same machine.",
+        "category": "Off-highway transmission fluid",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-transmission",
+        "selection": "Check the specified grade for each compartment. TO-4 is for heavy equipment, not passenger car ATF."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/to-4-50/",
+        "description": "Pour les organes de transmission hors route exigeant une huile TO-4 SAE 50. Vérifiez séparément les exigences du réducteur final et de la boîte de vitesses d’un même engin.",
+        "category": "Huile de transmission hors route",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-transmission",
+        "selection": "Vérifiez le grade de chaque compartiment. Une huile TO-4 pour engins lourds ne remplace pas une huile ATF pour voitures."
+      }
+    },
+    {
+      "slug": "to-4-60",
+      "name": "SINOPEC TO-4 SAE 60",
+      "grade": "SAE 60",
+      "series": "TO-4",
+      "compare_with": "to-4-50",
+      "en": {
+        "url": "https://energydune.com/products/sinopec/to-4-60/",
+        "description": "For heavy-duty off-highway equipment where the manual specifies TO-4 SAE 60. Confirm the drive compartment, load and ambient temperature range before requesting this grade.",
+        "category": "Off-highway transmission fluid",
+        "comparison_url": "https://energydune.com/products/sinopec/#compare-transmission",
+        "selection": "Check the specified grade for each compartment. TO-4 is for heavy equipment, not passenger car ATF."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/sinopec/to-4-60/",
+        "description": "Pour les engins hors route dont le manuel prescrit une huile TO-4 SAE 60. Confirmez le compartiment à lubrifier, la charge et la plage de température ambiante avant de demander ce grade.",
+        "category": "Huile de transmission hors route",
+        "comparison_url": "https://energydune.com/fr/products/sinopec/#compare-transmission",
+        "selection": "Vérifiez le grade de chaque compartiment. Une huile TO-4 pour engins lourds ne remplace pas une huile ATF pour voitures."
+      }
+    }
+  ]
+}

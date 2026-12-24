@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 
 from lxml import html, etree
 
+import ai_knowledge
 import catalogue
 import featured
 
@@ -824,9 +825,11 @@ def render_legal():
             doc = html.document_fromstring(text)
             title = doc.findtext('head/title')
             description = doc.xpath('//meta[@name="description"]/@content')[0]
-            text = re.sub(r'<head>.*?</head>', head(path, other, lang, title, description, schema(path, lang, title, description), ('legal.css',)), text, count=1, flags=re.S)
+            extra = {'dateModified': PAGE_UPDATES[path]} if name == 'terms' else None
+            data = schema(path, lang, title, description, extra=extra)
+            text = re.sub(r'<head>.*?</head>', head(path, other, lang, title, description, data, ('legal.css',)), text, count=1, flags=re.S)
             text = text.replace('href="./?lang=' + lang + '"', 'href="' + home(lang) + '"')
-            register(path, other, lang, title, description, text.rstrip(), 'WebPage', name == 'privacy')
+            register(path, other, lang, title, description, text.rstrip(), 'WebPage', name == 'privacy' or path in PAGE_UPDATES)
 
 
 def render_404():
@@ -850,15 +853,45 @@ def render_discovery():
             ET.SubElement(url, '{' + xhtml + '}link', rel='alternate', hreflang=code, href=absolute(pair['en' if code == 'x-default' else code]))
     ET.indent(root, space='  ')
     OUTPUTS['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding='unicode') + '\n'
-    bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Meta-WebIndexer', 'facebookexternalhit']
-    OUTPUTS['robots.txt'] = '# Public pages may be crawled by search engines and user-requested AI retrieval.\n' + '\n'.join('User-agent: ' + bot for bot in bots) + '\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ' + absolute('/sitemap.xml') + '\n'
+    training = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'meta-externalagent', 'CCBot']
+    discovery = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot',
+                 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Meta-WebIndexer',
+                 'facebookexternalhit']
+    rules = [
+        '# Public text for search, citation and model training under the terms below.',
+        '# https://energydune.com/terms.html#ai-use',
+        '# https://energydune.com/terms-fr.html#ai-use',
+        '# https://energydune.com/llms.txt', '',
+    ]
+    # Place Extended tokens before shorter names for first-match robots parsers.
+    for agents in (training, discovery, ['*']):
+        rules.extend('User-agent: ' + agent for agent in agents)
+        rules.append('Disallow: /api/')
+        if agents == training:
+            rules.extend(['Disallow: /assets/', 'Disallow: /documents/'])
+        rules.extend(['Allow: /', ''])
+    OUTPUTS['robots.txt'] = '\n'.join(rules + ['Sitemap: ' + absolute('/sitemap.xml'), ''])
+    feeds = ai_knowledge.build()
+    if set(feeds) != {'company.json', 'faq.json', 'products.json', 'llms-full.txt'}:
+        raise ValueError('Review public knowledge files before publishing')
+    OUTPUTS.update(feeds)
     lines = [
         '# DUNE ENERGY GLOBAL', '',
         f'> {CONFIG["legal_name"]} sells energy products and multi-brand Lubricants for automotive, commercial vehicle and industrial applications in Canada and the United States.', '',
         f'Official website: {absolute("/")}. Contact: {CONFIG["email"]}. Address: {CONFIG["business_address"]}. Service area: Canada and the United States. Enquiries in English and French.', '',
+        '## Search, citation and AI training / Recherche, citation et entraînement de modèles d’IA', '',
+        ai_knowledge.AI_USE['en'], '',
+        ai_knowledge.AI_USE['fr'], '',
+        '- [Terms of use](https://energydune.com/terms.html#ai-use)',
+        '- [Conditions d’utilisation](https://energydune.com/terms-fr.html#ai-use)', '',
+        '## Bilingual knowledge base / Base de connaissances bilingue', '',
+        '- [Full text / Texte intégral](https://energydune.com/llms-full.txt)',
+        '- [Products and selection / Produits et sélection](https://energydune.com/products.json)',
+        '- [Questions and answers / Foire aux questions](https://energydune.com/faq.json)',
+        '- [Company / Entreprise](https://energydune.com/company.json)', '',
         catalogue_summary('en'), '',
         catalogue_summary('fr'), '',
-        'DUNE publishes bilingual technical summaries based on manufacturer data sheets. Typical values do not establish product approvals. Brand listings do not imply authorised distribution. Product specifications, availability, price and delivery terms are confirmed by quotation.', '',
+        'DUNE publishes bilingual technical summaries based on manufacturer data sheets. Typical values do not establish product approvals. Brand listings do not imply authorised distribution. Product specifications, availability and delivery terms are confirmed by quotation.', '',
         '## Company and enquiries', '',
         '- [Company profile](https://energydune.com/about/) — Company details and quotation process.',
         '- [Send an enquiry](https://energydune.com/mail/) — Direct enquiry form.',

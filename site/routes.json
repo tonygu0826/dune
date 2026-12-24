@@ -624,19 +624,19 @@
     "alternate": "/terms-fr.html",
     "language": "en",
     "title": "Terms of Use — DUNE ENERGY GLOBAL INC.",
-    "description": "Terms governing use of energydune.com, operated by Dune Energy Global Inc.",
+    "description": "Terms for using the DUNE website, including permitted uses of public content for search, citation and AI model training.",
     "file": "terms.html",
     "kind": "WebPage",
-    "lastmod": null
+    "lastmod": "2026-12-24"
   },
   {
     "path": "/terms-fr.html",
     "alternate": "/terms.html",
     "language": "fr",
     "title": "Conditions d’utilisation — DUNE ENERGY GLOBAL INC.",
-    "description": "Conditions régissant l’utilisation d’energydune.com, exploité par Dune Energy Global Inc.",
+    "description": "Conditions d’utilisation du site de DUNE, y compris les règles de recherche, de citation et d’entraînement de modèles d’IA sur les contenus publics.",
     "file": "terms-fr.html",
     "kind": "WebPage",
-    "lastmod": null
+    "lastmod": "2026-12-24"
   }
 ]

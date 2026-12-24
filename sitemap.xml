@@ -436,12 +436,14 @@
   </url>
   <url>
     <loc>https://energydune.com/terms.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://energydune.com/terms.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://energydune.com/terms-fr.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://energydune.com/terms.html" />
   </url>
   <url>
     <loc>https://energydune.com/terms-fr.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://energydune.com/terms.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://energydune.com/terms-fr.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://energydune.com/terms.html" />

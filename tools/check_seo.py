@@ -4,6 +4,8 @@ from pathlib import Path
 import base64
 import hashlib
 import json
+import re
+from urllib.robotparser import RobotFileParser
 from urllib.parse import parse_qs, urlsplit, unquote
 import xml.etree.ElementTree as ET
 from lxml import html
@@ -312,3 +314,64 @@ for language in ('', '/fr'):
     assert len(html.parse(str(target(language + '/products/sinopec/'))).xpath('//img[starts-with(@src,"/assets/sinopec/")]')) == len(photos)
     assert html.parse(str(target('/privacy-fr.html' if language else '/privacy.html'))).xpath('//*[@data-stats-opt-out]')
 print(f'Verified packaging and previews for {len(photos)} grades in each language.')
+
+
+# Check what is actually published, independently of the feed builder.
+training = {'GPTBot', 'ClaudeBot', 'CCBot', 'meta-externalagent', 'Applebot-Extended', 'Google-Extended'}
+discovery = {'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User',
+             'PerplexityBot', 'Perplexity-User', 'Meta-WebIndexer', 'Applebot', 'facebookexternalhit'}
+robots = (ROOT / 'robots.txt').read_text()
+policy = RobotFileParser()
+policy.parse(robots.splitlines())
+feeds = {'/llms.txt', '/llms-full.txt', '/products.json', '/faq.json', '/company.json'}
+for agent in training | discovery | {'*'}:
+    assert 'User-agent: ' + agent in robots.splitlines(), agent
+    for path in set(by_path) | feeds | {'/sitemap.xml'}:
+        assert policy.can_fetch(agent, ORIGIN + path), (agent, path)
+    for url in (ENQUIRIES, ANALYTICS):
+        assert not policy.can_fetch(agent, url), (agent, url)
+    for media in ('/assets/sinopec/aw-46.jpg', '/documents/sinopec/aw-46-en.pdf', '/assets/dune-logo.svg'):
+        assert policy.can_fetch(agent, ORIGIN + media) == (agent not in training), (agent, media)
+
+index = (ROOT / 'llms.txt').read_text()
+full = (ROOT / 'llms-full.txt').read_text()
+terms = {'en': '/terms.html', 'fr': '/terms-fr.html'}
+for lang, path in terms.items():
+    doc = html.parse(str(target(path)))
+    assert len(doc.xpath('//h2[@id="ai-use"]')) == 1
+    assert feeds <= set(doc.xpath('//article//a/@href'))
+    assert by_path[path]['lastmod'] and ORIGIN + path + '#ai-use' in index
+    assert ORIGIN + path + '#ai-use' in full
+for path in feeds - {'/llms.txt'}:
+    assert ORIGIN + path in index
+    text = target(path).read_text()
+    assert not re.search(r'[$€£¥]|\b(?:price|prix|priceCurrency|offers|USD|CAD)\b|/api/|/assets/|/documents/', text, re.I), path
+    assert '@' not in text.replace('info@energydune.com', ''), path
+    if path.endswith('.json'):
+        data = json.loads(text)
+        assert data['languages'] == ['en', 'fr']
+        assert data['terms'] == {k: ORIGIN + v + '#ai-use' for k, v in terms.items()}
+        assert all(data['ai_use'][lang] in full for lang in terms)
+    for link in re.findall(r'https?://[^\s")]+', text):
+        parsed = urlsplit(link)
+        assert link.startswith(ORIGIN + '/') and parsed.path in by_path and not parsed.query, link
+        if parsed.fragment:
+            assert html.parse(str(target(parsed.path))).xpath('//*[@id=$value]', value=parsed.fragment), link
+products = json.loads(target('/products.json').read_text())['products']
+assert len(products) == len(photos) and {p['slug'] for p in products} == set(photos)
+for product in products:
+    assert product['compare_with'] in photos and product['compare_with'] != product['slug']
+    for lang, prefix in [('en', ''), ('fr', '/fr')]:
+        url = ORIGIN + prefix + '/products/sinopec/' + product['slug'] + '/'
+        assert product[lang]['url'] == url and url in full
+questions = json.loads(target('/faq.json').read_text())['questions']
+assert questions
+for pair in questions:
+    for lang in terms:
+        row = pair[lang]
+        path = urlsplit(row['url']).path
+        assert by_path[path]['language'] == lang
+        content = html.parse(str(target(path))).getroot().text_content()
+        for key in ('question', 'answer'):
+            assert row[key] in content and row[key] in full, (path, key)
+print(f'Verified crawler policy, bilingual terms, {len(feeds)} discovery resources and {len(questions)} FAQ pairs.')

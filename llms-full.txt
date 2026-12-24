@@ -1,0 +1,323 @@
+# DUNE ENERGY GLOBAL
+
+## English
+
+[AI terms of use](https://energydune.com/terms.html#ai-use)
+
+Under the linked terms, DUNE permits crawling, search, retrieval, quotation and AI model training for original public text and published company and product information it has the right to license. Direct quotations require attribution to DUNE and a link to the original page. This permission excludes third-party materials, including supplier documents and data tables, as well as trademarks, logos, images and private data.
+
+### [About DUNE](https://energydune.com/about/)
+
+DUNE ENERGY GLOBAL supplies energy products and multi-brand Lubricants for automotive, commercial vehicle and industrial applications, with enquiries shaped around your brand preferences, product specifications, quantities and delivery requirements.
+
+DUNE ENERGY GLOBAL INC. · 7130 Warden Ave, Markham, ON L3R 1S2 · info@energydune.com
+
+DUNE accepts enquiries from Canada and the United States.
+
+[Home](https://energydune.com/) · [Selection guide](https://energydune.com/guides/lubricant-selection/) · [Request a quote](https://energydune.com/mail/)
+
+### [SINOPEC catalogue](https://energydune.com/products/sinopec/)
+
+Compare grades against the equipment manual. A comparison does not establish interchangeability or manufacturer approval. DUNE confirms availability by quotation.
+
+#### [TULUX T700 E11/CK-4 · Diesel engine oil](https://energydune.com/products/sinopec/#compare-diesel)
+
+Check the engine specification and the SAE grade for your climate.
+
+- [SINOPEC TULUX T700 E11/CK-4 10W-30](https://energydune.com/products/sinopec/tulux-t700-10w-30/) · SAE 10W-30. Heavy-duty diesel engine oil for trucks and off-road equipment. Check that the engine manual lists SAE 10W-30 for your operating temperatures and the required performance category.
+- [SINOPEC TULUX T700 E11/CK-4 15W-40](https://energydune.com/products/sinopec/tulux-t700-15w-40/) · SAE 15W-40. Heavy-duty diesel engine oil for fleets and construction equipment. Check the engine maker’s SAE 15W-40 requirement, emissions system and oil specification for each vehicle.
+
+#### [AW · L-HM · Anti-wear hydraulic oil](https://energydune.com/products/sinopec/#compare-hydraulic)
+
+Check for L-HM on the pump specification. L-HV oils can share the same ISO grade.
+
+- [SINOPEC AW 32 (L-HM)](https://energydune.com/products/sinopec/aw-32/) · ISO VG 32. Anti-wear hydraulic oil for systems specifying L-HM in ISO VG 32. Check the pump’s permitted viscosity range at start-up and at the normal operating temperature.
+- [SINOPEC AW 46 (L-HM)](https://energydune.com/products/sinopec/aw-46/) · ISO VG 46. Anti-wear hydraulic oil for industrial or mobile systems specifying L-HM in ISO VG 46. For a replacement, check the existing fluid type and the pump manufacturer’s requirements.
+- [SINOPEC AW 68 (L-HM)](https://energydune.com/products/sinopec/aw-68/) · ISO VG 68. Anti-wear hydraulic oil for equipment specifying L-HM in ISO VG 68. Check the grade against the pump manual and the actual reservoir temperature under load.
+
+#### [L-HV · HVLP · Low-temperature hydraulic oil](https://energydune.com/products/sinopec/#compare-hvi)
+
+Check cold-start viscosity limits with the pump maker. The pour point is not a starting temperature.
+
+- [SINOPEC L-HV 32](https://energydune.com/products/sinopec/l-hv-32/) · ISO VG 32. High viscosity index hydraulic oil for outdoor equipment specifying L-HV in ISO VG 32. Check pump viscosity limits at cold start. The pour point is not a start-up temperature.
+- [SINOPEC L-HV 46](https://energydune.com/products/sinopec/l-hv-46/) · ISO VG 46. For hydraulic systems exposed to large temperature changes and requiring L-HV in ISO VG 46. Confirm the pump’s start-up limits and fluid class before replacing an L-HM oil.
+
+#### [L-CKD · Industrial gear oil](https://energydune.com/products/sinopec/#compare-industrial-gear)
+
+For enclosed gear drives. Confirm the CKD class and viscosity on the gearbox nameplate.
+
+- [SINOPEC L-CKD 150](https://energydune.com/products/sinopec/l-ckd-150/) · ISO VG 150. For enclosed industrial gear drives specifying ISO VG 150 and CKD performance. Check the gearbox nameplate and confirm whether lubrication is by splash or circulation.
+- [SINOPEC L-CKD 220](https://energydune.com/products/sinopec/l-ckd-220/) · ISO VG 220. For enclosed gearboxes such as conveyor drives that call for ISO VG 220 CKD oil. Include the reducer model, load and operating temperature when asking for the current data sheet.
+- [SINOPEC L-CKD 320](https://energydune.com/products/sinopec/l-ckd-320/) · ISO VG 320. For enclosed industrial drives such as crushers requiring ISO VG 320 CKD oil. Confirm the specified viscosity and gear type with the gearbox manufacturer before changing oil.
+
+#### [EP Lithium · Extreme-pressure lithium grease](https://energydune.com/products/sinopec/#compare-grease)
+
+A lower NLGI grade indicates a softer grease. Check thickener compatibility before changing products.
+
+- [SINOPEC EP Lithium NLGI 0](https://energydune.com/products/sinopec/ep-lithium-0/) · NLGI 0. Soft extreme-pressure lithium grease for equipment specifying NLGI 0. For a central lubrication system, confirm pumpability at the lowest line temperature and check thickener compatibility.
+- [SINOPEC EP Lithium NLGI 1](https://energydune.com/products/sinopec/ep-lithium-1/) · NLGI 1. Extreme-pressure lithium grease for lubrication points specifying NLGI 1. Check the bearing load, grease feed method and compatibility with the grease already in service.
+- [SINOPEC EP Lithium NLGI 2](https://energydune.com/products/sinopec/ep-lithium-2/) · NLGI 2. Extreme-pressure lithium grease for bearings specifying NLGI 2. Check speed, load and relubrication intervals. The dropping point does not establish the maximum service temperature.
+
+#### [TO-4 · Off-highway transmission fluid](https://energydune.com/products/sinopec/#compare-transmission)
+
+Check the specified grade for each compartment. TO-4 is for heavy equipment, not passenger car ATF.
+
+- [SINOPEC TO-4 SAE 10W](https://energydune.com/products/sinopec/to-4-10w/) · SAE 10W. For off-highway equipment specifying TO-4 SAE 10W. Confirm the transmission or hydraulic compartment and the permitted temperature range in the machine manual.
+- [SINOPEC TO-4 SAE 30](https://energydune.com/products/sinopec/to-4-30/) · SAE 30. For heavy-duty powershift transmissions specifying TO-4 SAE 30. Include the machine model and transmission designation so the requested friction requirements can be checked.
+- [SINOPEC TO-4 SAE 50](https://energydune.com/products/sinopec/to-4-50/) · SAE 50. For off-highway drives specifying TO-4 SAE 50. Check the final drive and transmission requirements separately, even when both compartments are on the same machine.
+- [SINOPEC TO-4 SAE 60](https://energydune.com/products/sinopec/to-4-60/) · SAE 60. For heavy-duty off-highway equipment where the manual specifies TO-4 SAE 60. Confirm the drive compartment, load and ambient temperature range before requesting this grade.
+
+### FAQ
+
+#### [Automotive and industrial Lubricants](https://energydune.com/lubricants/)
+
+**Which Lubricants can I enquire about at DUNE ENERGY GLOBAL?**
+
+You can enquire about passenger car engine oils, heavy-duty diesel engine oils, hydraulic, industrial gear and compressor oils, transmission and automotive gear oils, and lubricating greases.
+
+**Is lubricating oil the same as lubricating grease?**
+
+No. Lubricating oil is liquid; grease contains lubricating fluid within a thickener structure. The equipment's lubrication requirement determines which product type is appropriate.
+
+**Can I choose a lubricant by viscosity grade alone?**
+
+No. Check the application, performance specification and any required manufacturer approval as well as the grade. A shared grade does not establish interchangeability.
+
+**How can I request a quote for several products?**
+
+Add each SINOPEC grade to your quote list and enter the quantity for each line. For a mix of brands, send the references and quantities to info@energydune.com with your destination.
+
+**Do the brand names indicate authorised distribution?**
+
+No. SINOPEC and Great Wall Lubricants identify products customers may request. Their names do not imply authorised distribution, brand affiliation or confirmed availability of a particular product.
+
+#### [Passenger car engine oils](https://energydune.com/products/passenger-car-engine-oils/)
+
+**Are all 5W-30 engine oils interchangeable?**
+
+No. A shared viscosity grade does not establish matching API/ACEA performance or manufacturer requirements. Compare the exact product documentation with the vehicle requirement.
+
+**Can I request a particular brand?**
+
+Yes. Include the brand and exact product reference. You can ask about SINOPEC, Great Wall Lubricants or another brand. A brand listing does not imply authorised distribution.
+
+#### [Heavy-duty diesel engine oils](https://energydune.com/products/heavy-duty-diesel-engine-oils/)
+
+**Can FA-4 replace CK-4 in any diesel engine?**
+
+No. API says FA-4 is not interchangeable or backward compatible with CK-4 and specified earlier categories. Use FA-4 only where the engine manufacturer's recommendation permits it.
+
+**Does a product enquiry confirm an extended drain interval?**
+
+No. A category description does not establish a drain interval or an individual product approval. The engine manufacturer's requirements, duty and applicable product documentation must be checked.
+
+#### [Industrial Lubricants](https://energydune.com/products/industrial-lubricants/)
+
+**Are all ISO VG 46 oils equivalent?**
+
+No. ISO VG identifies a viscosity grade, not a complete application or performance specification. Confirm the equipment requirement and the exact product's technical data before considering an alternative.
+
+**Is industrial gear oil the same as automotive gear oil?**
+
+Do not assume so. Specify the equipment and its required lubricant. Industrial gear oils and automotive driveline oils use different application requirements and may describe viscosity under different classification systems.
+
+#### [Transmission and gear oils](https://energydune.com/products/transmission-and-gear-oils/)
+
+**Does multi-vehicle ATF mean suitable for every transmission?**
+
+No. Check the individual product's stated applications against the exact transmission requirement. A broad product description does not confirm suitability for every ATF, CVT or DCT application.
+
+**Are a recommendation and a manufacturer approval the same?**
+
+No. A supplier's recommendation is distinct from formal manufacturer approval. Ask for the current technical data sheet and keep its approval wording intact when comparing products.
+
+#### [Lubricating greases](https://energydune.com/products/lubricating-greases/)
+
+**Does NLGI 2 mean a grease has the right oil viscosity?**
+
+No. NLGI 2 is a consistency grade. Check the grease's base-oil viscosity and application requirements separately in the product's technical information.
+
+**Can two greases with the same NLGI grade be mixed?**
+
+Do not assume compatibility from the NLGI grade. Identify both products and check the relevant manufacturer guidance or compatibility assessment before mixing or changing over.
+
+#### [Energy products](https://energydune.com/products/energy-products/)
+
+**How do I describe a recurring requirement?**
+
+Give the volume per delivery, the frequency and the period you want quoted. For seasonal demand, list the months and the volume for each.
+
+**Can I request a product that is not listed?**
+
+Yes. Send the commercial name or the specification you need. An enquiry does not reserve stock or book a delivery date.
+
+#### [How do SAE, ISO VG and NLGI grades differ?](https://energydune.com/guides/lubricant-selection/)
+
+**What should I send if I do not know the product reference?**
+
+Provide the equipment make and model, the lubricant requirement from its manual and details of the existing product if available. Avoid guessing equivalence from a viscosity grade alone.
+
+**How do I compare two suppliers’ oil quotes?**
+
+Match the product code, SAE grade and required manufacturer approval against each current product data sheet. Ask for evidence of any required approval. Then compare the volume per container, container count and delivery location. Ask each supplier to confirm availability for that quantity.
+
+## Français
+
+[Conditions d’utilisation de l’IA](https://energydune.com/terms-fr.html#ai-use)
+
+Selon les conditions indiquées en lien, DUNE autorise l’exploration, la recherche, la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure un lien vers la page d’origine. Les contenus de tiers, dont les documents et tableaux de données des fournisseurs, ainsi que les marques, logos, images et données privées sont exclus de cette autorisation.
+
+### [À propos de DUNE](https://energydune.com/fr/about/)
+
+DUNE ENERGY GLOBAL propose des produits énergétiques et des lubrifiants multimarques pour les véhicules légers, les poids lourds et l’industrie. Chaque demande tient compte de vos marques, spécifications, quantités et besoins de livraison.
+
+DUNE ENERGY GLOBAL INC. · 7130 Warden Ave, Markham, ON L3R 1S2 · info@energydune.com
+
+DUNE reçoit les demandes du Canada et des États-Unis.
+
+[Accueil](https://energydune.com/fr/) · [Guide de sélection](https://energydune.com/fr/guides/lubricant-selection/) · [Demander un devis](https://energydune.com/fr/mail/)
+
+### [Catalogue SINOPEC](https://energydune.com/fr/products/sinopec/)
+
+Comparez les grades aux exigences du manuel de l’équipement. Une comparaison ne garantit ni l’interchangeabilité ni l’homologation du fabricant. DUNE confirme la disponibilité par devis.
+
+#### [TULUX T700 E11/CK-4 · Huile moteur diesel](https://energydune.com/fr/products/sinopec/#compare-diesel)
+
+Vérifiez la norme du moteur et le grade SAE adapté au climat.
+
+- [SINOPEC TULUX T700 E11/CK-4 10W-30](https://energydune.com/fr/products/sinopec/tulux-t700-10w-30/) · SAE 10W-30. Huile moteur diesel pour poids lourds et engins hors route. Vérifiez dans le manuel que le grade SAE 10W-30 convient aux températures de service et que la catégorie de performance correspond.
+- [SINOPEC TULUX T700 E11/CK-4 15W-40](https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/) · SAE 15W-40. Huile moteur diesel pour parcs de camions et engins de chantier. Pour chaque véhicule, vérifiez le grade SAE 15W-40 exigé par le motoriste, le système antipollution et la norme d’huile.
+
+#### [AW · L-HM · Huile hydraulique antiusure](https://energydune.com/fr/products/sinopec/#compare-hydraulic)
+
+Vérifiez si la pompe exige une huile L-HM. Une L-HV peut avoir le même grade ISO.
+
+- [SINOPEC AW 32 (L-HM)](https://energydune.com/fr/products/sinopec/aw-32/) · ISO VG 32. Huile hydraulique antiusure pour les circuits exigeant une huile L-HM de grade ISO VG 32. Vérifiez la plage de viscosité admise par la pompe au démarrage et en service.
+- [SINOPEC AW 46 (L-HM)](https://energydune.com/fr/products/sinopec/aw-46/) · ISO VG 46. Huile hydraulique antiusure pour les circuits industriels ou mobiles exigeant une huile L-HM de grade ISO VG 46. Avant la vidange, vérifiez le fluide en place et les exigences du fabricant de la pompe.
+- [SINOPEC AW 68 (L-HM)](https://energydune.com/fr/products/sinopec/aw-68/) · ISO VG 68. Huile hydraulique antiusure pour les équipements exigeant une huile L-HM de grade ISO VG 68. Vérifiez le grade dans le manuel de la pompe et la température du réservoir en charge.
+
+#### [L-HV · HVLP · Huile hydraulique basse température](https://energydune.com/fr/products/sinopec/#compare-hvi)
+
+Vérifiez la viscosité admise à froid par le fabricant de la pompe. Le point d’écoulement ne fixe pas la température de démarrage.
+
+- [SINOPEC L-HV 32](https://energydune.com/fr/products/sinopec/l-hv-32/) · ISO VG 32. Huile hydraulique à indice de viscosité élevé pour engins extérieurs exigeant une L-HV ISO VG 32. Vérifiez la viscosité au démarrage à froid. Le point d’écoulement ne fixe pas cette limite.
+- [SINOPEC L-HV 46](https://energydune.com/fr/products/sinopec/l-hv-46/) · ISO VG 46. Pour les circuits soumis à de grands écarts de température et exigeant une huile L-HV ISO VG 46. Vérifiez les limites de démarrage de la pompe et la classe requise avant de remplacer une L-HM.
+
+#### [L-CKD · Huile pour réducteurs industriels](https://energydune.com/fr/products/sinopec/#compare-industrial-gear)
+
+Pour réducteurs fermés. Vérifiez la classe CKD et la viscosité sur la plaque du réducteur.
+
+- [SINOPEC L-CKD 150](https://energydune.com/fr/products/sinopec/l-ckd-150/) · ISO VG 150. Pour les réducteurs industriels fermés exigeant le grade ISO VG 150 et la classe CKD. Vérifiez la plaque du réducteur et le mode de lubrification, par barbotage ou par circulation.
+- [SINOPEC L-CKD 220](https://energydune.com/fr/products/sinopec/l-ckd-220/) · ISO VG 220. Pour les réducteurs fermés de convoyeurs exigeant une huile CKD ISO VG 220. Précisez le modèle du réducteur, la charge et la température de service pour obtenir la fiche à jour.
+- [SINOPEC L-CKD 320](https://energydune.com/fr/products/sinopec/l-ckd-320/) · ISO VG 320. Pour les réducteurs fermés de concasseurs exigeant une huile CKD ISO VG 320. Avant la vidange, confirmez la viscosité prescrite et le type d’engrenage auprès du fabricant.
+
+#### [EP Lithium · Graisse au lithium extrême pression](https://energydune.com/fr/products/sinopec/#compare-grease)
+
+Un grade NLGI plus bas indique une graisse plus souple. Vérifiez la compatibilité des épaississants avant tout changement.
+
+- [SINOPEC EP Lithium NLGI 0](https://energydune.com/fr/products/sinopec/ep-lithium-0/) · NLGI 0. Graisse souple au lithium extrême pression de grade NLGI 0. Pour un graissage centralisé, vérifiez la pompabilité à la température minimale du circuit et la compatibilité des épaississants.
+- [SINOPEC EP Lithium NLGI 1](https://energydune.com/fr/products/sinopec/ep-lithium-1/) · NLGI 1. Graisse au lithium extrême pression pour les points de graissage exigeant le grade NLGI 1. Vérifiez la charge du roulement, le mode de graissage et la compatibilité avec la graisse en place.
+- [SINOPEC EP Lithium NLGI 2](https://energydune.com/fr/products/sinopec/ep-lithium-2/) · NLGI 2. Graisse au lithium extrême pression pour roulements exigeant le grade NLGI 2. Vérifiez la vitesse, la charge et la fréquence de graissage. Le point de goutte ne fixe pas la température maximale de service.
+
+#### [TO-4 · Huile de transmission hors route](https://energydune.com/fr/products/sinopec/#compare-transmission)
+
+Vérifiez le grade de chaque compartiment. Une huile TO-4 pour engins lourds ne remplace pas une huile ATF pour voitures.
+
+- [SINOPEC TO-4 SAE 10W](https://energydune.com/fr/products/sinopec/to-4-10w/) · SAE 10W. Pour les engins hors route exigeant une huile TO-4 SAE 10W. Vérifiez dans le manuel le compartiment visé, transmission ou circuit hydraulique, et la plage de température admise.
+- [SINOPEC TO-4 SAE 30](https://energydune.com/fr/products/sinopec/to-4-30/) · SAE 30. Pour les transmissions à changement de vitesse sous charge exigeant une huile TO-4 SAE 30. Précisez le modèle de l’engin et la référence de la transmission pour vérifier les exigences de friction.
+- [SINOPEC TO-4 SAE 50](https://energydune.com/fr/products/sinopec/to-4-50/) · SAE 50. Pour les organes de transmission hors route exigeant une huile TO-4 SAE 50. Vérifiez séparément les exigences du réducteur final et de la boîte de vitesses d’un même engin.
+- [SINOPEC TO-4 SAE 60](https://energydune.com/fr/products/sinopec/to-4-60/) · SAE 60. Pour les engins hors route dont le manuel prescrit une huile TO-4 SAE 60. Confirmez le compartiment à lubrifier, la charge et la plage de température ambiante avant de demander ce grade.
+
+### Questions fréquentes (FAQ)
+
+#### [Lubrifiants automobiles et industriels](https://energydune.com/fr/lubrifiants/)
+
+**Quels lubrifiants puis-je demander à DUNE ENERGY GLOBAL ?**
+
+Vous pouvez demander des huiles moteur pour véhicules légers ou poids lourds, des huiles hydrauliques, d’engrenages industriels ou de compresseurs, des huiles de transmission et d’engrenages automobiles, ainsi que des graisses.
+
+**Une huile lubrifiante est-elle une graisse ?**
+
+Non. L’huile lubrifiante est liquide ; la graisse contient un fluide lubrifiant retenu dans une structure épaississante. Les exigences de lubrification de l’équipement déterminent le type approprié.
+
+**Le grade de viscosité suffit-il pour choisir un lubrifiant ?**
+
+Non. Vérifiez aussi l’application, la spécification de performance et toute homologation constructeur exigée. Un même grade ne suffit pas à établir l’interchangeabilité.
+
+**Comment demander un devis pour plusieurs produits ?**
+
+Ajoutez chaque grade SINOPEC à votre liste de devis et saisissez la quantité par ligne. Pour plusieurs marques, envoyez les références et les quantités à info@energydune.com en précisant la destination.
+
+**Les marques indiquent-elles une distribution agréée ?**
+
+Non. SINOPEC et Great Wall Lubricants identifient les produits que les clients peuvent demander. Ces noms n’impliquent ni distribution agréée, ni affiliation, ni disponibilité confirmée d’un produit précis.
+
+#### [Huiles moteur pour véhicules légers](https://energydune.com/fr/products/huiles-moteur-vehicules-legers/)
+
+**Toutes les huiles moteur 5W-30 sont-elles interchangeables ?**
+
+Non. Un même grade de viscosité ne garantit pas des performances API/ACEA ni des exigences constructeur identiques. Comparez la documentation du produit aux exigences du véhicule.
+
+**Puis-je demander une marque précise ?**
+
+Oui. Précisez la marque et la référence exacte. Vous pouvez demander un produit SINOPEC, Great Wall Lubricants ou d’une autre marque. La mention d’une marque n’implique pas de distribution agréée.
+
+#### [Huiles moteur diesel pour poids lourds](https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/)
+
+**Une huile FA-4 peut-elle remplacer CK-4 dans tout moteur diesel ?**
+
+Non. Selon l’API, FA-4 n’est ni interchangeable ni rétrocompatible avec CK-4 et certaines catégories antérieures. Utilisez FA-4 uniquement lorsque les recommandations du motoriste l’autorisent.
+
+**Une demande de produit confirme-t-elle une vidange espacée ?**
+
+Non. Une description de catégorie ne définit ni intervalle de vidange ni homologation d’un produit. Il faut vérifier les exigences du motoriste, les conditions de service et la documentation du produit.
+
+#### [Lubrifiants industriels](https://energydune.com/fr/products/lubrifiants-industriels/)
+
+**Toutes les huiles ISO VG 46 sont-elles équivalentes ?**
+
+Non. ISO VG désigne un grade de viscosité, pas une spécification complète d’application ou de performance. Vérifiez les exigences de l’équipement et la fiche technique du produit avant d’envisager une alternative.
+
+**Une huile d’engrenages industriels est-elle une huile d’engrenages automobiles ?**
+
+Ne le présumez pas. Précisez l’équipement et le lubrifiant exigé. Les huiles d’engrenages industriels et les huiles de transmission automobile répondent à des applications différentes et peuvent utiliser des classifications de viscosité distinctes.
+
+#### [Huiles de transmission et d’engrenages](https://energydune.com/fr/products/huiles-transmission-engrenages/)
+
+**Un ATF multivéhicules convient-il à toutes les transmissions ?**
+
+Non. Comparez les applications déclarées du produit aux exigences exactes de la transmission. Une description générale ne confirme pas l’adéquation à toutes les applications ATF, CVT ou DCT.
+
+**Une recommandation équivaut-elle à une homologation constructeur ?**
+
+Non. Une recommandation du fournisseur se distingue d’une homologation formelle. Demandez la fiche technique à jour et conservez les termes exacts relatifs aux homologations lors de la comparaison.
+
+#### [Graisses lubrifiantes](https://energydune.com/fr/products/graisses-lubrifiantes/)
+
+**NLGI 2 garantit-il la bonne viscosité d’huile ?**
+
+Non. NLGI 2 est un grade de consistance. Vérifiez séparément la viscosité de l’huile de base et les exigences de l’application dans la documentation technique.
+
+**Peut-on mélanger deux graisses de même grade NLGI ?**
+
+Ne déduisez pas la compatibilité du grade NLGI. Identifiez les deux produits et vérifiez les recommandations fabricant ou l’évaluation de compatibilité avant mélange ou remplacement.
+
+#### [Produits énergétiques](https://energydune.com/fr/products/produits-energetiques/)
+
+**Comment décrire un besoin récurrent ?**
+
+Précisez le volume par livraison, la fréquence et la période visée par le devis. Pour un besoin saisonnier, indiquez les mois concernés et le volume de chaque mois.
+
+**Puis-je demander un produit qui ne figure pas sur le site ?**
+
+Oui. Indiquez le nom commercial ou la spécification requise. Une demande ne réserve ni stock ni date de livraison.
+
+#### [Quelle différence entre SAE, ISO VG et NLGI ?](https://energydune.com/fr/guides/lubricant-selection/)
+
+**Que transmettre si je ne connais pas la référence ?**
+
+Indiquez la marque et le modèle de l’équipement, le lubrifiant exigé dans son manuel et les détails du produit en place, si disponibles. Ne déduisez pas l’équivalence du seul grade de viscosité.
+
+**Comment comparer deux devis pour une huile moteur ?**
+
+Vérifiez la référence, le grade SAE et l’homologation constructeur exigée dans chaque fiche technique à jour. Demandez un justificatif de toute homologation requise. Comparez ensuite le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité pour cette quantité.

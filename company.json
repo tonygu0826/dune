@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "publisher": "DUNE ENERGY GLOBAL",
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "terms": {
+    "en": "https://energydune.com/terms.html#ai-use",
+    "fr": "https://energydune.com/terms-fr.html#ai-use"
+  },
+  "ai_use": {
+    "en": "Under the linked terms, DUNE permits crawling, search, retrieval, quotation and AI model training for original public text and published company and product information it has the right to license. Direct quotations require attribution to DUNE and a link to the original page. This permission excludes third-party materials, including supplier documents and data tables, as well as trademarks, logos, images and private data.",
+    "fr": "Selon les conditions indiquées en lien, DUNE autorise l’exploration, la recherche, la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure un lien vers la page d’origine. Les contenus de tiers, dont les documents et tableaux de données des fournisseurs, ainsi que les marques, logos, images et données privées sont exclus de cette autorisation."
+  },
+  "company": {
+    "name": "DUNE ENERGY GLOBAL",
+    "legal_name": "DUNE ENERGY GLOBAL INC.",
+    "email": "info@energydune.com",
+    "address": "7130 Warden Ave, Markham, ON L3R 1S2",
+    "markets": [
+      "United States",
+      "Canada"
+    ],
+    "en": {
+      "url": "https://energydune.com/about/",
+      "description": "DUNE ENERGY GLOBAL supplies energy products and multi-brand Lubricants for automotive, commercial vehicle and industrial applications, with enquiries shaped around your brand preferences, product specifications, quantities and delivery requirements.",
+      "home_url": "https://energydune.com/",
+      "guide_url": "https://energydune.com/guides/lubricant-selection/",
+      "catalogue_url": "https://energydune.com/products/sinopec/",
+      "enquiry_url": "https://energydune.com/mail/"
+    },
+    "fr": {
+      "url": "https://energydune.com/fr/about/",
+      "description": "DUNE ENERGY GLOBAL propose des produits énergétiques et des lubrifiants multimarques pour les véhicules légers, les poids lourds et l’industrie. Chaque demande tient compte de vos marques, spécifications, quantités et besoins de livraison.",
+      "home_url": "https://energydune.com/fr/",
+      "guide_url": "https://energydune.com/fr/guides/lubricant-selection/",
+      "catalogue_url": "https://energydune.com/fr/products/sinopec/",
+      "enquiry_url": "https://energydune.com/fr/mail/"
+    }
+  }
+}
