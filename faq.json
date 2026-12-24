@@ -279,6 +279,90 @@
         "question": "Comment comparer deux devis pour une huile moteur ?",
         "answer": "Vérifiez la référence, le grade SAE et l’homologation constructeur exigée dans chaque fiche technique à jour. Demandez un justificatif de toute homologation requise. Comparez ensuite le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité pour cette quantité."
       }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/guides/lubricant-selection/#lubricants-vocabulary",
+        "topic": "SAE, ISO VG and NLGI",
+        "question": "Why can the viscosity on a data sheet differ from the ISO VG number?",
+        "answer": "The grade names a viscosity range. The data sheet gives a typical result within that range. Check the test temperature before comparing figures from two sheets."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/#lubricants-vocabulary",
+        "topic": "SAE, ISO VG et NLGI",
+        "question": "Pourquoi la viscosité indiquée sur la fiche peut-elle différer du nombre qui suit ISO VG?",
+        "answer": "Le grade désigne une plage de viscosité. La fiche technique donne une valeur typique dans cette plage. Vérifiez la température d’essai avant de comparer deux fiches."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/guides/lubricant-selection/#hydraulic-systems",
+        "topic": "Hydraulic pumps in cold weather",
+        "question": "Can a higher viscosity index justify switching from AW 46 to L-HV 46?",
+        "answer": "No. A higher ASTM D2270 index indicates less variation in viscosity with temperature. Both oils are ISO VG 46. Confirm that the pump permits L-HV and check compatibility with the fluid already in the system."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/#hydraulic-systems",
+        "topic": "Pompes hydrauliques par temps froid",
+        "question": "Un indice de viscosité plus élevé suffit-il pour passer de l’AW 46 à la L-HV 46?",
+        "answer": "Non. Plus l’indice ASTM D2270 est élevé, moins la viscosité varie avec la température. Les deux huiles sont de grade ISO VG 46. Vérifiez que la pompe accepte la classe L-HV et que la nouvelle huile est compatible avec le fluide en place."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/guides/lubricant-selection/#diesel-engines",
+        "topic": "Mixed diesel fleets",
+        "question": "Two sheets show different values for the same T700 grade. Which should I use?",
+        "answer": "Match the full product code and market to the oil being supplied. Request the current sheet for that code and destination. Keep each edition’s test results together, even when both labels say E11/CK-4."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/#diesel-engines",
+        "topic": "Parcs de véhicules diesel mixtes",
+        "question": "Deux fiches indiquent des valeurs différentes pour le même grade de T700. Laquelle utiliser?",
+        "answer": "Vérifiez le code complet du produit et le marché auquel l’huile est destinée. Demandez la fiche à jour pour ce code et cette destination. Gardez ensemble les résultats d’une même édition, même si les deux étiquettes portent la mention E11/CK-4."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/guides/lubricant-selection/#industrial-gears",
+        "topic": "Conveyor gearboxes",
+        "question": "The conveyor now starts under load. Should I move from ISO VG 220 to 320?",
+        "answer": "A change in starting load warrants a review. Send the new load, speed and oil temperature to the reducer maker. Ask which grades suit the new duty before changing the oil."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/#industrial-gears",
+        "topic": "Réducteurs de convoyeurs",
+        "question": "Le convoyeur démarre désormais en charge. Faut-il passer du grade ISO VG 220 au grade 320?",
+        "answer": "Ce changement justifie de revoir le choix du grade. Communiquez au fabricant du réducteur la nouvelle charge, la vitesse et la température de l’huile. Demandez quels grades conviennent aux nouvelles conditions avant de changer d’huile."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/guides/lubricant-selection/#drivetrain",
+        "topic": "TO-4 by compartment",
+        "question": "The chart lists SAE 30 for a powershift transmission. Is that enough to order TO-4?",
+        "answer": "No. SAE 30 identifies the viscosity grade. Check the transmission’s fluid specification and clutch friction requirements. If the chart omits them, send the transmission model and the relevant manual entry for review."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/#drivetrain",
+        "topic": "TO-4 par compartiment",
+        "question": "Le tableau indique SAE 30 pour une transmission à changement de vitesse sous charge. Est-ce suffisant pour commander une huile TO-4?",
+        "answer": "Non. SAE 30 indique le grade de viscosité. Vérifiez la spécification du fluide et les exigences de friction des embrayages. Si le tableau ne les précise pas, transmettez le modèle de la transmission et l’extrait pertinent du manuel pour vérification."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/guides/lubricant-selection/#greasing",
+        "topic": "Bearings and grease lines",
+        "question": "Can I use the dropping point as the bearing’s maximum operating temperature?",
+        "answer": "No. ASTM D566 records when a drop falls under laboratory conditions. Ask for the recommended service temperature range and greasing interval for the actual bearing, load and environment."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/#greasing",
+        "topic": "Roulements et conduites de graissage",
+        "question": "Le point de goutte indique-t-il la température maximale de service du roulement?",
+        "answer": "Non. La méthode ASTM D566 mesure la température à laquelle une goutte tombe en laboratoire. Demandez la plage de températures de service et la fréquence de graissage recommandées pour le roulement, sa charge et son environnement."
+      }
     }
   ]
 }
