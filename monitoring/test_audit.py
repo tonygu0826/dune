@@ -159,6 +159,8 @@ class CollectionTests(unittest.TestCase):
                 ORIGIN + "/llms.txt": resource(ORIGIN + "/llms.txt", "# DUNE"),
                 ORIGIN + "/": resource(ORIGIN + "/", document()),
                 ORIGIN + "/fr/": resource(ORIGIN + "/fr/", fr or document(lang="fr", path="/fr/", alternate="/"))}
+        for path in ("/llms-full.txt", "/company.json", "/faq.json", "/products.json"):
+            docs[ORIGIN + path] = resource(ORIGIN + path, "", 404)
         with patch("monitoring.audit._fetch", side_effect=lambda url, origin: docs[url]):
             return collect_site()
 

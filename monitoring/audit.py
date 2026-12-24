@@ -20,9 +20,9 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
 
 if __package__:
-    from . import security_baseline
+    from . import ai_access, security_baseline
 else:
-    import security_baseline
+    import ai_access, security_baseline
 
 MAX_BODY = 1024 * 1024
 MAX_PAGES = 100
@@ -31,6 +31,7 @@ USER_AGENT = "DUNE-Daily-Readiness/1.0 (+https://energydune.com/)"
 CRAWLERS = (
     "Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User",
     "PerplexityBot", "Claude-SearchBot", "meta-webindexer",
+    "Claude-User", "Perplexity-User", "Applebot", *ai_access.TRAINING,
 )
 _VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -78,7 +79,7 @@ def _fetch(url: str, origin: str) -> dict:
     try:
         # Default handlers retain the environment's proxies and TLS validation.
         opener = build_opener(_SameOriginRedirect(origin))
-        request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain,application/xml;q=0.9,*/*;q=0.5"}, method="GET")
+        request = Request(url, headers={"User-Agent": USER_AGENT, "DNT": "1", "Accept": "text/html,text/plain,application/json,application/xml;q=0.9,*/*;q=0.5"}, method="GET")
         try:
             response = opener.open(request, timeout=TIMEOUT)
         except HTTPError as exc:
@@ -465,7 +466,7 @@ def _public_resource(resource: dict) -> dict:
 def collect_site(origin: str = "https://energydune.com", *, main_text=None) -> dict:
     """Collect observations, preserving unavailable data rather than inventing it."""
     origin = _origin(origin)
-    names = {"robots": "/robots.txt", "sitemap": "/sitemap.xml", "llms": "/llms.txt"}
+    names = {"robots": "/robots.txt", "sitemap": "/sitemap.xml", **ai_access.FEEDS}
     with ThreadPoolExecutor(max_workers=3) as pool:
         values = list(pool.map(lambda path: _fetch(origin + path, origin), names.values()))
     resources = dict(zip(names, values))
@@ -502,6 +503,7 @@ def collect_site(origin: str = "https://energydune.com", *, main_text=None) -> d
                 if alternate["lang"] != language or alternate["hreflang"].get(page["lang"]) != page["url"]:
                     page["issues"].append(_issue("hreflang-reciprocity", "warning", "Language alternatives do not link back consistently", page["url"]))
     robot = resources["robots"]
+    parser = None
     access = {bot: {"allowed": [], "blocked": [], "unknown": []} for bot in CRAWLERS}
     if robot.get("status") == 200:
         parser = _RobotsPolicy(robot["body"])
@@ -515,6 +517,7 @@ def collect_site(origin: str = "https://energydune.com", *, main_text=None) -> d
         if origin + "/sitemap.xml" not in robot["body"]:
             issues.append(_issue("robots-sitemap", "info", "robots.txt does not declare the site's sitemap", origin + "/robots.txt"))
     elif robot.get("status") in (404, 410):
+        parser = _RobotsPolicy("")
         for bot in CRAWLERS:
             access[bot]["allowed"] = list(urls)
         issues.append(_issue("robots-absent", "info", "robots.txt is absent; no file-based disallow is inferred", origin + "/robots.txt"))
@@ -522,15 +525,15 @@ def collect_site(origin: str = "https://energydune.com", *, main_text=None) -> d
         for bot in CRAWLERS:
             access[bot]["unknown"] = list(urls)
         issues.append(_issue("robots-unavailable", "warning", "robots.txt could not be inspected; crawler access remains unknown", origin + "/robots.txt"))
-    if resources["llms"].get("status") != 200:
-        issues.append(_issue("llms-unavailable", "info", "Optional llms.txt unavailable; it is not a search or AI inclusion requirement", origin + "/llms.txt"))
+    ai, findings = ai_access.inspect(origin, resources, set(urls) if sitemap_valid else set(), parser, CRAWLERS, _issue)
+    issues.extend(findings)
     for page in pages:
         issues.extend(page["issues"])
     counts = {level: sum(issue["severity"] == level for issue in issues) for level in ("critical", "warning", "info")}
     return {"origin": origin, "checked_at": datetime.now(timezone.utc).isoformat(),
             "scope": "Public GET technical readiness only; not search rankings, index coverage, AI mentions or citations",
             "resources": {name: _public_resource(value) for name, value in resources.items()},
-            "pages": pages, "asset_checks": asset_checks, "crawler_access": access, "issues": issues,
+            "pages": pages, "asset_checks": asset_checks, "crawler_access": access, "ai_access": ai, "issues": issues,
             "summary": {"pages_expected": None if fallback_page else len(urls), "pages_checked": len(pages),
                         "sitemap_valid": sitemap_valid, "fallback_page_only": fallback_page,
                         "http_ok": sum(page["status"] == 200 for page in pages), **counts,
@@ -565,6 +568,8 @@ def compare(previous: dict | None, current: dict) -> dict:
         url, code, _ = key
         if url in after and after[url].get("status") != 200:
             return False
+        if code.startswith("ai-") and code != "ai-feed":
+            return current.get("resources", {}).get("robots", {}).get("status") == 200
         if code.startswith("robots-block-"):
             if current.get("resources", {}).get("robots", {}).get("status") not in (200, 404, 410):
                 return False

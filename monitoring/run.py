@@ -9,6 +9,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
+import ai_access
 import publication
 import security_baseline
 import service_health
@@ -112,10 +113,11 @@ def render(data):
             lines.append(f"两次采集之间相隔 {recorded['intervening_dates']} 个完整的多伦多自然日，没有连续的逐日对比数据。")
     else:
         lines.append("首轮或历史快照不可用，已建立基线；本次不声称发生上升、下降或变化。")
-    lines += ["", "## 爬虫访问权限", "", "| 搜索爬虫 | 允许 / 阻止 / 未知（URL 数） |", "| --- | --- |"]
+    lines += ["", "## 爬虫访问权限", "", "| 爬虫或用途标记 | 允许 / 阻止 / 未知（URL 数） |", "| --- | --- |"]
     for bot, status in site.get("crawler_access", {}).items():
         lines.append(f"| {safe_text(bot)} | {len(status['allowed'])} / {len(status['blocked'])} / {len(status['unknown'])} |")
-    lines += ["", "此处只检验 robots 规则，不证明平台实际访问、收录或引用。llms.txt 是可选辅助文件，并非搜索引擎排名要求。", "", "## 建议与执行状态", ""]
+    lines += ai_access.render(site.get("ai_access"), delta)
+    lines += ["", "## 建议与执行状态", ""]
     plan = data.get("action_plan", {"actions": [], "keyword_tests": [], "summary": {}})
     actions = plan["actions"]
     status_labels = {"tested_failure": "检查确认需处理", "not_verified": "本轮无法验证", "optimization_candidate": "有依据的优化候选", "candidate": "优化候选"}

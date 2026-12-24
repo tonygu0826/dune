@@ -8,7 +8,7 @@ import publication as pub
 class PublicationTests(unittest.TestCase):
     def setUp(self):
         self.paths = ["CNAME", ".nojekyll", "404.html", "index.html", "mail/index.html", "fr/mail/index.html",
-                      "robots.txt", "sitemap.xml", "llms.txt"]
+                      "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "company.json", "faq.json", "products.json"]
         self.files = {p: ("a"*40, 3) for p in self.paths}
         self.pages = [{"url": "https://energydune.com/" + p.removesuffix("index.html"), "status": 200,
                        "sha256": hashlib.sha256(b"abc").hexdigest()} for p in self.paths[3:]]
@@ -17,7 +17,10 @@ class PublicationTests(unittest.TestCase):
     @patch("publication.git", return_value=b"abc")
     def test_file_match_and_live_mismatch(self, git):
         result = pub.compare(self.site, self.files, self.files)
-        self.assertEqual((result["status"], result["live_ok"], result["source_ok"]), ("ok", 6, 9))
+        self.assertEqual((result["status"], result["live_ok"], result["source_ok"]), ("ok", 10, 13))
+        self.pages[-1]["sha256"] = "a" * 64
+        self.assertEqual(pub.compare(self.site, self.files, self.files)["status"], "attention")
+        self.pages[-1]["sha256"] = hashlib.sha256(b"abc").hexdigest()
         self.pages[0]["sha256"] = "b" * 64
         self.assertEqual(pub.compare(self.site, self.files, self.files)["status"], "attention")
         self.pages[0]["status"] = None

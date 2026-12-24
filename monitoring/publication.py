@@ -5,6 +5,11 @@ import re
 import subprocess
 from urllib.parse import urlsplit
 
+if __package__:
+    from . import ai_access
+else:
+    import ai_access
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "codex/seo-geo-source"
 LIVE = "gh-pages"
@@ -14,7 +19,7 @@ BASE = {
     SOURCE: "3464b39440861aa0b8be053c2101c0ee65f7171a",
     LIVE: "bbf132e2f6de9b1729a1caefb8f8bd48fc21a9ba",
 }
-DISCOVERY = {"robots.txt", "sitemap.xml", "llms.txt"}
+DISCOVERY = {"robots.txt", "sitemap.xml"} | {path[1:] for path in ai_access.FEEDS.values()}
 HEX = re.compile("[a-f0-9]{40}")
 
 
@@ -62,7 +67,7 @@ def compare(site, source, live):
         if page.get("status") == 200 and page.get("sha256"):
             measured[name] = page["sha256"]
     matches = observed = 0
-    for name in sorted(expected & measured.keys())[:103]:
+    for name in sorted(expected & measured.keys())[:100 + len(DISCOVERY)]:
         blob = live.get(name)
         if blob and blob[1] <= 1024 * 1024:
             observed += 1
@@ -111,7 +116,7 @@ def render(result):
     basis = "上次记录" if result["comparison"] == "previous" else "首次核验版本"
     changed = [k for k, v in history.items() if v is False]
     message = (f"发布核对（{label}）　发布文件与源分支相同 {result['source_ok']}/{result['published']}，"
-               f"在线页面、robots.txt、sitemap.xml 和 llms.txt 匹配发布版 {result['live_ok']}/{result['live_expected']}，"
+               f"在线页面、robots.txt、sitemap.xml 和五份知识文件匹配发布版 {result['live_ok']}/{result['live_expected']}，"
                f"分支历史延续{basis} {sum(v is True for v in history.values())}/{len(history)}。")
     if result["extra"] or result["missing_required"]:
         message += f" 额外在线路径 {result['extra']}，缺少关键发布文件 {result['missing_required']}。"
