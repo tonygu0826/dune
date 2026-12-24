@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "publisher": "DUNE ENERGY GLOBAL",
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "terms": {
+    "en": "https://energydune.com/terms.html#ai-use",
+    "fr": "https://energydune.com/terms-fr.html#ai-use"
+  },
+  "ai_use": {
+    "en": "Under the linked terms, DUNE permits crawling, search, retrieval, quotation and AI model training for original public text and published company and product information it has the right to license. Direct quotations require attribution to DUNE and a link to the original page. This permission excludes third-party materials, including supplier documents and data tables, as well as trademarks, logos, images and private data.",
+    "fr": "Selon les conditions indiquées en lien, DUNE autorise l’exploration, la recherche, la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure un lien vers la page d’origine. Les contenus de tiers, dont les documents et tableaux de données des fournisseurs, ainsi que les marques, logos, images et données privées sont exclus de cette autorisation."
+  },
+  "questions": [
+    {
+      "en": {
+        "url": "https://energydune.com/lubricants/",
+        "topic": "Automotive and industrial Lubricants",
+        "question": "Which Lubricants can I enquire about at DUNE ENERGY GLOBAL?",
+        "answer": "You can enquire about passenger car engine oils, heavy-duty diesel engine oils, hydraulic, industrial gear and compressor oils, transmission and automotive gear oils, and lubricating greases."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "topic": "Lubrifiants automobiles et industriels",
+        "question": "Quels lubrifiants puis-je demander à DUNE ENERGY GLOBAL ?",
+        "answer": "Vous pouvez demander des huiles moteur pour véhicules légers ou poids lourds, des huiles hydrauliques, d’engrenages industriels ou de compresseurs, des huiles de transmission et d’engrenages automobiles, ainsi que des graisses."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/lubricants/",
+        "topic": "Automotive and industrial Lubricants",
+        "question": "Is lubricating oil the same as lubricating grease?",
+        "answer": "No. Lubricating oil is liquid; grease contains lubricating fluid within a thickener structure. The equipment's lubrication requirement determines which product type is appropriate."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "topic": "Lubrifiants automobiles et industriels",
+        "question": "Une huile lubrifiante est-elle une graisse ?",
+        "answer": "Non. L’huile lubrifiante est liquide ; la graisse contient un fluide lubrifiant retenu dans une structure épaississante. Les exigences de lubrification de l’équipement déterminent le type approprié."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/lubricants/",
+        "topic": "Automotive and industrial Lubricants",
+        "question": "Can I choose a lubricant by viscosity grade alone?",
+        "answer": "No. Check the application, performance specification and any required manufacturer approval as well as the grade. A shared grade does not establish interchangeability."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "topic": "Lubrifiants automobiles et industriels",
+        "question": "Le grade de viscosité suffit-il pour choisir un lubrifiant ?",
+        "answer": "Non. Vérifiez aussi l’application, la spécification de performance et toute homologation constructeur exigée. Un même grade ne suffit pas à établir l’interchangeabilité."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/lubricants/",
+        "topic": "Automotive and industrial Lubricants",
+        "question": "How can I request a quote for several products?",
+        "answer": "Add each SINOPEC grade to your quote list and enter the quantity for each line. For a mix of brands, send the references and quantities to info@energydune.com with your destination."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "topic": "Lubrifiants automobiles et industriels",
+        "question": "Comment demander un devis pour plusieurs produits ?",
+        "answer": "Ajoutez chaque grade SINOPEC à votre liste de devis et saisissez la quantité par ligne. Pour plusieurs marques, envoyez les références et les quantités à info@energydune.com en précisant la destination."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/lubricants/",
+        "topic": "Automotive and industrial Lubricants",
+        "question": "Do the brand names indicate authorised distribution?",
+        "answer": "No. SINOPEC and Great Wall Lubricants identify products customers may request. Their names do not imply authorised distribution, brand affiliation or confirmed availability of a particular product."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "topic": "Lubrifiants automobiles et industriels",
+        "question": "Les marques indiquent-elles une distribution agréée ?",
+        "answer": "Non. SINOPEC et Great Wall Lubricants identifient les produits que les clients peuvent demander. Ces noms n’impliquent ni distribution agréée, ni affiliation, ni disponibilité confirmée d’un produit précis."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/passenger-car-engine-oils/",
+        "topic": "Passenger car engine oils",
+        "question": "Are all 5W-30 engine oils interchangeable?",
+        "answer": "No. A shared viscosity grade does not establish matching API/ACEA performance or manufacturer requirements. Compare the exact product documentation with the vehicle requirement."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/huiles-moteur-vehicules-legers/",
+        "topic": "Huiles moteur pour véhicules légers",
+        "question": "Toutes les huiles moteur 5W-30 sont-elles interchangeables ?",
+        "answer": "Non. Un même grade de viscosité ne garantit pas des performances API/ACEA ni des exigences constructeur identiques. Comparez la documentation du produit aux exigences du véhicule."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/passenger-car-engine-oils/",
+        "topic": "Passenger car engine oils",
+        "question": "Can I request a particular brand?",
+        "answer": "Yes. Include the brand and exact product reference. You can ask about SINOPEC, Great Wall Lubricants or another brand. A brand listing does not imply authorised distribution."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/huiles-moteur-vehicules-legers/",
+        "topic": "Huiles moteur pour véhicules légers",
+        "question": "Puis-je demander une marque précise ?",
+        "answer": "Oui. Précisez la marque et la référence exacte. Vous pouvez demander un produit SINOPEC, Great Wall Lubricants ou d’une autre marque. La mention d’une marque n’implique pas de distribution agréée."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/heavy-duty-diesel-engine-oils/",
+        "topic": "Heavy-duty diesel engine oils",
+        "question": "Can FA-4 replace CK-4 in any diesel engine?",
+        "answer": "No. API says FA-4 is not interchangeable or backward compatible with CK-4 and specified earlier categories. Use FA-4 only where the engine manufacturer's recommendation permits it."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/",
+        "topic": "Huiles moteur diesel pour poids lourds",
+        "question": "Une huile FA-4 peut-elle remplacer CK-4 dans tout moteur diesel ?",
+        "answer": "Non. Selon l’API, FA-4 n’est ni interchangeable ni rétrocompatible avec CK-4 et certaines catégories antérieures. Utilisez FA-4 uniquement lorsque les recommandations du motoriste l’autorisent."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/heavy-duty-diesel-engine-oils/",
+        "topic": "Heavy-duty diesel engine oils",
+        "question": "Does a product enquiry confirm an extended drain interval?",
+        "answer": "No. A category description does not establish a drain interval or an individual product approval. The engine manufacturer's requirements, duty and applicable product documentation must be checked."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/",
+        "topic": "Huiles moteur diesel pour poids lourds",
+        "question": "Une demande de produit confirme-t-elle une vidange espacée ?",
+        "answer": "Non. Une description de catégorie ne définit ni intervalle de vidange ni homologation d’un produit. Il faut vérifier les exigences du motoriste, les conditions de service et la documentation du produit."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/industrial-lubricants/",
+        "topic": "Industrial Lubricants",
+        "question": "Are all ISO VG 46 oils equivalent?",
+        "answer": "No. ISO VG identifies a viscosity grade, not a complete application or performance specification. Confirm the equipment requirement and the exact product's technical data before considering an alternative."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
+        "topic": "Lubrifiants industriels",
+        "question": "Toutes les huiles ISO VG 46 sont-elles équivalentes ?",
+        "answer": "Non. ISO VG désigne un grade de viscosité, pas une spécification complète d’application ou de performance. Vérifiez les exigences de l’équipement et la fiche technique du produit avant d’envisager une alternative."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/industrial-lubricants/",
+        "topic": "Industrial Lubricants",
+        "question": "Is industrial gear oil the same as automotive gear oil?",
+        "answer": "Do not assume so. Specify the equipment and its required lubricant. Industrial gear oils and automotive driveline oils use different application requirements and may describe viscosity under different classification systems."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
+        "topic": "Lubrifiants industriels",
+        "question": "Une huile d’engrenages industriels est-elle une huile d’engrenages automobiles ?",
+        "answer": "Ne le présumez pas. Précisez l’équipement et le lubrifiant exigé. Les huiles d’engrenages industriels et les huiles de transmission automobile répondent à des applications différentes et peuvent utiliser des classifications de viscosité distinctes."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/transmission-and-gear-oils/",
+        "topic": "Transmission and gear oils",
+        "question": "Does multi-vehicle ATF mean suitable for every transmission?",
+        "answer": "No. Check the individual product's stated applications against the exact transmission requirement. A broad product description does not confirm suitability for every ATF, CVT or DCT application."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/huiles-transmission-engrenages/",
+        "topic": "Huiles de transmission et d’engrenages",
+        "question": "Un ATF multivéhicules convient-il à toutes les transmissions ?",
+        "answer": "Non. Comparez les applications déclarées du produit aux exigences exactes de la transmission. Une description générale ne confirme pas l’adéquation à toutes les applications ATF, CVT ou DCT."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/transmission-and-gear-oils/",
+        "topic": "Transmission and gear oils",
+        "question": "Are a recommendation and a manufacturer approval the same?",
+        "answer": "No. A supplier's recommendation is distinct from formal manufacturer approval. Ask for the current technical data sheet and keep its approval wording intact when comparing products."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/huiles-transmission-engrenages/",
+        "topic": "Huiles de transmission et d’engrenages",
+        "question": "Une recommandation équivaut-elle à une homologation constructeur ?",
+        "answer": "Non. Une recommandation du fournisseur se distingue d’une homologation formelle. Demandez la fiche technique à jour et conservez les termes exacts relatifs aux homologations lors de la comparaison."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/lubricating-greases/",
+        "topic": "Lubricating greases",
+        "question": "Does NLGI 2 mean a grease has the right oil viscosity?",
+        "answer": "No. NLGI 2 is a consistency grade. Check the grease's base-oil viscosity and application requirements separately in the product's technical information."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/graisses-lubrifiantes/",
+        "topic": "Graisses lubrifiantes",
+        "question": "NLGI 2 garantit-il la bonne viscosité d’huile ?",
+        "answer": "Non. NLGI 2 est un grade de consistance. Vérifiez séparément la viscosité de l’huile de base et les exigences de l’application dans la documentation technique."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/lubricating-greases/",
+        "topic": "Lubricating greases",
+        "question": "Can two greases with the same NLGI grade be mixed?",
+        "answer": "Do not assume compatibility from the NLGI grade. Identify both products and check the relevant manufacturer guidance or compatibility assessment before mixing or changing over."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/graisses-lubrifiantes/",
+        "topic": "Graisses lubrifiantes",
+        "question": "Peut-on mélanger deux graisses de même grade NLGI ?",
+        "answer": "Ne déduisez pas la compatibilité du grade NLGI. Identifiez les deux produits et vérifiez les recommandations fabricant ou l’évaluation de compatibilité avant mélange ou remplacement."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/energy-products/",
+        "topic": "Energy products",
+        "question": "How do I describe a recurring requirement?",
+        "answer": "Give the volume per delivery, the frequency and the period you want quoted. For seasonal demand, list the months and the volume for each."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/produits-energetiques/",
+        "topic": "Produits énergétiques",
+        "question": "Comment décrire un besoin récurrent ?",
+        "answer": "Précisez le volume par livraison, la fréquence et la période visée par le devis. Pour un besoin saisonnier, indiquez les mois concernés et le volume de chaque mois."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/energy-products/",
+        "topic": "Energy products",
+        "question": "Can I request a product that is not listed?",
+        "answer": "Yes. Send the commercial name or the specification you need. An enquiry does not reserve stock or book a delivery date."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/produits-energetiques/",
+        "topic": "Produits énergétiques",
+        "question": "Puis-je demander un produit qui ne figure pas sur le site ?",
+        "answer": "Oui. Indiquez le nom commercial ou la spécification requise. Une demande ne réserve ni stock ni date de livraison."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/guides/lubricant-selection/",
+        "topic": "How do SAE, ISO VG and NLGI grades differ?",
+        "question": "What should I send if I do not know the product reference?",
+        "answer": "Provide the equipment make and model, the lubricant requirement from its manual and details of the existing product if available. Avoid guessing equivalence from a viscosity grade alone."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/",
+        "topic": "Quelle différence entre SAE, ISO VG et NLGI ?",
+        "question": "Que transmettre si je ne connais pas la référence ?",
+        "answer": "Indiquez la marque et le modèle de l’équipement, le lubrifiant exigé dans son manuel et les détails du produit en place, si disponibles. Ne déduisez pas l’équivalence du seul grade de viscosité."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/guides/lubricant-selection/",
+        "topic": "How do SAE, ISO VG and NLGI grades differ?",
+        "question": "How do I compare two suppliers’ oil quotes?",
+        "answer": "Match the product code, SAE grade and required manufacturer approval against each current product data sheet. Ask for evidence of any required approval. Then compare the volume per container, container count and delivery location. Ask each supplier to confirm availability for that quantity."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/",
+        "topic": "Quelle différence entre SAE, ISO VG et NLGI ?",
+        "question": "Comment comparer deux devis pour une huile moteur ?",
+        "answer": "Vérifiez la référence, le grade SAE et l’homologation constructeur exigée dans chaque fiche technique à jour. Demandez un justificatif de toute homologation requise. Comparez ensuite le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité pour cette quantité."
+      }
+    }
+  ]
+}
