@@ -1,0 +1,158 @@
+[
+  {
+    "id": "lubricants-vocabulary",
+    "families": ["diesel", "hydraulic", "hvi", "industrial-gear", "transmission", "grease"],
+    "en": {
+      "title": "SAE, ISO VG and NLGI",
+      "lead": "Keep the letters with the number. They tell you how to read a grade on a maintenance chart.",
+      "checks": [
+        "For SAE grades, identify the component first. Engine and automotive gear oils use different scales.",
+        "For ISO VG, compare kinematic viscosity at 40 °C in cSt using ASTM D445.",
+        "For NLGI, compare grease consistency using worked penetration after 60 strokes under ASTM D217."
+      ],
+      "question": "Why can the viscosity on a data sheet differ from the ISO VG number?",
+      "answer": "The grade names a viscosity range. The data sheet gives a typical result within that range. Check the test temperature before comparing figures from two sheets."
+    },
+    "fr": {
+      "title": "SAE, ISO VG et NLGI",
+      "lead": "Notez les lettres avec le chiffre. Elles indiquent comment lire le grade dans un tableau d’entretien.",
+      "checks": [
+        "Pour un grade SAE, repérez d’abord le composant. Les huiles moteur et les huiles pour engrenages automobiles suivent des échelles différentes.",
+        "Pour un grade ISO VG, comparez la viscosité cinématique à 40 °C en cSt selon la méthode ASTM D445.",
+        "Pour un grade NLGI, comparez la consistance des graisses à partir de la pénétration après 60 coups selon la méthode ASTM D217."
+      ],
+      "question": "Pourquoi la viscosité indiquée sur la fiche peut-elle différer du nombre qui suit ISO VG?",
+      "answer": "Le grade désigne une plage de viscosité. La fiche technique donne une valeur typique dans cette plage. Vérifiez la température d’essai avant de comparer deux fiches."
+    }
+  },
+  {
+    "id": "hydraulic-systems",
+    "families": ["hydraulic", "hvi"],
+    "en": {
+      "title": "Hydraulic pumps in cold weather",
+      "lead": "For equipment that spends the night outdoors, check the oil temperature at the first start of the day and again under load.",
+      "checks": [
+        "Find the fluid class and ISO VG grade in the pump manual. DUNE lists AW under L-HM.",
+        "Ask for the oil’s viscosity at the lowest expected start-up temperature and compare it with the pump limit.",
+        "Check that the viscosity at the normal reservoir temperature stays within the pump’s operating range."
+      ],
+      "question": "Can a higher viscosity index justify switching from AW 46 to L-HV 46?",
+      "answer": "No. A higher ASTM D2270 index indicates less variation in viscosity with temperature. Both oils are ISO VG 46. Confirm that the pump permits L-HV and check compatibility with the fluid already in the system."
+    },
+    "fr": {
+      "title": "Pompes hydrauliques par temps froid",
+      "lead": "Si l’équipement passe la nuit dehors, vérifiez la température de l’huile au premier démarrage, puis sous charge.",
+      "checks": [
+        "Relevez la classe de fluide et le grade ISO VG dans le manuel de la pompe. Chez DUNE, les huiles AW sont de classe L-HM.",
+        "Demandez la viscosité de l’huile à la température de démarrage la plus basse prévue et comparez-la à la limite de la pompe.",
+        "Vérifiez que la viscosité à la température habituelle du réservoir reste dans la plage admise par la pompe."
+      ],
+      "question": "Un indice de viscosité plus élevé suffit-il pour passer de l’AW 46 à la L-HV 46?",
+      "answer": "Non. Plus l’indice ASTM D2270 est élevé, moins la viscosité varie avec la température. Les deux huiles sont de grade ISO VG 46. Vérifiez que la pompe accepte la classe L-HV et que la nouvelle huile est compatible avec le fluide en place."
+    }
+  },
+  {
+    "id": "diesel-engines",
+    "families": ["diesel"],
+    "en": {
+      "title": "Mixed diesel fleets",
+      "lead": "Group trucks and construction equipment by engine requirements before combining quantities of TULUX T700.",
+      "checks": [
+        "Record the engine model, model year and exhaust aftertreatment system for each group.",
+        "Match the required API category, ACEA designation and any engine maker approvals to the exact product.",
+        "Check whether the manual permits SAE 10W-30 or 15W-40 across the group’s operating temperatures."
+      ],
+      "question": "Two sheets show different values for the same T700 grade. Which should I use?",
+      "answer": "Match the full product code and market to the oil being supplied. Request the current sheet for that code and destination. Keep each edition’s test results together, even when both labels say E11/CK-4."
+    },
+    "fr": {
+      "title": "Parcs de véhicules diesel mixtes",
+      "lead": "Regroupez les camions et les engins de chantier selon les exigences de leurs moteurs avant d’additionner les quantités de TULUX T700.",
+      "checks": [
+        "Pour chaque groupe, notez le modèle du moteur, l’année-modèle et le système de post-traitement des gaz d’échappement.",
+        "Vérifiez la catégorie API, la désignation ACEA et les homologations exigées par le motoriste pour la référence exacte.",
+        "Vérifiez si le manuel autorise le grade SAE 10W-30 ou 15W-40 pour toute la plage de températures du groupe."
+      ],
+      "question": "Deux fiches indiquent des valeurs différentes pour le même grade de T700. Laquelle utiliser?",
+      "answer": "Vérifiez le code complet du produit et le marché auquel l’huile est destinée. Demandez la fiche à jour pour ce code et cette destination. Gardez ensemble les résultats d’une même édition, même si les deux étiquettes portent la mention E11/CK-4."
+    }
+  },
+  {
+    "id": "industrial-gears",
+    "families": ["industrial-gear"],
+    "en": {
+      "title": "Conveyor gearboxes",
+      "lead": "Use the reducer nameplate and lubrication chart to narrow the choice of L-CKD oil for an enclosed drive.",
+      "checks": [
+        "Identify the reducer model, gear type and lubrication method, such as splash or circulation.",
+        "Confirm the CKD requirement and the specified ISO VG grade for the operating speed and load.",
+        "Record the oil temperature under steady load and whether the belt starts empty or loaded."
+      ],
+      "question": "The conveyor now starts under load. Should I move from ISO VG 220 to 320?",
+      "answer": "A change in starting load warrants a review. Send the new load, speed and oil temperature to the reducer maker. Ask which grades suit the new duty before changing the oil."
+    },
+    "fr": {
+      "title": "Réducteurs de convoyeurs",
+      "lead": "Consultez la plaque signalétique et le tableau de lubrification du réducteur fermé pour choisir une huile L-CKD.",
+      "checks": [
+        "Relevez le modèle du réducteur et le type d’engrenage. Vérifiez si la lubrification se fait par barbotage ou par circulation.",
+        "Confirmez la classe CKD et le grade ISO VG prescrits pour la vitesse et la charge de service.",
+        "Notez la température de l’huile à charge stable et précisez si la bande démarre à vide ou en charge."
+      ],
+      "question": "Le convoyeur démarre désormais en charge. Faut-il passer du grade ISO VG 220 au grade 320?",
+      "answer": "Ce changement justifie de revoir le choix du grade. Communiquez au fabricant du réducteur la nouvelle charge, la vitesse et la température de l’huile. Demandez quels grades conviennent aux nouvelles conditions avant de changer d’huile."
+    }
+  },
+  {
+    "id": "drivetrain",
+    "families": ["transmission"],
+    "en": {
+      "title": "TO-4 by compartment",
+      "lead": "On a loader or haul truck, read the transmission, final drive and hydraulic circuit entries separately.",
+      "checks": [
+        "Identify the machine model and the exact compartment on its lubrication chart.",
+        "Check for TO-4 and the SAE grade permitted at the expected ambient temperatures.",
+        "Record the refill quantity for each compartment, then combine only identical product requirements."
+      ],
+      "question": "The chart lists SAE 30 for a powershift transmission. Is that enough to order TO-4?",
+      "answer": "No. SAE 30 identifies the viscosity grade. Check the transmission’s fluid specification and clutch friction requirements. If the chart omits them, send the transmission model and the relevant manual entry for review."
+    },
+    "fr": {
+      "title": "TO-4 par compartiment",
+      "lead": "Sur une chargeuse ou un camion de chantier, consultez séparément les rubriques de la transmission, des réducteurs finaux et du circuit hydraulique.",
+      "checks": [
+        "Repérez le modèle de l’engin et le compartiment exact dans le tableau de lubrification.",
+        "Vérifiez si le constructeur exige la spécification TO-4 et quel grade SAE il permet aux températures ambiantes prévues.",
+        "Notez le volume de remplissage de chaque compartiment après vidange. Additionnez uniquement les quantités d’un même produit."
+      ],
+      "question": "Le tableau indique SAE 30 pour une transmission à changement de vitesse sous charge. Est-ce suffisant pour commander une huile TO-4?",
+      "answer": "Non. SAE 30 indique le grade de viscosité. Vérifiez la spécification du fluide et les exigences de friction des embrayages. Si le tableau ne les précise pas, transmettez le modèle de la transmission et l’extrait pertinent du manuel pour vérification."
+    }
+  },
+  {
+    "id": "greasing",
+    "families": ["grease"],
+    "en": {
+      "title": "Bearings and grease lines",
+      "lead": "For a central system, check both the bearing’s lubrication needs and the pump’s ability to deliver EP Lithium grease to the farthest point.",
+      "checks": [
+        "Confirm the bearing speed, load, required base oil viscosity and NLGI grade.",
+        "Give the pump supplier the longest line length, internal diameter and lowest expected line temperature.",
+        "Identify the grease in service and ask about thickener compatibility and the changeover procedure."
+      ],
+      "question": "Can I use the dropping point as the bearing’s maximum operating temperature?",
+      "answer": "No. ASTM D566 records when a drop falls under laboratory conditions. Ask for the recommended service temperature range and greasing interval for the actual bearing, load and environment."
+    },
+    "fr": {
+      "title": "Roulements et conduites de graissage",
+      "lead": "Dans un système centralisé, vérifiez les besoins du roulement et la capacité de la pompe à acheminer la graisse EP Lithium jusqu’au point le plus éloigné.",
+      "checks": [
+        "Confirmez la vitesse et la charge du roulement, la viscosité requise de l’huile de base et le grade NLGI.",
+        "Indiquez au fournisseur de la pompe la longueur de la conduite la plus longue, son diamètre intérieur et la température minimale prévue dans la conduite.",
+        "Identifiez la graisse en service et vérifiez la compatibilité des épaississants ainsi que la marche à suivre pour changer de graisse."
+      ],
+      "question": "Le point de goutte indique-t-il la température maximale de service du roulement?",
+      "answer": "Non. La méthode ASTM D566 mesure la température à laquelle une goutte tombe en laboratoire. Demandez la plage de températures de service et la fréquence de graissage recommandées pour le roulement, sa charge et son environnement."
+    }
+  }
+]

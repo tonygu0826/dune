@@ -337,6 +337,46 @@ def run_topic_drafts(page, origin, lang):
     print(f'PASS {lang} {len(topics)} enquiry shortcuts, custom text and conflicting categories')
 
 
+def run_equipment(page, origin, lang, products):
+    """Use the existing catalogue as the oracle for a complete round trip through the selector."""
+    route = '/guides/lubricant-selection/'
+    prefix = '/fr' if lang == 'fr' else ''
+    page.goto(origin + prefix + route)
+    loc = page.locator
+    loc('[data-machine="mine"]').click()
+    loc('#component').select_option('other')
+    check(loc('.hub-support').is_visible() and not loc('[data-result]').count(), 'unknown component')
+    parts = {'diesel': 'engine', 'hydraulic': 'hydraulics', 'hvi': 'hydraulics',
+             'industrial-gear': 'gearbox', 'grease': 'bearings', 'transmission': 'drivetrain'}
+    for family, part in parts.items():
+        loc('#component').select_option(part)
+        loc('#specification').select_option(family)
+        ids = [p['slug'] for p in products if p['family'] == family]
+        check(loc('[data-result]').evaluate_all('els=>els.map(el=>el.dataset.result)') == ids, family)
+        check(loc('[data-reading]:visible').count() == 1, family, 'wrong technical note')
+        for slug in ids:
+            loc('#oil-grade').select_option(slug)
+            check(loc('[data-result]').count() == 1 and loc('[data-result]').get_attribute('data-result') == slug, slug)
+            check(page.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug, 'page overflow')
+        loc('#oil-grade').select_option('other')
+        check(loc('.hub-support').is_visible() and not loc('[data-result]').count(), family, 'unknown grade')
+    for family, slug in [('hydraulic', 'aw-46'), ('grease', 'ep-lithium-2')]:
+        loc('#component').select_option(parts[family])
+        loc('#specification').select_option(family)
+        loc('#oil-grade').select_option(slug)
+        loc('#grade-results [data-add]').click()
+    with page.expect_navigation(wait_until='load'):
+        loc('a[data-language-link]').click()
+    check(loc('#oil-grade').input_value() == 'ep-lithium-2', 'switch language', page.url)
+    loc('[data-reset-equipment]').click()
+    check(loc('#component').is_disabled() and not loc('[data-result]').count(), 'reset')
+    with page.expect_navigation(wait_until='load'):
+        loc('[data-hub-review]').click()
+    check(loc('[data-line]').evaluate_all('els=>els.map(el=>el.dataset.line)') == ['aw-46', 'ep-lithium-2'], 'equipment quote')
+    page.evaluate('window.duneQuote.save([])')
+    print('PASS', lang, 'equipment filters, grade matches, unknowns, language and quote')
+
+
 def run_navigation(page, origin, lang):
     """Start at the homepage and follow the same list through products and history."""
     root = origin + ('/fr' if lang == 'fr' else '')
@@ -559,6 +599,7 @@ def main():
                         run_controls(page, origin, lang)
                         run_generic_drafts(page, origin, lang, trans)
                         run_topic_drafts(page, origin, lang)
+                        run_equipment(page, origin, lang, products)
                         run_navigation(page, origin, lang)
                         run_comparison(page, origin, lang)
                         run_delivery_shortcuts(page, origin, lang)

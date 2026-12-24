@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import catalogue
+import technical_hub as hub
 
 SITE = Path(__file__).resolve().parents[1] / 'site'
 LANGUAGES = ('en', 'fr')
@@ -103,6 +104,12 @@ def _questions(origin):
                     'question': faq['question'], 'answer': faq['answer'],
                 }
             questions.append(entry)
+    for topic in hub.TOPICS:
+        questions.append({lang: {
+            'url': origin + hub.path(lang) + '#' + topic['id'],
+            'topic': topic[lang]['title'], 'question': topic[lang]['question'],
+            'answer': topic[lang]['answer'],
+        } for lang in LANGUAGES})
     return questions
 
 

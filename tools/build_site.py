@@ -18,6 +18,7 @@ from lxml import html, etree
 import ai_knowledge
 import catalogue
 import featured
+import technical_hub as hub
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / 'site/config.json').read_text())
@@ -175,6 +176,8 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
         stylesheets.append('quote-list.css')
         if catalogue_page or path == home(lang):
             stylesheets.append('featured.css')
+    if path == hub.path(lang):
+        stylesheets.append('technical.css')
     for name in stylesheets:
         version = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
         tags.append(f'<link rel="stylesheet" href="/{name}?v={version}">')
@@ -187,6 +190,8 @@ def head(path, other, lang, title, description, structured, css=('styles.css', '
         tags.append(script_tag('app.js'))
     if catalogue_page:
         tags.append(script_tag('catalogue.js'))
+    if path == hub.path(lang):
+        tags.append(script_tag('equipment.js'))
     if 'styles.css' in css or path in ('/privacy.html', '/privacy-fr.html'):
         tags.append(script_tag('tracking.js'))
     if structured:
@@ -235,7 +240,7 @@ def set_header(header, lang, other, is_mail=False):
         for link in nav.xpath('./a[@data-i18n="navAbout"]'):
             link.set('href', prefix(lang) + '/about/')
         links = [(route(PILLAR, lang), 'Lubrifiants' if lang == 'fr' else 'Lubricants'),
-                 (route(GUIDE, lang), UI[lang]['guide'])]
+                 (route(GUIDE, lang), 'Centre technique' if lang == 'fr' else 'Technical hub')]
         for index, (url, text) in enumerate(links, 1):
             link = etree.Element('a', href=url)
             link.text = text
@@ -285,11 +290,17 @@ def page_shell(path, other, lang, title, description, heading, summary, body, cr
     data = schema(path, lang, title, description, kind, crumbs, extra)
     meta = head(path, other, lang, title, description, data, catalogue_page=catalogue_page)
     body_cls = 'content-page catalogue-page' if catalogue_page else 'content-page'
+    eyebrow = 'DUNE ENERGY GLOBAL'
+    if path == hub.path(lang):
+        body_cls += ' technical-page'
+        eyebrow = 'Centre technique' if lang == 'fr' else 'Technical hub'
     document = f'<!doctype html>\n<html lang="{lang}">\n{meta}\n<body class="{body_cls}">\n' + render_header(lang, other)
-    document += '<main class="content-main" id="main">' + breadcrumb(crumbs, lang) + f'<header class="content-heading"><p class="eyebrow">DUNE ENERGY GLOBAL</p><h1>{e(heading)}</h1><p class="content-summary">{e(summary)}</p>'
+    document += '<main class="content-main" id="main">' + breadcrumb(crumbs, lang) + f'<header class="content-heading"><p class="eyebrow">{eyebrow}</p><h1>{e(heading)}</h1><p class="content-summary">{e(summary)}</p>'
     if heading_cta:
         document += f'<a class="button button-dark" href="{mail(lang)}">{e(COPY[lang]["startConversation"])}</a>'
     document += visual + '</header>'
+    if path == hub.path(lang):
+        document += hub.selector(lang) + hub.library(lang, route(BY_ID['industrial'], lang))
     document += '<div class="content-layout"><article class="content-article">' + body + '</article>' + aside + '</div></main>' + footer(lang) + '</body></html>'
     register(path, other, lang, title, description, document, kind)
 
@@ -390,11 +401,14 @@ def render_catalogue(lang):
                for i, p in enumerate(catalogue.ITEMS, 1)]
     extra = {'dateModified': PAGE_UPDATES[root], 'mainEntity': {'@type': 'ItemList', 'itemListElement': entries}}
     page_shell(root, catalogue.path(opposite), lang, title + ' | DUNE ENERGY GLOBAL', intro, heading, intro,
-               body, crumbs, 'CollectionPage', extra=extra, catalogue_page=True)
+               body, crumbs, 'CollectionPage', extra=extra, catalogue_page=True,
+               visual=f'<div class="resource-links">{hub.equipment_link(lang)}</div>')
     for item in catalogue.ITEMS:
         path = catalogue.path(lang, item)
         category = BY_ID[ENQUIRY_GRADES[item['family']]['category']]
-        title, desc, content = catalogue.detail(lang, item, route(category, lang), category[lang]['title'])
+        topic = hub.TOPIC_FOR[item['family']]
+        reference = f'<a href="{hub.path(lang)}#{topic["id"]}">{e(topic[lang]["title"])}</a>' + hub.equipment_link(lang)
+        title, desc, content = catalogue.detail(lang, item, route(category, lang), category[lang]['title'], reference)
         if item['slug'] == 'tulux-t700-15w-40':
             label = ('Choisir une huile pour véhicules légers et poids lourds' if lang == 'fr' else
                      'How to check oil requirements for cars and heavy-duty trucks')
@@ -547,7 +561,8 @@ def render_category_or_guide(page, lang):
         body += '<section class="content-section"><h2>' + e(ui['applications']) + '</h2><ul>' + ''.join('<li>' + e(item) + '</li>' for item in text['applications']) + '</ul></section>'
     if is_guide or is_pillar:
         href, label = grade_index_link(lang)
-        body += f'<div class="resource-links"><a href="{href}">{e(label)}</a><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a></div>'
+        picker = hub.equipment_link(lang) if is_pillar else ''
+        body += f'<div class="resource-links"><a href="{href}">{e(label)}</a><a href="{catalogue.path(lang)}">{catalogue.label(lang)}</a>{picker}</div>'
     else:
         if request := text.get('buyer_request'):
             body += buyer_request(lang, request)
@@ -603,13 +618,17 @@ def render_category_or_guide(page, lang):
         extra['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': p[lang]['title'], 'url': absolute(route(p, lang))} for i, p in enumerate(CATEGORIES) if p['id'] != 'energy']}
     elif is_guide:
         extra['mainEntity'] = {'@type': 'Article', '@id': absolute(path) + '#article', 'headline': text['title'], 'description': text['summary'], 'inLanguage': lang, 'datePublished': PUBLISHED, 'dateModified': updated, 'author': {'@id': absolute('/#organization')}, 'publisher': {'@id': absolute('/#organization')}, 'mainEntityOfPage': {'@id': absolute(path) + '#webpage'}}
+        extra['mainEntity']['hasPart'] = [
+            {'@type': 'WebPageElement', 'name': topic[lang]['title'], 'url': absolute(path) + '#' + topic['id']}
+            for topic in hub.TOPICS]
     else:
         extra['mainEntity'] = {'@type': 'Service', '@id': absolute(path) + '#supply-enquiry', 'name': text['title'], 'serviceType': 'Product sales and supply enquiries', 'provider': {'@id': absolute('/#organization')}, 'description': text['summary'], 'url': absolute(mail(lang, page['id']))}
     if is_guide or is_pillar:
         # Match the references actually shown in the document.
         owner = extra['mainEntity'] if is_guide else extra
         owner['citation'] = [source['url'] for source in sources]
-    page_shell(path, other, lang, title, text['meta_description'], text['title'], text['summary'], body, crumbs, 'WebPage' if is_guide or is_pillar else 'CollectionPage', aside, extra, heading_cta=is_pillar)
+    page_shell(path, other, lang, title, text['meta_description'], text['title'], text['summary'], body, crumbs, 'WebPage' if is_guide or is_pillar else 'CollectionPage', aside, extra, heading_cta=is_pillar,
+               visual=hub.jump_links(lang) if is_guide else '')
 
 
 def render_comparison(lang):
@@ -633,7 +652,7 @@ def render_comparison(lang):
              (route(BY_ID['industrial'], lang) + '#iso-vg-46', 'Comparer L-HM et L-HV ISO VG 46' if lang == 'fr' else 'Compare ISO VG 46 L-HM and L-HV oils'))
     examples = ''.join(f'<a href="{path}">{label}</a>' for path, label in links)
     return (
-        f'<section class="content-section"><h2 id="grade-comparison">{e(title)}</h2>'
+        f'<section class="content-section" id="grade-table"><h2 id="grade-comparison">{e(title)}</h2>'
         f'<p>{e(criteria)}</p>'
         '<div class="table-scroll"><table class="comparison-table" role="table" aria-labelledby="grade-comparison">'
         f'<thead role="rowgroup"><tr role="row">{columns}</tr></thead>'
@@ -793,6 +812,7 @@ def render_existing_template(lang, is_mail=False):
             (prefix(lang) + '/products/', UI[lang]['all_products']),
             (catalogue.path(lang), catalogue.label(lang)),
             grade_index_link(lang),
+            (hub.path(lang) + '#equipment', 'Choisir par équipement' if lang == 'fr' else 'Select by equipment'),
             (route(GUIDE, lang), 'Comparer SAE, ISO VG et NLGI' if lang == 'fr' else 'Compare SAE, ISO VG and NLGI'),
         ]
         links = ''.join(f'<a href="{href}">{e(label)}</a>' for href, label in resources)
@@ -914,6 +934,10 @@ def render_discovery():
     lines += ['', '## Selection reference', '']
     for lang in LANGUAGES:
         lines.append(f'- [{GUIDE[lang]["title"]}]({absolute(route(GUIDE, lang))}) — {GUIDE[lang]["meta_description"]}')
+        selection = 'Choisir par équipement' if lang == 'fr' else 'Select by equipment'
+        library = 'Bibliothèque technique' if lang == 'fr' else 'Technical library'
+        lines.append(f'- [{selection}]({absolute(hub.path(lang))}#equipment)')
+        lines.append(f'- [{library}]({absolute(hub.path(lang))}#technical-library)')
     lines += ['', '## Public machine-readable access', '', '- [MCP documentation](https://energydune-mcp.tonygu0826.workers.dev/docs): Public company and category lookup tools. Its enquiry tool prepares a draft; it does not send email.', '', '## Policies and discovery', '', '- [Privacy policy](https://energydune.com/privacy.html)', '- [Terms of use](https://energydune.com/terms.html)', '- [XML sitemap](https://energydune.com/sitemap.xml)', '']
     OUTPUTS['llms.txt'] = '\n'.join(lines)
     OUTPUTS['indexnow-key.txt'] = (ROOT / 'site/indexnow-key.txt').read_text().strip() + '\n'

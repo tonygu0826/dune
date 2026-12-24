@@ -1,10 +1,8 @@
 {
-  "parent": "71b8e9ec5ce9599b842fc38e8dd04bb09ead9ea5",
+  "parent": "f61ffa53a1278ae672820f1639cf4496bc4e2c3f",
   "added": [
-    "company.json",
-    "faq.json",
-    "llms-full.txt",
-    "products.json"
+    "equipment.js",
+    "technical.css"
   ],
   "removed": []
 }

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXED = set(""".nojekyll CNAME 404.html app.js catalogue.js quote-state.js
 indexnow-key.txt llms.txt robots.txt sitemap.xml legal.css mail.css quote-list.css
 seo.css styles.css""".split())
-ADDITIONS = {"tracking.js", "featured.css", "company.json", "faq.json", "llms-full.txt", "products.json"}
+ADDITIONS = {"technical.css", "equipment.js", "tracking.js", "featured.css", "company.json", "faq.json", "llms-full.txt", "products.json"}
 KEEP = (".nojekyll", "CNAME", "indexnow-key.txt")
 ASSET = re.compile(r"assets/sinopec/[a-z0-9-]+\.jpg|assets/[a-z0-9-]+\.(?:svg|png|webp|jpg)|documents/sinopec/[a-z0-9-]+-(?:en|fr)\.pdf")
 APPROVAL = "site/release-paths.json"

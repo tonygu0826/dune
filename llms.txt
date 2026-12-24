@@ -92,7 +92,11 @@ DUNE publishes bilingual technical summaries based on manufacturer data sheets. 
 ## Selection reference
 
 - [How do SAE, ISO VG and NLGI grades differ?](https://energydune.com/guides/lubricant-selection/) — Compare SAE 5W-30 and 75W-90, ISO VG 46 and NLGI 2. See which grade describes engine oil, gear oil, industrial oil or grease and what to check in the manual.
+- [Select by equipment](https://energydune.com/guides/lubricant-selection/#equipment)
+- [Technical library](https://energydune.com/guides/lubricant-selection/#technical-library)
 - [Quelle différence entre SAE, ISO VG et NLGI ?](https://energydune.com/fr/guides/lubricant-selection/) — Comparez SAE 5W-30 et 75W-90, ISO VG 46 et NLGI 2. Distinguez la viscosité des huiles de la consistance des graisses et vérifiez les exigences du fabricant.
+- [Choisir par équipement](https://energydune.com/fr/guides/lubricant-selection/#equipment)
+- [Bibliothèque technique](https://energydune.com/fr/guides/lubricant-selection/#technical-library)
 
 ## Public machine-readable access
 

@@ -57,6 +57,8 @@ def check_security(doc, path):
         sheets = ['styles.css', 'mail.css' if mail else 'seo.css', 'quote-list.css']
         if path in ('/', '/fr/') or '/products/sinopec/' in path:
             sheets.append('featured.css')
+        if path.endswith('/guides/lubricant-selection/'):
+            sheets.append('technical.css')
     else:
         sheets = ['legal.css']
     expected_links = [f'/{name}?v={hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]}' for name in sheets]
@@ -70,6 +72,8 @@ def check_security(doc, path):
         names.append('app.js')
     if '/products/sinopec/' in path:
         names.append('catalogue.js')
+    if path.endswith('/guides/lubricant-selection/'):
+        names.append('equipment.js')
     if names or path in ('/privacy.html', '/privacy-fr.html'):
         names.append('tracking.js')
     assert len(scripts) == len(names), path
@@ -229,6 +233,31 @@ for lang in ('en', 'fr'):
     links = catalogue.xpath('//a[@data-keywords]/@href')
     assert links == [base + p['slug'] + '/' for p in products]
     guide = html.parse(str(target(prefix + '/guides/lubricant-selection/')))
+    guide_path = prefix + '/guides/lubricant-selection/'
+    assert len(guide.xpath('//*[@data-machine]')) == 6
+    assert len(guide.xpath('//*[@id="technical-library"]//details')) == 6
+    library_links = set(guide.xpath('//*[@id="technical-library"]//a[starts-with(@href, "/")]/@href'))
+    comparison_page = '/fr/products/lubrifiants-industriels/' if prefix else '/products/industrial-lubricants/'
+    assert library_links == set(links) | {base + '#compare-' + p['family'] for p in products} | {comparison_page + '#iso-vg-46'}
+    specs = set(guide.xpath('//select[@id="specification"]/option/@value')) - {'', 'other'}
+    assert specs == {p['family'] for p in products}
+    components = {el.get('value'): el.get('data-specs').split()
+                  for el in guide.xpath('//select[@id="component"]/option[@data-specs]')}
+    assert {key for choices in components.values() for key in choices} == specs
+    assert {key for row in guide.xpath('//*[@data-machine]/@data-parts') for key in row.split()} == components.keys()
+    for href in guide.xpath('//main//a[starts-with(@href, "#")]/@href'):
+        assert len(guide.xpath('//*[@id=$id]', id=href[1:])) == 1, (lang, href)
+    for entry in (prefix + '/', base, prefix + ('/lubrifiants/' if prefix else '/lubricants/'), *links):
+        assert html.parse(str(target(entry))).xpath('//a[@href=$href]', href=guide_path + '#equipment'), entry
+    cards = guide.xpath('//template[@id="hub-products"]/article')
+    for row, product, url in zip(cards, products, links, strict=True):
+        slug = product['slug']
+        assert row.get('data-result') == slug and row.get('data-grade') == product['grade']
+        assert row.get('data-family') == product['family'] and product['standard'] in row.text_content()
+        assert row.xpath('.//a[@data-detail]/@href') == [url]
+        assert row.xpath('.//a[@download]/@href') == [f'/documents/sinopec/{slug}-{lang}.pdf']
+        assert row.xpath('.//a[@data-compare]/@href') == [base + '#compare-' + product['family']]
+        assert row.xpath('.//button[@data-pick=$slug and @data-add=$slug]', slug=slug)
     examples = guide.xpath('//*[@id="grade-examples"]//a/@href')
     comparisons = {base + '#compare-' + product['family'] for product in products}
     assert sorted(examples) == sorted([*links, *comparisons]), lang

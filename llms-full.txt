@@ -161,6 +161,42 @@ Provide the equipment make and model, the lubricant requirement from its manual 
 
 Match the product code, SAE grade and required manufacturer approval against each current product data sheet. Ask for evidence of any required approval. Then compare the volume per container, container count and delivery location. Ask each supplier to confirm availability for that quantity.
 
+#### [SAE, ISO VG and NLGI](https://energydune.com/guides/lubricant-selection/#lubricants-vocabulary)
+
+**Why can the viscosity on a data sheet differ from the ISO VG number?**
+
+The grade names a viscosity range. The data sheet gives a typical result within that range. Check the test temperature before comparing figures from two sheets.
+
+#### [Hydraulic pumps in cold weather](https://energydune.com/guides/lubricant-selection/#hydraulic-systems)
+
+**Can a higher viscosity index justify switching from AW 46 to L-HV 46?**
+
+No. A higher ASTM D2270 index indicates less variation in viscosity with temperature. Both oils are ISO VG 46. Confirm that the pump permits L-HV and check compatibility with the fluid already in the system.
+
+#### [Mixed diesel fleets](https://energydune.com/guides/lubricant-selection/#diesel-engines)
+
+**Two sheets show different values for the same T700 grade. Which should I use?**
+
+Match the full product code and market to the oil being supplied. Request the current sheet for that code and destination. Keep each edition’s test results together, even when both labels say E11/CK-4.
+
+#### [Conveyor gearboxes](https://energydune.com/guides/lubricant-selection/#industrial-gears)
+
+**The conveyor now starts under load. Should I move from ISO VG 220 to 320?**
+
+A change in starting load warrants a review. Send the new load, speed and oil temperature to the reducer maker. Ask which grades suit the new duty before changing the oil.
+
+#### [TO-4 by compartment](https://energydune.com/guides/lubricant-selection/#drivetrain)
+
+**The chart lists SAE 30 for a powershift transmission. Is that enough to order TO-4?**
+
+No. SAE 30 identifies the viscosity grade. Check the transmission’s fluid specification and clutch friction requirements. If the chart omits them, send the transmission model and the relevant manual entry for review.
+
+#### [Bearings and grease lines](https://energydune.com/guides/lubricant-selection/#greasing)
+
+**Can I use the dropping point as the bearing’s maximum operating temperature?**
+
+No. ASTM D566 records when a drop falls under laboratory conditions. Ask for the recommended service temperature range and greasing interval for the actual bearing, load and environment.
+
 ## Français
 
 [Conditions d’utilisation de l’IA](https://energydune.com/terms-fr.html#ai-use)
@@ -321,3 +357,39 @@ Indiquez la marque et le modèle de l’équipement, le lubrifiant exigé dans s
 **Comment comparer deux devis pour une huile moteur ?**
 
 Vérifiez la référence, le grade SAE et l’homologation constructeur exigée dans chaque fiche technique à jour. Demandez un justificatif de toute homologation requise. Comparez ensuite le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité pour cette quantité.
+
+#### [SAE, ISO VG et NLGI](https://energydune.com/fr/guides/lubricant-selection/#lubricants-vocabulary)
+
+**Pourquoi la viscosité indiquée sur la fiche peut-elle différer du nombre qui suit ISO VG?**
+
+Le grade désigne une plage de viscosité. La fiche technique donne une valeur typique dans cette plage. Vérifiez la température d’essai avant de comparer deux fiches.
+
+#### [Pompes hydrauliques par temps froid](https://energydune.com/fr/guides/lubricant-selection/#hydraulic-systems)
+
+**Un indice de viscosité plus élevé suffit-il pour passer de l’AW 46 à la L-HV 46?**
+
+Non. Plus l’indice ASTM D2270 est élevé, moins la viscosité varie avec la température. Les deux huiles sont de grade ISO VG 46. Vérifiez que la pompe accepte la classe L-HV et que la nouvelle huile est compatible avec le fluide en place.
+
+#### [Parcs de véhicules diesel mixtes](https://energydune.com/fr/guides/lubricant-selection/#diesel-engines)
+
+**Deux fiches indiquent des valeurs différentes pour le même grade de T700. Laquelle utiliser?**
+
+Vérifiez le code complet du produit et le marché auquel l’huile est destinée. Demandez la fiche à jour pour ce code et cette destination. Gardez ensemble les résultats d’une même édition, même si les deux étiquettes portent la mention E11/CK-4.
+
+#### [Réducteurs de convoyeurs](https://energydune.com/fr/guides/lubricant-selection/#industrial-gears)
+
+**Le convoyeur démarre désormais en charge. Faut-il passer du grade ISO VG 220 au grade 320?**
+
+Ce changement justifie de revoir le choix du grade. Communiquez au fabricant du réducteur la nouvelle charge, la vitesse et la température de l’huile. Demandez quels grades conviennent aux nouvelles conditions avant de changer d’huile.
+
+#### [TO-4 par compartiment](https://energydune.com/fr/guides/lubricant-selection/#drivetrain)
+
+**Le tableau indique SAE 30 pour une transmission à changement de vitesse sous charge. Est-ce suffisant pour commander une huile TO-4?**
+
+Non. SAE 30 indique le grade de viscosité. Vérifiez la spécification du fluide et les exigences de friction des embrayages. Si le tableau ne les précise pas, transmettez le modèle de la transmission et l’extrait pertinent du manuel pour vérification.
+
+#### [Roulements et conduites de graissage](https://energydune.com/fr/guides/lubricant-selection/#greasing)
+
+**Le point de goutte indique-t-il la température maximale de service du roulement?**
+
+Non. La méthode ASTM D566 mesure la température à laquelle une goutte tombe en laboratoire. Demandez la plage de températures de service et la fréquence de graissage recommandées pour le roulement, sa charge et son environnement.

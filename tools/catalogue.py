@@ -288,7 +288,7 @@ def grade_check(lang, item):
     return f'<section class="content-section" id="grade-check"><h2>{esc(heading)}</h2><p>{text}</p></section>'
 
 
-def detail(lang, item, category_path, category_name):
+def detail(lang, item, category_path, category_name, reference_links=''):
     fr = lang == 'fr'
     key = item['family']
     grade = item['grade']
@@ -333,7 +333,7 @@ def detail(lang, item, category_path, category_name):
 <a class="sheet-download" href="{sheet(lang, item)}" download>{download} <span aria-hidden="true">↓</span></a>
 </section>
 {grade_check(lang, item)}
-<div class="resource-links"><a href="{path(lang)}#compare-{key}">{more} · {esc(SERIES[key][0])}</a><a href="{category_path}">{esc(category_name)}</a>{delivery}</div>'''
+<div class="resource-links"><a href="{path(lang)}#compare-{key}">{more} · {esc(SERIES[key][0])}</a><a href="{category_path}">{esc(category_name)}</a>{delivery}{reference_links}</div>'''
     return title, description, body
 
 
