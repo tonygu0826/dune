@@ -434,7 +434,13 @@ def run_comparison(page, origin, lang):
     root = origin + ('/fr' if lang == 'fr' else '')
     loc = page.locator
     page.goto(root + '/guides/lubricant-selection/')
-    loc('a[href$="#compare-grease"]').click()
+    loc('#greasing summary').click()
+    with page.expect_navigation(wait_until='load'):
+        loc('#greasing a[href$="#compare-grease"]').click()
+    loc('#compare-grease[open]').wait_for()
+    page.goto(root + '/guides/lubricant-selection/')
+    with page.expect_navigation(wait_until='load'):
+        loc('#grade-examples a[href$="#compare-grease"]').click()
     table = loc('#compare-grease[open]')
     table.wait_for()
     table.locator('[data-compare-pick="ep-lithium-2"]').click()
