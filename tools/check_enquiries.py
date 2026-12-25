@@ -150,7 +150,9 @@ def run_one(page, origin, lang, record, ui):
         if state == 'accepted':
             check(page.locator('#inquiry-result-body').inner_text().strip() == ui['inquiryReadyBody'], route, 'receipt body')
             check(page.locator('#send-inquiry').is_hidden(), route, 'retry visible after acceptance')
-            check(page.locator('#edit-inquiry').inner_text().strip() == ui['startAnotherInquiry'], route, 'new enquiry button')
+            edit = page.locator('#edit-inquiry')
+            check(edit.text_content().strip() == ui['startAnotherInquiry'], route, 'new enquiry copy')
+            check(edit.inner_text().strip() == ui['startAnotherInquiry'].upper(), route, 'new enquiry button')
 
     def validate_payload(raw, expected_fields):
         payload = json.loads(raw)

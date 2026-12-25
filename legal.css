@@ -46,6 +46,12 @@ a:focus-visible {
   outline-offset: 5px;
 }
 
+nav,
+.home-link,
+.skip-link {
+  text-transform: uppercase;
+}
+
 .skip-link {
   position: absolute;
   z-index: 2;

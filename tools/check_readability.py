@@ -1,6 +1,5 @@
 """Run with python3 -B tools/check_readability.py. All browser responses use local files."""
 from pathlib import Path
-import re
 import shutil
 from urllib.parse import urlsplit
 
@@ -11,6 +10,7 @@ ORIGIN = 'https://energydune.com'
 # Minimum rendered CSS pixels at normal zoom. Check the text, not the root font.
 CASES = {
     '/': {'.hero-description': 16, '.product-description': 15, '.hero-actions .button': 14},
+    '/lubricants/': {'.breadcrumbs a': 13},
     '/guides/lubricant-selection/': {'.content-section > p:not([class])': 16, '.comparison-table td': 14},
     '/products/sinopec/': {'.finder input': 16, '#compare-hydraulic[open] tbody td': 14},
     '/products/sinopec/aw-46/': {'.product-data dd': 16, '.quote-add': 14},
@@ -34,7 +34,7 @@ def local_only(route):
         route.abort()
 
 
-MEASURE = """async minimums => {
+MEASURE = r"""async minimums => {
   // Let responsive rules settle after a resize before reading the computed sizes.
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   await document.fonts.ready;
@@ -49,8 +49,33 @@ MEASURE = """async minimums => {
       if (actual < size) errors.push(selector + ' at ' + actual + 'px');
     }
   }
+  const actions = 'nav, .site-header a, .skip-link, .home-link, .quote-access, button, .button, summary, '
+                + '.footer-link, .back-top, .resource-links a, .quote-more, .sheet-download, .hub-grade .hub-actions a';
+  for (const control of visible(actions)) {
+    if (control.innerText !== control.innerText.toUpperCase()) errors.push('mixed-case control: ' + control.innerText);
+  }
+  // Allow a second line between words, but not within a long equipment name.
+  for (const label of visible('.hub-machines button span')) {
+    const range = document.createRange();
+    for (const match of label.firstChild.data.matchAll(/\S+/g)) {
+      range.setStart(label.firstChild, match.index);
+      range.setEnd(label.firstChild, match.index + match[0].length);
+      if (range.getClientRects().length > 1) errors.push('split equipment name: ' + match[0]);
+    }
+  }
+  // Navigation displays LUBRICANTS, but running copy and the English hero keep Lubricants.
+  for (const el of visible('main *')) {
+    if (el.closest(actions)) continue;
+    for (const child of el.childNodes) {
+      if (child.nodeType !== Node.TEXT_NODE) continue;
+      for (const word of child.data.match(/\blubricants\b/gi) || []) {
+        if (word !== 'Lubricants' || getComputedStyle(el).textTransform !== 'none')
+          errors.push('unexpected Lubricants case in ' + el.tagName);
+      }
+    }
+  }
   // Check neighbouring controls, not scrollable data grids or product carousels.
-  for (const row of ['.header-inner', '.header-actions', '.mail-header-inner', '.hero-actions']) {
+  for (const row of ['.header-inner', '.header-actions', '.mail-header-inner', '.desktop-nav', '.hero-actions']) {
     const boxes = visible(row + ' > *').map(e => e.getBoundingClientRect());
     boxes.forEach((b, i) => {
       if (b.left < -1 || b.right > innerWidth + 1) errors.push(row + ' outside screen');
@@ -65,7 +90,7 @@ MEASURE = """async minimums => {
 
 def main():
     failures = []
-    widths = (320, 390, 1080, 1440)
+    widths = (320, 390, 440, 551, 601, 701, 1011, 1080, 1100, 1297, 1329, 1440)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),
                                      args=['--disable-background-networking', '--host-resolver-rules=MAP * ~NOTFOUND'])
@@ -81,6 +106,8 @@ def main():
                 url = path
                 if lang == 'fr':
                     url = '/fr' + path if path.endswith('/') else path.replace('.html', '-fr.html')
+                    if path == '/lubricants/':
+                        url = '/fr/lubrifiants/'
                 page.goto(ORIGIN + url)
                 if page.locator('html').get_attribute('lang') != lang:
                     raise SystemExit(f'Unexpected language on {url}')
@@ -94,11 +121,14 @@ def main():
                         if width >= 1080:
                             limits['.desktop-nav a'] = 13
                     errors = page.evaluate(MEASURE, limits)
-                    # inner_text includes CSS text transformations from navigation and hero styles.
-                    for word in re.findall(r'\blubricants\b', page.locator('body').inner_text(), re.I):
-                        if word != 'Lubricants':
-                            errors.append(f'unexpected display case: {word}')
-                            break
+                    toggle = page.locator('.menu-toggle')
+                    if width == 390 and toggle.is_visible():
+                        toggle.click()
+                        menu = page.locator('#mobile-nav')
+                        menu.wait_for(state='visible')
+                        if menu.inner_text() != menu.inner_text().upper():
+                            errors.append('mixed-case mobile menu')
+                        toggle.click()
                     if errors:
                         failures.append(f'{url} at {width}px: {", ".join(errors)}')
         browser.close()
