@@ -497,9 +497,9 @@ textarea:invalid + #message-limit {
   line-height: 1.3;
 }
 .header-short { display: none; }
-@media (min-width: 67.5em) and (max-width: 81em) {
+@media (min-width: 67.5em) and (max-width: 83em) {
   .site-header .header-inner {
-    --nav-gap: clamp(12px, 10vw - 96px, 16px);
+    --nav-gap: clamp(10px, 10vw - 100px, 16px);
     gap: var(--nav-gap);
     width: calc(100% - 44px);
   }
@@ -517,7 +517,7 @@ textarea:invalid + #message-limit {
   .header-inner .menu-toggle { display: flex; }
   .site-header .mobile-nav { max-height: calc(100dvh - 96px); overflow-y: auto; }
 }
-@media (max-width: 680px) {
+@media (max-width: 700px) {
   .site-header .header-inner { width: calc(100% - 28px); gap: 10px; }
   .header-inner .header-actions { gap: 10px; }
   .header-inner .brand-logo { width: clamp(112px, calc(100vw - 300px), 214px); }
@@ -525,9 +525,9 @@ textarea:invalid + #message-limit {
   .header-inner .header-contact > span[aria-hidden] { display: none; }
   .header-inner .menu-toggle { width: 38px; padding-inline: 7px; }
 }
-@media (max-width: 550px) {
-  .site-header .header-inner { width: calc(100% - 20px); gap: 5px; min-height: 70px; }
-  .header-inner .header-actions { gap: 5px; }
+@media (max-width: 600px) {
+  .site-header .header-inner { width: calc(100% - 20px); gap: 4px; min-height: 70px; }
+  .header-inner .header-actions { gap: 4px; }
   .header-inner .brand-logo { width: clamp(88px, calc(100vw - 232px), 184px); }
   .header-inner .language-current, .header-inner .language-divider,
   .header-inner .header-contact [data-i18n="getInTouch"] { display: none; }

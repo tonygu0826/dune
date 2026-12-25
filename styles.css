@@ -378,12 +378,41 @@ em {
   font-size: .875rem;
   font-weight: 600;
   letter-spacing: .45px;
+}
+
+/* Display navigation and actions in caps. Keep copy, form values and technical data as supplied. */
+nav,
+.site-header a,
+.skip-link,
+button,
+.button,
+summary,
+.quote-access,
+.quote-more,
+.quote-tools a,
+.form-note a,
+.text-link:not(.mail-description a),
+.footer-link,
+.back-top,
+.sheet-download,
+.item-visual > a,
+.featured-links a,
+.resource-links a,
+.content-main > p > a,
+.pick-hint a,
+.catalogue-more a,
+.series-entry > a,
+.hub-grade .hub-actions a,
+.hub-comparisons a,
+.hub-reading a,
+.hub-tray a,
+.hub-support a,
+[data-static-machines] a {
   text-transform: uppercase;
 }
 
-/* Keep the English product name in its supplied case, including in the masthead. */
-html[lang="en"] .eyebrow[data-i18n="heroEyebrow"],
-.desktop-nav a[href="/lubricants/"] {
+/* Retain the mixed-case product name in the English hero copy. */
+html[lang="en"] .eyebrow[data-i18n="heroEyebrow"] {
   text-transform: none;
 }
 
@@ -2002,6 +2031,7 @@ html[lang='fr'] .header-contact {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
+    /* Never animate layout as navigation switches between mobile and desktop. */
+    transition-duration: 0s !important;
   }
 }

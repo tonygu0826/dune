@@ -208,9 +208,12 @@
 .topic-copy ul { padding-left: 22px; }
 .topic-copy li { margin-bottom: 6px; }
 .topic-copy li::marker { color: var(--accent-ink); }
-@media (max-width: 1010px) {
+/* Keep the longest equipment names on whole words in both languages. */
+@media (max-width: 1079px) {
   .hub-machines { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hub-machines button { min-height: 96px; }
+}
+@media (max-width: 1010px) {
   .hub-fields { grid-template-columns: 1fr 1fr; }
   .hub-fields label:last-child { grid-column: 1 / -1; }
   .hub-grade { flex-wrap: wrap; }
@@ -249,7 +252,7 @@
   .hub-topic summary { font-size: 1.0625rem; grid-template-columns: 26px 1fr 20px; gap: 8px; padding: 18px 4px; }
   .topic-copy { padding: 0 14px 20px; }
 }
-@media (max-width: 379px) {
+@media (max-width: 439px) {
   .hub-machines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media print {
