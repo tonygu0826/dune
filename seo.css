@@ -570,10 +570,11 @@ dl.fact-list > div {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 14px 28px;
+  align-items: center;
+  gap: 6px 28px;
   width: min(1160px, calc(100% - 64px));
   margin-inline: auto;
-  padding-block: 24px 32px;
+  padding-block: 14px 20px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: .875rem;
@@ -587,13 +588,65 @@ dl.fact-list > div {
 .content-footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 24px;
+  column-gap: 24px;
+  font-size: .9375rem;
 }
 
-.content-footer a:hover {
+.content-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+}
+
+.content-footer nav a:hover {
   color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media screen and (max-width: 680px) {
+  .content-footer {
+    padding-block: 18px 16px;
+    gap: 8px 22px;
+  }
+}
+
+/* Pair Home and Contact. The two long French labels need their own rows on phones. */
+@media screen and (max-width: 480px) {
+  html[lang='en'] .content-footer nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (max-width: 530px) {
+  html[lang='fr'] .content-footer nav {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 28px;
+    justify-items: start;
+  }
+
+  html[lang='fr'] .content-footer nav a:nth-child(n+3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (530px < width <= 670px) {
+  html[lang='fr'] .content-footer nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    column-gap: 22px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (670px < width <= 740px) {
+  html[lang='fr'] .content-footer nav {
+    column-gap: 12px;
+  }
 }
 
 .product-detail-link {

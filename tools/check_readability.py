@@ -74,9 +74,9 @@ MEASURE = r"""async minimums => {
       }
     }
   }
-  // Check actual hit areas, including links styled separately on mail and legal pages.
+  // Check actual hit areas across all four footer layouts.
   const targets = '.menu-toggle, .language-switch, .quote-header, .header-contact, .mail-back, '
-                + '.mail-footer nav a, .home-link, .document-language a, .footer-nav a';
+                + '.home-link, .document-language a, footer a:not(.brand)';
   for (const link of visible(targets)) {
     const box = link.getBoundingClientRect();
     const narrow = innerWidth < 360 && link.matches('.header-actions .language-switch, .menu-toggle');
@@ -96,7 +96,7 @@ MEASURE = r"""async minimums => {
   }
   // Check neighbouring controls, not scrollable data grids or product carousels.
   const rows = ['.header-inner', '.header-actions', '.mail-header-inner', '.desktop-nav',
-                '.hero-actions', '.footer-nav', '.mail-footer nav'];
+                '.hero-actions', 'footer nav', '.footer-links', '.footer-bottom > div'];
   for (const row of rows) {
     const boxes = visible(row + ' > *').map(e => e.getBoundingClientRect());
     boxes.forEach((b, i) => {
@@ -105,6 +105,17 @@ MEASURE = r"""async minimums => {
                                  && Math.min(a.bottom,b.bottom) - Math.max(a.top,b.top) > 1))
         errors.push(row + ' overlapping controls');
     });
+  }
+  // At standard text size the longer French legal links each get their own row.
+  const html = document.documentElement;
+  if (document.body.matches('.content-page') && innerWidth <= 440 && parseFloat(getComputedStyle(html).fontSize) === 16) {
+    const counts = new Map();
+    for (const link of visible('.content-footer nav a')) {
+      const top = Math.round(link.getBoundingClientRect().top);
+      counts.set(top, (counts.get(top) || 0) + 1);
+    }
+    const layout = [...counts.values()].join('+');
+    if (layout !== (html.lang === 'fr' ? '2+1+1' : '2+2')) errors.push('unexpected footer rows: ' + layout);
   }
   return [...new Set(errors)];
 }"""
@@ -141,6 +152,7 @@ def main():
                     limits = sizes.copy()
                     if path.endswith('/') and path != '/mail/':
                         limits['.header-contact'] = 13 if width < 360 else 14
+                        limits['.footer-bottom a' if path == '/' else '.content-footer nav a'] = 15
                         if width >= 1080:
                             compact_fr = lang == 'fr' and width <= 1168
                             limits['.desktop-nav a'] = 15 if width >= 1280 else (13 if compact_fr else 14)

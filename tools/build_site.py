@@ -263,7 +263,7 @@ def link_email(text):
 
 def footer(lang):
     ui = UI[lang]
-    return f'''<footer class="content-footer"><p>© 2026 DUNE ENERGY GLOBAL INC. {e(COPY[lang]['rights'])}</p><nav aria-label="{e(ui['related'])}"><a href="{home(lang)}">{e(ui['home'])}</a><a href="{mail(lang)}">{e(ui['contact'])}</a><a href="/privacy{'-fr' if lang == 'fr' else ''}.html">{e(COPY[lang]['privacy'])}</a><a href="/terms{'-fr' if lang == 'fr' else ''}.html">{e(COPY[lang]['terms'])}</a></nav></footer>'''
+    return f'''<footer class="content-footer"><p>© 2026 DUNE ENERGY GLOBAL INC. <span class="footer-rights">{e(COPY[lang]['rights'])}</span></p><nav aria-label="{e(ui['related'])}"><a href="{home(lang)}">{e(ui['home'])}</a><a href="{mail(lang)}">{e(ui['contact'])}</a><a href="/privacy{'-fr' if lang == 'fr' else ''}.html">{e(COPY[lang]['privacy'])}</a><a href="/terms{'-fr' if lang == 'fr' else ''}.html">{e(COPY[lang]['terms'])}</a></nav></footer>'''
 
 
 def breadcrumb(crumbs, lang):

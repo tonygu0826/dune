@@ -231,6 +231,12 @@ h1 {
   line-height: 1.7;
 }
 
+/* Move the rights statement to the next line as a unit when space is tight. */
+.footer-rights {
+  display: inline-block;
+  max-width: 100%;
+}
+
 @media (max-width: 560px) {
   body {
     font-size: 1rem;
