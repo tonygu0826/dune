@@ -1037,7 +1037,7 @@ html[lang="en"] .eyebrow[data-i18n="heroEyebrow"] {
 
 /* Footer */
 .site-footer {
-  padding-block: 46px 24px;
+  padding-block: 32px 0;
   background: var(--ink);
   color: var(--surface);
 }
@@ -1047,7 +1047,7 @@ html[lang="en"] .eyebrow[data-i18n="heroEyebrow"] {
   align-items: center;
   justify-content: space-between;
   gap: 36px;
-  padding-bottom: 37px;
+  padding-bottom: 22px;
 }
 
 .footer-top .brand-logo {
@@ -1074,6 +1074,21 @@ html[lang="en"] .eyebrow[data-i18n="heroEyebrow"] {
   font-size: .875rem;
 }
 
+/* Keep the translated phrase together, but let it wrap at high text zoom. */
+footer [data-i18n="rights"],
+.footer-rights {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.footer-email,
+.footer-link,
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .footer-email {
   font-size: 1rem;
 }
@@ -1095,8 +1110,9 @@ html[lang="en"] .eyebrow[data-i18n="heroEyebrow"] {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 24px;
-  padding-top: 21px;
+  align-items: center;
+  gap: 6px 24px;
+  padding-block: 14px 20px;
   border-top: 1px solid var(--line-dark);
   color: var(--on-dark-muted);
   font-size: .875rem;
@@ -1107,7 +1123,9 @@ html[lang="en"] .eyebrow[data-i18n="heroEyebrow"] {
   display: flex;
   flex-wrap: wrap;
   max-width: 100%;
-  gap: 10px 24px;
+  column-gap: 24px;
+  font-size: .9375rem;
+  color: var(--surface);
 }
 
 .footer-link {
@@ -1119,8 +1137,11 @@ html[lang="en"] .eyebrow[data-i18n="heroEyebrow"] {
 }
 
 .back-top {
-  display: inline-flex;
-  gap: 17px;
+  gap: 10px;
+}
+
+.back-top > span[aria-hidden] {
+  color: var(--accent-light);
 }
 
 .footer-link:hover,
@@ -1564,6 +1585,28 @@ dialog::backdrop {
   }
 }
 
+/* The full French tagline needs more room than a narrow middle column. */
+@media (680px < width <= 880px) {
+  .footer-top {
+    display: grid;
+    grid-template-columns: auto max-content;
+    gap: 4px 20px;
+  }
+
+  .footer-top .brand-logo {
+    width: 210px;
+  }
+
+  .footer-summary {
+    margin-left: 0;
+    max-width: none;
+  }
+
+  .footer-links {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+
 /* Phones */
 @media (max-width: 680px) {
   html {
@@ -1811,18 +1854,18 @@ dialog::backdrop {
   }
 
   .site-footer {
-    padding-block: 37px 22px;
+    padding-top: 21px;
   }
 
   .footer-top {
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 25px 30px;
-    padding-bottom: 28px;
+    gap: 6px;
+    padding-bottom: 13px;
   }
 
   .footer-top .brand-logo {
-    width: 226px;
+    width: 206px;
   }
 
   .footer-summary {
@@ -1834,19 +1877,13 @@ dialog::backdrop {
 
   .footer-links {
     flex-basis: 100%;
-    gap: 8px;
-    margin-top: -8px;
   }
 
   .footer-bottom {
     flex-direction: column;
-    gap: 14px;
-    padding-top: 19px;
-  }
-
-  .footer-bottom > div {
-    justify-content: space-between;
-    gap: 10px 24px;
+    align-items: flex-start;
+    gap: 8px;
+    padding-block: 18px 15px;
   }
 
   dialog {
@@ -1967,6 +2004,33 @@ dialog::backdrop {
   .brand-option {
     min-height: 176px;
     padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  html[lang='en'] .footer-bottom > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (480px < width <= 680px) {
+  html[lang='en'] .footer-bottom > div {
+    column-gap: 21px;
+  }
+}
+
+@media (max-width: 530px) {
+  html[lang='fr'] .footer-bottom > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (670px < width <= 740px) {
+  html[lang='fr'] .footer-bottom > div {
+    column-gap: 10px;
   }
 }
 
