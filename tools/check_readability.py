@@ -74,8 +74,30 @@ MEASURE = r"""async minimums => {
       }
     }
   }
+  // Check actual hit areas, including links styled separately on mail and legal pages.
+  const targets = '.menu-toggle, .language-switch, .quote-header, .header-contact, .mail-back, '
+                + '.mail-footer nav a, .home-link, .document-language a, .footer-nav a';
+  for (const link of visible(targets)) {
+    const box = link.getBoundingClientRect();
+    const narrow = innerWidth < 360 && link.matches('.header-actions .language-switch, .menu-toggle');
+    if (box.height < 44 || box.width < (narrow ? 36 : 44)) errors.push('small target: ' + (link.className || link.innerText));
+  }
+  const mail = document.querySelector('.mail-header-inner');
+  if (mail) {
+    const quote = mail.querySelector('.quote-header').getBoundingClientRect();
+    const lang = mail.querySelector('.language-switch').getBoundingClientRect();
+    if (quote.right > lang.left || Math.abs(quote.top - lang.top) > 1)
+      errors.push('mail quote list and language switch out of order or misaligned');
+  }
+  const nav = document.querySelector('.desktop-nav');
+  if (nav && innerWidth >= 1280) {
+    const gap = document.documentElement.lang === 'fr' ? 20 : 24;
+    if (parseFloat(getComputedStyle(nav).columnGap) < gap) errors.push('tight desktop navigation');
+  }
   // Check neighbouring controls, not scrollable data grids or product carousels.
-  for (const row of ['.header-inner', '.header-actions', '.mail-header-inner', '.desktop-nav', '.hero-actions']) {
+  const rows = ['.header-inner', '.header-actions', '.mail-header-inner', '.desktop-nav',
+                '.hero-actions', '.footer-nav', '.mail-footer nav'];
+  for (const row of rows) {
     const boxes = visible(row + ' > *').map(e => e.getBoundingClientRect());
     boxes.forEach((b, i) => {
       if (b.left < -1 || b.right > innerWidth + 1) errors.push(row + ' outside screen');
@@ -90,7 +112,8 @@ MEASURE = r"""async minimums => {
 
 def main():
     failures = []
-    widths = (320, 390, 440, 551, 601, 701, 1011, 1080, 1100, 1297, 1329, 1440)
+    widths = (320, 359, 360, 390, 440, 551, 600, 601, 680, 701,
+              861, 1011, 1079, 1080, 1100, 1169, 1280, 1297, 1329, 1440)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),
                                      args=['--disable-background-networking', '--host-resolver-rules=MAP * ~NOTFOUND'])
@@ -117,15 +140,20 @@ def main():
                     page.set_viewport_size({'width': width, 'height': 844})
                     limits = sizes.copy()
                     if path.endswith('/') and path != '/mail/':
-                        limits['.header-contact'] = 13
+                        limits['.header-contact'] = 13 if width < 360 else 14
                         if width >= 1080:
-                            limits['.desktop-nav a'] = 13
+                            compact_fr = lang == 'fr' and width <= 1168
+                            limits['.desktop-nav a'] = 15 if width >= 1280 else (13 if compact_fr else 14)
                     errors = page.evaluate(MEASURE, limits)
                     toggle = page.locator('.menu-toggle')
                     if width == 390 and toggle.is_visible():
                         toggle.click()
                         menu = page.locator('#mobile-nav')
                         menu.wait_for(state='visible')
+                        if not menu.locator('a').evaluate_all('''links => links.length && links.every(
+                            a => parseFloat(getComputedStyle(a).fontSize) >= 17 &&
+                                 a.getBoundingClientRect().height >= 44)'''):
+                            errors.append('small or missing mobile menu link')
                         if menu.inner_text() != menu.inner_text().upper():
                             errors.append('mixed-case mobile menu')
                         toggle.click()

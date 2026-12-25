@@ -464,7 +464,6 @@ textarea:invalid + #message-limit {
   .header-inner, .header-actions { gap: 9px; }
   .mail-header-inner { column-gap: 12px; }
   .mail-header-inner .brand-logo { width: min(46vw, 210px); }
-  .mail-header-inner .quote-header { order: 1; }
   .hero-actions .quote-hero { font-size: .9375rem; margin-top: -6px; }
 }
 @media (max-width: 420px) {
@@ -486,7 +485,6 @@ textarea:invalid + #message-limit {
 .site-header .header-inner {
   gap: 24px;
   line-height: 1.6;
-  width: min(1260px, calc(100% - 64px));
 }
 .header-inner .desktop-nav { gap: 20px; white-space: nowrap; }
 .header-inner .header-actions { gap: 20px; }
@@ -497,25 +495,37 @@ textarea:invalid + #message-limit {
   line-height: 1.3;
 }
 .header-short { display: none; }
+/* Leave space for the longer French labels on compact desktops. */
 @media (min-width: 67.5em) and (max-width: 83em) {
   .site-header .header-inner {
-    --nav-gap: clamp(10px, 10vw - 100px, 16px);
+    --nav-gap: clamp(16px, 10vw - 96px, 22px);
     gap: var(--nav-gap);
     width: calc(100% - 44px);
   }
+  html[lang="fr"] .site-header .header-inner { --nav-gap: clamp(10px, 10vw - 100px, 16px); }
   .header-inner .brand-logo { width: clamp(184px, 50vw - 356px, 206px); }
   .header-inner .desktop-nav, .header-inner .header-actions { gap: var(--nav-gap); }
   .header-inner .desktop-nav a { letter-spacing: .2px; }
   .header-inner .header-contact { gap: 10px; padding-inline: 12px; }
 }
 @media (min-width: 67.5em) and (max-width: 73em) {
-  .header-inner .desktop-nav a { font-size: .8125rem; }
+  html[lang="fr"] .header-inner .desktop-nav a { font-size: .8125rem; }
+}
+@media (min-width: 80em) {
+  .header-inner .desktop-nav a { font-size: .9375rem; }
+  .header-inner .desktop-nav { gap: 24px; }
+  html[lang="fr"] .header-inner .desktop-nav { gap: 20px; }
+}
+@media (min-width: 83em) {
+  .site-header .header-inner { width: min(1312px, calc(100% - 56px)); }
+  html[lang="fr"] .header-inner .header-contact { gap: 14px; padding-inline: 14px; }
 }
 @media (width < 67.5em) {
   .site-header .header-inner { width: calc(100% - 40px); }
   .header-inner .desktop-nav { display: none; }
   .header-inner .menu-toggle { display: flex; }
   .site-header .mobile-nav { max-height: calc(100dvh - 96px); overflow-y: auto; }
+  .mobile-nav .quote-access { font-size: 1.0625rem; }
 }
 @media (max-width: 700px) {
   .site-header .header-inner { width: calc(100% - 28px); gap: 10px; }
@@ -523,18 +533,25 @@ textarea:invalid + #message-limit {
   .header-inner .brand-logo { width: clamp(112px, calc(100vw - 300px), 214px); }
   .header-inner .header-contact { padding-inline: 12px; }
   .header-inner .header-contact > span[aria-hidden] { display: none; }
-  .header-inner .menu-toggle { width: 38px; padding-inline: 7px; }
+  .header-inner .menu-toggle { padding-inline: 7px; }
 }
 @media (max-width: 600px) {
-  .site-header .header-inner { width: calc(100% - 20px); gap: 4px; min-height: 70px; }
-  .header-inner .header-actions { gap: 4px; }
-  .header-inner .brand-logo { width: clamp(88px, calc(100vw - 232px), 184px); }
+  .site-header .header-inner { width: calc(100% - 12px); gap: 4px; min-height: 70px; }
+  .header-inner .header-actions { gap: clamp(6px, 2vw - 1.8px, 8px); }
+  /* Reclaim the SVG's transparent right margin without shrinking the tap targets. */
+  .header-inner .brand { flex: 1; min-width: 0; max-width: 162px; min-height: 44px; overflow: hidden; }
+  .header-inner .brand-logo { width: 111%; max-width: none; }
   .header-inner .language-current, .header-inner .language-divider,
   .header-inner .header-contact [data-i18n="getInTouch"] { display: none; }
-  .header-inner .language-switch { justify-content: center; min-width: 32px; font-size: .875rem; }
+  .header-inner .language-switch { justify-content: center; min-width: 44px; }
   .header-inner .header-short { display: inline; }
-  .header-inner .header-contact { font-size: .8125rem; padding-inline: 8px; }
-  .header-inner .menu-toggle { width: 32px; padding-inline: 4px; }
+  .header-inner .header-contact { padding-inline: 8px; }
+}
+@media (width < 360px) {
+  .header-inner .header-actions { gap: 4px; }
+  .header-inner .language-switch { min-width: 36px; }
+  .header-inner .header-contact { font-size: .8125rem; }
+  .header-inner .menu-toggle { width: 36px; padding-inline: 4px; }
 }
 
 .about .about-copy .text-link { color: var(--accent-light); }
