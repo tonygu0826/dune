@@ -95,9 +95,15 @@ nav,
   height: auto;
 }
 
-.home-link {
+.home-link,
+.document-language a,
+.footer-nav a {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
+}
+
+.home-link {
   gap: 9px;
   flex: 0 0 auto;
   padding-block: 10px;
@@ -161,7 +167,7 @@ h1 {
 }
 
 .document-language {
-  margin-top: 15px;
+  margin-top: 6px;
   font-size: .9375rem;
 }
 
@@ -208,8 +214,8 @@ h1 {
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 24px;
-  margin-bottom: 18px;
+  column-gap: 24px;
+  margin-bottom: 9px;
   font-size: .9375rem;
 }
 
@@ -246,7 +252,6 @@ h1 {
 
   .home-link {
     padding: 6px 0 6px 10px;
-    min-height: 44px;
   }
 
   .legal-main {

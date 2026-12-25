@@ -126,6 +126,7 @@
 .mail-footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
   width: min(840px, calc(100% - 48px));
@@ -140,7 +141,13 @@
 .mail-footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  column-gap: 22px;
+}
+
+.mail-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .mail-footer a:hover {
@@ -162,15 +169,9 @@
     width: 210px;
   }
 
-  .mail-header .language-switch {
-    order: 2;
-    min-height: 40px;
-  }
-
   .mail-back {
-    order: 3;
+    order: 1;
     flex-basis: 100%;
-    min-height: 40px;
     padding-left: 10px;
     font-size: .875rem;
   }
