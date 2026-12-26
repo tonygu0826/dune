@@ -36,7 +36,7 @@ DUNE publishes bilingual technical summaries based on manufacturer data sheets. 
 
 ## Product information
 
-- [Automotive and industrial Lubricants](https://energydune.com/lubricants/) — Compare engine oils, industrial Lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.
+- [Automotive and industrial Lubricants](https://energydune.com/lubricants/) — Compare automotive and industrial Lubricants from DUNE. Request a quote for SINOPEC drums, IBC totes or bulk supply to a US or Canadian destination.
 - [SINOPEC catalogue](https://energydune.com/products/sinopec/)
 - [SINOPEC TULUX T700 E11/CK-4 10W-30 · SAE 10W-30 (EN)](https://energydune.com/products/sinopec/tulux-t700-10w-30/) — Diesel engine oil
 - [SINOPEC TULUX T700 E11/CK-4 15W-40 · SAE 15W-40 (EN)](https://energydune.com/products/sinopec/tulux-t700-15w-40/) — Diesel engine oil
@@ -56,7 +56,7 @@ DUNE publishes bilingual technical summaries based on manufacturer data sheets. 
 - [SINOPEC TO-4 SAE 50 · SAE 50 (EN)](https://energydune.com/products/sinopec/to-4-50/) — Off-highway transmission fluid
 - [SINOPEC TO-4 SAE 60 · SAE 60 (EN)](https://energydune.com/products/sinopec/to-4-60/) — Off-highway transmission fluid
 - [Request a quote by grade](https://energydune.com/products/#by-grade) — Choose a grade to prefill the enquiry form.
-- [Lubrifiants automobiles et industriels](https://energydune.com/fr/lubrifiants/) — Comparez huiles moteur, lubrifiants industriels et graisses. Demandez un devis pour le Canada ou les États-Unis en précisant le grade, le format et la quantité.
+- [Lubrifiants automobiles et industriels](https://energydune.com/fr/lubrifiants/) — Demandez un devis à DUNE pour des lubrifiants industriels ou automobiles au Canada et aux États-Unis. Comparez les grades SINOPEC et précisez le format.
 - [Catalogue SINOPEC](https://energydune.com/fr/products/sinopec/)
 - [SINOPEC TULUX T700 E11/CK-4 10W-30 · SAE 10W-30 (FR)](https://energydune.com/fr/products/sinopec/tulux-t700-10w-30/) — Huile moteur diesel
 - [SINOPEC TULUX T700 E11/CK-4 15W-40 · SAE 15W-40 (FR)](https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/) — Huile moteur diesel

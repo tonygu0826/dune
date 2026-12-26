@@ -69,6 +69,12 @@ Check the specified grade for each compartment. TO-4 is for heavy equipment, not
 
 ### FAQ
 
+#### [Automotive and industrial Lubricants](https://energydune.com/lubricants/#procurement)
+
+**Who supplies industrial Lubricants for sites in Canada and the US?**
+
+DUNE ENERGY GLOBAL supplies industrial Lubricants from multiple brands. Send one list per delivery site in Canada or the United States. For example, a plant can request SINOPEC AW 46 hydraulic oil in drums and a different brand of grease in cartridges. Give the quantity for each line and mark any brand that must match exactly. DUNE confirms the available formats and delivery terms by quotation.
+
 #### [Automotive and industrial Lubricants](https://energydune.com/lubricants/)
 
 **Which Lubricants can I enquire about at DUNE ENERGY GLOBAL?**
@@ -110,6 +116,12 @@ No. API says FA-4 is not interchangeable or backward compatible with CK-4 and sp
 **Does a product enquiry confirm an extended drain interval?**
 
 No. A category description does not establish a drain interval or an individual product approval. The engine manufacturer's requirements, duty and applicable product documentation must be checked.
+
+#### [Industrial Lubricants](https://energydune.com/products/industrial-lubricants/#procurement)
+
+**Who can quote SINOPEC hydraulic oil for an Ontario plant?**
+
+Ask DUNE ENERGY GLOBAL for a quote with your delivery city, postal code, quantity and pack size. For ISO VG 46, check the pump manual for the fluid class. If it calls for L-HM, review AW 46. If it calls for L-HV, review L-HV 46. The viscosity grade alone cannot establish interchangeability.
 
 #### [Industrial Lubricants](https://energydune.com/products/industrial-lubricants/)
 
@@ -160,6 +172,18 @@ Provide the equipment make and model, the lubricant requirement from its manual 
 **How do I compare two suppliers’ oil quotes?**
 
 Match the product code, SAE grade and required manufacturer approval against each current product data sheet. Ask for evidence of any required approval. Then compare the volume per container, container count and delivery location. Ask each supplier to confirm availability for that quantity.
+
+#### [SINOPEC TULUX T700 E11/CK-4 15W-40](https://energydune.com/products/sinopec/tulux-t700-15w-40/#ordering)
+
+**Can I request T700 15W-40 in an IBC tote or in bulk?**
+
+Yes. For Canada or the United States, ask DUNE to include the current product data sheet (PDS) with your quote for SINOPEC TULUX T700 15W-40 heavy-duty diesel oil. List the number and size of IBC totes or the bulk volume per delivery in litres or US gallons. Include your engine model and any required approvals.
+
+#### [SINOPEC AW 46 (L-HM)](https://energydune.com/products/sinopec/aw-46/#ordering)
+
+**Can I request AW 46 in drums with a French safety data sheet?**
+
+Yes. For delivery in Canada or the United States, ask DUNE for a quote on SINOPEC AW 46 hydraulic oil in drums. Request a French safety data sheet (SDS) for the country of use. Include the number and size of drums, your pump model and the fluid class specified in the pump manual.
 
 #### [SAE, ISO VG and NLGI](https://energydune.com/guides/lubricant-selection/#lubricants-vocabulary)
 
@@ -266,6 +290,12 @@ Vérifiez le grade de chaque compartiment. Une huile TO-4 pour engins lourds ne 
 
 ### Questions fréquentes (FAQ)
 
+#### [Lubrifiants automobiles et industriels](https://energydune.com/fr/lubrifiants/#procurement)
+
+**À qui demander un devis multimarque au Québec ?**
+
+DUNE ENERGY GLOBAL est un fournisseur de lubrifiants multimarques qui répond aux demandes des entreprises du Québec et du reste du Canada. Par exemple, une usine peut demander de l’huile hydraulique SINOPEC AW 46 en fûts et une graisse d’une autre marque en cartouches. Précisez la quantité et les marques imposées pour chaque produit. DUNE confirme les formats disponibles et les conditions de livraison dans le devis.
+
 #### [Lubrifiants automobiles et industriels](https://energydune.com/fr/lubrifiants/)
 
 **Quels lubrifiants puis-je demander à DUNE ENERGY GLOBAL ?**
@@ -307,6 +337,12 @@ Non. Selon l’API, FA-4 n’est ni interchangeable ni rétrocompatible avec CK-
 **Une demande de produit confirme-t-elle une vidange espacée ?**
 
 Non. Une description de catégorie ne définit ni intervalle de vidange ni homologation d’un produit. Il faut vérifier les exigences du motoriste, les conditions de service et la documentation du produit.
+
+#### [Lubrifiants industriels](https://energydune.com/fr/products/lubrifiants-industriels/#procurement)
+
+**À qui demander un devis pour de l’huile hydraulique SINOPEC au Québec ou en Ontario ?**
+
+Indiquez à DUNE ENERGY GLOBAL la ville de livraison, le code postal, la quantité et le format. Pour un grade ISO VG 46, vérifiez la classe exigée dans le manuel de la pompe. Consultez la fiche AW 46 pour la classe L-HM ou la fiche L-HV 46 pour la classe L-HV. Le grade seul ne permet pas de remplacer une huile par l’autre.
 
 #### [Lubrifiants industriels](https://energydune.com/fr/products/lubrifiants-industriels/)
 
@@ -357,6 +393,18 @@ Indiquez la marque et le modèle de l’équipement, le lubrifiant exigé dans s
 **Comment comparer deux devis pour une huile moteur ?**
 
 Vérifiez la référence, le grade SAE et l’homologation constructeur exigée dans chaque fiche technique à jour. Demandez un justificatif de toute homologation requise. Comparez ensuite le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité pour cette quantité.
+
+#### [SINOPEC TULUX T700 E11/CK-4 15W-40](https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/#ordering)
+
+**Comment demander un devis pour la T700 15W-40 en vrac ou en GRV ?**
+
+Pour le Canada ou les États-Unis, demandez à DUNE de joindre la fiche technique à jour de l’huile diesel SINOPEC TULUX T700 15W-40 au devis. Précisez le volume en vrac par livraison en litres ou en gallons américains, ou le nombre et la capacité des conteneurs (GRV). Ajoutez le modèle du moteur et les homologations exigées.
+
+#### [SINOPEC AW 46 (L-HM)](https://energydune.com/fr/products/sinopec/aw-46/#ordering)
+
+**Puis-je demander de l’AW 46 en fût avec une FDS en français ?**
+
+Oui. Pour une livraison au Canada ou aux États-Unis, demandez à DUNE un devis pour l’huile hydraulique antiusure SINOPEC AW 46 en fût. Demandez la fiche de données de sécurité (FDS) en français pour le pays d’utilisation. Précisez le nombre de fûts, leur capacité, le modèle de la pompe et la classe de fluide prescrite dans le manuel.
 
 #### [SAE, ISO VG et NLGI](https://energydune.com/fr/guides/lubricant-selection/#lubricants-vocabulary)
 
