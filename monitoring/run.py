@@ -14,6 +14,7 @@ import publication
 import security_baseline
 import service_health
 import strategy_check
+import buyer_focus
 from audit import collect_site, compare
 from actions import evaluate
 from optimizations import verify as verify_optimizations
@@ -88,6 +89,7 @@ def render(data):
         *([schedule_note, ""] if schedule_note else []),
         f"**{state}。本公开报告只展示技术检查，搜索表现和 AI 引用在私有环境中核对。**", "",
         "美国 / 加拿大；英文 / 法文。报告只反映注明范围内的实际观测。", "",
+        *buyer_focus.render(data.get("strategy")),
         "## 今日技术检查", "",
         "| 项目 | 观测 |", "| --- | --- |",
         f"| 站点地图页面 | {coverage} |",

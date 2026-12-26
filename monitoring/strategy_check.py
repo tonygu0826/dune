@@ -1,5 +1,6 @@
 """Versioned keyword and prompt coverage using one public crawl, without AI calls."""
 import csv
+import buyer_focus
 from collections import Counter
 from datetime import date
 import hashlib
@@ -127,6 +128,7 @@ def assess(site, main_text, day, previous=None):
             result["status"] = "attention"
         elif (counts["unknown"] or counts["content_unknown"]) and result["status"] == "ok":
             result["status"] = "partial"
+    result["buyer_focus"] = buyer_focus.summarize(result["banks"])
     return result
 
 

@@ -1,5 +1,7 @@
 # DUNE daily report task instructions
 
+Lead with the [private US and Canadian buyer comparison](buyer-report.md) after urgent alerts. Keep private observations out of the public checks.
+
 Use one native ChatGPT/Codex task scheduled daily at **09:00 America/Toronto**. Post one Chinese update for the Toronto date even when no issues are found. GitHub archives the report. It does not send this message. Platform queues may delay either step.
 
 1. Check the [daily workflow](https://github.com/tonygu0826/dune/actions/workflows/daily-search-report.yml) for today's `dune-daily-report-YYYY-MM-DD` from `main`. Verify the Toronto date and observation time in `daily-result.json`. Ignore tests and skipped runs. A failed run may still contain a valid report with critical findings.

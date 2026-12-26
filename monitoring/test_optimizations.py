@@ -21,6 +21,22 @@ class OptimizationTests(unittest.TestCase):
         page['status'] = 503
         self.assertEqual(verify({'pages': [page]}, records)[0]['status'], 'unknown')
 
+    def test_revised_snippet_keeps_historical_links_and_language(self):
+        url = 'https://energydune.com/lubricants/'
+        link = 'https://energydune.com/mail/'
+        old = dict(url=url, language='en', title='Old', description='Old', required_links=[link])
+        new = dict(url=url, language='en', title='New', description='New')
+        records = [{'id': 'old', 'title': 'One', 'targets': [old]},
+                   {'id': 'new', 'title': 'Two', 'targets': [new], 'revises_snippets': True}]
+        page = dict(url=url, lang='en', status=200, title='New', description='New', canonical=url,
+                    description_variants={k: ['New'] for k in ('meta', 'og', 'twitter', 'schema')})
+        self.assertEqual(verify({'pages': [page]}, records)[0]['status'], 'failed')
+        page['links'] = [link]
+        self.assertTrue(all(r['status'] == 'passed' for r in verify({'pages': [page]}, records)))
+        self.assertEqual(old['description'], 'Old')
+        page['lang'] = 'fr'
+        self.assertEqual(verify({'pages': [page]}, records)[0]['status'], 'failed')
+
     def test_missing_coverage_never_passes(self):
         records = [{'id': 'test', 'title': 'Test', 'targets': []}]
         self.assertEqual(verify({'pages': []}, records)[0]['status'], 'unknown')

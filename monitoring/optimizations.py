@@ -14,10 +14,16 @@ def _missing_links(page, target):
 
 def verify(site, records):
     pages = {page['url']: page for page in site.get('pages', [])}
+    # Preserve earlier records and their required links. A later, explicit edit to a
+    # snippet changes only the expected title and description for that same URL.
+    revised = {t["url"]: t for r in records if r.get("revises_snippets") is True
+               for t in r["targets"] if "title" in t and "description" in t}
     results = []
     for record in records:
         checks = []
         for target in record.get('targets', []):
+            if update := revised.get(target["url"]):
+                target = {**target, "title": update["title"], "description": update["description"]}
             page = pages.get(target['url'])
             if not page or page.get('status') != 200:
                 status, reason = 'unknown', '本轮未取得该页面的正常响应，不能判断优化是否保留。'

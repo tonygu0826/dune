@@ -300,5 +300,113 @@
       "production_read_only_journeys": 4,
       "grade_targets": 34
     }
+  },
+  {
+    "id": "2026-12-26-buyer-focus",
+    "title": "美加供应商、液压油、AW 46 和 T700 英法采购指南",
+    "published_at": "2026-12-26T18:28:05Z",
+    "commit_url": "https://github.com/tonygu0826/dune/commit/3408f9c064465b622c4dc1adfe6588e414043305",
+    "source_commit_url": "https://github.com/tonygu0826/dune/commit/957be66d2c2a624c14f03e815608d0339f79f43a",
+    "revises_snippets": true,
+    "targets": [
+      {
+        "url": "https://energydune.com/lubricants/",
+        "language": "en",
+        "title": "Lubricant Supplier for Canada and the US | DUNE ENERGY GLOBAL",
+        "h1": "Automotive and industrial Lubricants",
+        "description": "Compare automotive and industrial Lubricants from DUNE. Request a quote for SINOPEC drums, IBC totes or bulk supply to a US or Canadian destination.",
+        "required_links": [
+          "https://energydune.com/products/industrial-lubricants/",
+          "https://energydune.com/products/sinopec/tulux-t700-15w-40/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/sinopec/tulux-t700-15w-40/",
+        "language": "en",
+        "title": "SINOPEC TULUX T700 15W-40 Diesel Oil | API CK-4 | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC TULUX T700 E11/CK-4 15W-40",
+        "description": "Check API CK-4 and ACEA E11 specifications for SINOPEC TULUX T700 15W-40, compare 10W-30 and request a drum, IBC tote or bulk quote for Canada or the US.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/",
+          "https://energydune.com/products/sinopec/tulux-t700-10w-30/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/sinopec/aw-46/",
+        "language": "en",
+        "title": "SINOPEC AW 46 Hydraulic Oil | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC AW 46 (L-HM)",
+        "description": "Check SINOPEC AW 46 antiwear hydraulic oil against your pump requirements, compare L-HV 46 and request a drum quote and safety data sheet for Canada or the US.",
+        "required_links": [
+          "https://energydune.com/products/industrial-lubricants/",
+          "https://energydune.com/products/sinopec/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/industrial-lubricants/",
+        "language": "en",
+        "title": "Industrial Lubricants and Hydraulic Oil | DUNE ENERGY GLOBAL",
+        "h1": "Industrial Lubricants",
+        "description": "Request industrial Lubricants for Canada or the US. Compare SINOPEC AW 46 and L-HV 46 hydraulic oil and check which ISO VG 46 specification to quote.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/aw-46/",
+          "https://energydune.com/products/sinopec/l-hv-46/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "language": "fr",
+        "title": "Fournisseur de lubrifiants au Canada et aux États-Unis | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants automobiles et industriels",
+        "description": "Demandez un devis à DUNE pour des lubrifiants industriels ou automobiles au Canada et aux États-Unis. Comparez les grades SINOPEC et précisez le format.",
+        "required_links": [
+          "https://energydune.com/fr/products/lubrifiants-industriels/",
+          "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/",
+        "language": "fr",
+        "title": "SINOPEC TULUX T700 15W-40 | Huile diesel API CK-4 | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC TULUX T700 E11/CK-4 15W-40",
+        "description": "Vérifiez les normes API CK-4 et ACEA E11 de la TULUX T700 15W-40, comparez la 10W-30 et demandez un devis en fût, en GRV ou en vrac au Canada ou aux États-Unis.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/",
+          "https://energydune.com/fr/products/sinopec/tulux-t700-10w-30/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/sinopec/aw-46/",
+        "language": "fr",
+        "title": "Huile hydraulique SINOPEC AW 46 | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC AW 46 (L-HM)",
+        "description": "Vérifiez si l’huile hydraulique antiusure SINOPEC AW 46 convient à votre pompe. Comparez la L-HV 46 et demandez un devis en fût avec la FDS en français.",
+        "required_links": [
+          "https://energydune.com/fr/products/lubrifiants-industriels/",
+          "https://energydune.com/fr/products/sinopec/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
+        "language": "fr",
+        "title": "Lubrifiants industriels et huiles hydrauliques | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants industriels",
+        "description": "Demandez un devis au Canada ou aux États-Unis. Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46 selon la classe et le grade ISO VG 46.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/aw-46/",
+          "https://energydune.com/fr/products/sinopec/l-hv-46/"
+        ]
+      }
+    ],
+    "pages_built_at": "2026-12-26T18:25:03Z",
+    "deployment_checks": {
+      "static_pages": 64,
+      "public_file_hashes": 143,
+      "offline_enquiry_journeys": 34,
+      "production_read_only_journeys": 16,
+      "buyer_pages": 8,
+      "buyer_terms": 21,
+      "buyer_questions": 6
+    }
   }
 ]
