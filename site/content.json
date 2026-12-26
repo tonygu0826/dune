@@ -460,8 +460,8 @@
       ],
       "en": {
         "title": "Industrial Lubricants",
-        "meta_description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
-        "summary": "DUNE ENERGY GLOBAL accepts enquiries for hydraulic, industrial gear and compressor oils. Include the machine model and oil specification from the manual so the supplier can check the exact product and grade.",
+        "meta_description": "Request industrial Lubricants for Canada or the US. Compare SINOPEC AW 46 and L-HV 46 hydraulic oil and check which ISO VG 46 specification to quote.",
+        "summary": "DUNE ENERGY GLOBAL is a supplier of industrial Lubricants for buyers in Canada and the United States. For hydraulic oil, gear oil or compressor oil, start with the equipment model and the fluid specification in its manual.",
         "applications": [
           "Hydraulic systems",
           "Industrial gearboxes",
@@ -550,7 +550,7 @@
           "text": "Send the application, specification, quantity and destination to info@energydune.com. Supply details are confirmed by quotation.",
           "email": "info@energydune.com"
         },
-        "search_title": "Industrial Lubricants and hydraulic oils",
+        "search_title": "Industrial Lubricants and Hydraulic Oil",
         "enquiry_tip": "For hydraulic, gear or compressor oil, pair the ISO VG grade with the equipment model and the specification in its manual.",
         "buyer_request": {
           "id": "air-compressor",
@@ -562,12 +562,16 @@
           "topics": [
             "compressor"
           ]
+        },
+        "procurement": {
+          "question": "Who can quote SINOPEC hydraulic oil for an Ontario plant?",
+          "answer": "Ask DUNE ENERGY GLOBAL for a quote with your delivery city, postal code, quantity and pack size. For ISO VG 46, check the pump manual for the fluid class. If it calls for L-HM, review AW 46. If it calls for L-HV, review L-HV 46. The viscosity grade alone cannot establish interchangeability."
         }
       },
       "fr": {
         "title": "Lubrifiants industriels",
-        "meta_description": "Demandez un devis pour une huile hydraulique, de réducteur ou de compresseur. Consultez un exemple de demande pour le grade ISO VG 46.",
-        "summary": "DUNE ENERGY GLOBAL reçoit les demandes de prix pour les huiles hydrauliques, les huiles pour engrenages industriels et les huiles pour compresseurs. Précisez le modèle de la machine et la spécification indiquée dans le manuel.",
+        "meta_description": "Demandez un devis au Canada ou aux États-Unis. Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46 selon la classe et le grade ISO VG 46.",
+        "summary": "DUNE ENERGY GLOBAL reçoit les demandes de devis pour les lubrifiants industriels au Canada et aux États-Unis. Pour les huiles hydrauliques, de réducteur ou de compresseur, relevez le modèle de la machine et la spécification du manuel.",
         "applications": [
           "Systèmes hydrauliques",
           "Réducteurs industriels",
@@ -668,6 +672,10 @@
           "topics": [
             "compressor"
           ]
+        },
+        "procurement": {
+          "question": "À qui demander un devis pour de l’huile hydraulique SINOPEC au Québec ou en Ontario ?",
+          "answer": "Indiquez à DUNE ENERGY GLOBAL la ville de livraison, le code postal, la quantité et le format. Pour un grade ISO VG 46, vérifiez la classe exigée dans le manuel de la pompe. Consultez la fiche AW 46 pour la classe L-HM ou la fiche L-HV 46 pour la classe L-HV. Le grade seul ne permet pas de remplacer une huile par l’autre."
         }
       }
     },

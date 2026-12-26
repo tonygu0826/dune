@@ -94,6 +94,11 @@ def _questions(origin):
     questions = []
     for page in [_read('pillar.json'), *_read('content.json')['pages']]:
         section = sections[page['type']]
+        if 'procurement' in page['en']:
+            questions.append({lang: {
+                'url': origin + ('/fr' if lang == 'fr' else '') + section + page['slugs'][lang] + '/#procurement',
+                'topic': page[lang]['title'], **page[lang]['procurement'],
+            } for lang in LANGUAGES})
         for pair in zip(page['en']['faqs'], page['fr']['faqs'], strict=True):
             entry = {}
             for lang, faq in zip(LANGUAGES, pair, strict=True):
@@ -104,6 +109,12 @@ def _questions(origin):
                     'question': faq['question'], 'answer': faq['answer'],
                 }
             questions.append(entry)
+    for item in catalogue.ITEMS:
+        if guidance := catalogue.CHECKS[item['slug']].get('ordering'):
+            questions.append({lang: {
+                'url': origin + catalogue.path(lang, item) + '#ordering', 'topic': item['name'],
+                'question': guidance[lang][0], 'answer': guidance[lang][1],
+            } for lang in LANGUAGES})
     for topic in hub.TOPICS:
         questions.append({lang: {
             'url': origin + hub.path(lang) + '#' + topic['id'],

@@ -31,6 +31,18 @@
         "title": "SINOPEC TULUX T700 15W-40 | Huile diesel API CK-4",
         "description": "Vérifiez les normes API CK-4 et ACEA E11 de la TULUX T700 15W-40, comparez la 10W-30 et demandez un devis en fût, en GRV ou en vrac au Canada ou aux États-Unis."
       }
+    },
+    "ordering": {
+      "en": [
+        "Can I request T700 15W-40 in an IBC tote or in bulk?",
+        "Yes. For Canada or the United States, ask DUNE to include the current product data sheet (PDS) with your quote for SINOPEC TULUX T700 15W-40 heavy-duty diesel oil. List the number and size of IBC totes or the bulk volume per delivery in litres or US gallons. Include your engine model and any required approvals.",
+        "Choose packaging and request the PDS"
+      ],
+      "fr": [
+        "Comment demander un devis pour la T700 15W-40 en vrac ou en GRV ?",
+        "Pour le Canada ou les États-Unis, demandez à DUNE de joindre la fiche technique à jour de l’huile diesel SINOPEC TULUX T700 15W-40 au devis. Précisez le volume en vrac par livraison en litres ou en gallons américains, ou le nombre et la capacité des conteneurs (GRV). Ajoutez le modèle du moteur et les homologations exigées.",
+        "Choisir le format et demander la fiche technique"
+      ]
     }
   },
   "aw-32": {
@@ -55,7 +67,29 @@
     "fr": [
       "Que vérifier avant de faire l’appoint avec l’AW 46 ?",
       "Relevez la classe du fluide et le grade dans le registre d’entretien. À 40 °C, les viscosités typiques sont proches, soit {value} pour l’AW 46 et {other} pour la {peer}. Vérifiez que le circuit exige la classe L-HM et que les huiles sont compatibles avant tout mélange."
-    ]
+    ],
+    "search": {
+      "en": {
+        "title": "SINOPEC AW 46 Hydraulic Oil | ISO VG 46, L-HM",
+        "description": "Check SINOPEC AW 46 antiwear hydraulic oil against your pump requirements, compare L-HV 46 and request a drum quote and safety data sheet for Canada or the US."
+      },
+      "fr": {
+        "title": "Huile hydraulique SINOPEC AW 46 | ISO VG 46, L-HM",
+        "description": "Vérifiez si l’huile hydraulique antiusure SINOPEC AW 46 convient à votre pompe. Comparez la L-HV 46 et demandez un devis en fût avec la FDS en français."
+      }
+    },
+    "ordering": {
+      "en": [
+        "Can I request AW 46 in drums with a French safety data sheet?",
+        "Yes. For delivery in Canada or the United States, ask DUNE for a quote on SINOPEC AW 46 hydraulic oil in drums. Request a French safety data sheet (SDS) for the country of use. Include the number and size of drums, your pump model and the fluid class specified in the pump manual.",
+        "Request drums and a safety data sheet"
+      ],
+      "fr": [
+        "Puis-je demander de l’AW 46 en fût avec une FDS en français ?",
+        "Oui. Pour une livraison au Canada ou aux États-Unis, demandez à DUNE un devis pour l’huile hydraulique antiusure SINOPEC AW 46 en fût. Demandez la fiche de données de sécurité (FDS) en français pour le pays d’utilisation. Précisez le nombre de fûts, leur capacité, le modèle de la pompe et la classe de fluide prescrite dans le manuel.",
+        "Demander un devis en fût et une FDS"
+      ]
+    }
   },
   "aw-68": {
     "peer": "aw-46",

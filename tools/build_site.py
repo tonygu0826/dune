@@ -535,6 +535,30 @@ def fleet_example(lang):
             f'<a href="{catalogue.path(lang)}#compare-{diesel["family"]}">{compare}</a>{pair}</div></section>')
 
 
+def procurement_links(lang, page):
+    """A short buyer answer with direct links to the relevant selection and request."""
+    fr = lang == 'fr'
+    copy = page[lang]['procurement']
+    if page['id'] == 'industrial':
+        links = [
+            ('#iso-vg-46', 'Comparer AW 46 et L-HV 46' if fr else 'Compare AW 46 and L-HV 46'),
+            ('#hydraulic-enquiry', 'Exemple de demande' if fr else 'See a sample request'),
+            (catalogue.path(lang, catalogue.BY_SLUG['aw-46']) + '#ordering',
+             'AW 46 en fût et FDS' if fr else 'AW 46 drums and SDS'),
+        ]
+    else:
+        links = [
+            (route(BY_ID['industrial'], lang) + '#procurement',
+             'Huile hydraulique SINOPEC' if fr else 'SINOPEC hydraulic oil'),
+            (catalogue.path(lang, catalogue.BY_SLUG['tulux-t700-15w-40']) + '#ordering',
+             'T700 15W-40 en vrac ou en GRV' if fr else 'T700 15W-40 in bulk or totes'),
+            ('#delivery-details', 'Préparer le devis' if fr else 'Delivery details for a quote'),
+        ]
+    actions = ''.join(f'<a href="{e(url)}">{e(label)}</a>' for url, label in links)
+    return (f'<section class="content-section" id="procurement"><h2>{e(copy["question"])}</h2>'
+            f'<p>{e(copy["answer"])}</p><div class="resource-links">{actions}</div></section>')
+
+
 def render_category_or_guide(page, lang):
     text, ui = page[lang], UI[lang]
     path, other = route(page, lang), route(page, 'fr' if lang == 'en' else 'en')
@@ -547,6 +571,8 @@ def render_category_or_guide(page, lang):
         crumbs.append((ui['products'], prefix(lang) + '/products/'))
     crumbs.append((text['title'], path))
     body = '<p class="content-updated">' + e(updated_label(updated, lang)) + '</p>'
+    if is_pillar or page['id'] == 'industrial':
+        body += procurement_links(lang, page)
     if is_guide:
         body += render_comparison(lang)
         body += fleet_example(lang)

@@ -23,11 +23,11 @@
     "path": "/lubricants/",
     "alternate": "/fr/lubrifiants/",
     "language": "en",
-    "title": "Multi-brand lubricant supplier | DUNE ENERGY GLOBAL",
-    "description": "Compare engine oils, industrial Lubricants and greases. Request a quote for a US or Canadian destination with the grade, pack size and quantity you need.",
+    "title": "Lubricant Supplier for Canada and the US | DUNE ENERGY GLOBAL",
+    "description": "Compare automotive and industrial Lubricants from DUNE. Request a quote for SINOPEC drums, IBC totes or bulk supply to a US or Canadian destination.",
     "file": "lubricants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-26"
   },
   {
     "path": "/products/",
@@ -67,7 +67,7 @@
     "description": "Check API CK-4 and ACEA E11 specifications for SINOPEC TULUX T700 15W-40, compare 10W-30 and request a drum, IBC tote or bulk quote for Canada or the US.",
     "file": "products/sinopec/tulux-t700-15w-40/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-23"
+    "lastmod": "2026-12-26"
   },
   {
     "path": "/products/sinopec/aw-32/",
@@ -83,11 +83,11 @@
     "path": "/products/sinopec/aw-46/",
     "alternate": "/fr/products/sinopec/aw-46/",
     "language": "en",
-    "title": "SINOPEC AW 46 (L-HM) | Anti-wear hydraulic oil | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 46 (L-HM) · Anti-wear hydraulic oil, ISO VG 46. What should I check before topping up with AW 46?",
+    "title": "SINOPEC AW 46 Hydraulic Oil | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
+    "description": "Check SINOPEC AW 46 antiwear hydraulic oil against your pump requirements, compare L-HV 46 and request a drum quote and safety data sheet for Canada or the US.",
     "file": "products/sinopec/aw-46/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-26"
   },
   {
     "path": "/products/sinopec/aw-68/",
@@ -243,11 +243,11 @@
     "path": "/products/industrial-lubricants/",
     "alternate": "/fr/products/lubrifiants-industriels/",
     "language": "en",
-    "title": "Industrial Lubricants and hydraulic oils | DUNE ENERGY GLOBAL",
-    "description": "Request a quote for hydraulic, industrial gear or compressor oil. See a sample ISO VG 46 enquiry and which specifications to send with it.",
+    "title": "Industrial Lubricants and Hydraulic Oil | DUNE ENERGY GLOBAL",
+    "description": "Request industrial Lubricants for Canada or the US. Compare SINOPEC AW 46 and L-HV 46 hydraulic oil and check which ISO VG 46 specification to quote.",
     "file": "products/industrial-lubricants/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-26"
   },
   {
     "path": "/products/transmission-and-gear-oils/",
@@ -323,11 +323,11 @@
     "path": "/fr/lubrifiants/",
     "alternate": "/lubricants/",
     "language": "fr",
-    "title": "Fournisseur de lubrifiants multimarques | DUNE ENERGY GLOBAL",
-    "description": "Comparez huiles moteur, lubrifiants industriels et graisses. Demandez un devis pour le Canada ou les États-Unis en précisant le grade, le format et la quantité.",
+    "title": "Fournisseur de lubrifiants au Canada et aux États-Unis | DUNE ENERGY GLOBAL",
+    "description": "Demandez un devis à DUNE pour des lubrifiants industriels ou automobiles au Canada et aux États-Unis. Comparez les grades SINOPEC et précisez le format.",
     "file": "fr/lubrifiants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-26"
   },
   {
     "path": "/fr/products/",
@@ -367,7 +367,7 @@
     "description": "Vérifiez les normes API CK-4 et ACEA E11 de la TULUX T700 15W-40, comparez la 10W-30 et demandez un devis en fût, en GRV ou en vrac au Canada ou aux États-Unis.",
     "file": "fr/products/sinopec/tulux-t700-15w-40/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-23"
+    "lastmod": "2026-12-26"
   },
   {
     "path": "/fr/products/sinopec/aw-32/",
@@ -383,11 +383,11 @@
     "path": "/fr/products/sinopec/aw-46/",
     "alternate": "/products/sinopec/aw-46/",
     "language": "fr",
-    "title": "SINOPEC AW 46 (L-HM) | Huile hydraulique antiusure | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 46 (L-HM) · Huile hydraulique antiusure, ISO VG 46. Que vérifier avant de faire l’appoint avec l’AW 46 ?",
+    "title": "Huile hydraulique SINOPEC AW 46 | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
+    "description": "Vérifiez si l’huile hydraulique antiusure SINOPEC AW 46 convient à votre pompe. Comparez la L-HV 46 et demandez un devis en fût avec la FDS en français.",
     "file": "fr/products/sinopec/aw-46/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-26"
   },
   {
     "path": "/fr/products/sinopec/aw-68/",
@@ -544,10 +544,10 @@
     "alternate": "/products/industrial-lubricants/",
     "language": "fr",
     "title": "Lubrifiants industriels et huiles hydrauliques | DUNE ENERGY GLOBAL",
-    "description": "Demandez un devis pour une huile hydraulique, de réducteur ou de compresseur. Consultez un exemple de demande pour le grade ISO VG 46.",
+    "description": "Demandez un devis au Canada ou aux États-Unis. Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46 selon la classe et le grade ISO VG 46.",
     "file": "fr/products/lubrifiants-industriels/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-26"
   },
   {
     "path": "/fr/products/huiles-transmission-engrenages/",

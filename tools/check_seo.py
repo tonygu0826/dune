@@ -404,3 +404,21 @@ for pair in questions:
         for key in ('question', 'answer'):
             assert row[key] in content and row[key] in full, (path, key)
 print(f'Verified crawler policy, bilingual terms, {len(feeds)} discovery resources and {len(questions)} FAQ pairs.')
+
+# Buyer prompts stay visible and citable on the actual landing pages, even without JS.
+for lang, prefix in [('en', ''), ('fr', '/fr')]:
+    pillar = '/fr/lubrifiants/' if prefix else '/lubricants/'
+    industrial = '/fr/products/lubrifiants-industriels/' if prefix else '/products/industrial-lubricants/'
+    aw = prefix + '/products/sinopec/aw-46/'
+    t700 = prefix + '/products/sinopec/tulux-t700-15w-40/'
+    for path, fragment, links in [
+        (pillar, 'procurement', {industrial + '#procurement', t700 + '#ordering', '#delivery-details'}),
+        (industrial, 'procurement', {'#iso-vg-46', '#hydraulic-enquiry', aw + '#ordering'}),
+        (aw, 'ordering', {'#request'}), (t700, 'ordering', {'#request'}),
+    ]:
+        doc = html.parse(str(target(path)))
+        section, = doc.xpath('//main//article/section[@id=$anchor]', anchor=fragment)
+        assert links <= set(section.xpath('.//a/@href')), path
+        item, = [row[lang] for row in questions if row[lang]['url'] == ORIGIN + path + '#' + fragment]
+        assert item['question'] == section.findtext('h2') and item['answer'] == section.findtext('p'), path
+print('Verified bilingual buyer answers, source anchors and next steps on 8 landing pages.')

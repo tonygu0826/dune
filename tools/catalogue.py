@@ -245,16 +245,16 @@ def index(lang, mail):
 
 ENQUIRY_TIPS = {
     'tulux-t700-15w-40': {
-        'en': 'For an IBC tote or bulk delivery, select IBC tote or Bulk and check Product data sheet (PDS) to request the current sheet. On the next page, enter the volume and delivery postal or ZIP code.',
-        'fr': 'Choisissez « Conteneur (GRV) » ou « Vrac » et cochez « Fiche technique (PDS) » pour demander la fiche à jour. À l’étape suivante, indiquez le volume et le code postal de livraison.',
+        'en': 'Select IBC tote or Bulk and check Product data sheet (PDS). On the next page, add the volume, delivery city and postal or ZIP code.',
+        'fr': 'Choisissez « Conteneur (GRV) » ou « Vrac » et cochez « Fiche technique (PDS) ». À l’étape suivante, indiquez le volume, la ville et le code postal de livraison.',
     },
     'l-hv-32': {
         'en': 'For a cold start, include the pump model, lowest expected start-up temperature and maximum starting viscosity from the pump manual. Ask for the data sheet to check these limits.',
         'fr': 'Pour un démarrage à froid, indiquez le modèle de la pompe, la température minimale prévue et la viscosité maximale au démarrage prescrite par le fabricant. Demandez la fiche technique pour vérifier ces limites.',
     },
     'aw-46': {
-        'en': 'For AW 46 in drums, select Drum and check SDS. On the next page, specify the number of drums and the language you need for the safety data sheet.',
-        'fr': 'Pour l’AW 46 en fût, choisissez « Fût » et cochez la case FDS. À l’étape suivante, indiquez le nombre de fûts et demandez la fiche de données de sécurité en français.',
+        'en': 'Select Drum and check Safety data sheet (SDS). On the next page, add the delivery city and specify the language and country of use under “Your requirements”.',
+        'fr': 'Choisissez « Fût » et cochez « Fiche de données de sécurité (FDS) ». À l’étape suivante, indiquez la ville de livraison. Dans « Vos besoins », précisez la langue de la FDS et le pays d’utilisation.',
     },
     'aw-68': {
         'en': 'If you select Bulk, enter the volume per delivery and destination on the next page. Ask whether a minimum order applies to that location.',
@@ -323,6 +323,14 @@ def detail(lang, item, category_path, category_name, reference_links=''):
         hub = '/fr/lubrifiants/' if fr else '/lubricants/'
         label = 'Informations de livraison à fournir' if fr else 'Delivery details to include'
         delivery = f'<a href="{hub}#delivery-details">{label}</a>'
+    ordering = ''
+    if guidance := CHECKS[item['slug']].get('ordering'):
+        prompt, answer, action = guidance[lang]
+        ordering = (f'<section class="content-section" id="ordering"><h2>{esc(prompt)}</h2>'
+                    f'<p>{esc(answer)}</p><p><a href="#request">{esc(action)}</a></p></section>')
+    if item['slug'] == 'aw-46':
+        label = 'Comparer AW 46 et L-HV 46' if fr else 'Compare AW 46 and L-HV 46'
+        reference_links += f'<a href="{category_path}#iso-vg-46">{label}</a>'
     body = f'''<div class="quick-quote">
 <button type="button" class="button quote-add" data-quote-add="{item['slug']}" aria-pressed="false" hidden>{add}</button>
 <a class="button button-dark" href="#request">{jump} ↓</a></div>
@@ -332,7 +340,7 @@ def detail(lang, item, category_path, category_name, reference_links=''):
 <p class="catalogue-note">Sinopec PDS · <cite>{source}</cite>. {caution}</p>
 <a class="sheet-download" href="{sheet(lang, item)}" download>{download} <span aria-hidden="true">↓</span></a>
 </section>
-{grade_check(lang, item)}
+{grade_check(lang, item)}{ordering}
 <div class="resource-links"><a href="{path(lang)}#compare-{key}">{more} · {esc(SERIES[key][0])}</a><a href="{category_path}">{esc(category_name)}</a>{delivery}{reference_links}</div>'''
     return title, description, body
 
