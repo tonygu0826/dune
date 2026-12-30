@@ -48,17 +48,12 @@
     if (language) {
       const url = new URL(language.href);
       url.hash = path;
-      language.setAttribute('href', url.pathname + url.search + url.hash);
+      language.setAttribute('href', quote.carry(url));
     }
     if (!update) return;
     const here = new URL(location.href);
     here.hash = path;
-    if (!quote.canSave) {
-      const ids = quote.current.ids;
-      if (ids.length) here.searchParams.set('quote', ids.join(','));
-      else here.searchParams.delete('quote');
-    }
-    try { history.replaceState(history.state, '', here); } catch { /* Browsers can throttle history updates. */ }
+    try { history.replaceState(history.state, '', quote.carry(here)); } catch { /* Browsers can throttle history updates. */ }
   }
 
   function render(update = true) {
@@ -132,23 +127,23 @@
   quote.onRestore(sync);
 
   function followHash(initial) {
-    const [section, ...keys] = location.hash.slice(1).split('/');
+    const [section, ...keys] = quote.section().slice(1).split('/');
     if (section === 'equipment' && keys.length) {
       choose(keys, false);
       root.scrollIntoView({behavior: 'instant'});
     } else {
       if (initial) choose([], false);
-      const topic = document.getElementById(location.hash.slice(1));
+      const topic = document.getElementById(quote.section().slice(1));
       if (topic?.matches('details.hub-topic')) {
         topic.open = true;
         topic.scrollIntoView({behavior: 'instant'});
       }
     }
     if (!machine && language) {
-      const sectionEl = document.getElementById(location.hash.slice(1));
+      const sectionEl = document.getElementById(quote.section().slice(1));
       const url = new URL(language.href);
       url.hash = sectionEl?.matches('.hub-topic, .hub-library, .hub-picker, .content-section') ? sectionEl.id : '';
-      language.setAttribute('href', url.pathname + url.search + url.hash);
+      language.setAttribute('href', quote.carry(url));
     }
   }
   find('[data-picker]').hidden = false;

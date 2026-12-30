@@ -259,3 +259,43 @@
   .technical-page .hub-tray, .hub-machines button[aria-pressed="false"], .hub-pick,
   .technical-page .hub-jumps, [data-reset-equipment] { display: none; }
 }
+
+/* Known grades lead to their own sheet and an editable list, never a submission. */
+.grade-shortcuts ul { margin: 0; padding: 0; list-style: none; }
+.grade-shortcuts li {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr) auto;
+  align-items: center;
+  gap: 8px 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.grade-shortcuts li:last-child { border-bottom: 1px solid var(--line); }
+.grade-shortcuts li span {
+  color: var(--accent-ink);
+  font-size: .8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.grade-shortcuts h3 { font-size: 1.125rem; line-height: 1.35; margin: 4px 0 0; }
+.grade-shortcuts h3 a:hover { text-decoration: underline; }
+.grade-shortcuts li p { margin: 0; color: var(--muted); line-height: 1.55; }
+.grade-shortcuts .hub-actions { column-gap: 18px; text-transform: uppercase; }
+.grade-shortcuts .hub-actions a { font-size: .875rem; }
+.grade-shortcuts [data-quote-link] {
+  color: white;
+  background: var(--ink);
+  padding: 8px 16px;
+  text-decoration: none;
+}
+.grade-shortcuts [data-quote-link]:hover { background: var(--accent-light); color: var(--ink); }
+@media (max-width: 980px) {
+  .grade-shortcuts li { grid-template-columns: minmax(0, 1fr) auto; }
+  .grade-shortcuts .hub-actions { grid-area: 1 / 2 / 3 / 3; }
+}
+@media (max-width: 740px) {
+  .grade-shortcuts li { grid-template-columns: minmax(0, 1fr); }
+  .grade-shortcuts .hub-actions { grid-area: auto; justify-content: space-between; gap: 6px 12px; }
+  .grade-shortcuts [data-quote-link] { padding-inline: 12px; }
+}
