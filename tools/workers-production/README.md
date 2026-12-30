@@ -2,8 +2,8 @@
 
 The reviewed source is in GitHub. This branch adds packaging only. No push triggers a Cloudflare deployment. Never use the preview bundle in production.
 
-* Source revision is `957be66d2c2a624c14f03e815608d0339f79f43a` on the source branch.
-* The published file tree is pinned to `3408f9c064465b622c4dc1adfe6588e414043305` on gh-pages. To prepare the next revision, verify the new public tree against the reviewed source, update the pin and review the diff, including changes to the public inventory.
+* Source revision is `c128f774bf600df488606707272d55285d499d7c` on the source branch.
+* The published file tree is pinned to `c5a2b7f2b2b754b109bc6e618ef295f51f0f3577` on gh-pages. To prepare the next revision, verify the new public tree against the reviewed source, update the pin and review the diff, including changes to the public inventory.
 * In a clone of this branch with the pinned commit available, run `python3 tools/workers-production/package_release.py ../dune-production`. Use a new output directory outside the working tree. Compare the resulting checksums with the release manifest. No account credentials are needed to build.
 * Deploy only the generated static assets and their routing and header metadata to the production static Worker. The parent directory, checksum manifest, Git files and site-generation tools must stay private to the build process. Use the generated Wrangler configuration for the assets and keep existing zone routes managed separately. Check any proposed changes to triggers before publishing. No Worker script, subdomain, secrets, database or mail bindings are required.
 * Validate the release header, full file hashes, bilingual page and form navigation, original robots policy, sitemap, legal URLs, PDF content, custom 404, redirects and service health. Keep the more specific API route intact. Test form submissions with offline mocks only.

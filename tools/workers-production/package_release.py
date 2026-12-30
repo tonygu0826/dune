@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 
-PUBLIC = '3408f9c064465b622c4dc1adfe6588e414043305'
+PUBLIC = 'c5a2b7f2b2b754b109bc6e618ef295f51f0f3577'
 WORKER = 'energydune-web'
 GUARDS = """/*
   X-Dune-Release: %s
