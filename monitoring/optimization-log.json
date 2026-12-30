@@ -408,5 +408,190 @@
       "buyer_terms": 21,
       "buyer_questions": 6
     }
+  },
+  {
+    "id": "2026-12-30-grade-quotes",
+    "title": "美加英法双语采购选型与按牌号询价",
+    "published_at": "2026-12-30T06:45:47Z",
+    "commit_url": "https://github.com/tonygu0826/dune/commit/c5a2b7f2b2b754b109bc6e618ef295f51f0f3577",
+    "source_commit_url": "https://github.com/tonygu0826/dune/commit/c128f774bf600df488606707272d55285d499d7c",
+    "targets": [
+      {
+        "url": "https://energydune.com/lubricants/",
+        "language": "en",
+        "title": "Lubricant Supplier for Canada and the US | DUNE ENERGY GLOBAL",
+        "h1": "Automotive and industrial Lubricants",
+        "description": "Compare automotive and industrial Lubricants from DUNE. Request a quote for SINOPEC drums, IBC totes or bulk supply to a US or Canadian destination.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/aw-46/",
+          "https://energydune.com/products/sinopec/tulux-t700-15w-40/",
+          "https://energydune.com/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/sinopec/tulux-t700-15w-40/",
+        "language": "en",
+        "title": "SINOPEC TULUX T700 15W-40 Diesel Oil | API CK-4 | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC TULUX T700 E11/CK-4 15W-40",
+        "description": "Check API CK-4 and ACEA E11 specifications for SINOPEC TULUX T700 15W-40, compare 10W-30 and request a drum, IBC tote or bulk quote for Canada or the US.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/",
+          "https://energydune.com/guides/lubricant-selection/",
+          "https://energydune.com/products/sinopec/tulux-t700-10w-30/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/sinopec/aw-46/",
+        "language": "en",
+        "title": "SINOPEC AW 46 Hydraulic Oil | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC AW 46 (L-HM)",
+        "description": "Check SINOPEC AW 46 antiwear hydraulic oil against your pump requirements, compare L-HV 46 and request a drum quote and safety data sheet for Canada or the US.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/l-hv-46/",
+          "https://energydune.com/guides/lubricant-selection/",
+          "https://energydune.com/products/sinopec/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/heavy-duty-diesel-engine-oils/",
+        "language": "en",
+        "title": "Heavy-Duty Diesel Engine Oils | 15W-40 & 10W-30 | DUNE ENERGY GLOBAL",
+        "h1": "Heavy-duty diesel engine oils",
+        "description": "Compare SINOPEC TULUX T700 15W-40 and 10W-30 diesel oils for your fleet. Check API CK-4 requirements and request a quote for Canada or the US.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/tulux-t700-15w-40/",
+          "https://energydune.com/products/sinopec/tulux-t700-10w-30/",
+          "https://energydune.com/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/industrial-lubricants/",
+        "language": "en",
+        "title": "Industrial Lubricants and Hydraulic Oil | DUNE ENERGY GLOBAL",
+        "h1": "Industrial Lubricants",
+        "description": "Request industrial Lubricants for Canada or the US. Compare SINOPEC AW 46 and L-HV 46 hydraulic oil and check which ISO VG 46 specification to quote.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/aw-46/",
+          "https://energydune.com/products/sinopec/l-hv-46/",
+          "https://energydune.com/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/lubricating-greases/",
+        "language": "en",
+        "title": "Bearing Grease | EP Lithium NLGI 0, 1 & 2 | DUNE ENERGY GLOBAL",
+        "h1": "Lubricating greases",
+        "description": "Compare SINOPEC EP Lithium grease in NLGI 0, 1 and 2 for bearings or central lubrication. Request a cartridge or pail quote for Canada or the US.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/ep-lithium-0/",
+          "https://energydune.com/products/sinopec/ep-lithium-1/",
+          "https://energydune.com/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/guides/lubricant-selection/",
+        "language": "en",
+        "title": "How do SAE, ISO VG and NLGI grades differ? | DUNE ENERGY GLOBAL",
+        "h1": "How do SAE, ISO VG and NLGI grades differ?",
+        "description": "Compare SAE 5W-30 and 75W-90, ISO VG 46 and NLGI 2. See which grade describes engine oil, gear oil, industrial oil or grease and what to check in the manual.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/aw-46/",
+          "https://energydune.com/products/sinopec/tulux-t700-15w-40/",
+          "https://energydune.com/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/products/sinopec/to-4-30/",
+          "https://energydune.com/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "language": "fr",
+        "title": "Fournisseur de lubrifiants au Canada et aux États-Unis | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants automobiles et industriels",
+        "description": "Demandez un devis à DUNE pour des lubrifiants industriels ou automobiles au Canada et aux États-Unis. Comparez les grades SINOPEC et précisez le format.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/aw-46/",
+          "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/",
+          "https://energydune.com/fr/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/fr/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/",
+        "language": "fr",
+        "title": "SINOPEC TULUX T700 15W-40 | Huile diesel API CK-4 | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC TULUX T700 E11/CK-4 15W-40",
+        "description": "Vérifiez les normes API CK-4 et ACEA E11 de la TULUX T700 15W-40, comparez la 10W-30 et demandez un devis en fût, en GRV ou en vrac au Canada ou aux États-Unis.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/",
+          "https://energydune.com/fr/guides/lubricant-selection/",
+          "https://energydune.com/fr/products/sinopec/tulux-t700-10w-30/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/sinopec/aw-46/",
+        "language": "fr",
+        "title": "Huile hydraulique SINOPEC AW 46 | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC AW 46 (L-HM)",
+        "description": "Vérifiez si l’huile hydraulique antiusure SINOPEC AW 46 convient à votre pompe. Comparez la L-HV 46 et demandez un devis en fût avec la FDS en français.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/l-hv-46/",
+          "https://energydune.com/fr/guides/lubricant-selection/",
+          "https://energydune.com/fr/products/sinopec/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/",
+        "language": "fr",
+        "title": "Huiles diesel poids lourds | 15W-40 et 10W-30 | DUNE ENERGY GLOBAL",
+        "h1": "Huiles moteur diesel pour poids lourds",
+        "description": "Comparez les huiles diesel SINOPEC TULUX T700 15W-40 et 10W-30. Vérifiez la norme API CK-4 et demandez un devis pour le Canada ou les États-Unis.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/",
+          "https://energydune.com/fr/products/sinopec/tulux-t700-10w-30/",
+          "https://energydune.com/fr/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
+        "language": "fr",
+        "title": "Lubrifiants industriels et huiles hydrauliques | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants industriels",
+        "description": "Demandez un devis au Canada ou aux États-Unis. Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46 selon la classe et le grade ISO VG 46.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/aw-46/",
+          "https://energydune.com/fr/products/sinopec/l-hv-46/",
+          "https://energydune.com/fr/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/graisses-lubrifiantes/",
+        "language": "fr",
+        "title": "Graisses pour roulements | EP Lithium NLGI 0, 1 et 2 | DUNE ENERGY GLOBAL",
+        "h1": "Graisses lubrifiantes",
+        "description": "Comparez les graisses SINOPEC EP Lithium NLGI 0, 1 et 2 pour roulements et graissage centralisé. Demandez un devis en cartouches ou en seaux.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/ep-lithium-0/",
+          "https://energydune.com/fr/products/sinopec/ep-lithium-1/",
+          "https://energydune.com/fr/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/fr/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/",
+        "language": "fr",
+        "title": "Quelle différence entre SAE, ISO VG et NLGI ? | DUNE ENERGY GLOBAL",
+        "h1": "Quelle différence entre SAE, ISO VG et NLGI ?",
+        "description": "Comparez SAE 5W-30 et 75W-90, ISO VG 46 et NLGI 2. Distinguez la viscosité des huiles de la consistance des graisses et vérifiez les exigences du fabricant.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/aw-46/",
+          "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/",
+          "https://energydune.com/fr/products/sinopec/ep-lithium-2/",
+          "https://energydune.com/fr/products/sinopec/to-4-30/",
+          "https://energydune.com/fr/mail/"
+        ]
+      }
+    ]
   }
 ]
