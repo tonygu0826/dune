@@ -5,7 +5,7 @@ const enquiryTopics = __ENQUIRY_TOPICS__;
 const productChoices = __PRODUCT_CHOICES__;
 
 let language = document.documentElement.lang === 'fr' ? 'fr' : 'en';
-const pageParameters = new URLSearchParams(window.location.search);
+const pageParameters = window.duneQuote?.query || new URLSearchParams(window.location.search);
 const requestedLanguage = pageParameters.get('lang');
 
 const form = document.querySelector('#inquiry-form');
@@ -350,8 +350,8 @@ function initQuoteList() {
     const params = new URLSearchParams({ items: picked.join(',') });
     const other = language === 'fr' ? 'en' : 'fr';
     link.lang = link.hreflang = other;
-    link.href = url(other) + '?' + params;
-    history.replaceState(null, '', url(language) + '?' + params);
+    link.href = url(other) + '#' + params;
+    history.replaceState(null, '', url(language) + '#' + params);
     storeSelection();
     checkLength();
   }
@@ -533,12 +533,12 @@ function initProductEnquiry() {
     }
     const back = document.createElement('a');
     back.href = (language === 'fr' ? '/fr' : '') + '/products/sinopec/' + item.slug + '/'
-      + (choices.size ? '?' + choices : '');
+      + (choices.size ? '#' + choices : '');
     back.textContent = 'SINOPEC ' + item.reference;
     back.className = 'text-link';
     intro.replaceChildren(back);
     choices.set('item', item.slug);
-    link.href = base(other()) + '?' + choices;
+    link.href = duneQuote.carry(base(other()) + '#' + choices);
   }
   syncProductLinks();
   packaging.addEventListener('change', syncProductLinks);

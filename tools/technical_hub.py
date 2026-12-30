@@ -189,8 +189,38 @@ def library(lang, industrial):
     </section>'''
 
 
+# One public answer powers the guide and both knowledge feeds.
+BUYER = {
+    'en': {
+        'question': 'How do I request a quote by grade?',
+        'answer': 'For delivery in Canada or the United States, send DUNE the exact grade, quantity and packaging for each product, plus the delivery city and postal or ZIP code. Request the current product data sheet (PDS) and safety data sheet (SDS) for your destination. DUNE confirms availability by quotation.',
+    },
+    'fr': {
+        'question': 'Comment demander un devis par grade ?',
+        'answer': 'Pour une livraison au Canada ou aux États-Unis, indiquez à DUNE le grade exact, la quantité et le conditionnement de chaque produit, puis la ville et le code postal de livraison. Demandez la fiche technique et la fiche de données de sécurité (FDS) en vigueur pour votre destination. DUNE confirme la disponibilité par devis.',
+    },
+}
+
+# A short list of examples, never automatic equivalents based solely on viscosity.
+QUICK_GRADES = {
+    'aw-46': ('Hydraulic pump', 'Pompe hydraulique',
+              'Check for ISO VG 46 and class L-HM in the pump manual.',
+              'Vérifiez le grade ISO VG 46 et la classe L-HM dans le manuel de la pompe.'),
+    'tulux-t700-15w-40': ('Diesel engine', 'Moteur diesel',
+              'Check SAE 15W-40, API CK-4 and the engine maker’s requirements.',
+              'Vérifiez le grade SAE 15W-40, la catégorie API CK-4 et les exigences du motoriste.'),
+    'ep-lithium-2': ('Bearing', 'Roulement',
+              'Confirm NLGI 2, lithium thickener and compatibility with the grease in service.',
+              'Confirmez le grade NLGI 2, l’épaississant au lithium et la compatibilité avec la graisse en place.'),
+    'to-4-30': ('Power shift transmission', 'Transmission sous charge',
+              'Check the TO-4 specification and SAE 30 grade for this compartment.',
+              'Vérifiez que ce compartiment exige la norme TO-4 et le grade SAE 30.'),
+}
+
+
 def jump_links(lang):
     links = [('equipment', 'Equipment selector', 'Par équipement'),
+             ('quote-by-grade', 'Quote by grade', 'Devis par grade'),
              ('technical-library', 'Technical library', 'Bibliothèque'),
              ('grade-table', 'Grade systems', 'Grades'),
              ('grade-examples', 'Compare products', 'Comparatifs')]

@@ -162,7 +162,7 @@ for item in routes:
         assert len(targets) == len(expected_grades) and set(targets) == expected_grades, path
     if path == industrial:
         targets = doc.xpath('//*[@id="iso-vg-46"]//a/@href')
-        assert {brand_root + 'aw-46/', brand_root + 'l-hv-46/', prefix + '/mail/?items=aw-46%2Cl-hv-46'} <= set(targets), path
+        assert {brand_root + 'aw-46/', brand_root + 'l-hv-46/', prefix + '/mail/#items=aw-46%2Cl-hv-46'} <= set(targets), path
     if path in (guide, industrial):
         assert pillar + '#delivery-details' in doc.xpath('//article//a/@href'), path
     if path == guide:
@@ -180,7 +180,7 @@ for item in routes:
         section = 'delivery-details' if path == pillar else 'iso-vg-46'
         ids = 'aw-46,ep-lithium-2' if path == pillar else 'aw-46,l-hv-46'
         pairs = doc.xpath('//*[@id=$anchor]//a[@data-quote-link and @data-quote-include=$ids]', anchor=section, ids=ids)
-        assert len(pairs) == 1 and unquote(pairs[0].get('href')) == prefix + '/mail/?items=' + ids, path
+        assert len(pairs) == 1 and unquote(pairs[0].get('href')) == prefix + '/mail/#items=' + ids, path
     if path in (brand_root, pillar):
         assert industrial + '#iso-vg-46' in doc.xpath('//article//a/@href'), path
     if path in (guide, pillar, industrial):
@@ -211,9 +211,16 @@ for item in routes:
         parts = urlsplit(url)
         if parts.scheme or parts.netloc or not parts.path.startswith('/'):
             continue
+        # Quote state must not produce an indexable query permutation.
+        assert not {'items', 'quote'} & parse_qs(parts.query, keep_blank_values=True).keys(), (path, url)
         dest = target(unquote(parts.path))
         assert dest.exists(), (path, url)
         if parts.fragment and dest.suffix == '.html':
+            if parts.fragment.startswith('items='):
+                assert parts.path == prefix + '/mail/'
+                ids = parse_qs(parts.fragment, strict_parsing=True)['items']
+                assert len(ids) == 1 and ids[0] and set(ids[0].split(',')) <= set(doc.xpath('//script/@data-quote-ids')[0].split(',')), url
+                continue
             linked = html.parse(str(dest))
             assert linked.xpath('//*[@id=$identifier]', identifier=unquote(parts.fragment)), (path, url)
 
@@ -258,6 +265,13 @@ for lang in ('en', 'fr'):
         assert row.xpath('.//a[@download]/@href') == [f'/documents/sinopec/{slug}-{lang}.pdf']
         assert row.xpath('.//a[@data-compare]/@href') == [base + '#compare-' + product['family']]
         assert row.xpath('.//button[@data-pick=$slug and @data-add=$slug]', slug=slug)
+    shortcuts = guide.xpath('//*[@id="quote-by-grade"]//li[@data-grade-route]')
+    assert [row.get('data-grade-route') for row in shortcuts] == ['aw-46', 'tulux-t700-15w-40', 'ep-lithium-2', 'to-4-30']
+    for row in shortcuts:
+        slug = row.get('data-grade-route')
+        assert row.xpath('.//h3/a/@href') == [base + slug + '/']
+        assert row.xpath('.//a[@download]/@href') == [f'/documents/sinopec/{slug}-{lang}.pdf']
+        assert row.xpath('.//a[@data-quote-link and @data-quote-include=$slug]/@href', slug=slug) == [prefix + '/mail/#items=' + slug]
     examples = guide.xpath('//*[@id="grade-examples"]//a/@href')
     comparisons = {base + '#compare-' + product['family'] for product in products}
     assert sorted(examples) == sorted([*links, *comparisons]), lang
@@ -266,7 +280,7 @@ for lang in ('en', 'fr'):
     assert fleet.xpath('.//a[@href=$href]', href=base + 'tulux-t700-15w-40/'), lang
     assert fleet.xpath('.//a[@href=$href]', href=base + '#compare-diesel'), lang
     bundle, = fleet.xpath('.//a[@data-quote-link and @data-quote-include=$grades]', grades=grades)
-    assert unquote(bundle.get('href')) == prefix + '/mail/?items=' + grades, lang
+    assert unquote(bundle.get('href')) == prefix + '/mail/#items=' + grades, lang
     questions = set()
     assert catalogue.xpath('//button/@data-pick') == [p['slug'] for p in products]
     assert catalogue.xpath('//a[@data-review]/@href') == [prefix + '/mail/']
@@ -298,7 +312,7 @@ for lang in ('en', 'fr'):
         fields = detail.xpath('//form[@data-quote and @method="get" and @action=$mail]', mail=prefix + '/mail/')
         assert len(fields) == 1
         assert fields[0].xpath('.//*[@name="item"]/@value') == [product['slug']]
-        assert detail.xpath('//a[@data-many]/@href') == [prefix + '/mail/?items=' + product['slug']]
+        assert detail.xpath('//a[@data-many]/@href') == [prefix + '/mail/#items=' + product['slug']]
         assert set(fields[0].xpath('.//input/@name | .//select/@name')) == {'item', 'pack', 'pds', 'sds'}
         packs = ['cartridge'] if product['family'] == 'grease' else ['tote', 'bulk']
         assert fields[0].xpath('.//select[@name="pack"]/option/@value') == ['', 'pail', 'drum', *packs]

@@ -19,6 +19,7 @@ CHROMIUM = shutil.which('chromium') or shutil.which('chromium-browser')
 DOCS = ['TDS / PDS', 'SDS']
 MOCK = r"""
 (() => {
+  Object.defineProperty(navigator, 'doNotTrack', {value: '1'});
   const calls = [];
   const faults = [];
   Object.defineProperty(window, '__localMail', {value: {calls, faults}});
@@ -498,6 +499,7 @@ def run_delivery_shortcuts(page, origin, lang):
 
     page.goto(root + '/mail/')
     follow('[data-list-start] a')
+    loc('[data-add-product]').wait_for()
     check(loc('[data-list-start]').is_hidden(), 'starter still shown on active list')
     loc('[data-add-product]').select_option('aw-68')
     loc('[data-packaging]').select_option('drum')
@@ -521,6 +523,52 @@ def run_delivery_shortcuts(page, origin, lang):
     print(f'PASS {lang} guide, delivery anchors, quote list merge and shared URL')
 
 
+def run_clean_routes(page, origin, lang):
+    """Restore shared links, including with blocked storage, without crawlable selections."""
+    root = origin + ('/fr' if lang == 'fr' else '')
+    loc = page.locator
+
+    def clean(*ids):
+        check(page.evaluate("""() => [location, ...document.links].every(link => {
+            const u = new URL(link.href);
+            return !u.searchParams.has('items') && !u.searchParams.has('quote');
+        })"""), 'selection leaked into a query', page.url)
+        check(page.evaluate('duneQuote.current.ids') == list(ids), 'unexpected selection', page.url)
+
+    page.goto(root + '/products/sinopec/?items=aw-46%2Cinvalid%2Caw-46#compare-hydraulic')
+    clean('aw-46')
+    check(loc('#compare-hydraulic').evaluate('el=>el.open'), 'comparison anchor lost')
+    with page.expect_navigation(wait_until='load'):
+        loc('[data-keywords][href*="/ep-lithium-2/"]').click()
+    clean('aw-46')
+    check(loc('form[data-quote] [name=item]').input_value() == 'ep-lithium-2'
+          and not loc('form[data-quote] [name=items]').count(), 'GET fallback changed')
+    loc('[name=pack]').select_option('cartridge')
+    loc('[name=sds]').check()
+    with page.expect_navigation(wait_until='load') as ticket:
+        loc('form[data-quote] button[type=submit]').click()
+    check(not urlsplit(ticket.value.url).query, 'selection sent in GET')
+    clean('ep-lithium-2', 'aw-46')
+    check(loc('[data-packaging]').first.input_value() == 'cartridge' and loc('input[value=SDS]').is_checked(),
+          'initial pack or document preference lost')
+    loc('.quote-header').click()
+    check(urlsplit(page.url).fragment.startswith('items='), 'lost shareable link')
+    page.reload()
+    clean('ep-lithium-2', 'aw-46')
+    page.goto(root + '/products/sinopec/aw-32/#items=l-hv-32%2Caw-46')
+    clean('l-hv-32', 'aw-46')
+    loc('[data-quote-add]').click()
+    loc('[data-quote-add]').click()
+    page.reload()
+    clean('l-hv-32', 'aw-46')
+    with page.expect_navigation(wait_until='load') as single:
+        loc('form[data-quote] button[type=submit]').click()
+    check(parse_qs(urlsplit(single.value.url).query).get('item') == ['aw-32']
+          and loc('[data-quote-list]').is_hidden(), 'removed product re-added to list')
+    page.evaluate('duneQuote.save([])')
+    print('PASS', lang, 'clean links, fragment and legacy sharing, groups, preferences and removal')
+
+
 def run_list(page, origin, lang):
     """Exercise the real list controls, with the same fetch mock as a single enquiry."""
     prefix = '/fr/' if lang == 'fr' else '/'
@@ -541,7 +589,9 @@ def run_list(page, origin, lang):
     loc('[name=documents]').first.check()
     for _ in range(2):
         loc('[data-language-link]').click()
-        check(set(parse_qs(urlsplit(page.url).query)) == {'items'}, 'unexpected draft parameters')
+        route = urlsplit(page.url)
+        check(not route.query and parse_qs(route.fragment, keep_blank_values=True) == {
+            'items': [','.join(slug for slug, _, _ in selected)]}, 'unexpected draft parameters')
         check(loc('[name=email]').input_value() == 'buyer@example.invalid', 'draft lost')
     loc('[data-add-product]').select_option('aw-68')
     loc('[data-line="aw-68"] button').click()
@@ -594,7 +644,8 @@ def main():
                           '--disable-quic','--dns-prefetch-disable','--no-proxy-server',
                           '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
                 try:
-                    ctx = browser.new_context(accept_downloads=True, service_workers='block', reduced_motion='reduce')
+                    ctx = browser.new_context(accept_downloads=True, service_workers='block', reduced_motion='reduce',
+                                              extra_http_headers={'DNT': '1'})
                     ctx.route('**/*', only_local)
                     if hasattr(ctx,'route_web_socket'):
                         ctx.route_web_socket('**/*',lambda socket:socket.close())
@@ -611,6 +662,15 @@ def main():
                         run_navigation(page, origin, lang)
                         run_comparison(page, origin, lang)
                         run_delivery_shortcuts(page, origin, lang)
+                        run_clean_routes(page, origin, lang)
+                        blocked = ctx.new_page()
+                        blocked.on('pageerror', lambda exc: errors.append(str(exc)))
+                        blocked.add_init_script("""Object.defineProperty(window, 'sessionStorage', {
+                            get() { throw new DOMException('Unavailable', 'SecurityError') }
+                        })""")
+                        run_clean_routes(blocked, origin, lang)
+                        run_equipment(blocked, origin, lang, products)
+                        blocked.close()
                         run_list(page, origin, lang)
                         for record in products:
                             captured.append(run_one(page,origin,lang,record,trans[lang]))

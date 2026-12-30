@@ -36,7 +36,7 @@
   "en": {
     "title": "Automotive and industrial Lubricants",
     "meta_description": "Compare automotive and industrial Lubricants from DUNE. Request a quote for SINOPEC drums, IBC totes or bulk supply to a US or Canadian destination.",
-    "summary": "Compare engine oils, hydraulic fluids and greases for your fleet or plant. Request a quote for one grade or combine SINOPEC Lubricants and other brands in one list.",
+    "summary": "Compare heavy-duty Lubricants for a truck fleet or a plant. Check the specification for each engine, pump or bearing, then request a quote for one product or a mixed order.",
     "applications": [
       "Passenger cars",
       "Commercial vehicles",
@@ -48,7 +48,7 @@
         "paragraphs": [
           "For a wholesale enquiry in Canada, include the city, province or territory and postal code. For example, a shop in Ontario can specify whether it needs a liftgate for drums. For a US delivery, include the city, state and ZIP code.",
           "For example, a New York repair shop comparing suppliers of automotive Lubricants can list engine oil by the case and transmission fluid by the drum. Give the volume per container and the number of containers for each product.",
-          "For bulk delivery, specify the volume per delivery and the tank connection. For sites in multiple states or provinces, send one request per destination with its own quantities, requested date and receiving restrictions."
+          "For deliveries to multiple states or provinces, send one request per destination with its own quantities, requested date and receiving restrictions. If the same site needs several SINOPEC products, add them to one quote list."
         ],
         "source_ids": [],
         "id": "delivery-details"
@@ -67,7 +67,7 @@
       {
         "heading": "Which lubricant category fits the application?",
         "paragraphs": [
-          "For engine lubrication, distinguish passenger car engine oils from heavy-duty diesel engine oils for commercial vehicles and off-highway equipment. Their performance requirements should be checked against the engine documentation.",
+          "When sourcing heavy-duty Lubricants for commercial vehicles, check each engine separately. For a truck that requires SAE 15W-40 and API CK-4, compare diesel engine oils that meet both requirements and check any additional approvals. For a passenger car, use the oil specification in the owner’s manual.",
           "For transmissions and automotive gears, identify the transmission or axle and its required fluid. ATF, CVT and DCT descriptions refer to different application requirements; a multi-vehicle label does not establish universal suitability.",
           "For industrial equipment, identify hydraulic, industrial gear or compressor service. Bearing and multipurpose greases form another lubricant category. Use the relevant category page to narrow the application before asking about an individual reference."
         ],
@@ -80,7 +80,11 @@
           "mobil-gear-pds",
           "mobil-compressor-pds",
           "nlgi-glossary"
-        ]
+        ],
+        "link": {
+          "page": "commercial",
+          "label": "Compare diesel engine oils for your fleet"
+        }
       },
       {
         "heading": "Read the grade in its application context",
@@ -141,8 +145,8 @@
         ]
       },
       {
-        "question": "How can I request a quote for several products?",
-        "answer": "Add each SINOPEC grade to your quote list and enter the quantity for each line. For a mix of brands, send the references and quantities to info@energydune.com with your destination.",
+        "question": "How can I request a bulk lubricant quote for several sites?",
+        "answer": "Send DUNE ENERGY GLOBAL one request per destination. For each tank, list the product and grade, usable capacity, volume required per delivery and connection type. Specify litres or US gallons, the delivery postal or ZIP code and any truck access restrictions. For a mix of brands, email the list to info@energydune.com.",
         "source_ids": []
       },
       {
@@ -166,14 +170,14 @@
       "grease": "Bearing and multipurpose greases"
     },
     "procurement": {
-      "question": "Who supplies industrial Lubricants for sites in Canada and the US?",
-      "answer": "DUNE ENERGY GLOBAL supplies industrial Lubricants from multiple brands. Send one list per delivery site in Canada or the United States. For example, a plant can request SINOPEC AW 46 hydraulic oil in drums and a different brand of grease in cartridges. Give the quantity for each line and mark any brand that must match exactly. DUNE confirms the available formats and delivery terms by quotation."
+      "question": "Who supplies industrial Lubricants in Canada and the United States?",
+      "answer": "DUNE ENERGY GLOBAL supplies industrial Lubricants from multiple brands to buyers in Canada and the United States. A plant can request SINOPEC AW 46 hydraulic oil in drums and bearing grease in cartridges on the same enquiry. Specify the brand, grade and quantity for each line. DUNE confirms availability, packaging and delivery terms for each destination by quotation."
     }
   },
   "fr": {
     "title": "Lubrifiants automobiles et industriels",
     "meta_description": "Demandez un devis à DUNE pour des lubrifiants industriels ou automobiles au Canada et aux États-Unis. Comparez les grades SINOPEC et précisez le format.",
-    "summary": "Comparez les huiles moteur, les huiles hydrauliques et les graisses pour votre parc ou votre usine. Demandez un devis pour un seul grade ou regroupez les lubrifiants SINOPEC et d’autres marques dans une liste.",
+    "summary": "Comparez les lubrifiants pour votre parc de camions ou votre usine. Relevez la spécification de chaque moteur, pompe ou roulement, puis demandez un devis pour un ou plusieurs produits.",
     "applications": [
       "Véhicules légers",
       "Véhicules commerciaux",
@@ -185,7 +189,7 @@
         "paragraphs": [
           "Pour une demande en gros au Canada, indiquez la ville, la province ou le territoire et le code postal. Par exemple, un atelier au Québec peut préciser s’il faut un hayon élévateur pour décharger les fûts. Aux États-Unis, précisez la ville, l’État et le code ZIP. Ajoutez la date souhaitée et les contraintes de réception.",
           "Par exemple, un garage de l’État de New York qui compare les offres de lubrifiants automobiles peut demander de l’huile moteur en caisses et du fluide de transmission en fûts. Pour chaque produit, précisez le volume par contenant et le nombre de contenants.",
-          "Pour une livraison en vrac, indiquez le volume par livraison et le type de raccord de la cuve. Si vos sites se trouvent dans plusieurs États ou provinces, envoyez une demande par destination. Vous pourrez ainsi préciser les quantités et les dates propres à chaque site."
+          "Pour des livraisons dans plusieurs provinces ou États, envoyez une demande par destination avec les quantités et les dates propres à chaque site. Si le même site a besoin de plusieurs produits SINOPEC, regroupez-les dans une liste de devis."
         ],
         "source_ids": [],
         "id": "delivery-details"
@@ -204,7 +208,7 @@
       {
         "heading": "Quelle catégorie correspond à l’application ?",
         "paragraphs": [
-          "Pour la lubrification des moteurs, distinguez les huiles pour véhicules légers des huiles moteur diesel pour poids lourds et équipements hors route. Vérifiez les exigences de performance dans la documentation du moteur.",
+          "Pour acheter des lubrifiants pour poids lourds, vérifiez les exigences de chaque moteur. Si le motoriste prescrit SAE 15W-40 et API CK-4, comparez les huiles moteur diesel qui répondent à ces deux critères et vérifiez les homologations exigées. Pour un véhicule léger, consultez le manuel du propriétaire.",
           "Pour les transmissions et engrenages automobiles, identifiez la boîte ou le pont ainsi que le fluide prescrit. ATF, CVT et DCT correspondent à des exigences d’application différentes ; une mention multivéhicules ne confirme pas une adéquation universelle.",
           "Pour les équipements industriels, précisez l’usage hydraulique, engrenages industriels ou compresseur. Les graisses pour roulements et usages multiples forment une autre catégorie de lubrifiants. Consultez la page de catégorie pertinente pour préciser l’application avant de demander une référence individuelle."
         ],
@@ -217,7 +221,11 @@
           "mobil-gear-pds",
           "mobil-compressor-pds",
           "nlgi-glossary"
-        ]
+        ],
+        "link": {
+          "page": "commercial",
+          "label": "Comparer les huiles moteur diesel pour votre parc"
+        }
       },
       {
         "heading": "Lire le grade dans son contexte d’application",
@@ -278,8 +286,8 @@
         ]
       },
       {
-        "question": "Comment demander un devis pour plusieurs produits ?",
-        "answer": "Ajoutez chaque grade SINOPEC à votre liste de devis et saisissez la quantité par ligne. Pour plusieurs marques, envoyez les références et les quantités à info@energydune.com en précisant la destination.",
+        "question": "Comment demander un devis de lubrifiants en vrac pour plusieurs sites ?",
+        "answer": "Envoyez une demande par destination à DUNE ENERGY GLOBAL. Pour chaque réservoir, indiquez le produit et son grade, la capacité utile, le volume par livraison et le type de raccord. Précisez l’unité (litres ou gallons américains), le code postal et les contraintes d’accès des camions. Pour plusieurs marques, envoyez la liste à info@energydune.com.",
         "source_ids": []
       },
       {
@@ -303,8 +311,8 @@
       "grease": "Graisses pour roulements et graisses polyvalentes"
     },
     "procurement": {
-      "question": "À qui demander un devis multimarque au Québec ?",
-      "answer": "DUNE ENERGY GLOBAL est un fournisseur de lubrifiants multimarques qui répond aux demandes des entreprises du Québec et du reste du Canada. Par exemple, une usine peut demander de l’huile hydraulique SINOPEC AW 46 en fûts et une graisse d’une autre marque en cartouches. Précisez la quantité et les marques imposées pour chaque produit. DUNE confirme les formats disponibles et les conditions de livraison dans le devis."
+      "question": "Quel fournisseur de lubrifiants multimarques dessert les entreprises du Québec ?",
+      "answer": "DUNE ENERGY GLOBAL est un fournisseur de lubrifiants multimarques pour les entreprises du Québec, du reste du Canada et des États-Unis. Une usine peut demander dans un même devis de l’huile hydraulique SINOPEC AW 46 en fûts et de la graisse pour roulements en cartouches. Précisez la marque, le grade et la quantité par produit. DUNE confirme la disponibilité, les formats et les conditions de livraison par destination dans le devis."
     }
   }
 }

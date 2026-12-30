@@ -300,7 +300,7 @@ def page_shell(path, other, lang, title, description, heading, summary, body, cr
         document += f'<a class="button button-dark" href="{mail(lang)}">{e(COPY[lang]["startConversation"])}</a>'
     document += visual + '</header>'
     if path == hub.path(lang):
-        document += hub.selector(lang) + hub.library(lang, route(BY_ID['industrial'], lang))
+        document += hub.selector(lang) + grade_shortcuts(lang) + hub.library(lang, route(BY_ID['industrial'], lang))
     document += '<div class="content-layout"><article class="content-article">' + body + '</article>' + aside + '</div></main>' + footer(lang) + '</body></html>'
     register(path, other, lang, title, description, document, kind)
 
@@ -320,11 +320,34 @@ def product_directory(lang):
     return f'<section id="technical-summaries" class="content-section"><h2>{title}</h2><p>{summary}</p><ul>{"".join(rows)}</ul></section>'
 
 
-def quote_pair(lang, slugs, label):
-    """Offer the two references as additions to the buyer's current selection."""
+def quote_link(lang, slugs, label):
+    """Open the list with the specified grades, retaining earlier selections."""
     ids = ','.join(slugs)
-    href = mail(lang) + '?' + urlencode({'items': ids})
-    return f'<a href="{href}" data-quote-link data-quote-include="{ids}">{e(label)}</a>'
+    href = mail(lang) + '#' + urlencode({'items': ids})
+    accessible = f' aria-label="{e(label)} · {e(catalogue.short_name(catalogue.BY_SLUG[ids]))}"' if len(slugs) == 1 else ''
+    return f'<a href="{href}" data-quote-link data-quote-include="{ids}"{accessible}>{e(label)}</a>'
+
+
+def grade_shortcuts(lang):
+    """Buyers with a manual entry can skip the selector and keep earlier selections."""
+    fr = lang == 'fr'
+    copy = hub.BUYER[lang]
+    rows = []
+    for slug, labels in hub.QUICK_GRADES.items():
+        item = catalogue.BY_SLUG[slug]
+        name = e(catalogue.short_name(item))
+        details = catalogue.path(lang, item)
+        review = quote_link(lang, (slug,), 'Ajouter au devis' if fr else 'Add to quote')
+        pdf = 'Résumé PDF' if fr else 'PDF summary'
+        rows.append(
+            f'<li data-grade-route="{slug}"><div><span>{e(labels[int(fr)])}</span>'
+            f'<h3><a href="{details}">{name}</a></h3></div>'
+            f'<p>{e(labels[2 + int(fr)])}</p>'
+            f'<div class="hub-actions"><a href="{catalogue.sheet(lang, item)}" download '
+            f'aria-label="{pdf} · {name}">{pdf} ↓</a>{review}</div></li>')
+    return (f'<section class="hub-library grade-shortcuts" id="quote-by-grade" aria-labelledby="quote-guide-title">'
+            f'<h2 id="quote-guide-title">{e(copy["question"])}</h2><p class="hub-intro">{e(copy["answer"])}</p>'
+            f'<ul>{"".join(rows)}</ul></section>')
 
 
 def equipment_examples(lang):
@@ -377,7 +400,7 @@ def hydraulic_comparison(lang):
         label = 'indice de viscosité' if fr else 'viscosity index'
         rows.append(f'<li><a href="{catalogue.path(lang, item)}">{e(item["name"])}</a> · {e(item["standard"])} · {label} {e(item["values"][2])} (ASTM D2270, {e(item["issued"])}).</li>')
     action = 'Ajouter les deux huiles à la liste de devis' if fr else 'Add both oils to the quote list'
-    link = quote_pair(lang, ('aw-46', 'l-hv-46'), action)
+    link = quote_link(lang, ('aw-46', 'l-hv-46'), action)
     return (f'<section id="iso-vg-46" class="content-section"><h2>{heading}</h2><p>{intro}</p>'
             f'<ul>{"".join(rows)}</ul><p>{note}</p><p>{link}</p></section>')
 
@@ -528,7 +551,7 @@ def fleet_example(lang):
         label = 'Check the example product'
         compare = 'Compare 15W-40 and 10W-30'
         quote = 'Add both T700 grades to the quote'
-    pair = quote_pair(lang, (diesel['slug'], peer['slug']), quote)
+    pair = quote_link(lang, (diesel['slug'], peer['slug']), quote)
     return (f'<section class="content-section" id="fleet-oil"><h2>{heading}</h2>'
             f'<p>{car}</p><p>{truck} <a href="{catalogue.path(lang, diesel)}">{label} · {e(diesel["name"])}</a></p>'
             f'<p>{order}</p><div class="resource-links">'
@@ -584,6 +607,18 @@ def render_category_or_guide(page, lang):
         )
         body += f'<section class="content-section"><h2>{e(text["category_heading"])}</h2><ul>{choices}</ul></section>'
     elif text.get('applications'):
+        # Direct paths for buyers who already know the manual's required grade.
+        if page['id'] in ('commercial', 'grease'):
+            fr = lang == 'fr'
+            if page['id'] == 'commercial':
+                slug, label = 'tulux-t700-15w-40', ('Demander la 15W-40' if fr else 'Request 15W-40')
+                compare = 'Comparer 15W-40 et 10W-30' if fr else 'Compare 15W-40 and 10W-30'
+            else:
+                slug, label = 'ep-lithium-2', ('Demander la NLGI 2' if fr else 'Request NLGI 2')
+                compare = 'Comparer les grades NLGI 0, 1 et 2' if fr else 'Compare NLGI 0, 1 and 2'
+            product = catalogue.BY_SLUG[slug]
+            body += (f'<div class="resource-links"><a href="{catalogue.path(lang)}#compare-{product["family"]}">{compare}</a>'
+                     f'<a href="{catalogue.path(lang, product)}#request">{label}</a></div>')
         body += '<section class="content-section"><h2>' + e(ui['applications']) + '</h2><ul>' + ''.join('<li>' + e(item) + '</li>' for item in text['applications']) + '</ul></section>'
     if is_guide or is_pillar:
         href, label = grade_index_link(lang)
@@ -606,7 +641,7 @@ def render_category_or_guide(page, lang):
         if is_pillar and section.get('id') == 'delivery-details':
             example = ('Ajouter AW 46 et EP Lithium NLGI 2 à la liste' if lang == 'fr'
                        else 'Add AW 46 and EP Lithium NLGI 2 to the list')
-            pair = quote_pair(lang, ('aw-46', 'ep-lithium-2'), example)
+            pair = quote_link(lang, ('aw-46', 'ep-lithium-2'), example)
             body += (f'<div class="resource-links"><a href="{catalogue.path(lang)}" data-quote-link>'
                      f'{e(COPY[lang]["openGradeList"])}</a>{pair}</div>')
         if link := section.get('link'):
@@ -645,6 +680,8 @@ def render_category_or_guide(page, lang):
     elif is_guide:
         extra['mainEntity'] = {'@type': 'Article', '@id': absolute(path) + '#article', 'headline': text['title'], 'description': text['summary'], 'inLanguage': lang, 'datePublished': PUBLISHED, 'dateModified': updated, 'author': {'@id': absolute('/#organization')}, 'publisher': {'@id': absolute('/#organization')}, 'mainEntityOfPage': {'@id': absolute(path) + '#webpage'}}
         extra['mainEntity']['hasPart'] = [
+            {'@type': 'WebPageElement', 'name': hub.BUYER[lang]['question'], 'url': absolute(path) + '#quote-by-grade'},
+        ] + [
             {'@type': 'WebPageElement', 'name': topic[lang]['title'], 'url': absolute(path) + '#' + topic['id']}
             for topic in hub.TOPICS]
     else:

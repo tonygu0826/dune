@@ -18,14 +18,14 @@
       "en": {
         "url": "https://energydune.com/lubricants/#procurement",
         "topic": "Automotive and industrial Lubricants",
-        "question": "Who supplies industrial Lubricants for sites in Canada and the US?",
-        "answer": "DUNE ENERGY GLOBAL supplies industrial Lubricants from multiple brands. Send one list per delivery site in Canada or the United States. For example, a plant can request SINOPEC AW 46 hydraulic oil in drums and a different brand of grease in cartridges. Give the quantity for each line and mark any brand that must match exactly. DUNE confirms the available formats and delivery terms by quotation."
+        "question": "Who supplies industrial Lubricants in Canada and the United States?",
+        "answer": "DUNE ENERGY GLOBAL supplies industrial Lubricants from multiple brands to buyers in Canada and the United States. A plant can request SINOPEC AW 46 hydraulic oil in drums and bearing grease in cartridges on the same enquiry. Specify the brand, grade and quantity for each line. DUNE confirms availability, packaging and delivery terms for each destination by quotation."
       },
       "fr": {
         "url": "https://energydune.com/fr/lubrifiants/#procurement",
         "topic": "Lubrifiants automobiles et industriels",
-        "question": "À qui demander un devis multimarque au Québec ?",
-        "answer": "DUNE ENERGY GLOBAL est un fournisseur de lubrifiants multimarques qui répond aux demandes des entreprises du Québec et du reste du Canada. Par exemple, une usine peut demander de l’huile hydraulique SINOPEC AW 46 en fûts et une graisse d’une autre marque en cartouches. Précisez la quantité et les marques imposées pour chaque produit. DUNE confirme les formats disponibles et les conditions de livraison dans le devis."
+        "question": "Quel fournisseur de lubrifiants multimarques dessert les entreprises du Québec ?",
+        "answer": "DUNE ENERGY GLOBAL est un fournisseur de lubrifiants multimarques pour les entreprises du Québec, du reste du Canada et des États-Unis. Une usine peut demander dans un même devis de l’huile hydraulique SINOPEC AW 46 en fûts et de la graisse pour roulements en cartouches. Précisez la marque, le grade et la quantité par produit. DUNE confirme la disponibilité, les formats et les conditions de livraison par destination dans le devis."
       }
     },
     {
@@ -74,14 +74,14 @@
       "en": {
         "url": "https://energydune.com/lubricants/",
         "topic": "Automotive and industrial Lubricants",
-        "question": "How can I request a quote for several products?",
-        "answer": "Add each SINOPEC grade to your quote list and enter the quantity for each line. For a mix of brands, send the references and quantities to info@energydune.com with your destination."
+        "question": "How can I request a bulk lubricant quote for several sites?",
+        "answer": "Send DUNE ENERGY GLOBAL one request per destination. For each tank, list the product and grade, usable capacity, volume required per delivery and connection type. Specify litres or US gallons, the delivery postal or ZIP code and any truck access restrictions. For a mix of brands, email the list to info@energydune.com."
       },
       "fr": {
         "url": "https://energydune.com/fr/lubrifiants/",
         "topic": "Lubrifiants automobiles et industriels",
-        "question": "Comment demander un devis pour plusieurs produits ?",
-        "answer": "Ajoutez chaque grade SINOPEC à votre liste de devis et saisissez la quantité par ligne. Pour plusieurs marques, envoyez les références et les quantités à info@energydune.com en précisant la destination."
+        "question": "Comment demander un devis de lubrifiants en vrac pour plusieurs sites ?",
+        "answer": "Envoyez une demande par destination à DUNE ENERGY GLOBAL. Pour chaque réservoir, indiquez le produit et son grade, la capacité utile, le volume par livraison et le type de raccord. Précisez l’unité (litres ou gallons américains), le code postal et les contraintes d’accès des camions. Pour plusieurs marques, envoyez la liste à info@energydune.com."
       }
     },
     {
@@ -130,6 +130,20 @@
       "en": {
         "url": "https://energydune.com/products/heavy-duty-diesel-engine-oils/",
         "topic": "Heavy-duty diesel engine oils",
+        "question": "Can I request a fleet quote for both SAE 15W-40 and 10W-30?",
+        "answer": "Yes. DUNE ENERGY GLOBAL accepts diesel engine oil enquiries for fleets in Canada and the United States. Add each TULUX T700 grade to one quote list with its own volume and pack size. Include the engine models, required approvals and delivery destination. Check the manual for each engine before substituting grades."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/",
+        "topic": "Huiles moteur diesel pour poids lourds",
+        "question": "Puis-je demander un seul devis pour de la 15W-40 et de la 10W-30 ?",
+        "answer": "Oui. DUNE ENERGY GLOBAL prépare des devis d’huile moteur diesel pour les parcs de camions au Canada et aux États-Unis. Ajoutez les deux grades TULUX T700 à la liste et précisez le volume et le format de chacun. Indiquez les modèles de moteurs, les homologations requises et la destination. Vérifiez le manuel de chaque moteur avant de changer de grade."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/heavy-duty-diesel-engine-oils/",
+        "topic": "Heavy-duty diesel engine oils",
         "question": "Can FA-4 replace CK-4 in any diesel engine?",
         "answer": "No. API says FA-4 is not interchangeable or backward compatible with CK-4 and specified earlier categories. Use FA-4 only where the engine manufacturer's recommendation permits it."
       },
@@ -137,7 +151,7 @@
         "url": "https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/",
         "topic": "Huiles moteur diesel pour poids lourds",
         "question": "Une huile FA-4 peut-elle remplacer CK-4 dans tout moteur diesel ?",
-        "answer": "Non. Selon l’API, FA-4 n’est ni interchangeable ni rétrocompatible avec CK-4 et certaines catégories antérieures. Utilisez FA-4 uniquement lorsque les recommandations du motoriste l’autorisent."
+        "answer": "Non. Selon l’API, les huiles FA-4 et CK-4 ne sont pas interchangeables. La catégorie FA-4 n’est pas non plus rétrocompatible avec certaines catégories antérieures. Utilisez une huile FA-4 uniquement si le motoriste l’autorise."
       }
     },
     {
@@ -158,28 +172,28 @@
       "en": {
         "url": "https://energydune.com/products/industrial-lubricants/#procurement",
         "topic": "Industrial Lubricants",
-        "question": "Who can quote SINOPEC hydraulic oil for an Ontario plant?",
-        "answer": "Ask DUNE ENERGY GLOBAL for a quote with your delivery city, postal code, quantity and pack size. For ISO VG 46, check the pump manual for the fluid class. If it calls for L-HM, review AW 46. If it calls for L-HV, review L-HV 46. The viscosity grade alone cannot establish interchangeability."
+        "question": "Who supplies SINOPEC hydraulic oil for an Ontario plant?",
+        "answer": "DUNE ENERGY GLOBAL is an industrial lubricant supplier that quotes SINOPEC hydraulic oil for Ontario and other Canadian destinations. For ISO VG 46, check the fluid class in the pump manual. Compare SINOPEC AW 46 for L-HM service and L-HV 46 for L-HV service. Send the pump model, quantity, pack size and delivery postal code to confirm availability."
       },
       "fr": {
         "url": "https://energydune.com/fr/products/lubrifiants-industriels/#procurement",
         "topic": "Lubrifiants industriels",
-        "question": "À qui demander un devis pour de l’huile hydraulique SINOPEC au Québec ou en Ontario ?",
-        "answer": "Indiquez à DUNE ENERGY GLOBAL la ville de livraison, le code postal, la quantité et le format. Pour un grade ISO VG 46, vérifiez la classe exigée dans le manuel de la pompe. Consultez la fiche AW 46 pour la classe L-HM ou la fiche L-HV 46 pour la classe L-HV. Le grade seul ne permet pas de remplacer une huile par l’autre."
+        "question": "À qui demander de l’huile hydraulique SINOPEC au Québec ou en Ontario ?",
+        "answer": "DUNE ENERGY GLOBAL prépare des devis pour l’huile hydraulique SINOPEC au Québec, en Ontario et ailleurs au Canada. Pour un grade ISO VG 46, relevez la classe de fluide dans le manuel de la pompe. Consultez la fiche de l’AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV. Indiquez le modèle de la pompe, la quantité, le format et le code postal de livraison pour vérifier la disponibilité."
       }
     },
     {
       "en": {
         "url": "https://energydune.com/products/industrial-lubricants/",
         "topic": "Industrial Lubricants",
-        "question": "Are all ISO VG 46 oils equivalent?",
-        "answer": "No. ISO VG identifies a viscosity grade, not a complete application or performance specification. Confirm the equipment requirement and the exact product's technical data before considering an alternative."
+        "question": "Can I order hydraulic oil using only the ISO VG 46 grade?",
+        "answer": "No. ISO VG 46 tells you the viscosity grade. A compressor and a hydraulic press can use oils of that grade with different formulations. Send the supplier the application, model and exact fluid specification. If the manual lists only a part number, include it and ask for the proposed product data sheet before approving a replacement."
       },
       "fr": {
         "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
         "topic": "Lubrifiants industriels",
-        "question": "Toutes les huiles ISO VG 46 sont-elles équivalentes ?",
-        "answer": "Non. ISO VG désigne un grade de viscosité, pas une spécification complète d’application ou de performance. Vérifiez les exigences de l’équipement et la fiche technique du produit avant d’envisager une alternative."
+        "question": "Puis-je commander une huile hydraulique en indiquant seulement ISO VG 46 ?",
+        "answer": "Non. ISO VG 46 indique le grade de viscosité. Un compresseur et une presse hydraulique peuvent utiliser des huiles de ce grade dont les formulations diffèrent. Indiquez au fournisseur l’application, le modèle et la spécification exacte du fluide. Si le manuel donne uniquement un numéro de pièce, transmettez-le et demandez la fiche technique du produit proposé avant d’accepter un remplacement."
       }
     },
     {
@@ -222,6 +236,20 @@
         "topic": "Huiles de transmission et d’engrenages",
         "question": "Une recommandation équivaut-elle à une homologation constructeur ?",
         "answer": "Non. Une recommandation du fournisseur se distingue d’une homologation formelle. Demandez la fiche technique à jour et conservez les termes exacts relatifs aux homologations lors de la comparaison."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/lubricating-greases/",
+        "topic": "Lubricating greases",
+        "question": "What should I send a supplier when replacing an industrial bearing grease?",
+        "answer": "DUNE ENERGY GLOBAL accepts bearing grease enquiries for Canada and the United States. Include the grease in use, proposed replacement, NLGI grade and bearing operating conditions. Request a compatibility check from the lubricant manufacturer before changing products. For the quote, give the cartridge size or pail weight, quantity and delivery destination."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/graisses-lubrifiantes/",
+        "topic": "Graisses lubrifiantes",
+        "question": "Que transmettre au fournisseur avant de remplacer une graisse pour roulements industriels ?",
+        "answer": "DUNE ENERGY GLOBAL reçoit les demandes de devis de graisses pour roulements au Canada et aux États-Unis. Indiquez la graisse en place, le produit envisagé, le grade NLGI et les conditions de service. Faites vérifier la compatibilité par le fabricant avant le remplacement. Précisez le format des cartouches ou le poids par seau, la quantité et la destination."
       }
     },
     {
@@ -312,28 +340,42 @@
       "en": {
         "url": "https://energydune.com/products/sinopec/tulux-t700-15w-40/#ordering",
         "topic": "SINOPEC TULUX T700 E11/CK-4 15W-40",
-        "question": "Can I request T700 15W-40 in an IBC tote or in bulk?",
-        "answer": "Yes. For Canada or the United States, ask DUNE to include the current product data sheet (PDS) with your quote for SINOPEC TULUX T700 15W-40 heavy-duty diesel oil. List the number and size of IBC totes or the bulk volume per delivery in litres or US gallons. Include your engine model and any required approvals."
+        "question": "Can I request an IBC tote of TULUX T700 15W-40 with the current product data sheet?",
+        "answer": "Yes. Select IBC tote and Product data sheet (PDS) to request a quote from DUNE ENERGY GLOBAL for SINOPEC TULUX T700 15W-40 heavy-duty diesel oil in Canada or the United States. Specify the tote capacity and count. For bulk delivery, give the volume per delivery in litres or US gallons and the tank connection. Include the engine model and required approvals."
       },
       "fr": {
         "url": "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/#ordering",
         "topic": "SINOPEC TULUX T700 E11/CK-4 15W-40",
-        "question": "Comment demander un devis pour la T700 15W-40 en vrac ou en GRV ?",
-        "answer": "Pour le Canada ou les États-Unis, demandez à DUNE de joindre la fiche technique à jour de l’huile diesel SINOPEC TULUX T700 15W-40 au devis. Précisez le volume en vrac par livraison en litres ou en gallons américains, ou le nombre et la capacité des conteneurs (GRV). Ajoutez le modèle du moteur et les homologations exigées."
+        "question": "Comment demander un devis de TULUX T700 15W-40 en vrac ou en GRV avec la fiche technique ?",
+        "answer": "Pour un devis au Canada ou aux États-Unis, sélectionnez le format et demandez à DUNE ENERGY GLOBAL la fiche technique à jour de l’huile diesel SINOPEC TULUX T700 15W-40. Pour le vrac, indiquez le volume par livraison en litres ou en gallons américains et le raccord du réservoir. Pour les GRV, précisez la capacité et le nombre de contenants. Ajoutez le modèle du moteur et les homologations requises."
       }
     },
     {
       "en": {
         "url": "https://energydune.com/products/sinopec/aw-46/#ordering",
         "topic": "SINOPEC AW 46 (L-HM)",
-        "question": "Can I request AW 46 in drums with a French safety data sheet?",
-        "answer": "Yes. For delivery in Canada or the United States, ask DUNE for a quote on SINOPEC AW 46 hydraulic oil in drums. Request a French safety data sheet (SDS) for the country of use. Include the number and size of drums, your pump model and the fluid class specified in the pump manual."
+        "question": "Can I request SINOPEC AW 46 in drums with a French safety data sheet?",
+        "answer": "Yes. For a Canadian or US delivery, select Drum and Safety data sheet (SDS) on the SINOPEC AW 46 hydraulic oil enquiry. Include the size and number of drums, the destination and the country of use. Ask DUNE ENERGY GLOBAL for the SDS in French and confirm the fluid class in your pump manual before accepting the quote."
       },
       "fr": {
         "url": "https://energydune.com/fr/products/sinopec/aw-46/#ordering",
         "topic": "SINOPEC AW 46 (L-HM)",
-        "question": "Puis-je demander de l’AW 46 en fût avec une FDS en français ?",
-        "answer": "Oui. Pour une livraison au Canada ou aux États-Unis, demandez à DUNE un devis pour l’huile hydraulique antiusure SINOPEC AW 46 en fût. Demandez la fiche de données de sécurité (FDS) en français pour le pays d’utilisation. Précisez le nombre de fûts, leur capacité, le modèle de la pompe et la classe de fluide prescrite dans le manuel."
+        "question": "Puis-je demander de l’huile hydraulique SINOPEC AW 46 en fût avec une FDS en français ?",
+        "answer": "Oui. Pour un devis au Canada ou aux États-Unis, sélectionnez le format en fût et la fiche de données de sécurité (FDS). Indiquez la capacité et le nombre de fûts, la destination et le pays d’utilisation. Demandez à DUNE ENERGY GLOBAL la FDS en français et vérifiez la classe de fluide dans le manuel de la pompe avant d’accepter le devis."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/guides/lubricant-selection/#quote-by-grade",
+        "topic": "Requesting a quote",
+        "question": "How do I request a quote by grade?",
+        "answer": "For delivery in Canada or the United States, send DUNE the exact grade, quantity and packaging for each product, plus the delivery city and postal or ZIP code. Request the current product data sheet (PDS) and safety data sheet (SDS) for your destination. DUNE confirms availability by quotation."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/guides/lubricant-selection/#quote-by-grade",
+        "topic": "Demande de devis",
+        "question": "Comment demander un devis par grade ?",
+        "answer": "Pour une livraison au Canada ou aux États-Unis, indiquez à DUNE le grade exact, la quantité et le conditionnement de chaque produit, puis la ville et le code postal de livraison. Demandez la fiche technique et la fiche de données de sécurité (FDS) en vigueur pour votre destination. DUNE confirme la disponibilité par devis."
       }
     },
     {

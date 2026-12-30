@@ -299,8 +299,8 @@
       ],
       "en": {
         "title": "Heavy-duty diesel engine oils",
-        "meta_description": "Request heavy-duty diesel engine oils for commercial vehicles and off-highway equipment. Specify the engine, SAE grade, API category and OEM requirements.",
-        "summary": "Heavy-duty diesel engine-oil enquiries need more than a viscosity grade. DUNE ENERGY GLOBAL accepts requests for commercial vehicles and off-highway equipment using the engine requirement, preferred product and purchasing details. Identify the engine and any emissions-system requirements so the enquiry describes the intended application clearly.",
+        "meta_description": "Compare SINOPEC TULUX T700 15W-40 and 10W-30 diesel oils for your fleet. Check API CK-4 requirements and request a quote for Canada or the US.",
+        "summary": "For a commercial fleet, match each truck or piece of off-highway equipment to the diesel engine oil specification in its manual. Compare SINOPEC TULUX T700 15W-40 and 10W-30 against the required SAE grade, API category and emissions system requirements.",
         "applications": [
           "Commercial vehicle engines",
           "Off-highway equipment engines"
@@ -317,9 +317,9 @@
             ]
           },
           {
-            "heading": "Do not assume every diesel category substitutes",
+            "heading": "Can two trucks use oil from the same drum?",
             "paragraphs": [
-              "API explicitly states that FA-4 oils are not interchangeable or backward compatible with CK-4 and the earlier diesel categories listed in its guidance. This is a useful reminder to follow the engine manufacturer's recommendation rather than select by a newer-looking category name. Requested service intervals should also follow the engine and operating conditions, not a general sales description."
+              "Use a common drum only if the oil meets all requirements for both engines, including their emissions systems. If one manual calls for API CK-4 and the other permits FA-4, check which categories each engine accepts. Keep separate stocks when the engines require different oils and label each drum with the trucks it serves."
             ],
             "source_ids": [
               "api-oil-categories"
@@ -329,7 +329,7 @@
             "id": "fleet-order",
             "heading": "How much diesel engine oil should a fleet request?",
             "paragraphs": [
-              "For a truck fleet in Laval, group the trucks due for service by engine model and oil specification. For each group, multiply the refill volume for an oil and filter change by the number of trucks. List any extra oil for top-ups separately.",
+              "For a truck fleet in Laval, group the trucks due for service by engine model and oil specification. If six trucks each take 30 L for an oil and filter change, request 180 L for those services. List any extra oil for top-ups separately.",
               "If you also manage depots in Alberta and Texas, check the engine manufacturer’s viscosity chart against the starting temperatures at each depot. Give the grade and quantity for each destination."
             ],
             "source_ids": []
@@ -345,6 +345,11 @@
           "Quantity, packaging, destination and documents required."
         ],
         "faqs": [
+          {
+            "question": "Can I request a fleet quote for both SAE 15W-40 and 10W-30?",
+            "answer": "Yes. DUNE ENERGY GLOBAL accepts diesel engine oil enquiries for fleets in Canada and the United States. Add each TULUX T700 grade to one quote list with its own volume and pack size. Include the engine models, required approvals and delivery destination. Check the manual for each engine before substituting grades.",
+            "source_ids": []
+          },
           {
             "question": "Can FA-4 replace CK-4 in any diesel engine?",
             "answer": "No. API says FA-4 is not interchangeable or backward compatible with CK-4 and specified earlier categories. Use FA-4 only where the engine manufacturer's recommendation permits it.",
@@ -366,12 +371,13 @@
           "text": "Send the engine requirement and purchasing details to info@energydune.com. Availability and specifications are confirmed by quotation.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "For a fleet, group engines by their oil requirements and give the quantity needed for each SAE grade."
+        "enquiry_tip": "For a fleet, group engines by their oil requirements and give the quantity needed for each SAE grade.",
+        "search_title": "Heavy-Duty Diesel Engine Oils | 15W-40 & 10W-30"
       },
       "fr": {
         "title": "Huiles moteur diesel pour poids lourds",
-        "meta_description": "Demandez des huiles moteur diesel pour véhicules commerciaux et équipements hors route. Précisez moteur, grade SAE, catégorie API et exigences constructeur.",
-        "summary": "Une demande d’huile moteur diesel pour poids lourds nécessite plus qu’un grade de viscosité. DUNE ENERGY GLOBAL reçoit les demandes pour véhicules commerciaux et équipements hors route selon les exigences du moteur, le produit souhaité et les détails d’achat. Identifiez le moteur et les exigences de traitement des émissions pour décrire précisément l’application.",
+        "meta_description": "Comparez les huiles diesel SINOPEC TULUX T700 15W-40 et 10W-30. Vérifiez la norme API CK-4 et demandez un devis pour le Canada ou les États-Unis.",
+        "summary": "Pour chaque camion ou engin hors route de votre parc, relevez la spécification de l’huile moteur diesel dans le manuel. Comparez les huiles SINOPEC TULUX T700 15W-40 et 10W-30 selon le grade SAE, la catégorie API et les exigences du système antipollution.",
         "applications": [
           "Moteurs de véhicules commerciaux",
           "Moteurs d’équipements hors route"
@@ -388,9 +394,9 @@
             ]
           },
           {
-            "heading": "Ne pas présumer l’interchangeabilité",
+            "heading": "Peut-on utiliser le même fût d’huile pour deux camions ?",
             "paragraphs": [
-              "L’API précise que les huiles FA-4 ne sont ni interchangeables ni rétrocompatibles avec CK-4 et les catégories diesel antérieures citées dans ses recommandations. Suivez donc les indications du motoriste plutôt qu’une catégorie paraissant plus récente. L’intervalle de vidange doit également correspondre au moteur et aux conditions de service, pas à une description commerciale générale."
+              "Oui, si l’huile répond à toutes les exigences des deux moteurs et de leurs systèmes antipollution. Si un manuel prescrit la catégorie API CK-4 et que l’autre autorise la FA-4, relevez les catégories admises pour chacun. Si les moteurs exigent des huiles différentes, séparez les fûts et indiquez sur chacun les camions auxquels il est destiné."
             ],
             "source_ids": [
               "api-oil-categories"
@@ -400,7 +406,7 @@
             "id": "fleet-order",
             "heading": "Quelle quantité d’huile moteur prévoir pour un parc de camions ?",
             "paragraphs": [
-              "Pour un parc de camions à Laval, regroupez les véhicules à entretenir par modèle de moteur et par spécification d’huile. Pour chaque groupe, multipliez le volume prévu pour une vidange avec changement de filtre par le nombre de camions. Comptez séparément les réserves pour les appoints.",
+              "Pour un parc de camions à Laval, regroupez les véhicules à entretenir par modèle de moteur et par spécification d’huile. Si la vidange avec changement de filtre exige 30 L par camion, prévoyez 180 L pour six camions. Comptez séparément les réserves pour les appoints.",
               "Si vous gérez aussi des dépôts en Alberta et au Texas, consultez le tableau de viscosité du motoriste en fonction des températures de démarrage de chaque site. Précisez le grade et la quantité par destination."
             ],
             "source_ids": []
@@ -417,8 +423,13 @@
         ],
         "faqs": [
           {
+            "question": "Puis-je demander un seul devis pour de la 15W-40 et de la 10W-30 ?",
+            "answer": "Oui. DUNE ENERGY GLOBAL prépare des devis d’huile moteur diesel pour les parcs de camions au Canada et aux États-Unis. Ajoutez les deux grades TULUX T700 à la liste et précisez le volume et le format de chacun. Indiquez les modèles de moteurs, les homologations requises et la destination. Vérifiez le manuel de chaque moteur avant de changer de grade.",
+            "source_ids": []
+          },
+          {
             "question": "Une huile FA-4 peut-elle remplacer CK-4 dans tout moteur diesel ?",
-            "answer": "Non. Selon l’API, FA-4 n’est ni interchangeable ni rétrocompatible avec CK-4 et certaines catégories antérieures. Utilisez FA-4 uniquement lorsque les recommandations du motoriste l’autorisent.",
+            "answer": "Non. Selon l’API, les huiles FA-4 et CK-4 ne sont pas interchangeables. La catégorie FA-4 n’est pas non plus rétrocompatible avec certaines catégories antérieures. Utilisez une huile FA-4 uniquement si le motoriste l’autorise.",
             "source_ids": [
               "api-oil-categories"
             ]
@@ -437,7 +448,8 @@
           "text": "Envoyez les exigences moteur et les détails d’achat à info@energydune.com. Disponibilité et spécifications sont confirmées par devis.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Pour un parc de véhicules, regroupez les moteurs qui exigent la même huile et précisez la quantité par grade SAE."
+        "enquiry_tip": "Pour un parc de véhicules, regroupez les moteurs qui exigent la même huile et précisez la quantité par grade SAE.",
+        "search_title": "Huiles diesel poids lourds | 15W-40 et 10W-30"
       }
     },
     {
@@ -530,8 +542,8 @@
         ],
         "faqs": [
           {
-            "question": "Are all ISO VG 46 oils equivalent?",
-            "answer": "No. ISO VG identifies a viscosity grade, not a complete application or performance specification. Confirm the equipment requirement and the exact product's technical data before considering an alternative.",
+            "question": "Can I order hydraulic oil using only the ISO VG 46 grade?",
+            "answer": "No. ISO VG 46 tells you the viscosity grade. A compressor and a hydraulic press can use oils of that grade with different formulations. Send the supplier the application, model and exact fluid specification. If the manual lists only a part number, include it and ask for the proposed product data sheet before approving a replacement.",
             "source_ids": [
               "mobil-gear-pds",
               "mobil-compressor-pds"
@@ -551,7 +563,7 @@
           "email": "info@energydune.com"
         },
         "search_title": "Industrial Lubricants and Hydraulic Oil",
-        "enquiry_tip": "For hydraulic, gear or compressor oil, pair the ISO VG grade with the equipment model and the specification in its manual.",
+        "enquiry_tip": "For a US site, include the ZIP code and volume in US gallons or litres. For Canada, give the postal code and document language. List each oil separately with its ISO VG grade and equipment model.",
         "buyer_request": {
           "id": "air-compressor",
           "heading": "How do I specify air compressor oil?",
@@ -564,8 +576,8 @@
           ]
         },
         "procurement": {
-          "question": "Who can quote SINOPEC hydraulic oil for an Ontario plant?",
-          "answer": "Ask DUNE ENERGY GLOBAL for a quote with your delivery city, postal code, quantity and pack size. For ISO VG 46, check the pump manual for the fluid class. If it calls for L-HM, review AW 46. If it calls for L-HV, review L-HV 46. The viscosity grade alone cannot establish interchangeability."
+          "question": "Who supplies SINOPEC hydraulic oil for an Ontario plant?",
+          "answer": "DUNE ENERGY GLOBAL is an industrial lubricant supplier that quotes SINOPEC hydraulic oil for Ontario and other Canadian destinations. For ISO VG 46, check the fluid class in the pump manual. Compare SINOPEC AW 46 for L-HM service and L-HV 46 for L-HV service. Send the pump model, quantity, pack size and delivery postal code to confirm availability."
         }
       },
       "fr": {
@@ -640,8 +652,8 @@
         ],
         "faqs": [
           {
-            "question": "Toutes les huiles ISO VG 46 sont-elles équivalentes ?",
-            "answer": "Non. ISO VG désigne un grade de viscosité, pas une spécification complète d’application ou de performance. Vérifiez les exigences de l’équipement et la fiche technique du produit avant d’envisager une alternative.",
+            "question": "Puis-je commander une huile hydraulique en indiquant seulement ISO VG 46 ?",
+            "answer": "Non. ISO VG 46 indique le grade de viscosité. Un compresseur et une presse hydraulique peuvent utiliser des huiles de ce grade dont les formulations diffèrent. Indiquez au fournisseur l’application, le modèle et la spécification exacte du fluide. Si le manuel donne uniquement un numéro de pièce, transmettez-le et demandez la fiche technique du produit proposé avant d’accepter un remplacement.",
             "source_ids": [
               "mobil-gear-pds",
               "mobil-compressor-pds"
@@ -661,7 +673,7 @@
           "email": "info@energydune.com"
         },
         "search_title": "Lubrifiants industriels et huiles hydrauliques",
-        "enquiry_tip": "Pour une huile hydraulique, de réducteur ou de compresseur, indiquez le grade ISO VG, le modèle de la machine et la norme du manuel.",
+        "enquiry_tip": "Au Canada, indiquez le code postal et la langue souhaitée pour les fiches. Aux États-Unis, précisez le code ZIP et le volume en gallons américains ou en litres. Pour chaque huile, ajoutez le grade ISO VG et le modèle de l’équipement.",
         "buyer_request": {
           "id": "air-compressor",
           "heading": "Quelle huile demander pour un compresseur d’air ?",
@@ -674,8 +686,8 @@
           ]
         },
         "procurement": {
-          "question": "À qui demander un devis pour de l’huile hydraulique SINOPEC au Québec ou en Ontario ?",
-          "answer": "Indiquez à DUNE ENERGY GLOBAL la ville de livraison, le code postal, la quantité et le format. Pour un grade ISO VG 46, vérifiez la classe exigée dans le manuel de la pompe. Consultez la fiche AW 46 pour la classe L-HM ou la fiche L-HV 46 pour la classe L-HV. Le grade seul ne permet pas de remplacer une huile par l’autre."
+          "question": "À qui demander de l’huile hydraulique SINOPEC au Québec ou en Ontario ?",
+          "answer": "DUNE ENERGY GLOBAL prépare des devis pour l’huile hydraulique SINOPEC au Québec, en Ontario et ailleurs au Canada. Pour un grade ISO VG 46, relevez la classe de fluide dans le manuel de la pompe. Consultez la fiche de l’AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV. Indiquez le modèle de la pompe, la quantité, le format et le code postal de livraison pour vérifier la disponibilité."
         }
       }
     },
@@ -881,8 +893,8 @@
       ],
       "en": {
         "title": "Lubricating greases",
-        "meta_description": "Request bearing and multipurpose greases by NLGI consistency, application and equipment requirement. Include the existing grease, quantity and destination.",
-        "summary": "DUNE ENERGY GLOBAL accepts enquiries for bearing and multipurpose greases in industrial and commercial applications. A useful grease request combines consistency, equipment and operating conditions. If you are replacing a product, identify the existing grease as well as the proposed reference so compatibility can be considered.",
+        "meta_description": "Compare SINOPEC EP Lithium grease in NLGI 0, 1 and 2 for bearings or central lubrication. Request a cartridge or pail quote for Canada or the US.",
+        "summary": "Compare SINOPEC EP Lithium NLGI 0, 1 and 2 for industrial bearings and central lubrication systems. Before replacing a grease, check the specified consistency, operating temperature and compatibility with the grease in service.",
         "applications": [
           "Bearings",
           "Multipurpose lubrication",
@@ -892,7 +904,7 @@
           {
             "heading": "NLGI describes consistency",
             "paragraphs": [
-              "The NLGI grade classifies grease consistency using worked penetration. It is not the viscosity grade of the base oil, nor a complete measure of performance. Two NLGI 2 greases can differ in base-oil viscosity, thickener, water resistance and intended service. Choose the required grade from the equipment or lubrication-system specification rather than assuming one consistency suits every application."
+              "Among NLGI 0, 1 and 2 greases, grade 0 is the softest and grade 2 the firmest. NLGI classifies consistency using worked penetration. Two NLGI 2 greases can differ in base-oil viscosity, thickener, water resistance and intended service. Use the grade specified for the bearing and check whether the pump can deliver it at the lowest operating temperature."
             ],
             "source_ids": [
               "nlgi-glossary"
@@ -947,6 +959,11 @@
         ],
         "faqs": [
           {
+            "question": "What should I send a supplier when replacing an industrial bearing grease?",
+            "answer": "DUNE ENERGY GLOBAL accepts bearing grease enquiries for Canada and the United States. Include the grease in use, proposed replacement, NLGI grade and bearing operating conditions. Request a compatibility check from the lubricant manufacturer before changing products. For the quote, give the cartridge size or pail weight, quantity and delivery destination.",
+            "source_ids": []
+          },
+          {
             "question": "Does NLGI 2 mean a grease has the right oil viscosity?",
             "answer": "No. NLGI 2 is a consistency grade. Check the grease's base-oil viscosity and application requirements separately in the product's technical information.",
             "source_ids": [
@@ -976,12 +993,13 @@
           "topics": [
             "central-grease"
           ]
-        }
+        },
+        "search_title": "Bearing Grease | EP Lithium NLGI 0, 1 & 2"
       },
       "fr": {
         "title": "Graisses lubrifiantes",
-        "meta_description": "Demandez des graisses pour roulements et usages multiples selon la consistance NLGI et l’équipement. Précisez produit en place, quantité et destination.",
-        "summary": "DUNE ENERGY GLOBAL reçoit les demandes de graisses pour roulements et usages multiples, pour applications industrielles et commerciales. Une demande utile associe consistance, équipement et conditions de service. En cas de remplacement, indiquez la graisse en place ainsi que la référence proposée pour permettre l’examen de la compatibilité.",
+        "meta_description": "Comparez les graisses SINOPEC EP Lithium NLGI 0, 1 et 2 pour roulements et graissage centralisé. Demandez un devis en cartouches ou en seaux.",
+        "summary": "Comparez les graisses SINOPEC EP Lithium NLGI 0, 1 et 2 pour les roulements industriels et le graissage centralisé. Avant tout remplacement, vérifiez la consistance prescrite, la température de service et la compatibilité avec la graisse en place.",
         "applications": [
           "Roulements",
           "Graissage polyvalent",
@@ -991,7 +1009,7 @@
           {
             "heading": "NLGI décrit la consistance",
             "paragraphs": [
-              "Le grade NLGI classe la consistance des graisses selon leur pénétration après malaxage. Il ne décrit ni la viscosité de l’huile de base ni l’ensemble des performances. Deux graisses NLGI 2 peuvent différer par leur huile de base, épaississant, résistance à l’eau et usage prévu. Retenez le grade exigé par l’équipement ou le système de graissage, sans supposer qu’une même consistance convient à toutes les applications."
+              "Parmi les graisses NLGI 0, 1 et 2, le grade 0 est le plus mou et le grade 2 le plus ferme. Le classement NLGI indique la consistance selon la pénétration après malaxage. Deux graisses NLGI 2 peuvent différer par la viscosité de l’huile de base, l’épaississant et la résistance à l’eau. Vérifiez le grade prescrit pour le roulement et la pompabilité à la température minimale de service."
             ],
             "source_ids": [
               "nlgi-glossary"
@@ -1046,6 +1064,11 @@
         ],
         "faqs": [
           {
+            "question": "Que transmettre au fournisseur avant de remplacer une graisse pour roulements industriels ?",
+            "answer": "DUNE ENERGY GLOBAL reçoit les demandes de devis de graisses pour roulements au Canada et aux États-Unis. Indiquez la graisse en place, le produit envisagé, le grade NLGI et les conditions de service. Faites vérifier la compatibilité par le fabricant avant le remplacement. Précisez le format des cartouches ou le poids par seau, la quantité et la destination.",
+            "source_ids": []
+          },
+          {
             "question": "NLGI 2 garantit-il la bonne viscosité d’huile ?",
             "answer": "Non. NLGI 2 est un grade de consistance. Vérifiez séparément la viscosité de l’huile de base et les exigences de l’application dans la documentation technique.",
             "source_ids": [
@@ -1075,7 +1098,8 @@
           "topics": [
             "central-grease"
           ]
-        }
+        },
+        "search_title": "Graisses pour roulements | EP Lithium NLGI 0, 1 et 2"
       }
     },
     {

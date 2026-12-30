@@ -51,7 +51,7 @@ if (finder) {
   const comparePicks = [...document.querySelectorAll('[data-compare-pick]')];
   const controls = [...picks, ...comparePicks];
   const codeFor = el => el.dataset.pick || el.dataset.comparePick;
-  const comparison = [...document.querySelectorAll('.grade-compare')].find(el => '#' + el.id === location.hash);
+  const comparison = [...document.querySelectorAll('.grade-compare')].find(el => '#' + el.id === duneQuote.section());
   if (comparison) comparison.open = true;
   const allowed = new Map(picks.map(btn => [btn.dataset.pick, btn.dataset.grade]));
   let selected = new Set(duneQuote.current.ids);
@@ -74,19 +74,10 @@ if (finder) {
     }
     for (const prompt of document.querySelectorAll('[data-prompt]')) prompt.hidden = !!ids.length;
     bar.querySelector('[data-picked]').textContent = ids.map(id => allowed.get(id)).join(' · ');
-    const query = ids.length ? '?' + new URLSearchParams({ items: ids.join(',') }) : '';
-    review.href = (fr ? '/fr/mail/' : '/mail/') + query;
+    review.href = (fr ? '/fr/mail/#' : '/mail/#') + new URLSearchParams({ items: ids.join(',') });
     const link = document.querySelector('[data-language-link]');
-    link.href = new URL(link.href).pathname + query + (comparison ? '#' + comparison.id : '');
-    const current = new URL(location.href);
-    current.searchParams.delete('quote');
-    if (ids.length) current.searchParams.set('items', ids.join(','));
-    else current.searchParams.delete('items');
-    if (current.href !== location.href) history.replaceState(null, '', current);
-    // Browsing a technical sheet must not lose any previously selected grades.
-    for (const row of document.querySelectorAll('[data-keywords], [data-model]')) {
-      row.href = new URL(row.href).pathname + query;
-    }
+    link.href = duneQuote.carry(link.pathname + (comparison ? '#' + comparison.id : ''));
+    if (!duneQuote.canSave) history.replaceState(history.state, '', duneQuote.carry(location.href));
   }
   for (const footer of document.querySelectorAll('.grade-compare tfoot')) footer.hidden = false;
   for (const button of controls) button.addEventListener('click', () => {
@@ -114,28 +105,35 @@ if (finder) {
 
 const quote = document.querySelector('[data-quote]');
 if (quote) {
-  const choices = new URLSearchParams(location.search);
   const { pack, pds, sds } = quote.elements;
-  const item = quote.elements.namedItem('item');
   const multi = document.querySelector('[data-many]');
   const add = document.querySelector('[data-quote-add]');
   const submit = quote.querySelector('button[type="submit"]');
   const compare = document.querySelector('.resource-links a');
-  const currentId = item.value;
+  const currentId = quote.elements.namedItem('item').value;
+  let groupIds = [];
   const fr = document.documentElement.lang === 'fr';
   const singleLabel = submit.textContent.trim();
   const manyLabel = multi.textContent;
   // Preserve the existing one-step quote for a grade opened with other
   // selections. Removing a grade explicitly must never silently add it again.
-  let includeCurrent = choices.has('items') && (choices.get('items') || '').split(',').some(id => duneQuote.current.ids.includes(id));
+  let includeCurrent = duneQuote.current.ids.length > 0 && !history.state?.excluded;
 
   function restorePreferences() {
     const saved = duneQuote.current;
-    const preferences = new URLSearchParams(location.search);
-    const initial = saved.packs[currentId] || preferences.get('pack') || '';
+    const options = duneQuote.query;
+    const initial = saved.packs[currentId] || options.get('pack') || '';
     pack.value = [...pack.options].some(option => option.value === initial) ? initial : '';
-    pds.checked = preferences.get('pds') === '1' || saved.pds;
-    sds.checked = preferences.get('sds') === '1' || saved.sds;
+    pds.checked = options.get('pds') === '1' || saved.pds;
+    sds.checked = options.get('sds') === '1' || saved.sds;
+  }
+
+  function preferences() {
+    const params = new URLSearchParams();
+    if (pack.value) params.set('pack', pack.value);
+    if (pds.checked) params.set('pds', '1');
+    if (sds.checked) params.set('sds', '1');
+    return params;
   }
 
   function syncDetail() {
@@ -147,8 +145,7 @@ if (quote) {
     add.setAttribute('aria-pressed', String(picked));
     add.textContent = picked ? (fr ? '− Retirer du devis' : '− Remove from quote')
                              : (fr ? '+ Ajouter au devis' : '+ Add to quote');
-    item.name = group ? 'items' : 'item';
-    item.value = group ? combined.join(',') : currentId;
+    groupIds = group ? combined : [];
     if (group && !picked) {
       submit.textContent = fr ? 'Inclure ce grade et ma sélection →' : 'Quote this grade and my selection →';
     } else if (group) {
@@ -160,44 +157,32 @@ if (quote) {
     multi.textContent = group ? (fr ? 'Ce grade seulement' : 'Enquire about this grade only')
       : selected.length ? (fr ? 'Voir la liste de devis' : 'View quote list') : manyLabel;
 
-    const params = new URLSearchParams();
-    if (pack.value) params.set('pack', pack.value);
-    if (pds.checked) params.set('pds', '1');
-    if (sds.checked) params.set('sds', '1');
-    const alternative = new URL(quote.action);
+    const params = preferences();
+    const alternative = new URLSearchParams();
     if (selected.length && !group) {
-      alternative.searchParams.set('items', selected.join(','));
+      alternative.set('items', selected.join(','));
     } else {
-      alternative.search = params.toString();
-      alternative.searchParams.set(group ? 'item' : 'items', currentId);
+      alternative.set(group ? 'item' : 'items', currentId);
+      for (const [key, value] of params) alternative.set(key, value);
     }
-    multi.href = alternative.href;
-    const back = new URL(compare.href);
-    back.search = '';
-    if (selected.length) {
-      params.set('items', selected.join(','));
-      back.searchParams.set('items', selected.join(','));
-    }
-    compare.href = back.href;
+    multi.href = duneQuote.carry(quote.action + '#' + alternative);
+    compare.href = duneQuote.carry(compare.href);
     for (const link of document.querySelectorAll('.series-grades a, [data-model], [data-language-link]')) {
-      const next = new URL(link.href);
-      next.search = params.toString();
+      const prefs = new URLSearchParams(params);
       // A peer already in the list has its own packaging preference.
-      if (!link.hasAttribute('data-language-link') && selected.some(id => next.pathname.endsWith('/' + id + '/'))) {
-        next.searchParams.delete('pack');
+      if (!link.hasAttribute('data-language-link') && selected.some(id => link.pathname.endsWith('/' + id + '/'))) {
+        prefs.delete('pack');
       }
-      link.href = next.pathname + next.search;
+      link.href = duneQuote.carry(link.pathname + (prefs.size ? '#' + prefs : ''));
     }
-    // Keep reloads of a detail link in step with explicit additions/removals.
+    // Saved per-product preferences outrank stale options on reload.
     const here = new URL(location.href);
-    here.searchParams.delete('quote');
-    if (selected.length) here.searchParams.set('items', selected.join(','));
-    else here.searchParams.delete('items');
     if (picked) {
-      // Saved per-product preferences outrank stale query options on reload.
       for (const field of ['pack', 'pds', 'sds']) here.searchParams.delete(field);
+      here.hash = duneQuote.section(here);
     }
-    if (here.href !== location.href) history.replaceState(null, '', here);
+    const route = duneQuote.carry(here);
+    if (route !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', route);
   }
 
   function remember(ids) {
@@ -205,9 +190,19 @@ if (quote) {
     duneQuote.save(ids, { packs, pds: pds.checked, sds: sds.checked });
     syncDetail();
   }
+  // Keep the untouched single-grade GET fallback. A list travels entirely
+  // in the fragment, even when continuing directly from a product form.
+  quote.addEventListener('submit', event => {
+    if (!groupIds.length) return;
+    event.preventDefault();
+    const values = new URLSearchParams({ items: groupIds.join(',') });
+    for (const [key, value] of preferences()) values.set(key, value);
+    location.assign(quote.action + '#' + values);
+  });
   add.addEventListener('click', () => {
     includeCurrent = false;
     const ids = duneQuote.current.ids;
+    history.replaceState({ ...history.state, excluded: ids.includes(currentId) }, '');
     if (ids.includes(currentId)) {
       duneQuote.save(ids.filter(id => id !== currentId));
       syncDetail();

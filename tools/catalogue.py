@@ -370,5 +370,5 @@ def quote_panel(lang, item, mail, copy):
 <label><input type="checkbox" name="sds" value="1">{sds}</label>
 </fieldset>
 <button type="submit" class="button button-dark">{submit} <span aria-hidden="true">→</span></button>
-</form><a class="quote-more" data-many href="{mail}?items={item['slug']}">{multi}</a>
+</form><a class="quote-more" data-many href="{mail}#items={item['slug']}">{multi}</a>
 <p class="catalogue-note">{note}</p></aside>'''

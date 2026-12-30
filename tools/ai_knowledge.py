@@ -115,6 +115,11 @@ def _questions(origin):
                 'url': origin + catalogue.path(lang, item) + '#ordering', 'topic': item['name'],
                 'question': guidance[lang][0], 'answer': guidance[lang][1],
             } for lang in LANGUAGES})
+    questions.append({lang: {
+        'url': origin + hub.path(lang) + '#quote-by-grade',
+        'topic': 'Demande de devis' if lang == 'fr' else 'Requesting a quote',
+        **hub.BUYER[lang],
+    } for lang in LANGUAGES})
     for topic in hub.TOPICS:
         questions.append({lang: {
             'url': origin + hub.path(lang) + '#' + topic['id'],

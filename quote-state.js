@@ -31,6 +31,33 @@ window.duneQuote = (() => {
 
   let state = read();
 
+  // A fragment carries only public product controls. Keep real section IDs
+  // (e.g. comparisons and the equipment picker) separate from the controls.
+  function section(url = location) {
+    const first = url.hash.split('&')[0];
+    return first.includes('=') ? '' : first;
+  }
+
+  function fragment(url) {
+    return new URLSearchParams(url.hash.slice(section(url).length + 1));
+  }
+
+  function combine(anchor, options) {
+    return anchor + (options.size ? (anchor ? '&' : '#') + options : '');
+  }
+
+  function carry(href) {
+    const url = new URL(href, location.href);
+    const anchor = section(url);
+    const options = fragment(url);
+    // Browsing normally needs no selection in the URL. With storage blocked,
+    // carry the validated list separately from the action to open that list.
+    if (!storage && state.ids.length && !options.has('items')) options.set('quote', state.ids.join(','));
+    else options.delete('quote');
+    url.hash = combine(anchor, options);
+    return url.pathname + url.search + url.hash;
+  }
+
   function paint() {
     const base = document.documentElement.lang === 'fr' ? '/fr' : '';
     const params = new URLSearchParams({ items: state.ids.join(',') });
@@ -42,7 +69,7 @@ window.duneQuote = (() => {
       const target = extra?.length
         ? new URLSearchParams({ items: [...new Set([...state.ids, ...extra])].join(',') })
         : params;
-      el.href = onList ? '#list-heading' : base + '/mail/?' + target;
+      el.href = onList ? '#list-heading' : base + '/mail/#' + target;
       const count = el.querySelector('[data-quote-count]');
       if (count) count.textContent = state.ids.length;
       if (el.matches('[data-quote-float], [data-feature-review]')) el.hidden = !state.ids.length;
@@ -58,16 +85,13 @@ window.duneQuote = (() => {
       button.firstElementChild.textContent = selected ? '−' : '+';
       button.lastElementChild.textContent = verb;
     }
-    if (browse) browse.href = base + '/products/sinopec/' + (state.ids.length ? '?' + params : '');
+    if (browse) browse.href = carry(base + '/products/sinopec/');
     // If storage is unavailable, carry validated IDs on internal navigation only.
     // Never convert an ordinary enquiry to a multi-product enquiry.
     if (!storage) {
       for (const link of document.querySelectorAll('a[href^="/"]:not([download], [data-quote-link], [data-browse])')) {
         const url = new URL(link.href);
-        if (url.origin !== location.origin || !url.pathname.endsWith('/') || url.searchParams.has('items')) continue;
-        if (state.ids.length) url.searchParams.set('quote', state.ids.join(','));
-        else url.searchParams.delete('quote');
-        link.href = url.pathname + url.search + url.hash;
+        if (url.origin === location.origin && url.pathname.endsWith('/')) link.href = carry(url);
       }
     }
   }
@@ -93,6 +117,12 @@ window.duneQuote = (() => {
   // A newly opened shared link defines its own list. History traversal must
   // instead use the last saved list, even when the historic URL held more items.
   const query = new URLSearchParams(location.search);
+  const input = fragment(location);
+  for (const key of ['items', 'quote', 'item', 'pack', 'pds', 'sds']) {
+    if (!input.has(key)) continue;
+    query.delete(key);
+    for (const value of input.getAll(key)) query.append(key, value);
+  }
   const historyVisit = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
   const acceptsList = document.querySelector('[data-quote], [data-finder], [data-quote-list]');
   if (acceptsList && query.has('items') && !(storage && historyVisit)) {
@@ -110,6 +140,37 @@ window.duneQuote = (() => {
     paint();
   }
 
+  // Accept old bookmarks once. Do not expose a new crawlable query or
+  // propagate it through locale switches, navigation, or the back button.
+  if (query.has('items') || query.has('quote')) {
+    const here = new URL(location.href);
+    here.searchParams.delete('items');
+    here.searchParams.delete('quote');
+    if (!document.querySelector('[data-quote-list]') || !query.has('items')) {
+      const options = fragment(here);
+      options.delete('items');
+      options.delete('quote');
+      const anchor = section(here);
+      here.hash = combine(anchor, options);
+      history.replaceState(history.state, '', carry(here));
+      if (anchor && !storage) document.getElementById(anchor.slice(1))?.scrollIntoView();
+    }
+  }
+
+  // Jump to the list without replacing its shareable fragment.
+  for (const link of links) link.addEventListener('click', event => {
+    if (link.hash !== '#list-heading') return;
+    event.preventDefault();
+    document.getElementById('list-heading')?.scrollIntoView();
+  });
+
+  // A fragment-only navigation within this document doesn't run the
+  // deferred scripts again. Re-enter the selected mode for shared links
+  // and the ordinary form's "open list" shortcut.
+  window.addEventListener('hashchange', () => {
+    if (acceptsList && fragment(location).has('items')) location.reload();
+  });
+
   window.addEventListener('pageshow', event => {
     if (!event.persisted || !storage) return;
     state = read();
@@ -122,6 +183,7 @@ window.duneQuote = (() => {
     get canSave() { return storage; },
     save,
     paint,
+    query, section, carry,
     onRestore(refresh) { restores.push(refresh); }
   };
 })();
