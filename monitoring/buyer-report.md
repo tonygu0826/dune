@@ -17,12 +17,21 @@
 ## Google 搜索
 
 1. 私有环境用主分支的干净副本，在检出目录外新建本次独立的私有输入与输出目录。先通过 OpenSEO get_project_context 核对 DUNE ENERGY GLOBAL 及 Search Console 的 sc-domain:energydune.com。仅使用已授权的免费只读数据。取 get_search_console_performance 的 type=web、scope=overall、dataState=final、dimensions=["date"] 核实太平洋日期的最新已确认完整日。注明截止日及数据延迟。
-2. 分别取截至该日的 7 天、28 天及各自之前相邻的等长窗口，用整段查询，禁止平均每天的位置。各取三种维度，均为 type=web、dataState=final、全设备、无过滤、rowLimit=1000，从 startRow=0 依 hasMore 及 nextStartRow 到末页。复用原日报已取得的同口径文件，保留包含日期和分页标记的结果对象或有序对象数组，不能只保留 rows。不要保存令牌。取不到的文件留缺。
+2. 分别取截至该日的 7 天、28 天及各自之前相邻的等长窗口，用整段查询，禁止平均每天的位置。按下列四种维度取数，优先复用全球页面榜的 7 天整页数据，均为 type=web、dataState=final、全设备、无过滤、rowLimit=1000，从 startRow=0 依 hasMore 及 nextStartRow 到末页。复用原日报已取得的同口径文件，保留包含日期和分页标记的结果对象或有序对象数组，不能只保留 rows。不要保存令牌。取不到的文件留缺。
    - q 为 scope=overall、dimensions=["country","query"]。
    - c 为 scope=overall、dimensions=["country"]，国家总计单独报告。
    - a 为 scope=generativeAi、dimensions=["country"]，仅报告曝光及点击，与总体不可加总。
-3. 文件名由 q、c、a 加 7、7prev、28、28prev 和 .json 组成，例如 q28prev.json。运行 `python3 -B monitoring/buyer_metrics.py --input 私有输入目录 --output 私有输出目录 --end YYYY-MM-DD`。核实 buyer-metrics.json 的 issues 和两个 periods，可用 buyer-metrics.md 复核。原 visibility.py 的 --openseo-web 仍使用 q7.json 和 q7prev.json。
+   - p 为 scope=overall、dimensions=["page"] 全球整页数据。7 天、28 天均需本期和前期，缺失时只把受影响的窗口标为未知。脚本仅保留六个规范网址的精确匹配，区分大小写。
+3. 文件名由 q、c、a 或 p 加 7、7prev、28、28prev 和 .json 组成，例如 q28prev.json。运行 `python3 -B monitoring/buyer_metrics.py --input 私有输入目录 --output 私有输出目录 --end YYYY-MM-DD`。核实 buyer-metrics.json 的 issues 和两个 periods，可用 buyer-metrics.md 复核。原 visibility.py 的 --openseo-web 仍使用 q7.json 和 q7prev.json。
 4. 美、加分报重点短尾和长尾有记录数、曝光、点击、点击率、平均位置及变化，列实际有行的重点词及目标页，其余合并注明无明细。DUNE 品牌词、SINOPEC 厂商品牌词和通用词分列。仅对相同口径比较，位置变化取前期减本期。出现重点词时可免费用相同窗口、相同 Web 最终数据的 country/query/page 明细核对实际落地页与既定目标的偏差，勿用页面均值替代词排名。即时排名单列，只用已有的可核实记录。曝光不足 5 次标小样本。缺行、隐去的查询和缺期不记零。
+5. 读各期 position_counts。按原定市场分报 21 个重点词（美国 7、加拿大 14）的 GSC 整段平均位置 ≤3、≤10、≤20 的累计词数，注明有位置数、未知数和目标数。三档有重叠。净增减只看两期同市场均有位置的同一批词，注明可比词数。无位置时各档写未知，无共同词时不报增减。即时搜索结果（SERP）另列原日期、市场、设备和来源，只比较口径一致的历史记录，不新增采样。
+
+## 重点页复盘
+
+在原日报内用三行复盘工业用油、润滑油专题和 AW 46，按 [对应表](strategy/pages.csv) 分开核对每组英法页。7 天看近期变化，28 天看较长趋势，各对比相邻前期。标明上线、Google 重抓和窗口覆盖情况，跨改版窗口不作效果判断。
+
+- 复用同口径 Web 最终数据。读各期 pages 核对全球整页曝光、点击、点击率、平均位置及变化。缺文件或缺行写未知，不把全球数据当作美加数据。按 country/query/page 核对美加实际落地页和可见非品牌查询（排除 DUNE、SINOPEC），列曝光、点击、点击率及同词同页变化。查询明细可能被隐去，不能代替页面总计或用差额推算。缺维度时写未测。
+- 对照下方同一轮美加访客日、资料点击、加单、开始、提交、受理与失败汇总，标出加拿大变化和测试影响。复用能核实的历史 AI 回答，按原日期区分推荐、提及及对应英法页的实际引用。没有对应证据写未知。各来源注明各自截止日，不能从汇总数据推断逐步流失或归因到页面、搜索词或回答。
 
 ## AI 主动推荐与引用
 
@@ -39,5 +48,4 @@
 在「美加采购搜索与询盘」内用短行列出以下观察。沿用上面的窗口、来源与隐私要求，保留第一阶段词库、问题、目标页和收录分母。优先复用当日数据，不单独发送或触发工作流。
 
 - 按相邻 7 天和 28 天复用美加 Web 最终查询行，单列 heavy duty lubricants（含连字符拼法）及包含 Longueuil、Boucherville、Repentigny 的法语润滑油采购查询。原词逐行报告，区分词形、市场及实际落地页。只按同一查询、同一国家比较，不把地名当成用户所在地。查不到明细时写明原因。用全站同一轮检查复核 [优化记录](optimization-log.json) 中 2026 年 12 月 30 日与 31 日各自的目标页，按各自实际上线时间统计已重抓、尚未重抓及未知数。关注英法润滑油、重型柴油机油、工业油和询价页的最近抓取，未重抓时不评判改版效果。
-- 复用整段页面数据查看英文工业润滑油页的曝光、点击、点击率和平均位置。另看加拿大访客日、加单、开始、提交、失败与受理的变化。说明覆盖时段和测试影响。汇总事件不能代表同一批用户的逐步流失，也不能归到某个页面或查询。
 - 仅在已授权的私有环境从 /workspace/DUNE-parameters-watch/baseline.json 读取已观察到的产品旧链接。只接受本站 HTTPS、站点地图中存在的产品路径和单一 items 参数，值限已知型号。核实 GSC 站点后用免费只读 inspect_urls 每批最多 10 个，和 64 个标准页分开检查。按原 URL 核对 indexStatusResult、最近抓取时间及 Google 选定的规范页，分报仍收录、明确排除、未知和是否在 2026 年 12 月 30 日多伦多 01:47:08 已验证 301 后重抓。与固定基线逐页比较。301、替代页或查询行消失均不能证明所有旧链接已退出。清单或授权缺失时注明未测。不要提交索引、生成新组合、记录客户选单、修改正式收录快照或把私有结果上传。

@@ -943,5 +943,85 @@
         "required_links": []
       }
     ]
+  },
+  {
+    "id": "2026-12-31-buyer-evidence",
+    "title": "美加多品牌询价与 AW 46 液压油数据来源",
+    "published_at": "2026-12-31T17:14:38Z",
+    "commit_url": "https://github.com/tonygu0826/dune/commit/d81cf03aa3868fe5d9fecd9df010115bece5194d",
+    "source_commit_url": "https://github.com/tonygu0826/dune/commit/519b014cc70a069ad866d0216afb704f0c3fd787",
+    "revises_snippets": true,
+    "targets": [
+      {
+        "url": "https://energydune.com/lubricants/",
+        "language": "en",
+        "title": "Multi-Brand Lubricant Supplier | US & Canada | DUNE ENERGY GLOBAL",
+        "h1": "Automotive and industrial Lubricants",
+        "description": "Source heavy-duty Lubricants for fleets and industrial sites in Canada and the US. Request engine oil, hydraulic oil and grease on one DUNE quote.",
+        "required_links": [
+          "https://energydune.com/products/heavy-duty-diesel-engine-oils/",
+          "https://energydune.com/mail/",
+          "https://energydune.com/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/sinopec/aw-46/",
+        "language": "en",
+        "title": "SINOPEC AW 46 Hydraulic Oil | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC AW 46 (L-HM)",
+        "description": "Check SINOPEC AW 46 (L-HM) hydraulic oil data, compare ISO VG 46 alternatives and request a drum quote with current PDS and SDS for Canada or the US.",
+        "required_links": [
+          "https://energydune.com/guides/lubricant-selection/",
+          "https://energydune.com/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/products/industrial-lubricants/",
+        "language": "en",
+        "title": "Industrial Lubricants | Hydraulic & Gear Oils | DUNE ENERGY GLOBAL",
+        "h1": "Industrial Lubricants",
+        "description": "Request industrial hydraulic oil, gear oil or compressor oil in Canada and the US. Compare SINOPEC AW 46 and L-HV 46 data before choosing a pump oil.",
+        "required_links": [
+          "https://energydune.com/products/sinopec/aw-46/",
+          "https://energydune.com/products/sinopec/l-hv-46/",
+          "https://energydune.com/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "language": "fr",
+        "title": "Fournisseur de lubrifiants multimarques | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants automobiles et industriels",
+        "description": "Au Québec, ailleurs au Canada ou aux États-Unis, demandez à DUNE un seul devis pour vos huiles moteur, vos huiles hydrauliques et vos graisses.",
+        "required_links": [
+          "https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/",
+          "https://energydune.com/fr/mail/",
+          "https://energydune.com/fr/guides/lubricant-selection/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/sinopec/aw-46/",
+        "language": "fr",
+        "title": "Huile hydraulique SINOPEC AW 46 | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
+        "h1": "SINOPEC AW 46 (L-HM)",
+        "description": "Consultez la fiche de l’huile hydraulique SINOPEC AW 46 (L-HM), comparez-la à la L-HV 46 et demandez un devis pour des fûts avec la FDS en français.",
+        "required_links": [
+          "https://energydune.com/fr/guides/lubricant-selection/",
+          "https://energydune.com/fr/mail/"
+        ]
+      },
+      {
+        "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
+        "language": "fr",
+        "title": "Huiles hydrauliques et lubrifiants industriels | DUNE ENERGY GLOBAL",
+        "h1": "Lubrifiants industriels",
+        "description": "Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46. Demandez un devis pour votre usine au Québec, ailleurs au Canada ou aux États-Unis.",
+        "required_links": [
+          "https://energydune.com/fr/products/sinopec/aw-46/",
+          "https://energydune.com/fr/products/sinopec/l-hv-46/",
+          "https://energydune.com/fr/mail/"
+        ]
+      }
+    ]
   }
 ]
