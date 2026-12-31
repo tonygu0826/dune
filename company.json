@@ -11,7 +11,7 @@
   },
   "ai_use": {
     "en": "Under the linked terms, DUNE permits crawling, search, retrieval, quotation and AI model training for original public text and published company and product information it has the right to license. Direct quotations require attribution to DUNE and a link to the original page. This permission excludes third-party materials, including supplier documents and data tables, as well as trademarks, logos, images and private data.",
-    "fr": "Selon les conditions indiquées en lien, DUNE autorise l’exploration, la recherche, la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure un lien vers la page d’origine. Les contenus de tiers, dont les documents et tableaux de données des fournisseurs, ainsi que les marques, logos, images et données privées sont exclus de cette autorisation."
+    "fr": "Dans les limites prévues aux conditions d’utilisation, DUNE autorise l’exploration, la recherche, la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure un lien vers la page d’origine. Les contenus de tiers, dont les documents et tableaux de données des fournisseurs, ainsi que les marques, logos, images et données privées sont exclus de cette autorisation."
   },
   "company": {
     "name": "DUNE ENERGY GLOBAL",
@@ -32,7 +32,7 @@
     },
     "fr": {
       "url": "https://energydune.com/fr/about/",
-      "description": "DUNE ENERGY GLOBAL propose des produits énergétiques et des lubrifiants multimarques pour les véhicules légers, les poids lourds et l’industrie. Chaque demande tient compte de vos marques, spécifications, quantités et besoins de livraison.",
+      "description": "DUNE ENERGY GLOBAL fournit des lubrifiants et des produits énergétiques pour les véhicules légers, les poids lourds et les équipements industriels. Pour obtenir un devis, indiquez les marques que vous préférez, les spécifications à respecter, les quantités et le lieu de livraison.",
       "home_url": "https://energydune.com/fr/",
       "guide_url": "https://energydune.com/fr/guides/lubricant-selection/",
       "catalogue_url": "https://energydune.com/fr/products/sinopec/",

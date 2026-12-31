@@ -73,14 +73,14 @@
     }
     if (unknown) {
       status.textContent = t('No selection. Confirm the manual requirements first.',
-        'Aucune sélection. Vérifiez d’abord les exigences du manuel.');
+        'Consultez le manuel de l’équipement pour vérifier le lubrifiant requis.');
     } else if (matches.length) {
       const count = matches.length === 1 ? t('1 grade to check', '1 grade à vérifier') :
         matches.length + t(' grades to compare', ' grades à comparer');
       status.textContent = count + ' · ' + spec.selectedOptions[0].dataset.tip;
     } else {
       status.textContent = part.value ? t('Check the specification in the manual before choosing a grade.',
-        'Vérifiez la spécification du manuel avant de choisir le grade.') : '';
+        'Avant de choisir le grade, vérifiez la spécification indiquée dans le manuel.') : '';
     }
     status.hidden = !status.textContent;
     quote.paint();
