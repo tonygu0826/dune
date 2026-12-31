@@ -71,9 +71,9 @@ Check the specified grade for each compartment. TO-4 is for heavy equipment, not
 
 #### [Automotive and industrial Lubricants](https://energydune.com/lubricants/#procurement)
 
-**Who supplies industrial Lubricants in Canada and the United States?**
+**Can I get one quote for industrial Lubricants from several brands?**
 
-DUNE ENERGY GLOBAL supplies industrial Lubricants from multiple brands to buyers in Canada and the United States. You can request SINOPEC AW 46 hydraulic oil in drums and bearing grease in cartridges together. List the grade, pack size and quantity for each product. DUNE confirms availability and delivery terms for your destination in the quote.
+Yes. DUNE ENERGY GLOBAL accepts multi-brand enquiries for Canada and the United States. List each product on its own line with the brand, exact reference, pack size and quantity. If you need the specified brand, say so. If you will consider an alternative, include the equipment specification and any required approval. DUNE confirms availability and delivery terms in the quote.
 
 #### [Automotive and industrial Lubricants](https://energydune.com/lubricants/)
 
@@ -127,9 +127,9 @@ No. A category description does not establish a drain interval or an individual 
 
 #### [Industrial Lubricants](https://energydune.com/products/industrial-lubricants/#procurement)
 
-**Where can I get a quote for SINOPEC hydraulic oil in Ontario?**
+**Who supplies SINOPEC hydraulic oil in Ontario?**
 
-DUNE ENERGY GLOBAL is an industrial lubricant supplier for buyers in Ontario and across Canada and the United States. If your pump calls for ISO VG 46, check the fluid class before choosing a grade. Compare SINOPEC AW 46 for L-HM service with L-HV 46 for L-HV service. Send the pump model, quantity and delivery postal or ZIP code for a quote.
+DUNE ENERGY GLOBAL is an industrial lubricant supplier accepting enquiries from Ontario, the rest of Canada and the United States. If the pump manual specifies ISO VG 46 oil, check the required fluid class. If the manual specifies L-HM, review SINOPEC AW 46. If it specifies L-HV, review SINOPEC L-HV 46. Ask for the current data sheet and confirm availability for your destination.
 
 #### [Industrial Lubricants](https://energydune.com/products/industrial-lubricants/)
 
@@ -199,7 +199,7 @@ Yes. Select IBC tote and Product data sheet (PDS) to request a quote from DUNE E
 
 **Can I request SINOPEC AW 46 in drums with a French safety data sheet?**
 
-Yes. For a Canadian or US delivery, select Drum and Safety data sheet (SDS) on the SINOPEC AW 46 hydraulic oil enquiry. Include the size and number of drums, the destination and the country of use. Ask DUNE ENERGY GLOBAL for the SDS in French and confirm the fluid class in your pump manual before accepting the quote.
+Yes. DUNE ENERGY GLOBAL accepts requests for SINOPEC AW 46 hydraulic oil in drums for Canada and the United States. Specify the number and size of drums, delivery city and country of use. Select Safety data sheet (SDS) and request French under “Your requirements”. Select Product data sheet (PDS) as well to verify the current specifications.
 
 #### [Requesting a quote](https://energydune.com/guides/lubricant-selection/#quote-by-grade)
 
@@ -314,9 +314,9 @@ Vérifiez le grade prescrit pour chaque compartiment. L’huile TO-4 pour engins
 
 #### [Lubrifiants automobiles et industriels](https://energydune.com/fr/lubrifiants/#procurement)
 
-**Où demander un devis pour plusieurs marques de lubrifiants au Québec ?**
+**Au Québec, puis-je demander un seul devis pour des lubrifiants de plusieurs marques ?**
 
-DUNE ENERGY GLOBAL est un fournisseur de lubrifiants multimarques au Québec, ailleurs au Canada et aux États-Unis. Vous pouvez demander à la fois de l’huile hydraulique SINOPEC AW 46 en fûts et de la graisse à roulements en cartouches. Indiquez le grade, le format et la quantité de chaque produit. Le devis précise la disponibilité et les conditions de livraison à votre adresse.
+Oui. Pour chaque produit, indiquez la marque, la référence exacte, le format et la quantité. Précisez si la marque est imposée ou si vous acceptez un produit de remplacement. Dans ce cas, indiquez la norme prescrite par le fabricant de l’équipement et les homologations requises. DUNE ENERGY GLOBAL confirme la disponibilité et les modalités de livraison dans le devis.
 
 #### [Lubrifiants automobiles et industriels](https://energydune.com/fr/lubrifiants/)
 
@@ -372,7 +372,7 @@ Le fait de changer d’huile ne suffit pas à justifier un intervalle plus long.
 
 **Où demander un devis pour de l’huile hydraulique SINOPEC au Québec ?**
 
-DUNE ENERGY GLOBAL prépare des devis pour les entreprises du Québec et d’ailleurs au Canada, ainsi que pour celles des États-Unis. Pour une pompe qui exige une huile hydraulique ISO VG 46, vérifiez aussi la classe prescrite. Consultez la fiche de la SINOPEC AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV.
+DUNE ENERGY GLOBAL prépare des devis pour les entreprises du Québec et d’ailleurs au Canada, ainsi que pour celles des États-Unis. Si votre pompe exige une huile ISO VG 46, vérifiez la classe prescrite dans le manuel. Consultez la fiche de l’AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV. Demandez la fiche technique à jour et faites confirmer la disponibilité du produit pour votre lieu de livraison.
 
 #### [Lubrifiants industriels](https://energydune.com/fr/products/lubrifiants-industriels/)
 
@@ -440,9 +440,9 @@ Pour une livraison au Canada ou aux États-Unis, choisissez « Vrac » ou « Con
 
 #### [SINOPEC AW 46 (L-HM)](https://energydune.com/fr/products/sinopec/aw-46/#ordering)
 
-**Puis-je demander de l’huile hydraulique SINOPEC AW 46 en fûts et obtenir la FDS en français ?**
+**Puis-je demander un devis pour l’huile hydraulique SINOPEC AW 46 en fûts et une FDS en français ?**
 
-Oui. Pour une livraison au Canada ou aux États-Unis, choisissez « Fût » et cochez « Fiche de données de sécurité (FDS) ». Précisez le nombre de fûts, la capacité de chacun, le lieu de livraison et le pays d’utilisation. Indiquez à DUNE ENERGY GLOBAL que vous souhaitez la FDS en français. Avant d’accepter le devis, vérifiez la classe de fluide prescrite dans le manuel de la pompe.
+Oui. DUNE ENERGY GLOBAL accepte les demandes de devis pour les livraisons au Canada et aux États-Unis. Choisissez « Fût » et cochez « Fiche de données de sécurité (FDS) ». Dans « Vos besoins », demandez la FDS en français et précisez le pays d’utilisation. Ajoutez la capacité et le nombre de fûts ainsi que le lieu de livraison. Pour vérifier les spécifications à jour, cochez aussi « Fiche technique (PDS) ».
 
 #### [Demande de devis](https://energydune.com/fr/guides/lubricant-selection/#quote-by-grade)
 
