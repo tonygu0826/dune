@@ -388,25 +388,52 @@ def equipment_examples(lang):
             + f'</ul><p><a href="{target}">{action}</a></p></section>')
 
 
+def comparison_table(label_id, headers, rows):
+    """Render the same headings for the desktop table and the mobile stacked cells."""
+    columns = ''.join(f'<th scope="col" role="columnheader">{e(h)}</th>' for h in headers)
+    records = []
+    for label, *values in rows:
+        cells = ''.join(
+            f'<td role="cell"><span class="grade-label" aria-hidden="true">{e(header)}</span>{e(value)}</td>'
+            for header, value in zip(headers[1:], values, strict=True)
+        )
+        records.append(f'<tr role="row"><th scope="row" role="rowheader">{e(label)}</th>{cells}</tr>')
+    return (
+        f'<div class="table-scroll"><table class="comparison-table" role="table" aria-labelledby="{e(label_id)}">'
+        f'<thead role="rowgroup"><tr role="row">{columns}</tr></thead>'
+        f'<tbody role="rowgroup">{"".join(records)}</tbody></table></div>'
+    )
+
+
 def hydraulic_comparison(lang):
-    """Reuse the exact grade records and VI measurement behind both product sheets."""
+    """Use only matching measurements from the cited editions of the two sheets."""
     fr = lang == 'fr'
-    heading = ('Qu’est-ce qui distingue les huiles L-HM et L-HV de grade ISO VG 46 ?' if fr
-               else 'How do L-HM and L-HV hydraulic oils differ at ISO VG 46?')
-    intro = ('Les deux huiles ont le même grade de viscosité à 40 °C. Un indice de viscosité plus élevé indique que la viscosité varie moins avec la température.'
-             if fr else 'Both oils share the same viscosity grade at 40 °C. A higher viscosity index means viscosity changes less as temperature changes.')
-    note = ('Ces indices sont des valeurs typiques des fiches indiquées. Pour un démarrage à froid en hiver, relevez la température minimale prévue et vérifiez la classe du fluide et la viscosité maximale admise par le fabricant de la pompe. Le point d’écoulement ne suffit pas pour déterminer la température minimale de démarrage.'
-            if fr else 'These are typical figures from the dated data sheets. For winter operation, record the lowest expected start-up temperature and check the fluid class and maximum starting viscosity in the pump manual. The pour point alone cannot establish a safe start-up temperature.')
-    rows = []
-    for item in catalogue.ITEMS:
-        if item['slug'] not in ('aw-46', 'l-hv-46'):
-            continue
-        label = 'indice de viscosité' if fr else 'viscosity index'
-        rows.append(f'<li><a href="{catalogue.path(lang, item)}">{e(item["name"])}</a> · {e(item["standard"])} · {label} {e(item["values"][2])} (ASTM D2270, {e(item["issued"])}).</li>')
+    heading = ('Quelle huile hydraulique choisir entre l’AW 46 et la L-HV 46 ?' if fr
+               else 'AW 46 vs L-HV 46 — which hydraulic oil does your pump need?')
+    intro = ('Si le manuel exige une huile ISO VG 46 de classe L-HM, consultez la fiche de l’AW 46. Pour la classe L-HV, consultez celle de la L-HV 46. Les deux huiles ont le même grade de viscosité à 40 °C, mais ce grade ne suffit pas pour remplacer l’une par l’autre.'
+             if fr else 'For ISO VG 46, match the class in the pump manual. Review AW 46 for L-HM service and L-HV 46 for L-HV service. The two oils share a viscosity grade at 40 °C. That alone does not make them interchangeable.')
+    note = ('Un indice de viscosité plus élevé indique que la viscosité varie moins avec la température. En hiver, avant un démarrage à froid, vérifiez la viscosité maximale admise par la pompe à la température minimale prévue. Le point d’écoulement ne donne pas cette limite.'
+            if fr else 'A higher viscosity index means viscosity changes less with temperature. For a cold start, check the maximum viscosity the pump allows at the lowest expected starting temperature. The pour point alone cannot establish a safe starting temperature.')
+    oils = [catalogue.BY_SLUG[slug] for slug in ('aw-46', 'l-hv-46')]
+    headers = ['Valeurs typiques' if fr else 'Typical values', 'AW 46 (L-HM)', 'L-HV 46']
+    rows = [('Normes citées' if fr else 'Listed standards', *(oil['standard'] for oil in oils))]
+    readings = [dict(((name, method), value) for name, method, value in catalogue.metrics(oil, lang)) for oil in oils]
+    for en, french, code, _ in (catalogue.KV40, catalogue.KV100, catalogue.VI):
+        key = (french if fr else en, 'ASTM ' + code)
+        rows.append((' · '.join(key), *(values[key] for values in readings)))
+    sources = []
+    for oil in oils:
+        name = e(oil['name'])
+        label = 'Fiche en anglais' if fr else 'Data sheet'
+        sources.append(f'<li><a href="{catalogue.path(lang, oil)}">{name}</a> · '
+                       f'<a href="{e(catalogue.hydraulic_source(oil))}" hreflang="en">{label} {e(catalogue.short_name(oil))} (PDF, {oil["issued"]}, p. 2)</a></li>')
+    credit = ('Fiches de Sinopec hébergées par BuySinopec Canada. Demandez les versions à jour pour votre pays avant de commander.' if fr else
+              'Sinopec data sheets hosted by BuySinopec Canada. Request the current edition for your country before ordering.')
     action = 'Ajouter les deux huiles à ma liste' if fr else 'Add both oils to the quote list'
     link = quote_link(lang, ('aw-46', 'l-hv-46'), action)
-    return (f'<section id="iso-vg-46" class="content-section"><h2>{heading}</h2><p>{intro}</p>'
-            f'<ul>{"".join(rows)}</ul><p>{note}</p><p>{link}</p></section>')
+    return (f'<section id="iso-vg-46" class="content-section"><h2 id="hydraulic-grades">{heading}</h2><p>{intro}</p>'
+            f'{comparison_table("hydraulic-grades", headers, rows)}<p>{note}</p>'
+            f'<ul>{"".join(sources)}</ul><p class="source-links">{credit}</p><p>{link}</p></section>')
 
 
 def catalogue_references(lang):
@@ -450,6 +477,11 @@ def render_catalogue(lang):
                            'url': absolute(catalogue.sheet(lang, item)), 'encodingFormat': 'application/pdf',
                            'description': item[lang], 'inLanguage': lang, 'publisher': {'@id': absolute('/#organization')}},
         }
+        if item['slug'] == 'aw-46':
+            extra['citation']['url'] = catalogue.hydraulic_source(item)
+            extra['citation']['inLanguage'] = 'en'
+            extra['about']['@id'] = absolute(catalogue.path('en', item)) + '#oil'
+            extra['mainEntity']['isBasedOn'] = extra['citation']['url']
         photo = featured.image_info(item, lang)
         if photo:
             url = absolute(photo['url'])
@@ -562,6 +594,26 @@ def fleet_example(lang):
             f'<a href="{catalogue.path(lang)}#compare-{diesel["family"]}">{compare}</a>{pair}</div></section>')
 
 
+def reference_label(source, lang, buyer_page):
+    label = source.get('publisher', source['title'])
+    if not buyer_page:
+        return label
+    # Short, distinct links to the full references listed below the article.
+    labels = {
+        'mobil-hydraulics': ('Mobil hydraulic oils', 'Huiles hydrauliques Mobil'),
+        'mobil-gear-pds': ('Mobilgear 600 XP', 'Mobilgear 600 XP'),
+        'mobil-compressor-pds': ('Mobil Rarus 400', 'Mobil Rarus 400'),
+        'mobil-automatic-transmission': ('Mobil transmission fluids', 'Fluides de transmission Mobil'),
+        'mobil-multi-vehicle-atf': ('Mobil Multi-Vehicle ATF', 'Mobil Multi-Vehicle ATF'),
+        'mobil-product-faq': ('Mobil industrial FAQ', 'FAQ de Mobil sur les huiles industrielles'),
+        'acea-2023': ('ACEA light-duty engines', 'ACEA – véhicules légers'),
+        'acea-2024': ('ACEA heavy-duty engines', 'ACEA – poids lourds'),
+        'saemobilus-j300': ('SAE J300', 'SAE J300'),
+        'saemobilus-j306-current': ('SAE J306', 'SAE J306'),
+    }
+    return labels.get(source['id'], (label, label))[lang == 'fr']
+
+
 def procurement_links(lang, page):
     """A short buyer answer with direct links to the relevant selection and request."""
     fr = lang == 'fr'
@@ -580,6 +632,7 @@ def procurement_links(lang, page):
             (catalogue.path(lang, catalogue.BY_SLUG['tulux-t700-15w-40']) + '#ordering',
              'T700 15W-40 en vrac ou en GRV' if fr else 'T700 15W-40 in bulk or totes'),
             ('#delivery-details', 'Préciser le lieu de livraison' if fr else 'Delivery details for a quote'),
+            (mail(lang), 'Demander un devis pour plusieurs marques' if fr else 'Request a multi-brand quote'),
         ]
     actions = ''.join(f'<a href="{e(url)}">{e(label)}</a>' for url, label in links)
     if page['id'] == 'industrial':
@@ -649,11 +702,15 @@ def render_category_or_guide(page, lang):
         anchor = f' id="{e(section["id"])}"' if section.get('id') else ''
         body += f'<section class="content-section"{anchor}><h2>' + e(section['heading']) + '</h2>' + ''.join('<p>' + e(p) + '</p>' for p in section['paragraphs'])
         if is_pillar and section.get('id') == 'delivery-details':
-            example = ('Ajouter AW 46 et EP Lithium NLGI 2 à la liste' if lang == 'fr'
-                       else 'Add AW 46 and EP Lithium NLGI 2 to the list')
+            example = ('Ajouter deux produits SINOPEC : AW 46 et EP Lithium NLGI 2' if lang == 'fr'
+                       else 'Add SINOPEC AW 46 and EP Lithium NLGI 2')
+            template = ('Par exemple, pour un même atelier, indiquez sur la première ligne « SINOPEC AW 46, deux fûts, marque exigée ». Sur la deuxième, inscrivez « Great Wall Lubricants, [référence de la graisse], 12 cartouches ». Si vous acceptez une autre graisse, précisez le grade NLGI, le type d’épaississant et les exigences du fabricant du roulement.' if lang == 'fr' else
+                        'For a mixed-brand order, your first line might read “SINOPEC AW 46, two drums, exact brand required.” On the next line, enter “Great Wall Lubricants, [grease reference], 12 cartridges.” If you accept a substitute grease, include the NLGI grade, thickener type and bearing manufacturer’s requirements.')
             pair = quote_link(lang, ('aw-46', 'ep-lithium-2'), example)
             body += (f'<div class="resource-links"><a href="{catalogue.path(lang)}" data-quote-link>'
                      f'{e(COPY[lang]["openGradeList"])}</a>{pair}</div>')
+            mixed = 'Demander un devis pour plusieurs marques' if lang == 'fr' else 'Request a multi-brand quote'
+            body += f'<p>{e(template)}</p><p><a href="{mail(lang)}">{mixed}</a></p>'
         if section.get('id') == 'fleet-order':
             label = ('Ajouter les deux grades T700 à ma liste' if lang == 'fr'
                      else 'Add both T700 grades to my quote list')
@@ -666,7 +723,7 @@ def render_category_or_guide(page, lang):
             body += f'<p><a href="{href}">{e(link["label"])}</a></p>'
         cited = [SOURCES[s] for s in section.get('source_ids', []) if s in SOURCES and SOURCES[s].get('publish', True)]
         if cited:
-            body += '<p class="source-links">' + ('Références : ' if lang == 'fr' else 'References: ') + ' · '.join(f'<a href="#reference-{e(source["id"])}">{e(source.get("publisher", source["title"]))}</a>' for source in cited) + '</p>'
+            body += '<p class="source-links">' + ('Références : ' if lang == 'fr' else 'References: ') + ' · '.join(f'<a href="#reference-{e(source["id"])}">{e(reference_label(source, lang, is_pillar or page["id"] == "industrial"))}</a>' for source in cited) + '</p>'
         body += '</section>'
     if text.get('checklist'):
         body += '<section class="content-section"><h2>' + e(ui['checklist']) + '</h2><ul>' + ''.join('<li>' + e(item) + '</li>' for item in text['checklist']) + '</ul></section>'
@@ -701,6 +758,9 @@ def render_category_or_guide(page, lang):
             for topic in hub.TOPICS]
     else:
         extra['mainEntity'] = {'@type': 'Service', '@id': absolute(path) + '#supply-enquiry', 'name': text['title'], 'serviceType': 'Product sales and supply enquiries', 'provider': {'@id': absolute('/#organization')}, 'description': text['summary'], 'url': absolute(mail(lang, page['id']))}
+    if page['id'] == 'industrial':
+        extra['citation'] = [catalogue.hydraulic_source(catalogue.BY_SLUG[slug]) for slug in ('aw-46', 'l-hv-46')]
+        extra['mainEntity']['areaServed'] = [{'@type': 'Country', 'name': country} for country in CONFIG['target_enquiry_markets']]
     if is_guide or is_pillar:
         # Match the references actually shown in the document.
         owner = extra['mainEntity'] if is_guide else extra
@@ -716,14 +776,6 @@ def render_comparison(lang):
     else:
         title, headers = 'Comment lire le grade d’un lubrifiant ?', ['Désignation', 'Ce qu’elle décrit', 'Ce qu’elle ne confirme pas']
         rows = [('SAE J300', 'Les grades de viscosité des huiles moteur, par exemple 5W-30.', 'La performance API/ACEA, une homologation constructeur ou un intervalle de vidange.'), ('SAE J306', 'Les grades de viscosité des lubrifiants pour engrenages automobiles, par exemple 75W-90.', 'La possibilité de remplacer cette huile par une huile moteur de grade voisin.'), ('ISO VG', 'Le grade des huiles industrielles selon leur viscosité cinématique à 40 °C, par exemple ISO VG 46.', 'La compatibilité avec une pompe, un réducteur ou un compresseur précis.'), ('NLGI', 'Le grade de consistance d’une graisse, par exemple NLGI 2.', 'La viscosité de l’huile de base, la compatibilité des épaississants ou les performances.'), ('API / ACEA / OEM', 'Les catégories de performance, les exigences ou les homologations du constructeur.', 'L’homologation de tout produit présentant le même grade de viscosité.')]
-    columns = ''.join(f'<th scope="col" role="columnheader">{e(h)}</th>' for h in headers)
-    records = []
-    for label, *values in rows:
-        cells = ''.join(
-            f'<td role="cell"><span class="grade-label" aria-hidden="true">{e(header)}</span>{e(value)}</td>'
-            for header, value in zip(headers[1:], values, strict=True)
-        )
-        records.append(f'<tr role="row"><th scope="row" role="rowheader">{e(label)}</th>{cells}</tr>')
     criteria = ('Pour classer un lubrifiant, commencez par l’organe à lubrifier. Relevez ensuite la viscosité de l’huile ou la consistance de la graisse, puis la norme de performance. Par exemple, deux huiles ISO VG 46 peuvent appartenir à des classes hydrauliques différentes.'
                 if lang == 'fr' else 'Start with the component. Then check the oil viscosity or grease consistency and the performance specification. For example, the same ISO VG 46 viscosity grade can apply to two different hydraulic oil classes.')
     links = ((route(PILLAR, lang) + '#equipment', 'Identifier les points de lubrification' if lang == 'fr' else 'Identify the lubrication points'),
@@ -732,9 +784,7 @@ def render_comparison(lang):
     return (
         f'<section class="content-section" id="grade-table"><h2 id="grade-comparison">{e(title)}</h2>'
         f'<p>{e(criteria)}</p>'
-        '<div class="table-scroll"><table class="comparison-table" role="table" aria-labelledby="grade-comparison">'
-        f'<thead role="rowgroup"><tr role="row">{columns}</tr></thead>'
-        f'<tbody role="rowgroup">{"".join(records)}</tbody></table></div>'
+        f'{comparison_table("grade-comparison", headers, rows)}'
         f'<div class="resource-links">{examples}</div></section>'
     )
 

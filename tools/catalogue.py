@@ -17,6 +17,32 @@ for product in ITEMS:
     FAMILIES[product['family']].append(product)
 
 
+# Sinopec PDS editions verified against the grade 46 column on page two.
+# These are external references, separate from the DUNE summaries and AI feeds.
+HYDRAULIC_SHEETS = {
+    'aw-46': ('2017-03', 'https://buysinopec.ca/cdn/shop/files/PDS_SINOPEC_Antiwear_Hydraulic_Oil_L-HM.pdf?v=9038076163483841020'),
+    'l-hv-46': ('2025-07', 'https://buysinopec.ca/cdn/shop/files/PDS_SINOPEC_L-HV_Hydraulic_Oil.pdf?v=11687666509890103085'),
+}
+
+
+def hydraulic_source(item):
+    date, url = HYDRAULIC_SHEETS[item['slug']]
+    if date != item['issued'] or item['grade'] != 'ISO VG 46':
+        raise ValueError('Reverify the hydraulic data sheet before changing the source edition or grade')
+    return url + '#page=2'
+
+
+def hydraulic_evidence(lang, item):
+    fr = lang == 'fr'
+    reference = 'Fiche de Sinopec en anglais (PDF, p. 2)' if fr else 'Sinopec data sheet (PDF, p. 2)'
+    host = 'hébergée par BuySinopec Canada' if fr else 'hosted by BuySinopec Canada'
+    current = 'Demander la fiche technique à jour' if fr else 'Request the current AW 46 data sheet'
+    hint = ('Cochez « Fiche technique (PDS) » et précisez le pays d’utilisation dans votre demande.' if fr else
+            'Select Product data sheet (PDS) and specify the country of use in your enquiry.')
+    return (f'<p class="source-links"><a href="{esc(hydraulic_source(item))}" hreflang="en">{reference}</a> · {host}</p>'
+            f'<p><a href="#request">{current}</a>. {hint}</p>')
+
+
 def path(lang, item=None):
     root = ('/fr' if lang == 'fr' else '') + '/products/sinopec/'
     return root + (item['slug'] + '/' if item else '')
@@ -328,7 +354,9 @@ def detail(lang, item, category_path, category_name, reference_links=''):
         prompt, answer, action = guidance[lang]
         ordering = (f'<section class="content-section" id="ordering"><h2>{esc(prompt)}</h2>'
                     f'<p>{esc(answer)}</p><p><a href="#request">{esc(action)}</a></p></section>')
+    evidence = ''
     if item['slug'] == 'aw-46':
+        evidence = hydraulic_evidence(lang, item)
         label = 'Comparer l’AW 46 et la L-HV 46' if fr else 'Compare AW 46 and L-HV 46'
         reference_links += f'<a href="{category_path}#iso-vg-46">{label}</a>'
     body = f'''<div class="quick-quote">
@@ -337,7 +365,7 @@ def detail(lang, item, category_path, category_name, reference_links=''):
 <section class="content-section product-data">
 <h2>{heading}</h2>{series_links(lang, key, item)}
 <dl><div><dt>{performance}</dt><dd>{esc(item["standard"])}</dd></div>{rows}</dl>
-<p class="catalogue-note">Sinopec PDS · <cite>{source}</cite>. {caution}</p>
+<p class="catalogue-note">Sinopec PDS · <cite>{source}</cite>. {caution}</p>{evidence}
 <a class="sheet-download" href="{sheet(lang, item)}" download>{download} <span aria-hidden="true">↓</span></a>
 </section>
 {grade_check(lang, item)}{ordering}

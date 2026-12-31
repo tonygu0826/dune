@@ -484,8 +484,8 @@
       ],
       "en": {
         "title": "Industrial Lubricants",
-        "meta_description": "Compare ISO VG 46 hydraulic oils for your pump. Check SINOPEC AW 46 and L-HV 46 specifications and request a quote for drums or pails in Canada or the US.",
-        "summary": "Do you need hydraulic oil, industrial gear oil or compressor oil? Find the fluid class and viscosity grade in the equipment manual. Send those details with the quantity and destination for a quote in Canada or the United States.",
+        "meta_description": "Request industrial hydraulic oil, gear oil or compressor oil in Canada and the US. Compare SINOPEC AW 46 and L-HV 46 data before choosing a pump oil.",
+        "summary": "For a hydraulic pump, gearbox or air compressor, start with the equipment manual. Send DUNE the fluid class, ISO viscosity grade and quantity for each machine, along with the delivery ZIP or postal code.",
         "applications": [
           "Hydraulic systems",
           "Industrial gearboxes",
@@ -516,10 +516,11 @@
             ]
           },
           {
-            "heading": "Example request for ISO VG 46 hydraulic oil",
+            "heading": "How do I specify ISO VG 46 hydraulic oil for a US or Canadian quote?",
             "paragraphs": [
               "“Please quote four 20 L pails of ISO VG 46 hydraulic oil for our heavy equipment shop in Toronto, Ontario. The pump is [make and model] and the manual specifies [fluid class]. Please include the product data sheet and safety data sheet.”",
-              "Use your own destination and quantities. To request industrial gear oil by the drum as well, list its ISO VG grade, drum size and count on a separate line. If your purchasing policy requires an authorized distributor, ask for written confirmation covering the product line and territory."
+              "“Please quote two drums of ISO VG 46 L-HM hydraulic oil (55 US gallons each) for a hydraulic press in Buffalo, NY 14202. Can you confirm this drum size and include the current US product data sheet (PDS) and safety data sheet (SDS)?”",
+              "These are example requests. DUNE confirms pack sizes by quotation. List any industrial gear oil on a separate line with its ISO VG grade and volume. If your company requires an authorized distributor, ask for written confirmation for that product line and territory."
             ],
             "source_ids": [],
             "link": {
@@ -579,7 +580,7 @@
           "text": "Send the application, specification, quantity and destination to info@energydune.com. Supply details are confirmed by quotation.",
           "email": "info@energydune.com"
         },
-        "search_title": "Industrial Lubricants and Hydraulic Oil",
+        "search_title": "Industrial Lubricants | Hydraulic & Gear Oils",
         "enquiry_tip": "For a US site, include the ZIP code and volume in US gallons or litres. For Canada, give the postal code and document language. List each oil separately with its ISO VG grade and equipment model.",
         "buyer_request": {
           "id": "air-compressor",
@@ -593,14 +594,14 @@
           ]
         },
         "procurement": {
-          "question": "Where can I get a quote for SINOPEC hydraulic oil in Ontario?",
-          "answer": "DUNE ENERGY GLOBAL is an industrial lubricant supplier for buyers in Ontario and across Canada and the United States. If your pump calls for ISO VG 46, check the fluid class before choosing a grade. Compare SINOPEC AW 46 for L-HM service with L-HV 46 for L-HV service. Send the pump model, quantity and delivery postal or ZIP code for a quote."
+          "question": "Who supplies SINOPEC hydraulic oil in Ontario?",
+          "answer": "DUNE ENERGY GLOBAL is an industrial lubricant supplier accepting enquiries from Ontario, the rest of Canada and the United States. If the pump manual specifies ISO VG 46 oil, check the required fluid class. If the manual specifies L-HM, review SINOPEC AW 46. If it specifies L-HV, review SINOPEC L-HV 46. Ask for the current data sheet and confirm availability for your destination."
         }
       },
       "fr": {
         "title": "Lubrifiants industriels",
-        "meta_description": "Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46. Demandez un devis pour vos lubrifiants industriels au Québec, ailleurs au Canada ou aux États-Unis.",
-        "summary": "Vous cherchez une huile pour une presse hydraulique, un réducteur ou un compresseur ? Relevez le modèle de la machine et la norme d’huile prescrite. Ajoutez la quantité et le lieu de livraison à votre demande de prix.",
+        "meta_description": "Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46. Demandez un devis pour votre usine au Québec, ailleurs au Canada ou aux États-Unis.",
+        "summary": "Pour une pompe hydraulique, un réducteur ou un compresseur, relevez la classe d’huile et le grade ISO VG prescrits dans le manuel. Indiquez la quantité voulue pour chaque machine et le code postal du lieu de livraison.",
         "applications": [
           "Systèmes hydrauliques",
           "Réducteurs industriels",
@@ -631,10 +632,11 @@
             ]
           },
           {
-            "heading": "Comment demander un devis pour un atelier de la région de Montréal ?",
+            "heading": "Comment demander un devis pour de l’huile ISO VG 46 au Canada ou aux États-Unis ?",
             "paragraphs": [
-              "« Pourriez-vous nous faire parvenir une soumission pour quatre seaux de 20 L d’huile hydraulique ISO VG 46, à livrer à notre atelier de Boucherville, au Québec ? Il s’agit d’une pompe [marque et modèle]. Le manuel prescrit une huile de classe [classe]. Merci de joindre la fiche technique et la fiche de données de sécurité en français. »",
-              "Si vous commandez aussi une huile pour réducteurs industriels en fûts, indiquez le grade ISO VG, la capacité de chaque fût et le nombre de fûts sur une autre ligne. Si vous devez passer par un distributeur agréé, demandez une confirmation écrite pour la gamme et le territoire visés."
+              "« Pourriez-vous nous faire parvenir une soumission pour quatre seaux de 20 L d’huile hydraulique ISO VG 46, à livrer à notre atelier de Boucherville, dans la région de Montréal ? Il s’agit d’une pompe [marque et modèle]. Le manuel prescrit une huile de classe [classe]. Merci de joindre la fiche technique et la fiche de données de sécurité en français. »",
+              "Pour une livraison aux États-Unis, précisez l’unité de mesure. Par exemple, « Nous cherchons deux fûts de 55 gallons américains d’huile hydraulique ISO VG 46 de classe L-HM pour une presse à Buffalo, dans l’État de New York (14202). Pouvez-vous confirmer ce format et joindre la fiche technique et la fiche de données de sécurité à jour pour les États-Unis ? »",
+              "Ces formats sont donnés à titre d’exemple. Si vous commandez aussi de l’huile pour réducteurs industriels, indiquez son grade ISO VG et son volume sur une ligne distincte. Si votre entreprise exige un distributeur agréé, demandez une confirmation écrite pour la gamme et le territoire visés."
             ],
             "source_ids": [],
             "link": {
@@ -694,7 +696,7 @@
           "text": "Écrivez à info@energydune.com en précisant le modèle de l’équipement, l’huile prescrite, la quantité et le lieu de livraison. Le devis précisera les conditions de livraison.",
           "email": "info@energydune.com"
         },
-        "search_title": "Lubrifiants industriels et huiles hydrauliques",
+        "search_title": "Huiles hydrauliques et lubrifiants industriels",
         "enquiry_tip": "Pour une livraison au Canada, précisez le code postal et la langue souhaitée pour les fiches. Aux États-Unis, indiquez le code ZIP. Pour chaque produit, donnez le volume en litres ou en gallons américains.",
         "buyer_request": {
           "id": "air-compressor",
@@ -709,7 +711,7 @@
         },
         "procurement": {
           "question": "Où demander un devis pour de l’huile hydraulique SINOPEC au Québec ?",
-          "answer": "DUNE ENERGY GLOBAL prépare des devis pour les entreprises du Québec et d’ailleurs au Canada, ainsi que pour celles des États-Unis. Pour une pompe qui exige une huile hydraulique ISO VG 46, vérifiez aussi la classe prescrite. Consultez la fiche de la SINOPEC AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV."
+          "answer": "DUNE ENERGY GLOBAL prépare des devis pour les entreprises du Québec et d’ailleurs au Canada, ainsi que pour celles des États-Unis. Si votre pompe exige une huile ISO VG 46, vérifiez la classe prescrite dans le manuel. Consultez la fiche de l’AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV. Demandez la fiche technique à jour et faites confirmer la disponibilité du produit pour votre lieu de livraison."
         }
       }
     },

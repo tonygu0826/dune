@@ -23,8 +23,8 @@
     "path": "/lubricants/",
     "alternate": "/fr/lubrifiants/",
     "language": "en",
-    "title": "Lubricant Supplier for Canada and the US | DUNE ENERGY GLOBAL",
-    "description": "Compare heavy-duty Lubricants for trucks and industrial equipment. Request a DUNE quote for engine oil, hydraulic oil and grease in Canada or the US.",
+    "title": "Multi-Brand Lubricant Supplier | US & Canada | DUNE ENERGY GLOBAL",
+    "description": "Source heavy-duty Lubricants for fleets and industrial sites in Canada and the US. Request engine oil, hydraulic oil and grease on one DUNE quote.",
     "file": "lubricants/index.html",
     "kind": "WebPage",
     "lastmod": "2026-12-31"
@@ -84,7 +84,7 @@
     "alternate": "/fr/products/sinopec/aw-46/",
     "language": "en",
     "title": "SINOPEC AW 46 Hydraulic Oil | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
-    "description": "Check SINOPEC AW 46 antiwear hydraulic oil against your pump requirements, compare L-HV 46 and request a drum quote and safety data sheet for Canada or the US.",
+    "description": "Check SINOPEC AW 46 (L-HM) hydraulic oil data, compare ISO VG 46 alternatives and request a drum quote with current PDS and SDS for Canada or the US.",
     "file": "products/sinopec/aw-46/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-30"
@@ -243,8 +243,8 @@
     "path": "/products/industrial-lubricants/",
     "alternate": "/fr/products/lubrifiants-industriels/",
     "language": "en",
-    "title": "Industrial Lubricants and Hydraulic Oil | DUNE ENERGY GLOBAL",
-    "description": "Compare ISO VG 46 hydraulic oils for your pump. Check SINOPEC AW 46 and L-HV 46 specifications and request a quote for drums or pails in Canada or the US.",
+    "title": "Industrial Lubricants | Hydraulic & Gear Oils | DUNE ENERGY GLOBAL",
+    "description": "Request industrial hydraulic oil, gear oil or compressor oil in Canada and the US. Compare SINOPEC AW 46 and L-HV 46 data before choosing a pump oil.",
     "file": "products/industrial-lubricants/index.html",
     "kind": "CollectionPage",
     "lastmod": "2026-12-31"
@@ -323,8 +323,8 @@
     "path": "/fr/lubrifiants/",
     "alternate": "/lubricants/",
     "language": "fr",
-    "title": "Fournisseur de lubrifiants au Canada et aux États-Unis | DUNE ENERGY GLOBAL",
-    "description": "Vous cherchez des lubrifiants au Québec, ailleurs au Canada ou aux États-Unis ? Comparez les huiles et les graisses et demandez un devis pour votre site.",
+    "title": "Fournisseur de lubrifiants multimarques | DUNE ENERGY GLOBAL",
+    "description": "Au Québec, ailleurs au Canada ou aux États-Unis, demandez à DUNE un seul devis pour vos huiles moteur, vos huiles hydrauliques et vos graisses.",
     "file": "fr/lubrifiants/index.html",
     "kind": "WebPage",
     "lastmod": "2026-12-31"
@@ -384,7 +384,7 @@
     "alternate": "/products/sinopec/aw-46/",
     "language": "fr",
     "title": "Huile hydraulique SINOPEC AW 46 | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
-    "description": "L’huile hydraulique antiusure SINOPEC AW 46 convient-elle à votre pompe ? Comparez-la à la L-HV 46 et demandez un devis pour des fûts avec la FDS en français.",
+    "description": "Consultez la fiche de l’huile hydraulique SINOPEC AW 46 (L-HM), comparez-la à la L-HV 46 et demandez un devis pour des fûts avec la FDS en français.",
     "file": "fr/products/sinopec/aw-46/index.html",
     "kind": "ItemPage",
     "lastmod": "2026-12-31"
@@ -543,8 +543,8 @@
     "path": "/fr/products/lubrifiants-industriels/",
     "alternate": "/products/industrial-lubricants/",
     "language": "fr",
-    "title": "Lubrifiants industriels et huiles hydrauliques | DUNE ENERGY GLOBAL",
-    "description": "Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46. Demandez un devis pour vos lubrifiants industriels au Québec, ailleurs au Canada ou aux États-Unis.",
+    "title": "Huiles hydrauliques et lubrifiants industriels | DUNE ENERGY GLOBAL",
+    "description": "Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46. Demandez un devis pour votre usine au Québec, ailleurs au Canada ou aux États-Unis.",
     "file": "fr/products/lubrifiants-industriels/index.html",
     "kind": "CollectionPage",
     "lastmod": "2026-12-31"

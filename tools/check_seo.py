@@ -23,6 +23,10 @@ grade_links = {'en': {}, 'fr': {}}
 category_links = {'en': {}, 'fr': {}}
 topic_links = {'en': set(), 'fr': set()}
 topics = json.loads((ROOT / 'site/enquiry-topics.json').read_text())
+products = json.loads((ROOT / 'site/sinopec.json').read_text())
+hydraulic = {item['slug']: item for item in products if item['slug'] in ('aw-46', 'l-hv-46')}
+hydraulic_sources = {}
+
 
 # The loopback browser regression disables analytics. Check both published
 # clients here, independently of their generated script integrity hashes.
@@ -163,6 +167,30 @@ for item in routes:
     if path == industrial:
         targets = doc.xpath('//*[@id="iso-vg-46"]//a/@href')
         assert {brand_root + 'aw-46/', brand_root + 'l-hv-46/', prefix + '/mail/#items=aw-46%2Cl-hv-46'} <= set(targets), path
+        block, = doc.xpath('//*[@id="iso-vg-46"]')
+        sources = block.xpath('.//a[@hreflang="en"]')
+        assert len(sources) == 2 and page['citation'] == [a.get('href') for a in sources], path
+        rows = block.xpath('.//table[@aria-labelledby="hydraulic-grades"]/tbody/tr')
+        assert len(rows) == 4 and len(set(page['citation'])) == 2, path
+        for column, slug in enumerate(('aw-46', 'l-hv-46')):
+            oil = hydraulic[slug]
+            source = sources[column]
+            href = urlsplit(source.get('href'))
+            assert (href.scheme, href.hostname, href.fragment) == ('https', 'buysinopec.ca', 'page=2'), path
+            assert href.path.endswith('.pdf') and oil['issued'] in source.text, path
+            assert hydraulic_sources.setdefault(slug, source.get('href')) == source.get('href'), path
+            values = [v.replace('.', ',') if language == 'fr' else v for v in oil['values'][:3]]
+            expected = [oil['standard'], values[0] + ' cSt', values[1] + ' cSt', values[2]]
+            assert [row.findall('td')[column].xpath('text()') for row in rows] == [[v] for v in expected], path
+    if path == brand_root + 'aw-46/':
+        source, = doc.xpath('//section[contains(@class,"product-data")]//a[@hreflang="en"]/@href')
+        assert source == page['citation']['url'] == page['mainEntity']['isBasedOn'], path
+        assert hydraulic_sources.setdefault('aw-46', source) == source, path
+        assert doc.xpath('//section[contains(@class,"product-data")]//a[@href="#request"]'), path
+        assert doc.xpath('//*[@id="request"]//input[@name="pds" and @type="checkbox"]'), path
+    if path == pillar:
+        for anchor in ('procurement', 'delivery-details'):
+            assert prefix + '/mail/' in doc.xpath('//*[@id=$anchor]//a/@href', anchor=anchor), path
     if path in (guide, industrial):
         assert pillar + '#delivery-details' in doc.xpath('//article//a/@href'), path
     if path == guide:
@@ -230,7 +258,6 @@ assert len(grade_links['en']) == sum(len(g['grades']) for g in choices.values())
 assert grade_links['en'] == grade_links['fr'] and category_links == grade_links
 # A usable catalogue needs one canonical pair, linked files, a matching reference,
 # and a native GET using only public choices before the customer fills in the form.
-products = json.loads((ROOT / 'site/sinopec.json').read_text())
 assert products and len({p['slug'] for p in products}) == len(products)
 for lang in ('en', 'fr'):
     prefix = '/fr' if lang == 'fr' else ''
