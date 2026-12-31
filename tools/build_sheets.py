@@ -152,7 +152,7 @@ def build_sheet(item, lang, logo, origin):
          10.5, MUTED)
     paragraph(631, tr(
         'This DUNE summary does not replace the manufacturer’s product data sheet (PDS) or safety data sheet (SDS). When requesting a quote, confirm the current PDS and the SDS for your destination, along with product availability and specifications.',
-        'Ce résumé de DUNE ne remplace ni la fiche technique (PDS) ni la fiche de données de sécurité (FDS) du fabricant. Lors de la demande de prix, faites confirmer la PDS à jour, la FDS applicable à destination, la disponibilité et les spécifications du produit.'),
+        'Ce résumé de DUNE ne remplace ni la fiche technique (PDS) ni la fiche de données de sécurité (FDS) du fabricant. Demandez les fiches à jour pour votre région et faites confirmer la disponibilité et les caractéristiques du produit dans le devis.'),
         675, size=10.6, leading=14.5)
 
     button(LEFT, 255, tr('View product', 'Voir le produit'), product, PETROL, WHITE)

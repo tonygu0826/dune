@@ -19,7 +19,7 @@ AI_USE = {
         'documents and data tables, as well as trademarks, logos, images and private data.'
     ),
     'fr': (
-        'Selon les conditions indiquées en lien, DUNE autorise l’exploration, la recherche, '
+        'Dans les limites prévues aux conditions d’utilisation, DUNE autorise l’exploration, la recherche, '
         'la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics '
         'originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le '
         'droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure '
@@ -34,8 +34,8 @@ SELECTION_NOTE = {
         'interchangeability or manufacturer approval. DUNE confirms availability by quotation.'
     ),
     'fr': (
-        'Comparez les grades aux exigences du manuel de l’équipement. Une comparaison ne garantit '
-        'ni l’interchangeabilité ni l’homologation du fabricant. DUNE confirme la disponibilité par devis.'
+        'Vérifiez les grades prescrits dans le manuel de votre équipement. Une comparaison ne garantit '
+        'ni l’interchangeabilité des produits ni leur homologation par le fabricant. DUNE confirme la disponibilité dans le devis.'
     ),
 }
 
@@ -144,7 +144,7 @@ def _full_text(meta, company, products, questions):
             f"[{terms}]({meta['terms'][lang]})", '', meta['ai_use'][lang], '',
             f"### [{about}]({info['url']})", '', info['description'], '',
             f"{company['legal_name']} · {company['address']} · {company['email']}", '',
-            'DUNE reçoit les demandes du Canada et des États-Unis.' if fr
+            'DUNE répond aux demandes de clients au Canada et aux États-Unis.' if fr
             else 'DUNE accepts enquiries from Canada and the United States.', '',
             f"[{home}]({info['home_url']}) · [{guide}]({info['guide_url']}) · [{enquiry}]({info['enquiry_url']})", '',
             f"### [{catalogue.label(lang)}]({info['catalogue_url']})", '', SELECTION_NOTE[lang],

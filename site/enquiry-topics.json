@@ -9,7 +9,7 @@
     "fr": {
       "label": "Demander un devis pour les deux produits",
       "reference": "Huile pour compresseur et graisse",
-      "hint": "Une ligne par produit avec sa spécification, la quantité et le format. Ajoutez ensuite la destination."
+      "hint": "Prévoyez une ligne par produit. Précisez la spécification, la quantité et le format de chacun, puis le lieu de livraison."
     }
   },
   "compressor": {
@@ -20,9 +20,9 @@
       "hint": "Compressor make and model, oil specification from the manual, current oil and quantity"
     },
     "fr": {
-      "label": "Demander une huile pour compresseur d’air",
+      "label": "Obtenir un prix pour l’huile de mon compresseur",
       "reference": "Huile pour compresseur d’air",
-      "hint": "Marque et modèle du compresseur, spécification du manuel, huile en service et quantité"
+      "hint": "Précisez la marque et le modèle du compresseur, l’huile utilisée et la quantité souhaitée. Ajoutez la spécification indiquée dans le manuel si vous la connaissez."
     }
   },
   "cvt": {
@@ -33,9 +33,9 @@
       "hint": "Vehicle year, make and model, CVT code, exact fluid specification and quantity"
     },
     "fr": {
-      "label": "Demander un fluide CVT",
+      "label": "Demander un devis pour du fluide CVT",
       "reference": "Fluide pour transmission à variation continue (CVT)",
-      "hint": "Année, marque et modèle du véhicule, code de la boîte CVT, spécification exacte du fluide et quantité"
+      "hint": "Indiquez l’année, la marque et le modèle du véhicule. Si vous les connaissez, ajoutez le code de la boîte CVT, la spécification exacte du fluide et la quantité souhaitée."
     }
   },
   "dct": {
@@ -46,9 +46,9 @@
       "hint": "Vehicle year, make and model, DCT code, exact fluid specification and quantity"
     },
     "fr": {
-      "label": "Demander un fluide DCT",
+      "label": "Demander un devis pour du fluide DCT",
       "reference": "Fluide pour boîte à double embrayage (DCT)",
-      "hint": "Année, marque et modèle du véhicule, code de la boîte DCT, spécification exacte du fluide et quantité"
+      "hint": "Indiquez l’année, la marque et le modèle du véhicule. Si vous les connaissez, ajoutez le code de la boîte à double embrayage, la spécification exacte du fluide et la quantité souhaitée."
     }
   },
   "bulk-engine": {
@@ -60,9 +60,9 @@
       "hint": "List the SAE grade, performance specification and volume per delivery for each oil."
     },
     "fr": {
-      "label": "Demander une huile moteur en vrac",
+      "label": "Demander un devis pour de l’huile moteur en vrac",
       "reference": "Huile moteur pour véhicule léger",
-      "hint": "Pour chaque huile, indiquez le grade SAE, la norme de performance et le volume par livraison."
+      "hint": "Pour chaque huile, précisez le grade SAE, la norme de performance et le volume souhaité par livraison."
     }
   },
   "central-grease": {
@@ -73,9 +73,9 @@
       "hint": "Pump model, specified NLGI grade, lowest line temperature, grease in use and quantity"
     },
     "fr": {
-      "label": "Demander une graisse pour graissage centralisé",
+      "label": "Obtenir un prix pour la graisse de mon système centralisé",
       "reference": "Graisse pour système de graissage centralisé",
-      "hint": "Modèle de pompe, grade NLGI prescrit, température minimale des conduites, graisse en service et quantité"
+      "hint": "Précisez le modèle de la pompe, le grade NLGI prescrit et la température minimale dans les conduites. Indiquez aussi la graisse utilisée et la quantité souhaitée."
     }
   }
 }

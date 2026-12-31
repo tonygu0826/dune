@@ -34,22 +34,22 @@ def label(lang):
 SERIES = {
     'diesel': ('TULUX T700', 'TULUX T700 E11/CK-4', 'Diesel engine oil', 'Huile moteur diesel',
                'Check the engine specification and the SAE grade for your climate.',
-               'Vérifiez la norme du moteur et le grade SAE adapté au climat.'),
+               'Vérifiez les normes d’huile prescrites par le motoriste et le grade SAE adapté à votre climat.'),
     'hydraulic': ('AW / L-HM', 'AW · L-HM', 'Anti-wear hydraulic oil', 'Huile hydraulique antiusure',
                   'Check for L-HM on the pump specification. L-HV oils can share the same ISO grade.',
-                  'Vérifiez si la pompe exige une huile L-HM. Une L-HV peut avoir le même grade ISO.'),
+                  'Vérifiez si le fabricant de la pompe exige une huile L-HM. Une huile L-HV peut porter le même grade ISO VG.'),
     'hvi': ('L-HV', 'L-HV · HVLP', 'Low-temperature hydraulic oil', 'Huile hydraulique basse température',
             'Check cold-start viscosity limits with the pump maker. The pour point is not a starting temperature.',
-            'Vérifiez la viscosité admise à froid par le fabricant de la pompe. Le point d’écoulement ne fixe pas la température de démarrage.'),
+            'Vérifiez la viscosité maximale que la pompe accepte au démarrage à froid. Le point d’écoulement ne suffit pas pour déterminer cette limite.'),
     'industrial-gear': ('L-CKD', 'L-CKD', 'Industrial gear oil', 'Huile pour réducteurs industriels',
                         'For enclosed gear drives. Confirm the CKD class and viscosity on the gearbox nameplate.',
-                        'Pour réducteurs fermés. Vérifiez la classe CKD et la viscosité sur la plaque du réducteur.'),
+                        'Pour les réducteurs fermés, vérifiez la classe CKD et la viscosité prescrite sur la plaque signalétique.'),
     'grease': ('EP Lithium', 'EP Lithium', 'Extreme-pressure lithium grease', 'Graisse au lithium extrême pression',
                'A lower NLGI grade indicates a softer grease. Check thickener compatibility before changing products.',
-               'Un grade NLGI plus bas indique une graisse plus souple. Vérifiez la compatibilité des épaississants avant tout changement.'),
+               'Plus le grade NLGI est bas, plus la graisse est souple. Avant de changer de graisse, vérifiez la compatibilité des épaississants.'),
     'transmission': ('TO-4', 'TO-4', 'Off-highway transmission fluid', 'Huile de transmission hors route',
                      'Check the specified grade for each compartment. TO-4 is for heavy equipment, not passenger car ATF.',
-                     'Vérifiez le grade de chaque compartiment. Une huile TO-4 pour engins lourds ne remplace pas une huile ATF pour voitures.'),
+                     'Vérifiez le grade prescrit pour chaque compartiment. L’huile TO-4 pour engins lourds ne remplace pas le liquide de transmission automatique (ATF) d’une voiture.'),
 }
 
 
@@ -95,7 +95,7 @@ def comparison(lang, key, items):
     pdf = ''.join(f'<td><a href="{sheet(lang, p)}" download aria-label="PDF · {esc(p["name"])}">PDF ↓</a></td>' for p in items)
     picks = ''.join(f'<td><button type="button" class="pick-grade" data-compare-pick="{p["slug"]}"><span aria-hidden="true">+</span></button></td>' for p in items)
     basket = 'Votre sélection' if fr else 'Your selection'
-    note = 'Valeurs typiques des fiches citées. Demandez la version en vigueur.' if fr else 'Typical values from the cited sheets. Request the current edition.'
+    note = 'Les valeurs typiques proviennent des fiches techniques citées. Demandez la version en vigueur.' if fr else 'Typical values from the cited sheets. Request the current edition.'
     dates = ', '.join(dict.fromkeys(item['issued'] for item in items))
     return f"""<details class="grade-compare" id="compare-{key}">
 <summary>{caption} · {esc(SERIES[key][0])}</summary>
@@ -130,13 +130,13 @@ def highlights(lang):
     fr = lang == 'fr'
     heading = 'Lubrifiants SINOPEC.' if fr else 'SINOPEC Lubricants.'
     kicker = 'Sélection de produits' if fr else 'Featured products'
-    intro = ('Comparez les grades et regroupez plusieurs produits dans une seule demande de devis.'
+    intro = ('Comparez les grades et demandez un seul devis pour plusieurs produits.'
              if fr else 'Compare grades and request a single quote for several products.')
     browse = f'Voir les {len(ITEMS)} produits' if fr else f'View all {len(ITEMS)} products'
     compare = 'Comparer les grades' if fr else 'Compare grades'
     add = 'Ajouter au devis' if fr else 'Add to quote'
     remove = 'Retirer du devis' if fr else 'Remove from quote'
-    review = 'Voir ma liste de devis' if fr else 'View quote list'
+    review = 'Voir ma liste' if fr else 'View quote list'
     summary = 'Résumé DUNE' if fr else 'DUNE summary'
     products = {item['slug']: item for item in ITEMS}
     cards = []
@@ -175,13 +175,13 @@ def index(lang, mail):
     fr = lang == 'fr'
     heading = 'Lubrifiants SINOPEC' if fr else 'SINOPEC Lubricants'
     title = 'Lubrifiants SINOPEC | Huiles et graisses par grade' if fr else 'SINOPEC Lubricants | Compare oil and grease grades'
-    intro = ('Comparez les huiles moteur, hydrauliques, pour réducteurs et transmissions, ainsi que les graisses. Consultez les fiches par grade et demandez un devis.'
+    intro = ('Comparez les huiles et les graisses SINOPEC par grade. Consultez les fiches techniques en français et demandez un devis pour un ou plusieurs produits.'
              if fr else 'Compare diesel, hydraulic, gear and transmission oils and lithium greases by grade. Download technical summaries and request a quote for one or more products.')
     search = 'Rechercher un produit ou un grade' if fr else 'Search by product or grade'
     all_label = 'Toutes les séries' if fr else 'All series'
     clear = 'Réinitialiser' if fr else 'Reset'
     add = 'Ajouter au devis' if fr else 'Add to quote'
-    hint = ('Ouvrez une fiche du catalogue pour lire le résumé en français. Avec les boutons +, regroupez plusieurs grades dans un seul devis.' if fr else
+    hint = ('Sélectionnez un grade dans le catalogue pour lire le résumé technique en français. Utilisez le bouton + pour ajouter plusieurs grades à votre liste et demander un seul devis.' if fr else
             'Open a catalogue entry for its technical summary. Use the + buttons to request one quote for multiple grades.')
     filters = [('', all_label)] + [(key, SERIES[key][0]) for key in FAMILIES]
     buttons = ''.join(f'<button type="button" data-series="{key}" aria-pressed="{str(not key).lower()}">{title_text}</button>'
@@ -236,8 +236,8 @@ def index(lang, mail):
 <a class="button button-dark" href="{mail}" data-review>{review} <span aria-hidden="true">→</span></a>
 </div>''')
     more = 'Vous cherchez une autre référence ?' if fr else 'Looking for a different product?'
-    ask = 'Précisez la référence sur l’étiquette' if fr else 'Enquire with the product code on your label'
-    note = ('Le devis confirme le produit, le format et la disponibilité.' if fr else
+    ask = 'Indiquez-nous le code qui figure sur l’étiquette' if fr else 'Enquire with the product code on your label'
+    note = ('Le devis précisera le produit retenu, le format et la disponibilité.' if fr else
             'We confirm the exact product, packaging and availability by quotation.')
     parts.append(f'<div class="catalogue-more"><strong>{more}</strong> <a href="{mail}?brand=SINOPEC">{ask}</a>. {note}</div>')
     return title, heading, intro, ''.join(parts)
@@ -250,7 +250,7 @@ ENQUIRY_TIPS = {
     },
     'l-hv-32': {
         'en': 'For a cold start, include the pump model, lowest expected start-up temperature and maximum starting viscosity from the pump manual. Ask for the data sheet to check these limits.',
-        'fr': 'Pour un démarrage à froid, indiquez le modèle de la pompe, la température minimale prévue et la viscosité maximale au démarrage prescrite par le fabricant. Demandez la fiche technique pour vérifier ces limites.',
+        'fr': 'Indiquez le modèle de la pompe, la température minimale prévue au démarrage et la viscosité maximale permise à froid. Demandez la fiche technique pour vérifier si l’huile convient.',
     },
     'aw-46': {
         'en': 'Select Drum and check Safety data sheet (SDS). On the next page, add the delivery city and specify the language and country of use under “Your requirements”.',
@@ -262,7 +262,7 @@ ENQUIRY_TIPS = {
     },
     'ep-lithium-2': {
         'en': 'For machine bearings, check which cartridges fit your grease gun. Select Cartridge, then specify the size and quantity on the next page.',
-        'fr': 'Pour les roulements de machines, vérifiez le format adapté à votre pistolet à graisse. Choisissez « Cartouche », puis indiquez le format et la quantité à l’étape suivante.',
+        'fr': 'Pour graisser les roulements de vos machines, vérifiez le format de cartouche qui convient à votre pistolet à graisse. Choisissez « Cartouche », puis indiquez le format et la quantité à l’étape suivante.',
     },
 }
 
@@ -307,10 +307,10 @@ def detail(lang, item, category_path, category_name, reference_links=''):
     if key == 'industrial-gear':
         source += '–3'
     performance = 'Normes citées dans la fiche' if fr else 'Standards listed in the data sheet'
-    caution = ('Valeurs typiques de cette édition. Avant toute commande, vérifiez la fiche en vigueur et les exigences du constructeur.' if fr else
+    caution = ('Ces valeurs typiques proviennent de l’édition citée. Avant de commander, consultez la fiche à jour et vérifiez les exigences du constructeur.' if fr else
                'These are typical values from this edition. Check the current data sheet and equipment requirements before ordering.')
     if key == 'industrial-gear':
-        caution = ('Données historiques de 2017. Vérifiez l’indice de viscosité et les normes dans la fiche à jour avant toute commande.' if fr else
+        caution = ('Ces données datent de 2017. Avant de commander, vérifiez l’indice de viscosité et les normes dans la fiche à jour.' if fr else
                    'Historical values from 2017. Verify the viscosity index and standards against the current data sheet before ordering.')
     download = 'Télécharger le résumé DUNE (PDF)' if fr else 'Download DUNE summary (PDF)'
     more = 'Comparer les grades' if fr else 'Compare grades'
@@ -321,7 +321,7 @@ def detail(lang, item, category_path, category_name, reference_links=''):
     delivery = ''
     if item['slug'] in ENQUIRY_TIPS:
         hub = '/fr/lubrifiants/' if fr else '/lubricants/'
-        label = 'Informations de livraison à fournir' if fr else 'Delivery details to include'
+        label = 'Renseignements à fournir pour la livraison' if fr else 'Delivery details to include'
         delivery = f'<a href="{hub}#delivery-details">{label}</a>'
     ordering = ''
     if guidance := CHECKS[item['slug']].get('ordering'):
@@ -329,7 +329,7 @@ def detail(lang, item, category_path, category_name, reference_links=''):
         ordering = (f'<section class="content-section" id="ordering"><h2>{esc(prompt)}</h2>'
                     f'<p>{esc(answer)}</p><p><a href="#request">{esc(action)}</a></p></section>')
     if item['slug'] == 'aw-46':
-        label = 'Comparer AW 46 et L-HV 46' if fr else 'Compare AW 46 and L-HV 46'
+        label = 'Comparer l’AW 46 et la L-HV 46' if fr else 'Compare AW 46 and L-HV 46'
         reference_links += f'<a href="{category_path}#iso-vg-46">{label}</a>'
     body = f'''<div class="quick-quote">
 <button type="button" class="button quote-add" data-quote-add="{item['slug']}" aria-pressed="false" hidden>{add}</button>
@@ -348,7 +348,7 @@ def detail(lang, item, category_path, category_name, reference_links=''):
 def quote_panel(lang, item, mail, copy):
     fr = lang == 'fr'
     title = 'Demander un devis' if fr else 'Request a quote'
-    intro = ('Indiquez vos préférences. Vous pourrez ajouter la quantité et la destination à l’étape suivante.' if fr else
+    intro = ('Choisissez le format et les documents souhaités. À l’étape suivante, indiquez la quantité et le lieu de livraison.' if fr else
              'Choose your preferences, then add the quantity and destination on the enquiry form.')
     if item['slug'] in ENQUIRY_TIPS:
         intro = ENQUIRY_TIPS[item['slug']][lang]
@@ -356,8 +356,8 @@ def quote_panel(lang, item, mail, copy):
     pds = 'Fiche technique (PDS)' if fr else 'Product data sheet (PDS)'
     sds = 'Fiche de données de sécurité (FDS)' if fr else 'Safety data sheet (SDS)'
     submit = 'Continuer' if fr else 'Continue to enquiry'
-    note = 'Format et disponibilité à confirmer par devis.' if fr else 'Packaging and availability are confirmed by quotation.'
-    multi = 'Demander plusieurs produits' if fr else 'Enquire about multiple products'
+    note = 'Nous confirmerons le format et la disponibilité dans le devis.' if fr else 'Packaging and availability are confirmed by quotation.'
+    multi = 'Demander un devis pour plusieurs produits' if fr else 'Enquire about multiple products'
     packages = [('', 'packNone')] + [(code, 'pack' + code.title()) for code in packs(item)]
     options = ''.join(f'<option value="{code}">{esc(copy[key])}</option>' for code, key in packages)
     return f'''<aside class="content-aside quote-panel" id="request" tabindex="-1"><h2>{title}</h2>

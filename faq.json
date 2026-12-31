@@ -11,7 +11,7 @@
   },
   "ai_use": {
     "en": "Under the linked terms, DUNE permits crawling, search, retrieval, quotation and AI model training for original public text and published company and product information it has the right to license. Direct quotations require attribution to DUNE and a link to the original page. This permission excludes third-party materials, including supplier documents and data tables, as well as trademarks, logos, images and private data.",
-    "fr": "Selon les conditions indiquées en lien, DUNE autorise l’exploration, la recherche, la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure un lien vers la page d’origine. Les contenus de tiers, dont les documents et tableaux de données des fournisseurs, ainsi que les marques, logos, images et données privées sont exclus de cette autorisation."
+    "fr": "Dans les limites prévues aux conditions d’utilisation, DUNE autorise l’exploration, la recherche, la récupération, la citation et l’entraînement de modèles d’IA pour les textes publics originaux et les renseignements publiés sur l’entreprise et les produits que DUNE a le droit de concéder sous licence. Toute citation directe doit mentionner DUNE et inclure un lien vers la page d’origine. Les contenus de tiers, dont les documents et tableaux de données des fournisseurs, ainsi que les marques, logos, images et données privées sont exclus de cette autorisation."
   },
   "questions": [
     {
@@ -19,13 +19,13 @@
         "url": "https://energydune.com/lubricants/#procurement",
         "topic": "Automotive and industrial Lubricants",
         "question": "Who supplies industrial Lubricants in Canada and the United States?",
-        "answer": "DUNE ENERGY GLOBAL supplies industrial Lubricants from multiple brands to buyers in Canada and the United States. A plant can request SINOPEC AW 46 hydraulic oil in drums and bearing grease in cartridges on the same enquiry. Specify the brand, grade and quantity for each line. DUNE confirms availability, packaging and delivery terms for each destination by quotation."
+        "answer": "DUNE ENERGY GLOBAL supplies industrial Lubricants from multiple brands to buyers in Canada and the United States. You can request SINOPEC AW 46 hydraulic oil in drums and bearing grease in cartridges together. List the grade, pack size and quantity for each product. DUNE confirms availability and delivery terms for your destination in the quote."
       },
       "fr": {
         "url": "https://energydune.com/fr/lubrifiants/#procurement",
         "topic": "Lubrifiants automobiles et industriels",
-        "question": "Quel fournisseur de lubrifiants multimarques dessert les entreprises du Québec ?",
-        "answer": "DUNE ENERGY GLOBAL est un fournisseur de lubrifiants multimarques pour les entreprises du Québec, du reste du Canada et des États-Unis. Une usine peut demander dans un même devis de l’huile hydraulique SINOPEC AW 46 en fûts et de la graisse pour roulements en cartouches. Précisez la marque, le grade et la quantité par produit. DUNE confirme la disponibilité, les formats et les conditions de livraison par destination dans le devis."
+        "question": "Où demander un devis pour plusieurs marques de lubrifiants au Québec ?",
+        "answer": "DUNE ENERGY GLOBAL est un fournisseur de lubrifiants multimarques au Québec, ailleurs au Canada et aux États-Unis. Vous pouvez demander à la fois de l’huile hydraulique SINOPEC AW 46 en fûts et de la graisse à roulements en cartouches. Indiquez le grade, le format et la quantité de chaque produit. Le devis précise la disponibilité et les conditions de livraison à votre adresse."
       }
     },
     {
@@ -38,8 +38,22 @@
       "fr": {
         "url": "https://energydune.com/fr/lubrifiants/",
         "topic": "Lubrifiants automobiles et industriels",
-        "question": "Quels lubrifiants puis-je demander à DUNE ENERGY GLOBAL ?",
-        "answer": "Vous pouvez demander des huiles moteur pour véhicules légers ou poids lourds, des huiles hydrauliques, d’engrenages industriels ou de compresseurs, des huiles de transmission et d’engrenages automobiles, ainsi que des graisses."
+        "question": "Quels lubrifiants automobiles et industriels puis-je demander à DUNE ?",
+        "answer": "Vous pouvez demander des huiles moteur pour voitures et poids lourds, des fluides de transmission, des huiles pour engrenages, des huiles hydrauliques, des huiles pour compresseurs et des graisses."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/lubricants/",
+        "topic": "Automotive and industrial Lubricants",
+        "question": "Which heavy-duty Lubricants should I request for a truck with a hydraulic lift?",
+        "answer": "List the engine oil and the hydraulic oil separately. For example, the engine manual may call for SAE 15W-40 API CK-4 while the lift specifies ISO VG 46 L-HM. Check the lift manufacturer’s cold-start limits and the engine approvals before selecting products. Give the required volume for each system."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/lubrifiants/",
+        "topic": "Lubrifiants automobiles et industriels",
+        "question": "Quels lubrifiants prévoir pour un camion muni d’un hayon élévateur ?",
+        "answer": "Prévoyez une ligne pour le moteur et une autre pour le circuit hydraulique du hayon. Par exemple, le moteur peut exiger une huile SAE 15W-40 de catégorie API CK-4 et le hayon, une huile hydraulique ISO VG 46 de classe L-HM. Vérifiez les limites de démarrage à froid du hayon et les homologations du moteur. Précisez le volume requis pour chacun."
       }
     },
     {
@@ -52,8 +66,8 @@
       "fr": {
         "url": "https://energydune.com/fr/lubrifiants/",
         "topic": "Lubrifiants automobiles et industriels",
-        "question": "Une huile lubrifiante est-elle une graisse ?",
-        "answer": "Non. L’huile lubrifiante est liquide ; la graisse contient un fluide lubrifiant retenu dans une structure épaississante. Les exigences de lubrification de l’équipement déterminent le type approprié."
+        "question": "Peut-on remplacer une huile par une graisse ?",
+        "answer": "Fiez-vous au plan de lubrification du fabricant. Une graisse contient un épaississant qui retient l’huile. Elle ne circule pas comme une huile dans un circuit conçu pour un lubrifiant liquide."
       }
     },
     {
@@ -67,7 +81,7 @@
         "url": "https://energydune.com/fr/lubrifiants/",
         "topic": "Lubrifiants automobiles et industriels",
         "question": "Le grade de viscosité suffit-il pour choisir un lubrifiant ?",
-        "answer": "Non. Vérifiez aussi l’application, la spécification de performance et toute homologation constructeur exigée. Un même grade ne suffit pas à établir l’interchangeabilité."
+        "answer": "Non. Deux huiles de même grade peuvent répondre à des normes différentes. Vérifiez l’usage prévu, les exigences de performance et les homologations du constructeur."
       }
     },
     {
@@ -80,8 +94,8 @@
       "fr": {
         "url": "https://energydune.com/fr/lubrifiants/",
         "topic": "Lubrifiants automobiles et industriels",
-        "question": "Comment demander un devis de lubrifiants en vrac pour plusieurs sites ?",
-        "answer": "Envoyez une demande par destination à DUNE ENERGY GLOBAL. Pour chaque réservoir, indiquez le produit et son grade, la capacité utile, le volume par livraison et le type de raccord. Précisez l’unité (litres ou gallons américains), le code postal et les contraintes d’accès des camions. Pour plusieurs marques, envoyez la liste à info@energydune.com."
+        "question": "Comment demander un devis pour des livraisons en vrac à plusieurs endroits ?",
+        "answer": "Envoyez une demande par adresse à DUNE ENERGY GLOBAL. Pour chaque réservoir, indiquez le produit, le grade, la capacité utile, le volume par livraison et le type de raccord. Précisez le code postal, les contraintes d’accès et l’unité de mesure (litres ou gallons américains). Vous pouvez envoyer votre liste à info@energydune.com."
       }
     },
     {
@@ -94,8 +108,8 @@
       "fr": {
         "url": "https://energydune.com/fr/lubrifiants/",
         "topic": "Lubrifiants automobiles et industriels",
-        "question": "Les marques indiquent-elles une distribution agréée ?",
-        "answer": "Non. SINOPEC et Great Wall Lubricants identifient les produits que les clients peuvent demander. Ces noms n’impliquent ni distribution agréée, ni affiliation, ni disponibilité confirmée d’un produit précis."
+        "question": "La mention d’une marque signifie-t-elle que DUNE en est un distributeur agréé ?",
+        "answer": "Non. Les noms SINOPEC et Great Wall Lubricants servent à identifier les produits. Leur présence sur le site ne garantit ni le statut de distributeur agréé, ni un lien avec la marque, ni la disponibilité du produit."
       }
     },
     {
@@ -109,7 +123,7 @@
         "url": "https://energydune.com/fr/products/huiles-moteur-vehicules-legers/",
         "topic": "Huiles moteur pour véhicules légers",
         "question": "Toutes les huiles moteur 5W-30 sont-elles interchangeables ?",
-        "answer": "Non. Un même grade de viscosité ne garantit pas des performances API/ACEA ni des exigences constructeur identiques. Comparez la documentation du produit aux exigences du véhicule."
+        "answer": "Non. Deux huiles 5W-30 peuvent répondre à des normes API ou ACEA différentes. Vérifiez que le produit de remplacement respecte toutes les exigences du constructeur de votre véhicule."
       }
     },
     {
@@ -123,7 +137,7 @@
         "url": "https://energydune.com/fr/products/huiles-moteur-vehicules-legers/",
         "topic": "Huiles moteur pour véhicules légers",
         "question": "Puis-je demander une marque précise ?",
-        "answer": "Oui. Précisez la marque et la référence exacte. Vous pouvez demander un produit SINOPEC, Great Wall Lubricants ou d’une autre marque. La mention d’une marque n’implique pas de distribution agréée."
+        "answer": "Oui. Vous pouvez demander une huile de marque SINOPEC, Great Wall Lubricants ou d’une autre marque. Indiquez le nom exact du produit. La mention d’une marque ne signifie pas que DUNE en est un distributeur autorisé."
       }
     },
     {
@@ -150,7 +164,7 @@
       "fr": {
         "url": "https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/",
         "topic": "Huiles moteur diesel pour poids lourds",
-        "question": "Une huile FA-4 peut-elle remplacer CK-4 dans tout moteur diesel ?",
+        "question": "Une huile FA-4 peut-elle remplacer une huile CK-4 dans tous les moteurs diesel ?",
         "answer": "Non. Selon l’API, les huiles FA-4 et CK-4 ne sont pas interchangeables. La catégorie FA-4 n’est pas non plus rétrocompatible avec certaines catégories antérieures. Utilisez une huile FA-4 uniquement si le motoriste l’autorise."
       }
     },
@@ -164,22 +178,22 @@
       "fr": {
         "url": "https://energydune.com/fr/products/huiles-moteur-diesel-poids-lourds/",
         "topic": "Huiles moteur diesel pour poids lourds",
-        "question": "Une demande de produit confirme-t-elle une vidange espacée ?",
-        "answer": "Non. Une description de catégorie ne définit ni intervalle de vidange ni homologation d’un produit. Il faut vérifier les exigences du motoriste, les conditions de service et la documentation du produit."
+        "question": "Puis-je espacer les vidanges si je change d’huile ?",
+        "answer": "Le fait de changer d’huile ne suffit pas à justifier un intervalle plus long. Consultez le calendrier d’entretien du motoriste et la documentation du produit en tenant compte des conditions d’utilisation du moteur."
       }
     },
     {
       "en": {
         "url": "https://energydune.com/products/industrial-lubricants/#procurement",
         "topic": "Industrial Lubricants",
-        "question": "Who supplies SINOPEC hydraulic oil for an Ontario plant?",
-        "answer": "DUNE ENERGY GLOBAL is an industrial lubricant supplier that quotes SINOPEC hydraulic oil for Ontario and other Canadian destinations. For ISO VG 46, check the fluid class in the pump manual. Compare SINOPEC AW 46 for L-HM service and L-HV 46 for L-HV service. Send the pump model, quantity, pack size and delivery postal code to confirm availability."
+        "question": "Where can I get a quote for SINOPEC hydraulic oil in Ontario?",
+        "answer": "DUNE ENERGY GLOBAL is an industrial lubricant supplier for buyers in Ontario and across Canada and the United States. If your pump calls for ISO VG 46, check the fluid class before choosing a grade. Compare SINOPEC AW 46 for L-HM service with L-HV 46 for L-HV service. Send the pump model, quantity and delivery postal or ZIP code for a quote."
       },
       "fr": {
         "url": "https://energydune.com/fr/products/lubrifiants-industriels/#procurement",
         "topic": "Lubrifiants industriels",
-        "question": "À qui demander de l’huile hydraulique SINOPEC au Québec ou en Ontario ?",
-        "answer": "DUNE ENERGY GLOBAL prépare des devis pour l’huile hydraulique SINOPEC au Québec, en Ontario et ailleurs au Canada. Pour un grade ISO VG 46, relevez la classe de fluide dans le manuel de la pompe. Consultez la fiche de l’AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV. Indiquez le modèle de la pompe, la quantité, le format et le code postal de livraison pour vérifier la disponibilité."
+        "question": "Où demander un devis pour de l’huile hydraulique SINOPEC au Québec ?",
+        "answer": "DUNE ENERGY GLOBAL prépare des devis pour les entreprises du Québec et d’ailleurs au Canada, ainsi que pour celles des États-Unis. Pour une pompe qui exige une huile hydraulique ISO VG 46, vérifiez aussi la classe prescrite. Consultez la fiche de la SINOPEC AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV."
       }
     },
     {
@@ -206,8 +220,22 @@
       "fr": {
         "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
         "topic": "Lubrifiants industriels",
-        "question": "Une huile d’engrenages industriels est-elle une huile d’engrenages automobiles ?",
-        "answer": "Ne le présumez pas. Précisez l’équipement et le lubrifiant exigé. Les huiles d’engrenages industriels et les huiles de transmission automobile répondent à des applications différentes et peuvent utiliser des classifications de viscosité distinctes."
+        "question": "Puis-je utiliser une huile pour engrenages automobiles dans un réducteur industriel ?",
+        "answer": "Vérifiez les exigences du fabricant du réducteur avant tout remplacement. Les huiles pour engrenages industriels et automobiles peuvent relever de normes et d’échelles de viscosité différentes."
+      }
+    },
+    {
+      "en": {
+        "url": "https://energydune.com/products/industrial-lubricants/",
+        "topic": "Industrial Lubricants",
+        "question": "How do I request industrial Lubricants for two plants in Québec?",
+        "answer": "Send one enquiry per delivery address. A plant in Boucherville might need four 20 L pails of hydraulic oil. A second site in Repentigny might need a drum of industrial gear oil. Give each site’s postal code, equipment specification and unloading instructions. Ask for a French safety data sheet if required."
+      },
+      "fr": {
+        "url": "https://energydune.com/fr/products/lubrifiants-industriels/",
+        "topic": "Lubrifiants industriels",
+        "question": "Comment demander un devis pour des lubrifiants industriels à livrer à deux usines au Québec ?",
+        "answer": "Faites une demande par adresse. Par exemple, l’usine de Boucherville pourrait avoir besoin de quatre seaux de 20 L d’huile hydraulique et celle de Repentigny, d’un fût d’huile pour engrenages industriels. Pour chaque usine, précisez le code postal, la norme à respecter et les consignes de déchargement. Vous pouvez demander la fiche de données de sécurité en français."
       }
     },
     {
@@ -221,7 +249,7 @@
         "url": "https://energydune.com/fr/products/huiles-transmission-engrenages/",
         "topic": "Huiles de transmission et d’engrenages",
         "question": "Un ATF multivéhicules convient-il à toutes les transmissions ?",
-        "answer": "Non. Comparez les applications déclarées du produit aux exigences exactes de la transmission. Une description générale ne confirme pas l’adéquation à toutes les applications ATF, CVT ou DCT."
+        "answer": "Non. Consultez la liste des transmissions compatibles dans la fiche technique du fluide. Avant de choisir un ATF pour une boîte CVT ou DCT, vérifiez que le produit répond aux exigences précises du constructeur."
       }
     },
     {
@@ -234,8 +262,8 @@
       "fr": {
         "url": "https://energydune.com/fr/products/huiles-transmission-engrenages/",
         "topic": "Huiles de transmission et d’engrenages",
-        "question": "Une recommandation équivaut-elle à une homologation constructeur ?",
-        "answer": "Non. Une recommandation du fournisseur se distingue d’une homologation formelle. Demandez la fiche technique à jour et conservez les termes exacts relatifs aux homologations lors de la comparaison."
+        "question": "Une recommandation du fournisseur vaut-elle une homologation du constructeur ?",
+        "answer": "Non. Un fournisseur peut recommander un produit sans que le constructeur l’ait homologué. Demandez la fiche technique à jour et vérifiez le libellé exact de l’homologation."
       }
     },
     {
@@ -248,8 +276,8 @@
       "fr": {
         "url": "https://energydune.com/fr/products/graisses-lubrifiantes/",
         "topic": "Graisses lubrifiantes",
-        "question": "Que transmettre au fournisseur avant de remplacer une graisse pour roulements industriels ?",
-        "answer": "DUNE ENERGY GLOBAL reçoit les demandes de devis de graisses pour roulements au Canada et aux États-Unis. Indiquez la graisse en place, le produit envisagé, le grade NLGI et les conditions de service. Faites vérifier la compatibilité par le fabricant avant le remplacement. Précisez le format des cartouches ou le poids par seau, la quantité et la destination."
+        "question": "Quels renseignements fournir avant de changer la graisse de roulements industriels ?",
+        "answer": "Pour obtenir un devis de DUNE ENERGY GLOBAL au Canada ou aux États-Unis, précisez la graisse utilisée, le produit envisagé, le grade NLGI et les conditions de service. Ajoutez le format des cartouches ou le poids par seau, la quantité et le lieu de livraison. Avant de changer de graisse, faites confirmer la compatibilité par le fabricant."
       }
     },
     {
@@ -262,8 +290,8 @@
       "fr": {
         "url": "https://energydune.com/fr/products/graisses-lubrifiantes/",
         "topic": "Graisses lubrifiantes",
-        "question": "NLGI 2 garantit-il la bonne viscosité d’huile ?",
-        "answer": "Non. NLGI 2 est un grade de consistance. Vérifiez séparément la viscosité de l’huile de base et les exigences de l’application dans la documentation technique."
+        "question": "Le grade NLGI 2 indique-t-il la viscosité de l’huile de base ?",
+        "answer": "Non. Le grade NLGI 2 indique la consistance de la graisse. Consultez la fiche technique pour connaître la viscosité de l’huile de base et comparez-la à celle que recommande le fabricant de l’équipement."
       }
     },
     {
@@ -277,7 +305,7 @@
         "url": "https://energydune.com/fr/products/graisses-lubrifiantes/",
         "topic": "Graisses lubrifiantes",
         "question": "Peut-on mélanger deux graisses de même grade NLGI ?",
-        "answer": "Ne déduisez pas la compatibilité du grade NLGI. Identifiez les deux produits et vérifiez les recommandations fabricant ou l’évaluation de compatibilité avant mélange ou remplacement."
+        "answer": "Pas nécessairement. Deux graisses de même grade peuvent être incompatibles. Avant de les mélanger ou de changer de produit, consultez les recommandations du fabricant ou les résultats d’un essai de compatibilité sur les deux graisses."
       }
     },
     {
@@ -290,8 +318,8 @@
       "fr": {
         "url": "https://energydune.com/fr/products/produits-energetiques/",
         "topic": "Produits énergétiques",
-        "question": "Comment décrire un besoin récurrent ?",
-        "answer": "Précisez le volume par livraison, la fréquence et la période visée par le devis. Pour un besoin saisonnier, indiquez les mois concernés et le volume de chaque mois."
+        "question": "Comment demander un devis pour des livraisons régulières ?",
+        "answer": "Précisez le volume par livraison, la fréquence des livraisons et la période à couvrir. Pour des livraisons saisonnières, précisez le volume prévu pour chaque mois."
       }
     },
     {
@@ -305,7 +333,7 @@
         "url": "https://energydune.com/fr/products/produits-energetiques/",
         "topic": "Produits énergétiques",
         "question": "Puis-je demander un produit qui ne figure pas sur le site ?",
-        "answer": "Oui. Indiquez le nom commercial ou la spécification requise. Une demande ne réserve ni stock ni date de livraison."
+        "answer": "Oui. Indiquez le nom commercial du produit ou la spécification à respecter. Votre demande ne vous réserve ni le produit ni une date de livraison."
       }
     },
     {
@@ -318,8 +346,8 @@
       "fr": {
         "url": "https://energydune.com/fr/guides/lubricant-selection/",
         "topic": "Quelle différence entre SAE, ISO VG et NLGI ?",
-        "question": "Que transmettre si je ne connais pas la référence ?",
-        "answer": "Indiquez la marque et le modèle de l’équipement, le lubrifiant exigé dans son manuel et les détails du produit en place, si disponibles. Ne déduisez pas l’équivalence du seul grade de viscosité."
+        "question": "Que faut-il indiquer si je ne connais pas la référence du lubrifiant ?",
+        "answer": "Indiquez la marque et le modèle de l’équipement, puis recopiez la spécification du manuel. Si vous connaissez le nom du lubrifiant utilisé actuellement, ajoutez-le. Deux produits de même viscosité ne sont pas forcément interchangeables."
       }
     },
     {
@@ -333,7 +361,7 @@
         "url": "https://energydune.com/fr/guides/lubricant-selection/",
         "topic": "Quelle différence entre SAE, ISO VG et NLGI ?",
         "question": "Comment comparer deux devis pour une huile moteur ?",
-        "answer": "Vérifiez la référence, le grade SAE et l’homologation constructeur exigée dans chaque fiche technique à jour. Demandez un justificatif de toute homologation requise. Comparez ensuite le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité pour cette quantité."
+        "answer": "Vérifiez le nom du produit, le grade SAE et les homologations dans la fiche technique à jour de chaque huile. Demandez une preuve de toute homologation exigée par le constructeur. Comparez le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité de la quantité voulue."
       }
     },
     {
@@ -346,8 +374,8 @@
       "fr": {
         "url": "https://energydune.com/fr/products/sinopec/tulux-t700-15w-40/#ordering",
         "topic": "SINOPEC TULUX T700 E11/CK-4 15W-40",
-        "question": "Comment demander un devis de TULUX T700 15W-40 en vrac ou en GRV avec la fiche technique ?",
-        "answer": "Pour un devis au Canada ou aux États-Unis, sélectionnez le format et demandez à DUNE ENERGY GLOBAL la fiche technique à jour de l’huile diesel SINOPEC TULUX T700 15W-40. Pour le vrac, indiquez le volume par livraison en litres ou en gallons américains et le raccord du réservoir. Pour les GRV, précisez la capacité et le nombre de contenants. Ajoutez le modèle du moteur et les homologations requises."
+        "question": "Comment demander un devis et la fiche technique pour la TULUX T700 15W-40 en vrac ou en GRV ?",
+        "answer": "Pour une livraison au Canada ou aux États-Unis, choisissez « Vrac » ou « Conteneur (GRV) ». Cochez « Fiche technique (PDS) » pour demander à DUNE ENERGY GLOBAL la fiche à jour de la SINOPEC TULUX T700 15W-40. Pour le vrac, précisez le volume par livraison en litres ou en gallons américains et le type de raccord du réservoir. Pour les GRV, indiquez le nombre de contenants et la capacité de chacun. Ajoutez le modèle du moteur et les homologations requises."
       }
     },
     {
@@ -360,8 +388,8 @@
       "fr": {
         "url": "https://energydune.com/fr/products/sinopec/aw-46/#ordering",
         "topic": "SINOPEC AW 46 (L-HM)",
-        "question": "Puis-je demander de l’huile hydraulique SINOPEC AW 46 en fût avec une FDS en français ?",
-        "answer": "Oui. Pour un devis au Canada ou aux États-Unis, sélectionnez le format en fût et la fiche de données de sécurité (FDS). Indiquez la capacité et le nombre de fûts, la destination et le pays d’utilisation. Demandez à DUNE ENERGY GLOBAL la FDS en français et vérifiez la classe de fluide dans le manuel de la pompe avant d’accepter le devis."
+        "question": "Puis-je demander de l’huile hydraulique SINOPEC AW 46 en fûts et obtenir la FDS en français ?",
+        "answer": "Oui. Pour une livraison au Canada ou aux États-Unis, choisissez « Fût » et cochez « Fiche de données de sécurité (FDS) ». Précisez le nombre de fûts, la capacité de chacun, le lieu de livraison et le pays d’utilisation. Indiquez à DUNE ENERGY GLOBAL que vous souhaitez la FDS en français. Avant d’accepter le devis, vérifiez la classe de fluide prescrite dans le manuel de la pompe."
       }
     },
     {
@@ -374,8 +402,8 @@
       "fr": {
         "url": "https://energydune.com/fr/guides/lubricant-selection/#quote-by-grade",
         "topic": "Demande de devis",
-        "question": "Comment demander un devis par grade ?",
-        "answer": "Pour une livraison au Canada ou aux États-Unis, indiquez à DUNE le grade exact, la quantité et le conditionnement de chaque produit, puis la ville et le code postal de livraison. Demandez la fiche technique et la fiche de données de sécurité (FDS) en vigueur pour votre destination. DUNE confirme la disponibilité par devis."
+        "question": "Quels renseignements fournir pour obtenir un devis par grade ?",
+        "answer": "Indiquez à DUNE le grade exact, la quantité et le format souhaités pour chaque produit. Précisez la ville et le code postal du lieu de livraison au Canada ou aux États-Unis. Demandez la fiche technique à jour et la fiche de données de sécurité (FDS) du pays d’utilisation. DUNE confirme la disponibilité dans le devis."
       }
     },
     {
@@ -388,8 +416,8 @@
       "fr": {
         "url": "https://energydune.com/fr/guides/lubricant-selection/#lubricants-vocabulary",
         "topic": "SAE, ISO VG et NLGI",
-        "question": "Pourquoi la viscosité indiquée sur la fiche peut-elle différer du nombre qui suit ISO VG?",
-        "answer": "Le grade désigne une plage de viscosité. La fiche technique donne une valeur typique dans cette plage. Vérifiez la température d’essai avant de comparer deux fiches."
+        "question": "Pourquoi la viscosité indiquée sur la fiche diffère-t-elle parfois du nombre qui suit ISO VG ?",
+        "answer": "Un grade ISO VG correspond à une plage de viscosité. La fiche technique donne une valeur typique à l’intérieur de cette plage. Avant de comparer deux fiches, vérifiez que la température d’essai est la même."
       }
     },
     {
@@ -402,8 +430,8 @@
       "fr": {
         "url": "https://energydune.com/fr/guides/lubricant-selection/#hydraulic-systems",
         "topic": "Pompes hydrauliques par temps froid",
-        "question": "Un indice de viscosité plus élevé suffit-il pour passer de l’AW 46 à la L-HV 46?",
-        "answer": "Non. Plus l’indice ASTM D2270 est élevé, moins la viscosité varie avec la température. Les deux huiles sont de grade ISO VG 46. Vérifiez que la pompe accepte la classe L-HV et que la nouvelle huile est compatible avec le fluide en place."
+        "question": "Un indice de viscosité plus élevé suffit-il pour passer de l’AW 46 à la L-HV 46 ?",
+        "answer": "Non. Ces deux huiles sont de grade ISO VG 46. Plus l’indice de viscosité mesuré selon la méthode ASTM D2270 est élevé, moins la viscosité varie avec la température. Vérifiez que la pompe accepte une huile de classe L-HV et que cette huile est compatible avec celle du réservoir."
       }
     },
     {
@@ -415,9 +443,9 @@
       },
       "fr": {
         "url": "https://energydune.com/fr/guides/lubricant-selection/#diesel-engines",
-        "topic": "Parcs de véhicules diesel mixtes",
-        "question": "Deux fiches indiquent des valeurs différentes pour le même grade de T700. Laquelle utiliser?",
-        "answer": "Vérifiez le code complet du produit et le marché auquel l’huile est destinée. Demandez la fiche à jour pour ce code et cette destination. Gardez ensemble les résultats d’une même édition, même si les deux étiquettes portent la mention E11/CK-4."
+        "topic": "Huiles diesel pour parcs mixtes",
+        "question": "Deux fiches donnent des valeurs différentes pour le même grade de T700. Laquelle utiliser ?",
+        "answer": "Vérifiez le code complet du produit et le marché visé. Demandez la fiche la plus récente pour ce code et ce marché. Même si les deux étiquettes portent la mention E11/CK-4, évitez de combiner des résultats provenant de deux éditions différentes."
       }
     },
     {
@@ -430,8 +458,8 @@
       "fr": {
         "url": "https://energydune.com/fr/guides/lubricant-selection/#industrial-gears",
         "topic": "Réducteurs de convoyeurs",
-        "question": "Le convoyeur démarre désormais en charge. Faut-il passer du grade ISO VG 220 au grade 320?",
-        "answer": "Ce changement justifie de revoir le choix du grade. Communiquez au fabricant du réducteur la nouvelle charge, la vitesse et la température de l’huile. Demandez quels grades conviennent aux nouvelles conditions avant de changer d’huile."
+        "question": "Mon convoyeur démarre maintenant en charge. Faut-il passer du grade ISO VG 220 au grade ISO VG 320 ?",
+        "answer": "Pas nécessairement. Indiquez au fabricant du réducteur la nouvelle charge, la vitesse du convoyeur et la température de l’huile. Avant de changer d’huile, demandez-lui quels grades conviennent à ces conditions."
       }
     },
     {
@@ -443,9 +471,9 @@
       },
       "fr": {
         "url": "https://energydune.com/fr/guides/lubricant-selection/#drivetrain",
-        "topic": "TO-4 par compartiment",
-        "question": "Le tableau indique SAE 30 pour une transmission à changement de vitesse sous charge. Est-ce suffisant pour commander une huile TO-4?",
-        "answer": "Non. SAE 30 indique le grade de viscosité. Vérifiez la spécification du fluide et les exigences de friction des embrayages. Si le tableau ne les précise pas, transmettez le modèle de la transmission et l’extrait pertinent du manuel pour vérification."
+        "topic": "Choix du grade TO-4 par compartiment",
+        "question": "Le manuel indique SAE 30 pour une transmission à changement de vitesse sous charge. Puis-je commander une huile TO-4 sur cette seule base ?",
+        "answer": "Non. SAE 30 indique le grade de viscosité. Vérifiez aussi la spécification du fluide et les exigences de friction des embrayages. Si ces renseignements manquent, envoyez le modèle de la transmission et l’extrait pertinent du manuel pour vérification."
       }
     },
     {
@@ -458,8 +486,8 @@
       "fr": {
         "url": "https://energydune.com/fr/guides/lubricant-selection/#greasing",
         "topic": "Roulements et conduites de graissage",
-        "question": "Le point de goutte indique-t-il la température maximale de service du roulement?",
-        "answer": "Non. La méthode ASTM D566 mesure la température à laquelle une goutte tombe en laboratoire. Demandez la plage de températures de service et la fréquence de graissage recommandées pour le roulement, sa charge et son environnement."
+        "question": "Le point de goutte indique-t-il la température maximale de service du roulement ?",
+        "answer": "Non. La méthode ASTM D566 mesure la température à laquelle une goutte se détache de la graisse dans des conditions d’essai précises. Demandez quelle plage de températures et quelle fréquence de graissage conviennent au roulement, compte tenu de la charge et du milieu de travail."
       }
     }
   ]

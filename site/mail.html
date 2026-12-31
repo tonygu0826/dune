@@ -31,33 +31,34 @@
       <header class="mail-heading">
         <p class="eyebrow" data-i18n="contactLabel">CONTACT</p>
         <h1 id="inquiry-title" data-i18n="inquiryTitle">Your product enquiry.</h1>
-        <p class="mail-description" data-i18n="inquiryDescription">Tell us the product and quantity you need.</p>
+        <p class="mail-description" data-i18n="inquiryDescription">Check the category and tell us what you need. If you don’t know the grade, describe the application.</p>
         <p class="mail-recipient"><a href="mailto:info@energydune.com">info@energydune.com</a></p>
       </header>
       <noscript><p class="mail-noscript"><span data-i18n="noScriptEmail">Enable JavaScript to use this form, or email us at</span> <a href="mailto:info@energydune.com">info@energydune.com</a>.</p></noscript>
       <form id="inquiry-form" method="post">
         <div class="inquiry-honeypot" aria-hidden="true"><label>Website<input type="text" name="website" autocomplete="off" tabindex="-1" maxlength="254"></label></div>
-        <p class="form-note" data-single data-list-start><a href="/products/sinopec/" data-quote-link data-i18n="openGradeList">Open the SINOPEC quote list</a> <span data-i18n="gradeListHelp">Choose a grade and add more products before filling in your details.</span></p>
+        <p class="form-note" data-single data-list-start><a href="/products/sinopec/" data-quote-link data-i18n="openGradeList">Request a quote for several SINOPEC products</a> <span data-i18n="gradeListHelp">Choose a grade, then select “Add another product”. Enter a quantity and size for each item.</span></p>
         <section class="quote-lines" data-quote-list hidden aria-labelledby="list-heading">
           <div class="quote-tools">
             <h2 id="list-heading" data-i18n="listHeading" tabindex="-1">Products to quote</h2>
             <a href="/products/sinopec/" data-browse><span data-i18n="browseGrades">Browse the catalogue</span> →</a>
           </div>
-          <p class="quote-scope" data-selection-note data-i18n="listScope" hidden>This tab remembers your products, packaging and document choices. Enter quantities and contact details after browsing.</p>
+          <p class="quote-scope" data-selection-note data-i18n="listScope" hidden>This tab saves your product, packaging and document choices only. Enter quantities and contact details last.</p>
           <p role="status" data-invalid-list data-i18n="listMissing" hidden>Check the product list</p>
           <div data-lines></div>
           <label class="add-line"><span data-i18n="listAdd">Add another product</span>
             <select data-add-product><option value="" data-i18n="listSelect">Choose a SINOPEC grade</option></select>
           </label>
         </section>
+        <p class="form-note" data-i18n="contactRequired">Your name, company and email address are required.</p>
         <div class="form-row"><label><span><span data-i18n="nameLabel">Name</span></span><input type="text" name="name" autocomplete="name" maxlength="254" required></label><label><span><span data-i18n="companyLabel">Company</span></span><input type="text" name="company" autocomplete="organization" maxlength="254" required></label></div>
-        <div class="form-row"><label><span><span data-i18n="emailLabel">Email</span></span><input type="email" name="email" autocomplete="email" pattern="(?=.{1,64}@)[^@.]+(?:\.[^@.]+)*@(?:[^@.]+\.)+(?:[a-zA-Z]{2,63}|[xX][nN]--[a-zA-Z0-9\-]{1,58}[a-zA-Z0-9])" maxlength="254" required></label><label data-single><span data-i18n="interestLabel">Product category</span><select name="interest" required><option value="passenger" data-i18n="product1Title">Passenger car engine oils</option><option value="commercial" data-i18n="product2Title">Heavy-duty diesel engine oils</option><option value="industrial" data-i18n="product3Title">Industrial Lubricants</option><option value="driveline" data-i18n="product4Title">Transmission &amp; gear oils</option><option value="grease" data-i18n="product5Title">Lubricating greases</option><option value="energy" data-i18n="product6Title">Energy products</option></select></label></div>
+        <div class="form-row"><label><span><span data-i18n="emailLabel">Email</span></span><input type="email" name="email" autocomplete="email" pattern="(?=.{1,64}@)[^@.]+(?:\.[^@.]+)*@(?:[^@.]+\.)+(?:[a-zA-Z]{2,63}|[xX][nN]--[a-zA-Z0-9\-]{1,58}[a-zA-Z0-9])" maxlength="254" required></label><label data-single><span data-i18n="interestLabel">Product category</span><select name="interest" required><option value="passenger" data-i18n="passengerOption">Passenger car engine oils</option><option value="commercial" data-i18n="dieselOption">Heavy-duty diesel oils</option><option value="industrial" data-i18n="product3Title">Industrial Lubricants</option><option value="driveline" data-i18n="drivelineOption">Transmission &amp; gear oils</option><option value="grease" data-i18n="product5Title">Lubricating greases</option><option value="energy" data-i18n="product6Title">Energy products</option></select></label></div>
         <div class="form-row" data-single><label><span><span data-i18n="brandLabel">Brand</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="preferredBrand" autocomplete="off" maxlength="254" data-i18n-placeholder="brandPlaceholder" placeholder="Brand name" list="brand-options"></label><label><span><span data-i18n="referenceLabel">Product / reference</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="productReference" autocomplete="off" maxlength="254" data-i18n-placeholder="referencePlaceholder" placeholder="Name or code on the label"></label></div>
         <datalist id="brand-options"><option value="SINOPEC"></option><option value="Great Wall Lubricants"></option></datalist>
-        <label><span data-i18n="messageLabel">Your requirements</span><textarea name="message" aria-describedby="message-limit" rows="3" maxlength="5000" data-i18n-placeholder="messagePlaceholder" placeholder="Product, quantity and delivery requirements" required></textarea><small id="message-limit" aria-live="polite" hidden></small></label>
+        <label><span data-i18n="messageLabel">Your requirements</span><textarea name="message" aria-describedby="message-limit" rows="3" maxlength="5000" data-i18n-placeholder="messagePlaceholder" placeholder="Which pack sizes are available for delivery to Montréal?" required></textarea><small id="message-limit" aria-live="polite" hidden></small></label>
         <details class="inquiry-specs">
-          <summary data-i18n="moreSpecifications">Grade, packaging and documents</summary>
-          <div class="form-row" data-single><label><span><span data-i18n="viscosityLabel">Viscosity / consistency grade</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="viscosity" autocomplete="off" maxlength="254" data-i18n-placeholder="viscosityPlaceholder" placeholder="SAE 5W-30 / ISO VG 46 / NLGI 2"></label><label><span><span data-i18n="specificationLabel">Specification / OEM approval</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="specification" autocomplete="off" maxlength="254" data-i18n-placeholder="specificationPlaceholder" placeholder="API / ACEA / OEM requirement"></label></div>
+          <summary data-i18n="moreSpecifications">Grade, quantity, packaging, destination and documents (optional)</summary>
+          <div class="form-row" data-single><label><span><span data-i18n="viscosityLabel">Viscosity / consistency grade</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="viscosity" autocomplete="off" maxlength="254" data-i18n-placeholder="viscosityPlaceholder" placeholder="SAE 5W-30, ISO VG 46, NLGI 2"></label><label><span><span data-i18n="specificationLabel">Specification / OEM approval</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="specification" autocomplete="off" maxlength="254" data-i18n-placeholder="specificationPlaceholder" placeholder="API / ACEA / OEM requirement"></label></div>
           <div class="form-row" data-single>
             <label><span><span data-i18n="amountLabel">Quantity and size</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="quantity" autocomplete="off" maxlength="230" data-i18n-placeholder="quantityPlaceholder" placeholder="e.g. 4 × 20 L"></label>
             <label><span><span data-i18n="packLabel">Preferred packaging</span> <small class="optional-label" data-i18n="optional">Optional</small></span>
@@ -72,9 +73,9 @@
             </label>
           </div>
           <label><span><span data-i18n="destinationLabel">Destination</span> <small class="optional-label" data-i18n="optional">Optional</small></span><input type="text" name="destination" autocomplete="off" maxlength="254" data-i18n-placeholder="destinationPlaceholder" placeholder="City, state or province, country"></label>
-          <fieldset class="documents-fieldset"><legend data-i18n="documentsLabel">Documents</legend><div class="checkbox-row"><label class="checkbox-label"><input type="checkbox" name="documents" value="TDS / PDS"><span>TDS / PDS</span></label><label class="checkbox-label"><input type="checkbox" name="documents" value="SDS"><span>SDS</span></label></div></fieldset>
+          <fieldset class="documents-fieldset"><legend data-i18n="documentsLabel">Documents</legend><div class="checkbox-row"><label class="checkbox-label"><input type="checkbox" name="documents" value="TDS / PDS"><span data-i18n="technicalSheet">Product or technical data sheet (PDS or TDS)</span></label><label class="checkbox-label"><input type="checkbox" name="documents" value="SDS"><span data-i18n="safetySheet">Safety data sheet (SDS)</span></label></div></fieldset>
         </details>
-        <p class="form-note"><span data-i18n="formNote">We use your details to handle this enquiry.</span> <a href="/privacy.html" data-legal-page="privacy" data-i18n="privacy">Privacy Policy</a></p>
+        <p class="form-note"><span data-i18n="formNote">Sending an enquiry does not place an order. At DUNE, we use your details to handle this enquiry and reply to you.</span> <a href="/privacy.html" data-legal-page="privacy" data-i18n="privacy">Privacy Policy</a></p>
         <button class="button button-dark form-submit" type="submit" disabled><span data-i18n="prepareInquiry">Send enquiry</span><span aria-hidden="true">↗</span></button>
       </form>
       <template id="quote-line">
@@ -108,7 +109,7 @@
   </main>
   <footer class="mail-footer">
     <span>© <span id="year">2026</span> DUNE ENERGY GLOBAL INC. <span data-i18n="rights">All rights reserved.</span></span>
-    <nav aria-label="Legal information"><a href="/privacy.html" data-legal-page="privacy" data-i18n="privacy">Privacy Policy</a><a href="/terms.html" data-legal-page="terms" data-i18n="terms">Terms of Use</a></nav>
+    <nav aria-labelledby="legal-nav-label"><span id="legal-nav-label" data-i18n="legalNavLabel" hidden>Legal information</span><a href="/privacy.html" data-legal-page="privacy" data-i18n="privacy">Privacy Policy</a><a href="/terms.html" data-legal-page="terms" data-i18n="terms">Terms of Use</a></nav>
   </footer>
 </body>
 </html>

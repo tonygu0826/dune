@@ -37,7 +37,7 @@ ROUTES: list[dict] = []
 LANGUAGES = ['en', 'fr']
 UI = {
     'en': dict(home='Home', products='Products', guide='Selection guide', about='About DUNE', enquiry='Send an enquiry', resources='Product information', all_products='Explore all product categories', applications='Applications', checklist='What to include in your enquiry', questions='Common questions', references='Technical references', related='Related information', specifications='Product specifications and availability are confirmed by quotation.', brand='Listing a brand does not imply authorised distribution.', summary='At a glance', contact='Contact', process='From requirements to quotation', facts='Company information', language='Read this page in French', reference_note='References explain industry terminology. They do not establish the specification, approval or availability of an individual product.'),
-    'fr': dict(home='Accueil', products='Produits', guide='Guide de sélection', about='À propos de DUNE', enquiry='Envoyer une demande', resources='Informations produits', all_products='Voir toutes les catégories', applications='Applications', checklist='Renseignements à joindre à votre demande', questions='Questions fréquentes', references='Références techniques', related='Informations connexes', specifications='Les spécifications et la disponibilité des produits sont confirmées par devis.', brand='Les marques identifient les produits demandés et n’impliquent pas de distribution agréée.', summary='En bref', contact='Contact', process='Des besoins au devis', facts='Informations sur l’entreprise', language='Read this page in English', reference_note='Ces références expliquent les termes du secteur. Elles ne confirment ni les spécifications, ni les homologations, ni la disponibilité d’un produit donné.'),
+    'fr': dict(home='Accueil', products='Produits', guide='Guide de sélection', about='À propos de DUNE', enquiry='Envoyer une demande', resources='Renseignements sur les produits', all_products='Voir toutes les catégories', applications='Applications', checklist='Renseignements à joindre à votre demande', questions='Questions fréquentes', references='Références techniques', related='Informations connexes', specifications='Le devis précise les caractéristiques et la disponibilité des produits.', brand='La mention d’une marque ne confirme pas l’existence d’un accord de distribution agréée.', summary='En bref', contact='Contact', process='Comment obtenir un devis', facts='Informations sur l’entreprise', language='Read this page in English', reference_note='Ces références expliquent les termes du secteur. Elles ne confirment ni les spécifications, ni les homologations, ni la disponibilité d’un produit donné.'),
 }
 
 
@@ -214,9 +214,13 @@ def quote_entry(lang, placement='header'):
     key = 'multiQuote' if placement in ('hero', 'category') else 'quoteNav'
     attrs = ' data-quote-float hidden' if placement == 'float' else ''
     live = ' aria-live="polite"' if placement == 'header' else ''
-    badge = '' if placement == 'hero' else f'<span class="quote-count" data-quote-count{live}>0</span>'
+    badge = '' if placement == 'hero' else f'<span class="quote-count" id="quote-count-{placement}" data-quote-count{live}>0</span>'
+    full_label = ''
+    if key == 'quoteNav':
+        attrs += f' aria-labelledby="quote-name-{placement} quote-count-{placement}"'
+        full_label = f'<span hidden id="quote-name-{placement}" data-i18n="quoteNavLabel">{e(COPY[lang]["quoteNavLabel"])}</span>'
     return (f'<a class="quote-access quote-{placement}" href="{catalogue.path(lang)}" data-quote-link{attrs}>'
-            f'{icon}<span class="quote-label" data-i18n="{key}">{e(COPY[lang][key])}</span>{badge}</a>')
+            f'{icon}<span class="quote-label" data-i18n="{key}">{e(COPY[lang][key])}</span>{badge}{full_label}</a>')
 
 
 def set_header(header, lang, other, is_mail=False):
@@ -363,7 +367,7 @@ def equipment_examples(lang):
         examples = [
             f'Moteur diesel. Si le manuel exige une huile SAE 15W-40 API CK-4, consultez la fiche de {detail("tulux-t700-15w-40")}.',
             f'Circuit hydraulique. Pour un grade ISO VG 46, vérifiez si la pompe exige une huile de classe L-HM comme {detail("aw-46")} ou une huile de classe L-HV comme {detail("l-hv-46")}.',
-            f'Démarrage à froid. Si le manuel demande une huile ISO VG 32, comparez les indices de viscosité de l’{detail("aw-32")} et de la {detail("l-hv-32")}. Vérifiez la limite de démarrage de la pompe.',
+            f'Démarrage à froid. Si le manuel demande une huile ISO VG 32, comparez les indices de viscosité des huiles {detail("aw-32")} et {detail("l-hv-32")}. Vérifiez la viscosité maximale admise par la pompe au démarrage.',
             f'Transmission. Lorsque le plan de lubrification prescrit une huile TO-4 SAE 30, consultez la fiche {detail("to-4-30")} et vérifiez séparément le grade des réducteurs finaux.',
             f'Graisseurs. Si le constructeur prescrit une graisse EP au lithium NLGI 2, vérifiez la compatibilité de {detail("ep-lithium-2")} avec la graisse en place.',
         ]
@@ -387,11 +391,11 @@ def equipment_examples(lang):
 def hydraulic_comparison(lang):
     """Reuse the exact grade records and VI measurement behind both product sheets."""
     fr = lang == 'fr'
-    heading = ('ISO VG 46, quelle différence entre L-HM et L-HV ?' if fr
+    heading = ('Qu’est-ce qui distingue les huiles L-HM et L-HV de grade ISO VG 46 ?' if fr
                else 'How do L-HM and L-HV hydraulic oils differ at ISO VG 46?')
     intro = ('Les deux huiles ont le même grade de viscosité à 40 °C. Un indice de viscosité plus élevé indique que la viscosité varie moins avec la température.'
              if fr else 'Both oils share the same viscosity grade at 40 °C. A higher viscosity index means viscosity changes less as temperature changes.')
-    note = ('Ces indices sont des valeurs typiques des fiches indiquées. Pour un démarrage à froid en hiver, relevez la température minimale prévue et vérifiez la classe du fluide et la viscosité maximale admise par le fabricant de la pompe. Le point d’écoulement ne fixe pas la température de démarrage.'
+    note = ('Ces indices sont des valeurs typiques des fiches indiquées. Pour un démarrage à froid en hiver, relevez la température minimale prévue et vérifiez la classe du fluide et la viscosité maximale admise par le fabricant de la pompe. Le point d’écoulement ne suffit pas pour déterminer la température minimale de démarrage.'
             if fr else 'These are typical figures from the dated data sheets. For winter operation, record the lowest expected start-up temperature and check the fluid class and maximum starting viscosity in the pump manual. The pour point alone cannot establish a safe start-up temperature.')
     rows = []
     for item in catalogue.ITEMS:
@@ -399,7 +403,7 @@ def hydraulic_comparison(lang):
             continue
         label = 'indice de viscosité' if fr else 'viscosity index'
         rows.append(f'<li><a href="{catalogue.path(lang, item)}">{e(item["name"])}</a> · {e(item["standard"])} · {label} {e(item["values"][2])} (ASTM D2270, {e(item["issued"])}).</li>')
-    action = 'Ajouter les deux huiles à la liste de devis' if fr else 'Add both oils to the quote list'
+    action = 'Ajouter les deux huiles à ma liste' if fr else 'Add both oils to the quote list'
     link = quote_link(lang, ('aw-46', 'l-hv-46'), action)
     return (f'<section id="iso-vg-46" class="content-section"><h2>{heading}</h2><p>{intro}</p>'
             f'<ul>{"".join(rows)}</ul><p>{note}</p><p>{link}</p></section>')
@@ -518,7 +522,7 @@ def guide_examples(lang):
     """Keep specific grades and their comparison tables reachable directly from the guide."""
     fr = lang == 'fr'
     heading = 'Comparer les grades SINOPEC' if fr else 'Compare SINOPEC grades'
-    intro = ('Repérez le type de lubrifiant indiqué dans le manuel. Ouvrez une fiche par grade ou comparez les valeurs de la série.'
+    intro = ('Repérez le type de lubrifiant indiqué dans le manuel. Consultez la fiche du grade qui vous intéresse ou comparez les valeurs de la série.'
              if fr else 'Find the fluid or grease specified in the manual. Open a grade for its data sheet or compare the figures across the series.')
     rows = []
     for family in catalogue.FAMILIES:
@@ -538,7 +542,7 @@ def fleet_example(lang):
     if fr:
         heading = 'Guide des lubrifiants pour véhicules légers et poids lourds'
         car = 'Pour une voiture, relevez dans le manuel le grade SAE, la catégorie de performance et le code d’homologation du constructeur. Deux huiles 5W-30 peuvent répondre à des exigences différentes.'
-        truck = 'Pour un camion diesel, si le manuel exige SAE 15W-40 et API CK-4, vérifiez ces deux mentions sur la fiche technique. Vérifiez aussi les exigences du motoriste pour le système antipollution.'
+        truck = 'Pour un camion diesel, si le manuel exige SAE 15W-40 et API CK-4, vérifiez ces deux mentions sur la fiche technique. Tenez aussi compte des exigences du motoriste pour le système antipollution.'
         order = 'Si un autre moteur exige de la 10W-30, indiquez les deux grades sur des lignes distinctes avec le volume et le format de chacun. Précisez la ville et le code postal de livraison.'
         label = 'Voir la fiche de référence'
         compare = 'Comparer 15W-40 et 10W-30'
@@ -575,9 +579,15 @@ def procurement_links(lang, page):
              'Huile hydraulique SINOPEC' if fr else 'SINOPEC hydraulic oil'),
             (catalogue.path(lang, catalogue.BY_SLUG['tulux-t700-15w-40']) + '#ordering',
              'T700 15W-40 en vrac ou en GRV' if fr else 'T700 15W-40 in bulk or totes'),
-            ('#delivery-details', 'Préparer le devis' if fr else 'Delivery details for a quote'),
+            ('#delivery-details', 'Préciser le lieu de livraison' if fr else 'Delivery details for a quote'),
         ]
     actions = ''.join(f'<a href="{e(url)}">{e(label)}</a>' for url, label in links)
+    if page['id'] == 'industrial':
+        actions += quote_link(lang, ('aw-46',), 'Demander un prix pour l’AW 46' if fr else 'Request a quote for AW 46')
+    else:
+        fleet = route(BY_ID['commercial'], lang) + '#fleet-order'
+        caption = 'Calculer la quantité d’huile pour un parc de camions' if fr else 'Estimate engine oil quantities for a fleet'
+        actions += f'<a href="{fleet}">{caption}</a>'
     return (f'<section class="content-section" id="procurement"><h2>{e(copy["question"])}</h2>'
             f'<p>{e(copy["answer"])}</p><div class="resource-links">{actions}</div></section>')
 
@@ -644,6 +654,11 @@ def render_category_or_guide(page, lang):
             pair = quote_link(lang, ('aw-46', 'ep-lithium-2'), example)
             body += (f'<div class="resource-links"><a href="{catalogue.path(lang)}" data-quote-link>'
                      f'{e(COPY[lang]["openGradeList"])}</a>{pair}</div>')
+        if section.get('id') == 'fleet-order':
+            label = ('Ajouter les deux grades T700 à ma liste' if lang == 'fr'
+                     else 'Add both T700 grades to my quote list')
+            action = quote_link(lang, ('tulux-t700-15w-40', 'tulux-t700-10w-30'), label)
+            body += f'<div class="resource-links">{action}</div>'
         if link := section.get('link'):
             href = route(BY_ID[link['page']], lang)
             if fragment := link.get('fragment'):
@@ -700,7 +715,7 @@ def render_comparison(lang):
         rows = [('SAE J300', 'Engine oil viscosity grades, such as 5W-30.', 'API/ACEA performance, an OEM approval or drain interval.'), ('SAE J306', 'Automotive gear lubricant viscosity grades, such as 75W-90.', 'Interchangeability with an engine oil of a similar number.'), ('ISO VG', 'Industrial oil grades such as ISO VG 46, based on kinematic viscosity at 40 °C.', 'Suitability for every hydraulic, gear or compressor application.'), ('NLGI', 'Grease consistency grade, such as NLGI 2.', 'Base oil viscosity, thickener compatibility or performance specification.'), ('API / ACEA / OEM', 'Performance categories, requirements or specific manufacturer approvals.', 'That every product of the same viscosity grade is approved.')]
     else:
         title, headers = 'Comment lire le grade d’un lubrifiant ?', ['Désignation', 'Ce qu’elle décrit', 'Ce qu’elle ne confirme pas']
-        rows = [('SAE J300', 'Les grades de viscosité des huiles moteur, par exemple 5W-30.', 'La performance API/ACEA, une homologation constructeur ou un intervalle de vidange.'), ('SAE J306', 'Les grades de viscosité des lubrifiants pour engrenages automobiles, par exemple 75W-90.', 'L’interchangeabilité avec une huile moteur portant un nombre proche.'), ('ISO VG', 'Le grade des huiles industrielles selon leur viscosité cinématique à 40 °C, par exemple ISO VG 46.', 'L’aptitude à toutes les applications hydrauliques, d’engrenages ou de compression.'), ('NLGI', 'Le grade de consistance d’une graisse, par exemple NLGI 2.', 'La viscosité de l’huile de base, la compatibilité des épaississants ou les performances.'), ('API / ACEA / OEM', 'Des catégories de performance, exigences ou homologations précises de constructeurs.', 'L’homologation de tout produit présentant le même grade de viscosité.')]
+        rows = [('SAE J300', 'Les grades de viscosité des huiles moteur, par exemple 5W-30.', 'La performance API/ACEA, une homologation constructeur ou un intervalle de vidange.'), ('SAE J306', 'Les grades de viscosité des lubrifiants pour engrenages automobiles, par exemple 75W-90.', 'La possibilité de remplacer cette huile par une huile moteur de grade voisin.'), ('ISO VG', 'Le grade des huiles industrielles selon leur viscosité cinématique à 40 °C, par exemple ISO VG 46.', 'La compatibilité avec une pompe, un réducteur ou un compresseur précis.'), ('NLGI', 'Le grade de consistance d’une graisse, par exemple NLGI 2.', 'La viscosité de l’huile de base, la compatibilité des épaississants ou les performances.'), ('API / ACEA / OEM', 'Les catégories de performance, les exigences ou les homologations du constructeur.', 'L’homologation de tout produit présentant le même grade de viscosité.')]
     columns = ''.join(f'<th scope="col" role="columnheader">{e(h)}</th>' for h in headers)
     records = []
     for label, *values in rows:
@@ -728,13 +743,13 @@ def render_hub(lang):
     ui = UI[lang]
     path, other = prefix(lang) + '/products/', prefix('fr' if lang == 'en' else 'en') + '/products/'
     heading = 'Lubricants and energy products' if lang == 'en' else 'Lubrifiants et produits énergétiques'
-    summary = 'Explore the product categories for your application, then send the specifications, quantity and destination needed for a quotation.' if lang == 'en' else 'Consultez les catégories adaptées à votre application, puis transmettez les spécifications, la quantité et la destination pour obtenir un devis.'
+    summary = 'Explore the product categories for your application, then send the specifications, quantity and destination needed for a quotation.' if lang == 'en' else 'Choisissez le produit adapté à votre équipement. Pour obtenir un devis, précisez les caractéristiques recherchées, la quantité et le lieu de livraison.'
     href, label = grade_index_link(lang)
     fr = lang == 'fr'
-    question = ('Comment demander une huile pour compresseur et une graisse ensemble ?' if fr
+    question = ('Puis-je demander un seul devis pour de l’huile à compresseur et de la graisse ?' if fr
                 else 'Can a maintenance contractor request compressor oil and grease together?')
-    detail = ('Pour un même site, indiquez les deux produits dans une seule demande. Sur la première ligne, précisez le modèle du compresseur et la référence d’huile. Sur la deuxième, indiquez le point de graissage et le grade NLGI. Ajoutez la quantité et le format de chaque produit.' if fr
-              else 'For one site, use a single quote request. On the first line, list the compressor model and oil reference. On the second, list the grease application and NLGI grade. Give a quantity and pack size for each product.')
+    detail = ('Pour un même site, indiquez les deux produits dans une seule demande. Sur la première ligne, précisez le modèle du compresseur et la référence d’huile. Sur la deuxième, indiquez le point de graissage et le grade NLGI. Ajoutez la quantité et le format de chaque produit. Pour une livraison à plusieurs destinations, précisez le volume, l’unité de mesure et la date souhaitée pour chaque site.' if fr
+              else 'For one site, use a single quote request. On the first line, list the compressor model and oil reference. On the second, list the grease application and NLGI grade. Give a quantity and pack size for each product. For multiple destinations, specify the volume, unit of measure and requested delivery date for each site.')
     industrial = route(BY_ID['industrial'], lang) + '#air-compressor'
     grease = route(BY_ID['grease'], lang)
     links = (f'<a href="{industrial}">{"Huile pour compresseur" if fr else "Compressor oil"}</a>'

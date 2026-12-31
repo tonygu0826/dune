@@ -147,15 +147,15 @@ if (quote) {
                              : (fr ? '+ Ajouter au devis' : '+ Add to quote');
     groupIds = group ? combined : [];
     if (group && !picked) {
-      submit.textContent = fr ? 'Inclure ce grade et ma sélection →' : 'Quote this grade and my selection →';
+      submit.textContent = fr ? 'Inclure ce grade dans ma demande →' : 'Quote this grade and my selection →';
     } else if (group) {
-      submit.textContent = fr ? 'Devis pour les ' + combined.length + ' produits →'
+      submit.textContent = fr ? 'Demander un devis pour ' + combined.length + ' produits →'
                               : 'Request all ' + combined.length + ' products →';
     } else {
       submit.textContent = singleLabel;
     }
-    multi.textContent = group ? (fr ? 'Ce grade seulement' : 'Enquire about this grade only')
-      : selected.length ? (fr ? 'Voir la liste de devis' : 'View quote list') : manyLabel;
+    multi.textContent = group ? (fr ? 'Demander ce grade seulement' : 'Enquire about this grade only')
+      : selected.length ? (fr ? 'Voir ma liste' : 'View quote list') : manyLabel;
 
     const params = preferences();
     const alternative = new URLSearchParams();

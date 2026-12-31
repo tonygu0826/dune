@@ -15,14 +15,14 @@
     },
     "fr": {
       "title": "SAE, ISO VG et NLGI",
-      "lead": "Notez les lettres avec le chiffre. Elles indiquent comment lire le grade dans un tableau d’entretien.",
+      "lead": "Dans le tableau de lubrification, relevez la désignation complète du grade. Les lettres qui précèdent le nombre indiquent quelle propriété comparer.",
       "checks": [
-        "Pour un grade SAE, repérez d’abord le composant. Les huiles moteur et les huiles pour engrenages automobiles suivent des échelles différentes.",
-        "Pour un grade ISO VG, comparez la viscosité cinématique à 40 °C en cSt selon la méthode ASTM D445.",
-        "Pour un grade NLGI, comparez la consistance des graisses à partir de la pénétration après 60 coups selon la méthode ASTM D217."
+        "Pour un grade SAE, identifiez d’abord le composant à lubrifier. Les huiles moteur et les huiles pour engrenages automobiles ont des échelles de viscosité différentes.",
+        "Pour un grade ISO VG, comparez les valeurs de viscosité cinématique mesurées à 40 °C en cSt selon la méthode ASTM D445.",
+        "Pour un grade NLGI, comparez la consistance des graisses à l’aide de la pénétration après 60 coups, mesurée selon la méthode ASTM D217."
       ],
-      "question": "Pourquoi la viscosité indiquée sur la fiche peut-elle différer du nombre qui suit ISO VG?",
-      "answer": "Le grade désigne une plage de viscosité. La fiche technique donne une valeur typique dans cette plage. Vérifiez la température d’essai avant de comparer deux fiches."
+      "question": "Pourquoi la viscosité indiquée sur la fiche diffère-t-elle parfois du nombre qui suit ISO VG ?",
+      "answer": "Un grade ISO VG correspond à une plage de viscosité. La fiche technique donne une valeur typique à l’intérieur de cette plage. Avant de comparer deux fiches, vérifiez que la température d’essai est la même."
     }
   },
   {
@@ -41,14 +41,14 @@
     },
     "fr": {
       "title": "Pompes hydrauliques par temps froid",
-      "lead": "Si l’équipement passe la nuit dehors, vérifiez la température de l’huile au premier démarrage, puis sous charge.",
+      "lead": "Si la machine passe la nuit dehors, relevez la température de l’huile au premier démarrage, puis lorsque la machine travaille en charge.",
       "checks": [
-        "Relevez la classe de fluide et le grade ISO VG dans le manuel de la pompe. Chez DUNE, les huiles AW sont de classe L-HM.",
-        "Demandez la viscosité de l’huile à la température de démarrage la plus basse prévue et comparez-la à la limite de la pompe.",
-        "Vérifiez que la viscosité à la température habituelle du réservoir reste dans la plage admise par la pompe."
+        "Relevez la classe de fluide et le grade ISO VG dans le manuel de la pompe. Les huiles AW du catalogue DUNE sont de classe L-HM.",
+        "Demandez quelle est la viscosité de l’huile à la température de démarrage la plus basse prévue. Comparez-la à la limite indiquée par le fabricant de la pompe.",
+        "Vérifiez ensuite que la viscosité reste dans la plage admise par la pompe lorsque l’huile du réservoir atteint sa température normale de service."
       ],
-      "question": "Un indice de viscosité plus élevé suffit-il pour passer de l’AW 46 à la L-HV 46?",
-      "answer": "Non. Plus l’indice ASTM D2270 est élevé, moins la viscosité varie avec la température. Les deux huiles sont de grade ISO VG 46. Vérifiez que la pompe accepte la classe L-HV et que la nouvelle huile est compatible avec le fluide en place."
+      "question": "Un indice de viscosité plus élevé suffit-il pour passer de l’AW 46 à la L-HV 46 ?",
+      "answer": "Non. Ces deux huiles sont de grade ISO VG 46. Plus l’indice de viscosité mesuré selon la méthode ASTM D2270 est élevé, moins la viscosité varie avec la température. Vérifiez que la pompe accepte une huile de classe L-HV et que cette huile est compatible avec celle du réservoir."
     }
   },
   {
@@ -66,15 +66,15 @@
       "answer": "Match the full product code and market to the oil being supplied. Request the current sheet for that code and destination. Keep each edition’s test results together, even when both labels say E11/CK-4."
     },
     "fr": {
-      "title": "Parcs de véhicules diesel mixtes",
-      "lead": "Regroupez les camions et les engins de chantier selon les exigences de leurs moteurs avant d’additionner les quantités de TULUX T700.",
+      "title": "Huiles diesel pour parcs mixtes",
+      "lead": "Avant de calculer les quantités de TULUX T700 à commander, regroupez les camions et les engins de chantier dont les moteurs ont les mêmes exigences.",
       "checks": [
         "Pour chaque groupe, notez le modèle du moteur, l’année-modèle et le système de post-traitement des gaz d’échappement.",
-        "Vérifiez la catégorie API, la désignation ACEA et les homologations exigées par le motoriste pour la référence exacte.",
-        "Vérifiez si le manuel autorise le grade SAE 10W-30 ou 15W-40 pour toute la plage de températures du groupe."
+        "Pour chaque huile envisagée, vérifiez la catégorie API, la désignation ACEA et les homologations exigées par le motoriste.",
+        "Vérifiez dans le manuel si le grade SAE 10W-30 ou 15W-40 convient à toutes les températures prévues pour ce groupe."
       ],
-      "question": "Deux fiches indiquent des valeurs différentes pour le même grade de T700. Laquelle utiliser?",
-      "answer": "Vérifiez le code complet du produit et le marché auquel l’huile est destinée. Demandez la fiche à jour pour ce code et cette destination. Gardez ensemble les résultats d’une même édition, même si les deux étiquettes portent la mention E11/CK-4."
+      "question": "Deux fiches donnent des valeurs différentes pour le même grade de T700. Laquelle utiliser ?",
+      "answer": "Vérifiez le code complet du produit et le marché visé. Demandez la fiche la plus récente pour ce code et ce marché. Même si les deux étiquettes portent la mention E11/CK-4, évitez de combiner des résultats provenant de deux éditions différentes."
     }
   },
   {
@@ -93,14 +93,14 @@
     },
     "fr": {
       "title": "Réducteurs de convoyeurs",
-      "lead": "Consultez la plaque signalétique et le tableau de lubrification du réducteur fermé pour choisir une huile L-CKD.",
+      "lead": "Pour choisir une huile L-CKD, consultez la plaque signalétique et le tableau de lubrification du réducteur fermé.",
       "checks": [
         "Relevez le modèle du réducteur et le type d’engrenage. Vérifiez si la lubrification se fait par barbotage ou par circulation.",
-        "Confirmez la classe CKD et le grade ISO VG prescrits pour la vitesse et la charge de service.",
-        "Notez la température de l’huile à charge stable et précisez si la bande démarre à vide ou en charge."
+        "Vérifiez que la classe CKD et le grade ISO VG correspondent aux exigences du fabricant pour la vitesse et la charge prévues.",
+        "Notez la température de l’huile à charge constante et précisez si le convoyeur démarre à vide ou en charge."
       ],
-      "question": "Le convoyeur démarre désormais en charge. Faut-il passer du grade ISO VG 220 au grade 320?",
-      "answer": "Ce changement justifie de revoir le choix du grade. Communiquez au fabricant du réducteur la nouvelle charge, la vitesse et la température de l’huile. Demandez quels grades conviennent aux nouvelles conditions avant de changer d’huile."
+      "question": "Mon convoyeur démarre maintenant en charge. Faut-il passer du grade ISO VG 220 au grade ISO VG 320 ?",
+      "answer": "Pas nécessairement. Indiquez au fabricant du réducteur la nouvelle charge, la vitesse du convoyeur et la température de l’huile. Avant de changer d’huile, demandez-lui quels grades conviennent à ces conditions."
     }
   },
   {
@@ -118,15 +118,15 @@
       "answer": "No. SAE 30 identifies the viscosity grade. Check the transmission’s fluid specification and clutch friction requirements. If the chart omits them, send the transmission model and the relevant manual entry for review."
     },
     "fr": {
-      "title": "TO-4 par compartiment",
-      "lead": "Sur une chargeuse ou un camion de chantier, consultez séparément les rubriques de la transmission, des réducteurs finaux et du circuit hydraulique.",
+      "title": "Choix du grade TO-4 par compartiment",
+      "lead": "Pour une chargeuse ou un camion de chantier, consultez séparément les consignes de lubrification de la transmission, des réducteurs finaux et du circuit hydraulique.",
       "checks": [
-        "Repérez le modèle de l’engin et le compartiment exact dans le tableau de lubrification.",
-        "Vérifiez si le constructeur exige la spécification TO-4 et quel grade SAE il permet aux températures ambiantes prévues.",
-        "Notez le volume de remplissage de chaque compartiment après vidange. Additionnez uniquement les quantités d’un même produit."
+        "Dans le tableau de lubrification, repérez le modèle de l’engin et le compartiment à remplir.",
+        "Vérifiez si le constructeur exige une huile conforme à la spécification TO-4 et quels grades SAE il autorise aux températures ambiantes prévues.",
+        "Notez le volume à remettre dans chaque compartiment après la vidange. Additionnez seulement les quantités d’un même produit."
       ],
-      "question": "Le tableau indique SAE 30 pour une transmission à changement de vitesse sous charge. Est-ce suffisant pour commander une huile TO-4?",
-      "answer": "Non. SAE 30 indique le grade de viscosité. Vérifiez la spécification du fluide et les exigences de friction des embrayages. Si le tableau ne les précise pas, transmettez le modèle de la transmission et l’extrait pertinent du manuel pour vérification."
+      "question": "Le manuel indique SAE 30 pour une transmission à changement de vitesse sous charge. Puis-je commander une huile TO-4 sur cette seule base ?",
+      "answer": "Non. SAE 30 indique le grade de viscosité. Vérifiez aussi la spécification du fluide et les exigences de friction des embrayages. Si ces renseignements manquent, envoyez le modèle de la transmission et l’extrait pertinent du manuel pour vérification."
     }
   },
   {
@@ -145,14 +145,14 @@
     },
     "fr": {
       "title": "Roulements et conduites de graissage",
-      "lead": "Dans un système centralisé, vérifiez les besoins du roulement et la capacité de la pompe à acheminer la graisse EP Lithium jusqu’au point le plus éloigné.",
+      "lead": "Dans un circuit de graissage centralisé, vérifiez les exigences du roulement et assurez-vous que la pompe peut acheminer la graisse EP Lithium jusqu’au point le plus éloigné.",
       "checks": [
-        "Confirmez la vitesse et la charge du roulement, la viscosité requise de l’huile de base et le grade NLGI.",
-        "Indiquez au fournisseur de la pompe la longueur de la conduite la plus longue, son diamètre intérieur et la température minimale prévue dans la conduite.",
-        "Identifiez la graisse en service et vérifiez la compatibilité des épaississants ainsi que la marche à suivre pour changer de graisse."
+        "Vérifiez la vitesse et la charge du roulement, la viscosité requise de l’huile de base et le grade NLGI prescrit.",
+        "Pour la conduite la plus longue, indiquez au fournisseur de la pompe la longueur, le diamètre intérieur et la température minimale prévue.",
+        "Identifiez la graisse en place. Avant de la remplacer, vérifiez la compatibilité des épaississants et la marche à suivre pour le changement de graisse."
       ],
-      "question": "Le point de goutte indique-t-il la température maximale de service du roulement?",
-      "answer": "Non. La méthode ASTM D566 mesure la température à laquelle une goutte tombe en laboratoire. Demandez la plage de températures de service et la fréquence de graissage recommandées pour le roulement, sa charge et son environnement."
+      "question": "Le point de goutte indique-t-il la température maximale de service du roulement ?",
+      "answer": "Non. La méthode ASTM D566 mesure la température à laquelle une goutte se détache de la graisse dans des conditions d’essai précises. Demandez quelle plage de températures et quelle fréquence de graissage conviennent au roulement, compte tenu de la charge et du milieu de travail."
     }
   }
 ]

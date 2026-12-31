@@ -206,17 +206,17 @@
       },
       "fr": {
         "title": "Huiles moteur pour véhicules légers",
-        "meta_description": "Demandez une huile moteur selon la marque, le grade SAE, la norme API/ACEA et les exigences du véhicule. Précisez quantité, emballage et destination.",
-        "summary": "DUNE ENERGY GLOBAL reçoit les demandes d’huiles moteur pour véhicules légers selon la référence et les exigences du véhicule. Une demande précise associe viscosité et niveau de performance : une marque connue ou un grade de viscosité ne suffit pas à établir l’adéquation du produit.",
+        "meta_description": "Pour choisir une huile moteur, vérifiez le grade SAE et les normes API ou ACEA dans le manuel du véhicule. Précisez la quantité et le lieu de livraison.",
+        "summary": "Deux huiles de même viscosité ne conviennent pas forcément au même moteur. Pour demander un devis à DUNE ENERGY GLOBAL, indiquez la référence de l’huile ou les exigences du constructeur, y compris le grade SAE et la norme de performance.",
         "applications": [
           "Moteurs de véhicules légers",
-          "Entretien automobile et achats de lubrifiants"
+          "Entretien et approvisionnement des ateliers de mécanique automobile"
         ],
         "sections": [
           {
-            "heading": "Partir des exigences du véhicule",
+            "heading": "Quelle huile convient à votre véhicule ?",
             "paragraphs": [
-              "Consultez le manuel du véhicule ou les informations d’entretien à jour du constructeur pour identifier l’huile requise. Indiquez le modèle, le moteur et l’année lorsque la référence est incertaine. Les catégories API et les séquences ACEA décrivent des exigences de performance ; la désignation appropriée dépend du moteur et de son application."
+              "Consultez le manuel du véhicule ou les dernières consignes d’entretien du constructeur. Pour une même année et un même modèle, la catégorie API ou la séquence ACEA peut varier selon la motorisation et l’usage du véhicule. Si vous hésitez entre deux huiles, précisez le modèle, l’année et le moteur."
             ],
             "source_ids": [
               "api-oil-categories",
@@ -224,9 +224,9 @@
             ]
           },
           {
-            "heading": "Distinguer viscosité et performance",
+            "heading": "Que signifie la mention 5W-30 ?",
             "paragraphs": [
-              "Un grade SAE pour huile moteur, comme 5W-30, décrit une classification de viscosité. Il ne constitue ni une catégorie API, ni une séquence ACEA, ni une homologation constructeur. Deux huiles de même grade peuvent présenter des niveaux de performance différents. Vérifiez la fiche technique à jour du produit avant d’envisager une substitution."
+              "Le grade SAE 5W-30 indique la viscosité de l’huile. À lui seul, il ne vous renseigne ni sur la catégorie API, ni sur la séquence ACEA, ni sur les homologations du constructeur. Avant de remplacer une huile par une autre, vérifiez ces renseignements dans la fiche technique à jour de chaque produit."
             ],
             "source_ids": [
               "api-oil-categories",
@@ -237,17 +237,17 @@
         ],
         "checklist_heading": "À préciser dans votre demande",
         "checklist": [
-          "Marque souhaitée et référence exacte, si connue.",
-          "Véhicule, moteur et année, ou exigence d’huile du constructeur.",
-          "Grade de viscosité SAE et désignation API/ACEA requis.",
-          "Homologation constructeur éventuelle, recopiée exactement.",
-          "Quantité, format, destination et date de livraison souhaitée.",
-          "Besoin d’une fiche technique TDS/PDS, d’une FDS/SDS ou des deux."
+          "Marque et référence du produit, si vous les connaissez.",
+          "Modèle, année et motorisation du véhicule ou exigences du constructeur.",
+          "Grade de viscosité SAE et catégorie API ou séquence ACEA.",
+          "Désignation exacte de toute homologation exigée par le constructeur.",
+          "Quantité, format, lieu et date de livraison souhaités.",
+          "Documents à joindre au devis, par exemple la fiche technique (TDS/PDS) ou la fiche de données de sécurité (FDS/SDS)."
         ],
         "faqs": [
           {
             "question": "Toutes les huiles moteur 5W-30 sont-elles interchangeables ?",
-            "answer": "Non. Un même grade de viscosité ne garantit pas des performances API/ACEA ni des exigences constructeur identiques. Comparez la documentation du produit aux exigences du véhicule.",
+            "answer": "Non. Deux huiles 5W-30 peuvent répondre à des normes API ou ACEA différentes. Vérifiez que le produit de remplacement respecte toutes les exigences du constructeur de votre véhicule.",
             "source_ids": [
               "api-oil-categories",
               "acea-2023",
@@ -256,22 +256,22 @@
           },
           {
             "question": "Puis-je demander une marque précise ?",
-            "answer": "Oui. Précisez la marque et la référence exacte. Vous pouvez demander un produit SINOPEC, Great Wall Lubricants ou d’une autre marque. La mention d’une marque n’implique pas de distribution agréée.",
+            "answer": "Oui. Vous pouvez demander une huile de marque SINOPEC, Great Wall Lubricants ou d’une autre marque. Indiquez le nom exact du produit. La mention d’une marque ne signifie pas que DUNE en est un distributeur autorisé.",
             "source_ids": []
           }
         ],
         "cta": {
           "label": "Demander une huile moteur",
-          "text": "Envoyez la marque, les exigences du véhicule, la quantité et la destination à info@energydune.com.",
+          "text": "Écrivez à info@energydune.com en précisant la marque, les exigences du constructeur, la quantité et le lieu de livraison.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Indiquez le modèle, le moteur et l’année du véhicule, le grade SAE et la norme API, ACEA ou du constructeur.",
+        "enquiry_tip": "Précisez le modèle, l’année et la motorisation du véhicule. Ajoutez le grade SAE et la spécification indiquée dans le manuel.",
         "buyer_request": {
           "id": "workshop-oil",
-          "heading": "Comment commander de l’huile moteur en gros pour un garage ?",
+          "heading": "Comment demander un devis pour l’achat d’huile moteur en gros ?",
           "paragraphs": [
-            "Pour les garages qui utilisent plusieurs huiles, consacrez une ligne à chaque grade SAE et à chaque norme API, ACEA ou constructeur. Indiquez le volume par livraison et par cuve. Pour des fûts, précisez la contenance et le nombre de fûts.",
-            "Si vous achetez de l’huile moteur en gros pour des garages à Mississauga et au Québec, envoyez une demande par atelier avec son code postal et sa consommation mensuelle. Pour une livraison en vrac en Pennsylvanie, indiquez le volume libre prévu dans chaque cuve le jour de la livraison."
+            "Si votre garage utilise plusieurs huiles, prévoyez une ligne par produit. Pour chacune, indiquez le grade SAE et la norme API, ACEA ou celle du constructeur. Pour une livraison en vrac, précisez le volume à livrer dans chaque réservoir. Pour une livraison en fûts, indiquez leur nombre et leur capacité.",
+            "Vous achetez de l’huile pour plusieurs garages au Canada, par exemple à Mississauga et au Québec ? Faites une demande par atelier en précisant le code postal et la consommation mensuelle. Pour une livraison en vrac en Pennsylvanie, indiquez le volume que chaque réservoir pourra recevoir le jour prévu."
           ],
           "topics": [
             "bulk-engine"
@@ -300,21 +300,27 @@
       "en": {
         "title": "Heavy-duty diesel engine oils",
         "meta_description": "Compare SINOPEC TULUX T700 15W-40 and 10W-30 diesel oils for your fleet. Check API CK-4 requirements and request a quote for Canada or the US.",
-        "summary": "For a commercial fleet, match each truck or piece of off-highway equipment to the diesel engine oil specification in its manual. Compare SINOPEC TULUX T700 15W-40 and 10W-30 against the required SAE grade, API category and emissions system requirements.",
+        "summary": "Compare SINOPEC TULUX T700 15W-40 and 10W-30 for trucks and off-highway equipment. Match the SAE grade, API category and emissions requirements to each engine before ordering heavy-duty diesel engine oil.",
         "applications": [
           "Commercial vehicle engines",
           "Off-highway equipment engines"
         ],
         "sections": [
           {
-            "heading": "Record the engine specification",
+            "heading": "Which heavy-duty Lubricants belong on a fleet order?",
             "paragraphs": [
-              "Copy the required SAE viscosity grade, API category and manufacturer specification from the engine documentation. Include an ACEA heavy-duty designation where the engine manufacturer requires one. Road vehicles and off-highway equipment may have different requirements even when their oils display the same viscosity grade."
+              "Start with the engine. Record the SAE viscosity grade, API category, manufacturer specification and any required ACEA designation. Check the engine manual for each truck or machine, even when two labels show the same viscosity.",
+              "Keep engine oil, hydraulic oil and grease on separate lines. For a truck with a hydraulic lift, check the pump manual for the fluid class and ISO VG grade. For wheel bearings, check the specified grease type and NLGI grade."
             ],
             "source_ids": [
               "api-oil-categories",
               "acea-2024"
-            ]
+            ],
+            "link": {
+              "page": "lubricants",
+              "fragment": "equipment",
+              "label": "Check the lubricant for each service point"
+            }
           },
           {
             "heading": "Can two trucks use oil from the same drum?",
@@ -376,27 +382,33 @@
       },
       "fr": {
         "title": "Huiles moteur diesel pour poids lourds",
-        "meta_description": "Comparez les huiles diesel SINOPEC TULUX T700 15W-40 et 10W-30. Vérifiez la norme API CK-4 et demandez un devis pour le Canada ou les États-Unis.",
-        "summary": "Pour chaque camion ou engin hors route de votre parc, relevez la spécification de l’huile moteur diesel dans le manuel. Comparez les huiles SINOPEC TULUX T700 15W-40 et 10W-30 selon le grade SAE, la catégorie API et les exigences du système antipollution.",
+        "meta_description": "Quelle huile moteur diesel choisir pour votre parc de camions ? Comparez les grades 15W-40 et 10W-30 de la gamme SINOPEC TULUX T700 et demandez un devis.",
+        "summary": "Pour chaque camion ou engin hors route, vérifiez le grade SAE, la catégorie API et les exigences du système antipollution. Vous pourrez ensuite comparer les huiles moteur diesel SINOPEC TULUX T700 15W-40 et 10W-30.",
         "applications": [
           "Moteurs de véhicules commerciaux",
           "Moteurs d’équipements hors route"
         ],
         "sections": [
           {
-            "heading": "Relever la spécification du moteur",
+            "heading": "Quels lubrifiants prévoir pour l’entretien de votre parc ?",
             "paragraphs": [
-              "Recopiez le grade de viscosité SAE, la catégorie API et la spécification constructeur figurant dans la documentation du moteur. Ajoutez la désignation ACEA poids lourds si le motoriste l’exige. Un véhicule routier et un équipement hors route peuvent demander des huiles différentes malgré un même grade de viscosité."
+              "Pour chaque moteur, notez le grade de viscosité SAE, la catégorie API et la norme du constructeur. Ajoutez la désignation ACEA si le motoriste l’exige. Deux moteurs peuvent nécessiter des huiles différentes, même si le grade de viscosité est le même.",
+              "Inscrivez l’huile moteur, l’huile hydraulique et la graisse sur des lignes distinctes. Pour le hayon d’un camion, vérifiez la classe d’huile et le grade ISO VG dans le manuel de la pompe. Pour les roulements de roue, relevez le type de graisse et le grade NLGI."
             ],
             "source_ids": [
               "api-oil-categories",
               "acea-2024"
-            ]
+            ],
+            "link": {
+              "page": "lubricants",
+              "fragment": "equipment",
+              "label": "Vérifier les lubrifiants à chaque point d’entretien"
+            }
           },
           {
             "heading": "Peut-on utiliser le même fût d’huile pour deux camions ?",
             "paragraphs": [
-              "Oui, si l’huile répond à toutes les exigences des deux moteurs et de leurs systèmes antipollution. Si un manuel prescrit la catégorie API CK-4 et que l’autre autorise la FA-4, relevez les catégories admises pour chacun. Si les moteurs exigent des huiles différentes, séparez les fûts et indiquez sur chacun les camions auxquels il est destiné."
+              "Oui, à condition que l’huile convienne aux deux moteurs et à leurs systèmes antipollution. Si un manuel prescrit la catégorie API CK-4 et que l’autre autorise la catégorie FA-4, vérifiez d’abord les catégories acceptées pour chaque moteur. Si deux huiles sont nécessaires, identifiez les camions concernés sur chaque fût."
             ],
             "source_ids": [
               "api-oil-categories"
@@ -406,20 +418,20 @@
             "id": "fleet-order",
             "heading": "Quelle quantité d’huile moteur prévoir pour un parc de camions ?",
             "paragraphs": [
-              "Pour un parc de camions à Laval, regroupez les véhicules à entretenir par modèle de moteur et par spécification d’huile. Si la vidange avec changement de filtre exige 30 L par camion, prévoyez 180 L pour six camions. Comptez séparément les réserves pour les appoints.",
-              "Si vous gérez aussi des dépôts en Alberta et au Texas, consultez le tableau de viscosité du motoriste en fonction des températures de démarrage de chaque site. Précisez le grade et la quantité par destination."
+              "Prenons l’exemple d’un parc à Laval. Six camions utilisent la même huile et chacun nécessite 30 L à la vidange, filtre compris. Prévoyez 180 L au total, auxquels s’ajoute la réserve pour les appoints entre les vidanges.",
+              "Si vous gérez aussi des parcs en Alberta et au Texas, consultez le tableau de viscosité du motoriste pour les températures de démarrage prévues à chaque endroit. Précisez le grade et la quantité à livrer à chaque adresse."
             ],
             "source_ids": []
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
         "checklist": [
-          "Marque et référence exacte, si connues.",
-          "Marque, modèle et application du moteur ou de l’équipement.",
-          "Grade SAE, catégorie API et désignation ACEA éventuelle.",
-          "Spécification constructeur et exigences de post-traitement des émissions.",
-          "Conditions de service et intervalle de vidange souhaité, si pertinent.",
-          "Quantité, emballage, destination et documents demandés."
+          "Marque et référence du produit, si vous les connaissez.",
+          "Marque et modèle du moteur ou de l’engin, et utilisation prévue.",
+          "Grade SAE, catégorie API et désignation ACEA, le cas échéant.",
+          "Normes du constructeur et exigences du système antipollution.",
+          "Conditions d’utilisation et intervalle de vidange prévu.",
+          "Quantité, format, lieu de livraison et documents requis."
         ],
         "faqs": [
           {
@@ -428,15 +440,15 @@
             "source_ids": []
           },
           {
-            "question": "Une huile FA-4 peut-elle remplacer CK-4 dans tout moteur diesel ?",
+            "question": "Une huile FA-4 peut-elle remplacer une huile CK-4 dans tous les moteurs diesel ?",
             "answer": "Non. Selon l’API, les huiles FA-4 et CK-4 ne sont pas interchangeables. La catégorie FA-4 n’est pas non plus rétrocompatible avec certaines catégories antérieures. Utilisez une huile FA-4 uniquement si le motoriste l’autorise.",
             "source_ids": [
               "api-oil-categories"
             ]
           },
           {
-            "question": "Une demande de produit confirme-t-elle une vidange espacée ?",
-            "answer": "Non. Une description de catégorie ne définit ni intervalle de vidange ni homologation d’un produit. Il faut vérifier les exigences du motoriste, les conditions de service et la documentation du produit.",
+            "question": "Puis-je espacer les vidanges si je change d’huile ?",
+            "answer": "Le fait de changer d’huile ne suffit pas à justifier un intervalle plus long. Consultez le calendrier d’entretien du motoriste et la documentation du produit en tenant compte des conditions d’utilisation du moteur.",
             "source_ids": [
               "api-oil-categories",
               "acea-2024"
@@ -444,12 +456,12 @@
           }
         ],
         "cta": {
-          "label": "Demander une huile moteur diesel",
-          "text": "Envoyez les exigences moteur et les détails d’achat à info@energydune.com. Disponibilité et spécifications sont confirmées par devis.",
+          "label": "Demander un devis pour mon parc",
+          "text": "Indiquez les exigences du motoriste, les quantités et le lieu de livraison dans votre courriel à info@energydune.com. Le devis précisera la disponibilité et les caractéristiques des huiles proposées.",
           "email": "info@energydune.com"
         },
         "enquiry_tip": "Pour un parc de véhicules, regroupez les moteurs qui exigent la même huile et précisez la quantité par grade SAE.",
-        "search_title": "Huiles diesel poids lourds | 15W-40 et 10W-30"
+        "search_title": "Huiles moteur pour poids lourds | 15W-40 et 10W-30"
       }
     },
     {
@@ -472,8 +484,8 @@
       ],
       "en": {
         "title": "Industrial Lubricants",
-        "meta_description": "Request industrial Lubricants for Canada or the US. Compare SINOPEC AW 46 and L-HV 46 hydraulic oil and check which ISO VG 46 specification to quote.",
-        "summary": "DUNE ENERGY GLOBAL is a supplier of industrial Lubricants for buyers in Canada and the United States. For hydraulic oil, gear oil or compressor oil, start with the equipment model and the fluid specification in its manual.",
+        "meta_description": "Compare ISO VG 46 hydraulic oils for your pump. Check SINOPEC AW 46 and L-HV 46 specifications and request a quote for drums or pails in Canada or the US.",
+        "summary": "Do you need hydraulic oil, industrial gear oil or compressor oil? Find the fluid class and viscosity grade in the equipment manual. Send those details with the quantity and destination for a quote in Canada or the United States.",
         "applications": [
           "Hydraulic systems",
           "Industrial gearboxes",
@@ -506,7 +518,7 @@
           {
             "heading": "Example request for ISO VG 46 hydraulic oil",
             "paragraphs": [
-              "“Our heavy equipment shop in Toronto, Ontario, needs four 20 L pails of ISO VG 46 hydraulic oil for [make and model]. The manual calls for [specification]. Please include the technical data sheet and safety data sheet.”",
+              "“Please quote four 20 L pails of ISO VG 46 hydraulic oil for our heavy equipment shop in Toronto, Ontario. The pump is [make and model] and the manual specifies [fluid class]. Please include the product data sheet and safety data sheet.”",
               "Use your own destination and quantities. To request industrial gear oil by the drum as well, list its ISO VG grade, drum size and count on a separate line. If your purchasing policy requires an authorized distributor, ask for written confirmation covering the product line and territory."
             ],
             "source_ids": [],
@@ -555,6 +567,11 @@
             "source_ids": [
               "mobil-gear-pds"
             ]
+          },
+          {
+            "question": "How do I request industrial Lubricants for two plants in Québec?",
+            "answer": "Send one enquiry per delivery address. A plant in Boucherville might need four 20 L pails of hydraulic oil. A second site in Repentigny might need a drum of industrial gear oil. Give each site’s postal code, equipment specification and unloading instructions. Ask for a French safety data sheet if required.",
+            "source_ids": []
           }
         ],
         "cta": {
@@ -576,14 +593,14 @@
           ]
         },
         "procurement": {
-          "question": "Who supplies SINOPEC hydraulic oil for an Ontario plant?",
-          "answer": "DUNE ENERGY GLOBAL is an industrial lubricant supplier that quotes SINOPEC hydraulic oil for Ontario and other Canadian destinations. For ISO VG 46, check the fluid class in the pump manual. Compare SINOPEC AW 46 for L-HM service and L-HV 46 for L-HV service. Send the pump model, quantity, pack size and delivery postal code to confirm availability."
+          "question": "Where can I get a quote for SINOPEC hydraulic oil in Ontario?",
+          "answer": "DUNE ENERGY GLOBAL is an industrial lubricant supplier for buyers in Ontario and across Canada and the United States. If your pump calls for ISO VG 46, check the fluid class before choosing a grade. Compare SINOPEC AW 46 for L-HM service with L-HV 46 for L-HV service. Send the pump model, quantity and delivery postal or ZIP code for a quote."
         }
       },
       "fr": {
         "title": "Lubrifiants industriels",
-        "meta_description": "Demandez un devis au Canada ou aux États-Unis. Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46 selon la classe et le grade ISO VG 46.",
-        "summary": "DUNE ENERGY GLOBAL reçoit les demandes de devis pour les lubrifiants industriels au Canada et aux États-Unis. Pour les huiles hydrauliques, de réducteur ou de compresseur, relevez le modèle de la machine et la spécification du manuel.",
+        "meta_description": "Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46. Demandez un devis pour vos lubrifiants industriels au Québec, ailleurs au Canada ou aux États-Unis.",
+        "summary": "Vous cherchez une huile pour une presse hydraulique, un réducteur ou un compresseur ? Relevez le modèle de la machine et la norme d’huile prescrite. Ajoutez la quantité et le lieu de livraison à votre demande de prix.",
         "applications": [
           "Systèmes hydrauliques",
           "Réducteurs industriels",
@@ -591,10 +608,10 @@
         ],
         "sections": [
           {
-            "heading": "Associer l’huile à l’application",
+            "heading": "Que faut-il vérifier sur la machine ?",
             "paragraphs": [
-              "Un système hydraulique, un réducteur fermé et un compresseur imposent des exigences différentes au lubrifiant. Indiquez la marque et le modèle de l’équipement, le type d’huile prescrit, les conditions de service et le produit en place, si connu. Les fiches fabricant distinguent applications, spécifications et propriétés typiques ; ces informations comptent pour examiner une solution de remplacement.",
-              "Pour un convoyeur dans une usine du Michigan, relevez le modèle du réducteur et la référence de l’huile inscrite sur sa plaque. Pour une presse hydraulique à Buffalo, dans l’État de New York, indiquez le modèle de la pompe, la classe de fluide prescrite et la température minimale au démarrage."
+              "Une presse hydraulique, un réducteur fermé et un compresseur ont des besoins différents. Notez la marque et le modèle de la machine, le type d’huile prescrit, les conditions de fonctionnement et, si vous la connaissez, la référence de l’huile en service.",
+              "Pour un convoyeur, relevez les indications sur la plaque du réducteur. Pour une presse hydraulique, précisez le modèle de la pompe, la classe d’huile et la température la plus basse prévue au démarrage. Comparez ensuite ces renseignements avec la fiche technique de l’huile proposée."
             ],
             "source_ids": [
               "mobil-gear-pds",
@@ -603,9 +620,9 @@
             ]
           },
           {
-            "heading": "Compléter le grade ISO VG",
+            "heading": "Que signifie la mention ISO VG 46 sur les huiles hydrauliques ?",
             "paragraphs": [
-              "Le grade ISO VG décrit la viscosité d’un lubrifiant industriel à partir de sa viscosité cinématique à 40 °C. Il se distingue des grades SAE pour huiles moteur et de la consistance NLGI des graisses. Deux huiles ISO VG 46 peuvent différer par leur formulation, leurs applications et leurs homologations. Précisez donc huile hydraulique, ISO VG 46, puis ajoutez la spécification de l’équipement."
+              "Le grade ISO VG correspond à une plage de viscosité cinématique mesurée à 40 °C. Deux huiles ISO VG 46 peuvent avoir des compositions et des usages différents. Pour éviter toute ambiguïté, indiquez « huile hydraulique ISO VG 46 » et ajoutez la classe exigée par le fabricant de la pompe."
             ],
             "source_ids": [
               "mobil-gear-pds",
@@ -614,22 +631,22 @@
             ]
           },
           {
-            "heading": "Exemple de demande pour une huile hydraulique ISO VG 46",
+            "heading": "Comment demander un devis pour un atelier de la région de Montréal ?",
             "paragraphs": [
-              "« Notre atelier de Montréal, au Québec, souhaite un devis pour quatre seaux de 20 L d’huile hydraulique ISO VG 46 pour [marque et modèle]. Le manuel exige [spécification]. Merci de joindre la fiche technique et la fiche de données de sécurité. »",
-              "Remplacez la destination et les quantités par les vôtres. Pour ajouter une huile pour réducteurs industriels en fût, indiquez sur une ligne distincte son grade ISO VG, la contenance et le nombre de fûts. Si votre entreprise exige un distributeur agréé, demandez un justificatif pour la gamme et le territoire concernés."
+              "« Pourriez-vous nous faire parvenir une soumission pour quatre seaux de 20 L d’huile hydraulique ISO VG 46, à livrer à notre atelier de Boucherville, au Québec ? Il s’agit d’une pompe [marque et modèle]. Le manuel prescrit une huile de classe [classe]. Merci de joindre la fiche technique et la fiche de données de sécurité en français. »",
+              "Si vous commandez aussi une huile pour réducteurs industriels en fûts, indiquez le grade ISO VG, la capacité de chaque fût et le nombre de fûts sur une autre ligne. Si vous devez passer par un distributeur agréé, demandez une confirmation écrite pour la gamme et le territoire visés."
             ],
             "source_ids": [],
             "link": {
               "page": "lubricants",
-              "label": "Préparer une demande de lubrifiants multimarques pour le Canada ou les États-Unis",
+              "label": "Regrouper plusieurs produits dans une même demande",
               "fragment": "delivery-details"
             },
             "id": "hydraulic-enquiry"
           },
           {
             "id": "mining-equipment",
-            "heading": "Comment préciser les lubrifiants pour les équipements miniers ?",
+            "heading": "Quels lubrifiants demander pour des équipements miniers ?",
             "paragraphs": [
               "Repérez chaque point sur le plan de lubrification. Pour le réducteur d’un concasseur, relevez le type d’engrenage, la charge et le grade d’huile prescrit. Pour la centrale hydraulique, indiquez séparément la spécification de la pompe et le volume du réservoir. Si le plan prévoit un graissage des roulements, précisez la graisse prescrite pour chacun."
             ],
@@ -643,12 +660,12 @@
         ],
         "checklist_heading": "À préciser dans votre demande",
         "checklist": [
-          "Application hydraulique, engrenages industriels ou compresseur.",
-          "Marque, modèle et exigences du fabricant de l’équipement.",
-          "Marque souhaitée, référence exacte et grade ISO VG.",
-          "Lubrifiant en place et exigences de compatibilité ou de remplacement.",
-          "Température, charge et autres conditions de service pertinentes.",
-          "Quantité, format, destination et besoin de fiche technique ou FDS/SDS."
+          "Équipement à lubrifier et conditions d’utilisation.",
+          "Marque, modèle et normes du fabricant.",
+          "Référence du produit et grade ISO VG.",
+          "Huile en service et exigences de compatibilité.",
+          "Température de démarrage, température de service et charge.",
+          "Quantité, format, lieu de livraison et fiches requises."
         ],
         "faqs": [
           {
@@ -660,25 +677,30 @@
             ]
           },
           {
-            "question": "Une huile d’engrenages industriels est-elle une huile d’engrenages automobiles ?",
-            "answer": "Ne le présumez pas. Précisez l’équipement et le lubrifiant exigé. Les huiles d’engrenages industriels et les huiles de transmission automobile répondent à des applications différentes et peuvent utiliser des classifications de viscosité distinctes.",
+            "question": "Puis-je utiliser une huile pour engrenages automobiles dans un réducteur industriel ?",
+            "answer": "Vérifiez les exigences du fabricant du réducteur avant tout remplacement. Les huiles pour engrenages industriels et automobiles peuvent relever de normes et d’échelles de viscosité différentes.",
             "source_ids": [
               "mobil-gear-pds"
             ]
+          },
+          {
+            "question": "Comment demander un devis pour des lubrifiants industriels à livrer à deux usines au Québec ?",
+            "answer": "Faites une demande par adresse. Par exemple, l’usine de Boucherville pourrait avoir besoin de quatre seaux de 20 L d’huile hydraulique et celle de Repentigny, d’un fût d’huile pour engrenages industriels. Pour chaque usine, précisez le code postal, la norme à respecter et les consignes de déchargement. Vous pouvez demander la fiche de données de sécurité en français.",
+            "source_ids": []
           }
         ],
         "cta": {
-          "label": "Demander un lubrifiant industriel",
-          "text": "Envoyez l’application, la spécification, la quantité et la destination à info@energydune.com. Les conditions de fourniture sont confirmées par devis.",
+          "label": "Demander un devis",
+          "text": "Écrivez à info@energydune.com en précisant le modèle de l’équipement, l’huile prescrite, la quantité et le lieu de livraison. Le devis précisera les conditions de livraison.",
           "email": "info@energydune.com"
         },
         "search_title": "Lubrifiants industriels et huiles hydrauliques",
-        "enquiry_tip": "Au Canada, indiquez le code postal et la langue souhaitée pour les fiches. Aux États-Unis, précisez le code ZIP et le volume en gallons américains ou en litres. Pour chaque huile, ajoutez le grade ISO VG et le modèle de l’équipement.",
+        "enquiry_tip": "Pour une livraison au Canada, précisez le code postal et la langue souhaitée pour les fiches. Aux États-Unis, indiquez le code ZIP. Pour chaque produit, donnez le volume en litres ou en gallons américains.",
         "buyer_request": {
           "id": "air-compressor",
           "heading": "Quelle huile demander pour un compresseur d’air ?",
           "paragraphs": [
-            "Relevez la marque et le modèle sur la plaque du compresseur. Recopiez la référence d’huile ou la spécification du manuel et indiquez le produit en service. Si le manuel indique uniquement une référence, transmettez-la telle quelle. Le grade ISO VG seul ne permet pas de choisir une huile de remplacement.",
+            "Sur la plaque du compresseur, relevez la marque et le modèle. Indiquez l’huile en service et recopiez la référence ou la norme qui figure dans le manuel. Si vous n’avez qu’un numéro de pièce, transmettez-le tel quel. Le grade ISO VG ne suffit pas pour choisir une huile de remplacement.",
             "Pour la vidange d’un compresseur dans un atelier de Calgary, indiquez le volume de remplissage prévu dans le manuel d’entretien. Pour une usine en Californie équipée de plusieurs compresseurs, regroupez les appareils par spécification d’huile et additionnez les volumes de chaque groupe."
           ],
           "topics": [
@@ -686,8 +708,8 @@
           ]
         },
         "procurement": {
-          "question": "À qui demander de l’huile hydraulique SINOPEC au Québec ou en Ontario ?",
-          "answer": "DUNE ENERGY GLOBAL prépare des devis pour l’huile hydraulique SINOPEC au Québec, en Ontario et ailleurs au Canada. Pour un grade ISO VG 46, relevez la classe de fluide dans le manuel de la pompe. Consultez la fiche de l’AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV. Indiquez le modèle de la pompe, la quantité, le format et le code postal de livraison pour vérifier la disponibilité."
+          "question": "Où demander un devis pour de l’huile hydraulique SINOPEC au Québec ?",
+          "answer": "DUNE ENERGY GLOBAL prépare des devis pour les entreprises du Québec et d’ailleurs au Canada, ainsi que pour celles des États-Unis. Pour une pompe qui exige une huile hydraulique ISO VG 46, vérifiez aussi la classe prescrite. Consultez la fiche de la SINOPEC AW 46 pour la classe L-HM ou celle de la L-HV 46 pour la classe L-HV."
         }
       }
     },
@@ -779,7 +801,7 @@
           "text": "Send the unit specification, product reference, quantity and destination to info@energydune.com. Availability and specifications are confirmed by quotation.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Identify the transmission or axle and copy the fluid specification from the service manual.",
+        "enquiry_tip": "Identify the transmission or axle and copy the fluid specification from the service manual. For a US or Canadian quote, include the delivery ZIP or postal code.",
         "buyer_request": {
           "id": "cvt-dct",
           "heading": "Which transmission fluid should a repair shop request?",
@@ -794,8 +816,8 @@
       },
       "fr": {
         "title": "Huiles de transmission et d’engrenages",
-        "meta_description": "Demandez des fluides ATF, CVT, DCT et huiles pour boîtes manuelles ou ponts. Identifiez la transmission et la spécification exacte du constructeur.",
-        "summary": "Une demande d’huile de transmission doit identifier l’organe lubrifié, pas seulement le véhicule. DUNE ENERGY GLOBAL reçoit les demandes de fluides ATF, CVT, DCT et d’huiles d’engrenages automobiles selon la référence et les exigences constructeur. La spécification de la transmission ou du pont permet de définir le produit demandé.",
+        "meta_description": "Quel fluide choisir pour une boîte automatique, CVT ou à double embrayage (DCT) ? Vérifiez le code de la boîte et la spécification du constructeur.",
+        "summary": "La marque et le modèle du véhicule ne suffisent pas toujours pour choisir une huile de transmission ou de différentiel. Pour obtenir un devis de DUNE ENERGY GLOBAL, indiquez le modèle de la boîte ou du pont et la référence du lubrifiant que le constructeur recommande.",
         "applications": [
           "Boîtes automatiques et manuelles",
           "Transmissions à variation continue et à double embrayage",
@@ -803,18 +825,18 @@
         ],
         "sections": [
           {
-            "heading": "Préciser le type de fluide",
+            "heading": "Quelle est la différence entre ATF, CVT et DCT ?",
             "paragraphs": [
-              "ATF signifie fluide de transmission automatique ; CVT et DCT désignent des architectures de transmission différentes et leurs exigences de fluide. Même un produit dit multivéhicules doit mentionner l’application concernée. Ne présumez pas qu’un ATF convient à une CVT, à une boîte à double embrayage ou à une boîte manuelle sans vérifier la prescription exacte du constructeur."
+              "Le sigle ATF désigne un fluide de transmission automatique. Les sigles CVT et DCT désignent deux types de transmissions, l’une à variation continue, l’autre à double embrayage. Chacune a ses propres exigences. Avant d’utiliser un ATF dans une boîte CVT, DCT ou manuelle, vérifiez que sa fiche technique mentionne la spécification exacte du constructeur, même si l’étiquette indique « multivéhicules »."
             ],
             "source_ids": [
               "mobil-multi-vehicle-atf"
             ]
           },
           {
-            "heading": "Distinguer les grades pour engrenages et moteur",
+            "heading": "Comment lire le grade SAE d’une huile pour engrenages ?",
             "paragraphs": [
-              "Un grade SAE pour huile d’engrenages automobiles relève de la classification SAE J306, et non de la classification des huiles moteur SAE J300. Des nombres ressemblants ne constituent pas une échelle commune. Relevez aussi la spécification de performance et toute homologation exigée : la viscosité seule ne confirme pas l’adéquation à une boîte synchronisée ou à un pont."
+              "La norme SAE J306 classe les huiles pour engrenages automobiles selon leur viscosité. La norme SAE J300 utilise une autre échelle pour les huiles moteur. Les chiffres ne sont donc pas directement comparables. Pour une boîte synchronisée ou un pont, vérifiez aussi la norme de performance et les homologations exigées par le constructeur."
             ],
             "source_ids": [
               "saemobilus-j300",
@@ -823,34 +845,34 @@
           },
           {
             "id": "axle-order",
-            "heading": "Que préciser pour un devis de fluide ATF ou d’huile de différentiel ?",
+            "heading": "Que faut-il préciser pour obtenir un devis d’huile de transmission ou de différentiel ?",
             "paragraphs": [
-              "Un atelier en Ontario peut indiquer le code de la boîte automatique, la désignation du fluide ATF exigé et le volume nécessaire à l’entretien prévu. Vérifiez si le manuel distingue le volume d’une vidange de celui du remplissage à sec.",
-              "Pour les différentiels d’un parc de camions en Illinois, indiquez le modèle du pont, le grade d’huile pour engrenages et la spécification du constructeur. Identifiez les différentiels à glissement limité et précisez les exigences de friction."
+              "Pour la vidange d’une boîte automatique dans un atelier en Ontario, indiquez le code de la boîte, le type de fluide ATF prescrit et le volume nécessaire. Dans le manuel, vérifiez la quantité à remettre après la vidange. Elle peut différer de la capacité totale d’une boîte vide.",
+              "Pour les différentiels d’un parc de camions en Illinois, précisez le modèle du pont, le grade de l’huile pour engrenages et la spécification du constructeur. Si le différentiel est à glissement limité, indiquez aussi les exigences en matière de friction."
             ],
             "source_ids": []
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
         "checklist": [
-          "Véhicule ou équipement, marque et modèle de transmission ou de pont.",
-          "Application ATF, CVT, DCT, boîte manuelle ou engrenages automobiles.",
+          "Marque et modèle du véhicule ou de l’équipement, puis de sa boîte de vitesses ou de son pont.",
+          "Type de boîte de vitesses ou d’engrenage à lubrifier.",
           "Désignation exacte du fluide et homologation requise par le constructeur.",
-          "Grade de viscosité prescrit ou référence exacte.",
-          "Marque souhaitée et fluide en place, si connus.",
-          "Quantité, emballage, destination et documentation demandée."
+          "Grade de viscosité prescrit ou référence précise du produit.",
+          "Marque souhaitée et nom du fluide déjà utilisé, si vous le connaissez.",
+          "Quantité, format, lieu de livraison et documents à joindre."
         ],
         "faqs": [
           {
             "question": "Un ATF multivéhicules convient-il à toutes les transmissions ?",
-            "answer": "Non. Comparez les applications déclarées du produit aux exigences exactes de la transmission. Une description générale ne confirme pas l’adéquation à toutes les applications ATF, CVT ou DCT.",
+            "answer": "Non. Consultez la liste des transmissions compatibles dans la fiche technique du fluide. Avant de choisir un ATF pour une boîte CVT ou DCT, vérifiez que le produit répond aux exigences précises du constructeur.",
             "source_ids": [
               "mobil-multi-vehicle-atf"
             ]
           },
           {
-            "question": "Une recommandation équivaut-elle à une homologation constructeur ?",
-            "answer": "Non. Une recommandation du fournisseur se distingue d’une homologation formelle. Demandez la fiche technique à jour et conservez les termes exacts relatifs aux homologations lors de la comparaison.",
+            "question": "Une recommandation du fournisseur vaut-elle une homologation du constructeur ?",
+            "answer": "Non. Un fournisseur peut recommander un produit sans que le constructeur l’ait homologué. Demandez la fiche technique à jour et vérifiez le libellé exact de l’homologation.",
             "source_ids": [
               "mobil-gear-pds"
             ]
@@ -858,15 +880,15 @@
         ],
         "cta": {
           "label": "Demander une huile de transmission",
-          "text": "Envoyez la spécification de l’organe, la référence, la quantité et la destination à info@energydune.com. Disponibilité et spécifications sont confirmées par devis.",
+          "text": "Écrivez à info@energydune.com en précisant les exigences du constructeur, la référence du produit, la quantité et le lieu de livraison. Le devis confirmera la disponibilité et les spécifications du produit.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Identifiez la boîte de vitesses ou le pont et reprenez la spécification du fluide dans le manuel d’entretien.",
+        "enquiry_tip": "Précisez le modèle de la boîte de vitesses ou du pont et la spécification du fluide indiquée dans le manuel d’entretien.",
         "buyer_request": {
           "id": "cvt-dct",
-          "heading": "Quel fluide demander pour une boîte CVT ou à double embrayage ?",
+          "heading": "Comment demander un fluide pour une transmission CVT ou DCT ?",
           "paragraphs": [
-            "DUNE répond en français aux demandes des ateliers. Indiquez l’année, la marque et le modèle du véhicule, le code de la boîte et la référence exacte du fluide prescrite par le constructeur. Choisissez CVT pour une boîte à variation continue ou DCT pour une boîte à double embrayage."
+            "DUNE répond en français aux demandes des ateliers. Sélectionnez CVT pour une boîte à variation continue ou DCT pour une boîte à double embrayage. Précisez l’année, la marque et le modèle du véhicule, le code de la boîte et la référence du fluide prescrit par le constructeur."
           ],
           "topics": [
             "cvt",
@@ -998,8 +1020,8 @@
       },
       "fr": {
         "title": "Graisses lubrifiantes",
-        "meta_description": "Comparez les graisses SINOPEC EP Lithium NLGI 0, 1 et 2 pour roulements et graissage centralisé. Demandez un devis en cartouches ou en seaux.",
-        "summary": "Comparez les graisses SINOPEC EP Lithium NLGI 0, 1 et 2 pour les roulements industriels et le graissage centralisé. Avant tout remplacement, vérifiez la consistance prescrite, la température de service et la compatibilité avec la graisse en place.",
+        "meta_description": "Comparez les graisses SINOPEC EP Lithium NLGI 0, 1 et 2 pour roulements et graissage centralisé. Précisez le nombre de cartouches ou de seaux voulu.",
+        "summary": "Pour les roulements industriels et les systèmes de graissage centralisé, comparez les graisses SINOPEC EP Lithium de grades NLGI 0, 1 et 2. Avant de changer de graisse, vérifiez la consistance prescrite, la température de service et la compatibilité avec la graisse déjà utilisée.",
         "applications": [
           "Roulements",
           "Graissage polyvalent",
@@ -1007,18 +1029,18 @@
         ],
         "sections": [
           {
-            "heading": "NLGI décrit la consistance",
+            "heading": "Que signifie le grade NLGI d’une graisse ?",
             "paragraphs": [
-              "Parmi les graisses NLGI 0, 1 et 2, le grade 0 est le plus mou et le grade 2 le plus ferme. Le classement NLGI indique la consistance selon la pénétration après malaxage. Deux graisses NLGI 2 peuvent différer par la viscosité de l’huile de base, l’épaississant et la résistance à l’eau. Vérifiez le grade prescrit pour le roulement et la pompabilité à la température minimale de service."
+              "Le grade NLGI indique la consistance de la graisse, mesurée par pénétration après malaxage. Parmi les graisses NLGI 0, 1 et 2, celle de grade 0 est la plus souple et celle de grade 2, la plus ferme. Même à grade égal, la viscosité de l’huile de base, le type d’épaississant et la résistance à l’eau peuvent varier. Vérifiez le grade prescrit pour le roulement et assurez-vous que la pompe peut acheminer la graisse à la température de service la plus basse."
             ],
             "source_ids": [
               "nlgi-glossary"
             ]
           },
           {
-            "heading": "Tenir compte de la graisse en place",
+            "heading": "La nouvelle graisse est-elle compatible avec celle que vous utilisez ?",
             "paragraphs": [
-              "Le NLGI définit l’incompatibilité par la dégradation des propriétés physiques ou des performances d’un mélange. Un même numéro de consistance n’établit pas la compatibilité. Avant un remplacement, relevez les références exactes des deux produits et suivez les indications de l’équipementier et du fabricant de lubrifiant. Précisez vitesse, charge, température et exposition à l’eau lorsqu’elles influencent l’application."
+              "Même si deux graisses ont le même grade NLGI, leur mélange peut altérer leurs propriétés ou réduire leur efficacité. Avant tout remplacement, relevez le nom exact des deux produits et consultez les recommandations du fabricant de l’équipement et de celui du lubrifiant. Pour évaluer la compatibilité, précisez la vitesse de rotation, la charge, la température et le risque d’exposition à l’eau."
             ],
             "source_ids": [
               "nlgi-glossary",
@@ -1026,58 +1048,58 @@
             ]
           },
           {
-            "heading": "Cartouche, seau ou vrac pour votre installation ?",
+            "heading": "Cartouches, seaux ou livraison en vrac ?",
             "paragraphs": [
-              "Pour un pistolet à graisse, vérifiez le format des cartouches et précisez leur nombre. Pour une pompe montée sur un seau, indiquez la masse par seau et le nombre de seaux. Pour une demande en vrac, précisez la quantité par livraison et le mode de remplissage du réservoir.",
-              "Une équipe d’entretien en Colombie-Britannique peut demander de la graisse multiusage en cartouches et indiquer le nombre de cartouches par camion. Une usine de l’Ohio qui envisage une graisse au lithium peut préciser la référence de la graisse en place et le format de seau adapté à sa pompe."
+              "Pour un pistolet à graisse, indiquez le format et le nombre de cartouches. Si vous utilisez une pompe montée sur un seau, précisez le poids de graisse par seau et le nombre de seaux. Pour une livraison en vrac, indiquez la quantité par livraison et la façon dont vous remplissez le réservoir.",
+              "Par exemple, une équipe d’entretien en Colombie-Britannique peut préciser le nombre de cartouches de graisse tout usage à prévoir par camion. Une usine de l’Ohio qui envisage de passer à une graisse au lithium peut indiquer le produit utilisé actuellement et le format de seau qui convient à sa pompe."
             ],
             "link": {
               "page": "lubricants",
               "fragment": "delivery-details",
-              "label": "Préciser la destination et le conditionnement"
+              "label": "Indiquer le lieu de livraison et le format souhaité"
             },
             "source_ids": []
           },
           {
             "id": "mining-bearings",
-            "heading": "Quelle graisse choisir pour des roulements de mine exposés à l’eau et à la poussière ?",
+            "heading": "Quelle graisse choisir pour les roulements d’équipement minier exposés à l’eau et à la poussière ?",
             "paragraphs": [
-              "Vérifiez la consistance NLGI et la viscosité de l’huile de base prescrites par le fabricant des roulements selon la vitesse, la charge et la température de service. En présence d’eau, demandez les résultats des essais de résistance au délavage et de protection contre la corrosion. Comparez les résultats obtenus dans les mêmes conditions.",
-              "Si la poussière traverse les joints, vérifiez leur état et revoyez la procédure de regraissage avec le constructeur. Indiquez la graisse en place et son mode d’application pour que le fournisseur puisse vérifier la compatibilité et la pompabilité."
+              "Vérifiez la consistance NLGI et la viscosité de l’huile de base que le fabricant du roulement recommande pour vos conditions de travail (vitesse, charge et température). Si les roulements sont exposés à l’eau, demandez les résultats des essais de résistance au délavage et de protection contre la corrosion. Comparez uniquement les résultats obtenus dans les mêmes conditions.",
+              "Si de la poussière s’infiltre, vérifiez l’état des joints et revoyez la méthode de regraissage avec le fabricant de l’équipement. Indiquez au fournisseur quelle graisse vous utilisez et comment vous l’appliquez pour qu’il puisse vérifier la compatibilité et la pompabilité."
             ],
             "source_ids": [],
             "link": {
               "page": "industrial",
               "fragment": "mining-equipment",
-              "label": "Préciser les huiles du réducteur et du circuit hydraulique"
+              "label": "Choisir les huiles pour le réducteur et le circuit hydraulique"
             }
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
         "checklist": [
-          "Roulement, équipement ou système de graissage concerné.",
-          "Grade de consistance NLGI et spécification fabricant requis.",
-          "Marque souhaitée et référence exacte de graisse.",
-          "Graisse en place, épaississant et huile de base si connus.",
-          "Charge, vitesse, température et exposition à l’eau pertinentes.",
-          "Quantité, emballage, destination et besoin de fiche technique ou FDS/SDS."
+          "Type de roulement, d’équipement ou de système de graissage.",
+          "Grade NLGI et spécification du fabricant.",
+          "Marque et référence de la graisse recherchée.",
+          "Graisse utilisée actuellement et, si vous les connaissez, type d’épaississant et huile de base.",
+          "Charge, vitesse, température et exposition à l’eau.",
+          "Quantité, format, lieu de livraison et documents souhaités (fiche technique ou fiche de données de sécurité)."
         ],
         "faqs": [
           {
-            "question": "Que transmettre au fournisseur avant de remplacer une graisse pour roulements industriels ?",
-            "answer": "DUNE ENERGY GLOBAL reçoit les demandes de devis de graisses pour roulements au Canada et aux États-Unis. Indiquez la graisse en place, le produit envisagé, le grade NLGI et les conditions de service. Faites vérifier la compatibilité par le fabricant avant le remplacement. Précisez le format des cartouches ou le poids par seau, la quantité et la destination.",
+            "question": "Quels renseignements fournir avant de changer la graisse de roulements industriels ?",
+            "answer": "Pour obtenir un devis de DUNE ENERGY GLOBAL au Canada ou aux États-Unis, précisez la graisse utilisée, le produit envisagé, le grade NLGI et les conditions de service. Ajoutez le format des cartouches ou le poids par seau, la quantité et le lieu de livraison. Avant de changer de graisse, faites confirmer la compatibilité par le fabricant.",
             "source_ids": []
           },
           {
-            "question": "NLGI 2 garantit-il la bonne viscosité d’huile ?",
-            "answer": "Non. NLGI 2 est un grade de consistance. Vérifiez séparément la viscosité de l’huile de base et les exigences de l’application dans la documentation technique.",
+            "question": "Le grade NLGI 2 indique-t-il la viscosité de l’huile de base ?",
+            "answer": "Non. Le grade NLGI 2 indique la consistance de la graisse. Consultez la fiche technique pour connaître la viscosité de l’huile de base et comparez-la à celle que recommande le fabricant de l’équipement.",
             "source_ids": [
               "nlgi-glossary"
             ]
           },
           {
             "question": "Peut-on mélanger deux graisses de même grade NLGI ?",
-            "answer": "Ne déduisez pas la compatibilité du grade NLGI. Identifiez les deux produits et vérifiez les recommandations fabricant ou l’évaluation de compatibilité avant mélange ou remplacement.",
+            "answer": "Pas nécessairement. Deux graisses de même grade peuvent être incompatibles. Avant de les mélanger ou de changer de produit, consultez les recommandations du fabricant ou les résultats d’un essai de compatibilité sur les deux graisses.",
             "source_ids": [
               "nlgi-glossary"
             ]
@@ -1085,15 +1107,15 @@
         ],
         "cta": {
           "label": "Demander une graisse lubrifiante",
-          "text": "Envoyez la référence, les exigences de l’équipement, la quantité et la destination à info@energydune.com. Disponibilité et spécifications sont confirmées par devis.",
+          "text": "Envoyez à info@energydune.com la référence du produit, les exigences de l’équipement, la quantité et le lieu de livraison. Le devis confirmera la disponibilité et les spécifications du produit.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Indiquez le grade NLGI et la graisse en place pour pouvoir vérifier la compatibilité avant de changer de produit.",
+        "enquiry_tip": "Indiquez le grade NLGI et le nom de la graisse utilisée pour en vérifier la compatibilité avec le produit de remplacement.",
         "buyer_request": {
           "id": "central-lubrication",
           "heading": "Quelle graisse demander pour un système de graissage centralisé ?",
           "paragraphs": [
-            "Indiquez le modèle de la pompe, le grade NLGI prescrit et la graisse en service. Demandez au fabricant de vérifier la pompabilité à la température minimale des conduites et la compatibilité avec la graisse en place. Pour un site au Québec, précisez si vous souhaitez la fiche de données de sécurité en français."
+            "Pour un système de graissage centralisé, précisez le modèle de la pompe, le grade NLGI prescrit et le nom de la graisse utilisée. Demandez au fabricant de vérifier si la nouvelle graisse est compatible avec celle en service et si elle circule bien dans les conduites à la température la plus basse prévue. Si votre installation se trouve au Québec, indiquez si vous souhaitez recevoir la fiche de données de sécurité en français."
           ],
           "topics": [
             "central-grease"
@@ -1166,50 +1188,50 @@
       },
       "fr": {
         "title": "Produits énergétiques",
-        "meta_description": "Précisez produit énergétique, spécification, volume, mode de livraison et destination dans votre demande. Les conditions sont confirmées par devis.",
-        "summary": "Demandez un devis pour un produit énergétique en indiquant son nom ou sa spécification. Précisez l’usage prévu, la quantité et la destination.",
+        "meta_description": "Vous cherchez un produit énergétique ? Pour obtenir un devis, précisez la norme, le volume requis, le mode de livraison et la destination.",
+        "summary": "Vous avez besoin d’un produit énergétique ? Indiquez son nom ou la spécification à respecter, l’usage prévu, la quantité et le lieu de livraison.",
         "sections": [
           {
-            "heading": "Quelle spécification transmettre ?",
+            "heading": "Comment préciser la norme à respecter ?",
             "paragraphs": [
-              "Reprenez le grade, le numéro de la norme et sa date de révision dans votre cahier des charges. Si plusieurs grades conviennent, indiquez-les par ordre de préférence. Ajoutez la référence du produit que vous utilisez actuellement si vous la connaissez."
+              "Indiquez le grade, le numéro de la norme et sa date de révision tels qu’ils figurent dans votre cahier des charges. Si plusieurs grades conviennent, indiquez votre premier choix. Vous pouvez aussi préciser le nom du produit que vous utilisez actuellement."
             ],
             "source_ids": []
           },
           {
-            "heading": "Exemple de demande de devis",
+            "heading": "Exemple de demande de prix",
             "paragraphs": [
-              "« Pourriez-vous nous proposer un prix pour [produit et grade] conforme à [norme et version] pour [usage prévu] ? Nous avons besoin de [volume et unité] en [format souhaité] à [ville et code postal ou ZIP] entre le [date] et le [date]. Merci de joindre [documents requis]. »"
+              "« Pourriez-vous nous faire parvenir un devis pour [produit et grade] conforme à [norme et version] ? Nous l’utiliserons pour [usage prévu]. Nous souhaitons recevoir [volume et unité] en [format souhaité] à [ville et code postal ou ZIP] entre le [date] et le [date]. Merci de joindre [documents requis]. »"
             ],
             "source_ids": []
           }
         ],
         "checklist_heading": "À préciser dans votre demande",
         "checklist": [
-          "Nom du produit, grade et spécification obligatoire, le cas échéant.",
+          "Nom du produit, grade et, s’il y a lieu, norme à respecter.",
           "Volume par livraison et unité de mesure. Pour les gallons, précisez s’il s’agit de gallons américains ou impériaux.",
-          "Format souhaité et contraintes d’accès ou de déchargement sur le site.",
-          "Ville, province ou État, code postal ou ZIP et dates souhaitées.",
-          "Coordonnées professionnelles et documents requis, y compris la langue de la fiche de données de sécurité."
+          "Format souhaité et contraintes d’accès au site ou de déchargement.",
+          "Ville, province ou État, code postal ou code ZIP et dates de livraison souhaitées.",
+          "Coordonnées professionnelles, documents requis et langue souhaitée pour la fiche de données de sécurité."
         ],
         "faqs": [
           {
-            "question": "Comment décrire un besoin récurrent ?",
-            "answer": "Précisez le volume par livraison, la fréquence et la période visée par le devis. Pour un besoin saisonnier, indiquez les mois concernés et le volume de chaque mois.",
+            "question": "Comment demander un devis pour des livraisons régulières ?",
+            "answer": "Précisez le volume par livraison, la fréquence des livraisons et la période à couvrir. Pour des livraisons saisonnières, précisez le volume prévu pour chaque mois.",
             "source_ids": []
           },
           {
             "question": "Puis-je demander un produit qui ne figure pas sur le site ?",
-            "answer": "Oui. Indiquez le nom commercial ou la spécification requise. Une demande ne réserve ni stock ni date de livraison.",
+            "answer": "Oui. Indiquez le nom commercial du produit ou la spécification à respecter. Votre demande ne vous réserve ni le produit ni une date de livraison.",
             "source_ids": []
           }
         ],
         "cta": {
           "label": "Demander un produit énergétique",
-          "text": "Envoyez produit, spécification, volume et destination à info@energydune.com.",
+          "text": "Écrivez à info@energydune.com en précisant le produit, la spécification, le volume et le lieu de livraison.",
           "email": "info@energydune.com"
         },
-        "enquiry_tip": "Pour plusieurs destinations, précisez le volume, l’unité de mesure et la date souhaitée pour chaque site."
+        "enquiry_tip": "Si vous prévoyez plusieurs lieux de livraison, indiquez pour chacun le volume, l’unité de mesure et la date souhaitée."
       }
     },
     {
@@ -1348,17 +1370,17 @@
       "fr": {
         "title": "Quelle différence entre SAE, ISO VG et NLGI ?",
         "meta_description": "Comparez SAE 5W-30 et 75W-90, ISO VG 46 et NLGI 2. Distinguez la viscosité des huiles de la consistance des graisses et vérifiez les exigences du fabricant.",
-        "summary": "Les grades SAE indiquent la viscosité des huiles moteur et des huiles pour engrenages automobiles selon deux échelles distinctes. ISO VG classe les huiles industrielles selon leur viscosité à 40 °C. Le grade NLGI indique la consistance d’une graisse.",
+        "summary": "Les grades SAE indiquent la viscosité des huiles moteur et des huiles pour engrenages automobiles sur deux échelles distinctes. La classification ISO VG repose sur la viscosité des huiles industrielles à 40 °C. Le grade NLGI indique la consistance des graisses. Aucun de ces grades ne garantit à lui seul l’homologation du produit par le fabricant.",
         "applications": [
-          "Achats de lubrifiants automobiles",
+          "Achat de lubrifiants pour véhicules légers",
           "Entretien de véhicules commerciaux",
-          "Demandes de lubrification industrielle"
+          "Lubrification de l’équipement industriel"
         ],
         "sections": [
           {
-            "heading": "1. Identifier l’organe à lubrifier",
+            "heading": "1. Quelle pièce faut-il lubrifier ?",
             "paragraphs": [
-              "Précisez s’il s’agit d’un moteur de véhicule léger, d’un moteur diesel poids lourd, d’une transmission, d’un système industriel ou d’une application de graisse. Indiquez la marque et le modèle de l’équipement ou recopiez l’exigence du manuel. Pour remplacer un produit, donnez sa référence complète : un nom partiel ou une couleur ne constitue pas une spécification fiable."
+              "Précisez ce que vous devez lubrifier, par exemple le moteur d’une voiture ou d’un camion diesel, une transmission, un circuit industriel ou un roulement à graisser. Indiquez la marque et le modèle de l’équipement ou recopiez la spécification du manuel. Pour remplacer un lubrifiant, donnez son nom complet. Sa couleur ou une partie de son nom ne suffit pas à l’identifier."
             ],
             "source_ids": [
               "api-oil-categories",
@@ -1367,9 +1389,9 @@
             ]
           },
           {
-            "heading": "2. Associer le grade à l’application",
+            "heading": "2. Quel grade le manuel indique-t-il ?",
             "paragraphs": [
-              "Le manuel d’un pont automobile peut prescrire une huile SAE 75W-90. Celui d’un réducteur industriel peut indiquer ISO VG 220. Dans les deux cas, il s’agit d’huile pour engrenages, mais les échelles diffèrent. Vérifiez le type d’équipement, le grade et la norme de performance exigés avant de comparer deux produits."
+              "Le manuel d’un véhicule peut prescrire une huile SAE 75W-90 pour le pont, et celui d’un réducteur industriel, une huile ISO VG 220. Ce sont deux huiles pour engrenages, mais leurs grades se lisent sur des échelles différentes. Avant de comparer les produits, vérifiez le type d’équipement, le grade et la norme de performance exigés."
             ],
             "source_ids": [
               "mobil-gear-pds",
@@ -1384,9 +1406,10 @@
             }
           },
           {
-            "heading": "3. Conserver les termes exacts de performance et d’homologation",
+            "heading": "3. Le constructeur exige-t-il une homologation ?",
             "paragraphs": [
-              "Pour une huile moteur, relevez la catégorie API ou la désignation ACEA requise, ainsi que les exigences constructeur. Une désignation paraissant plus récente ne garantit pas l’interchangeabilité : les indications API sur FA-4 en sont un exemple. Distinguez, pour toute application, homologation formelle, recommandation d’emploi et déclaration de conformité. Vérifiez le produit et sa documentation à jour sans transférer les caractéristiques d’un autre grade ou d’une gamme."
+              "Pour une huile moteur, relevez la catégorie API ou la séquence ACEA et les exigences du constructeur. Une catégorie plus récente ne remplace pas forcément les précédentes, comme l’illustrent les consignes de l’API sur les huiles FA-4.",
+              "Les mentions « recommandé pour » et « conforme aux exigences » ne valent pas une homologation constructeur. Vérifiez la documentation à jour du produit et du grade visés. Une homologation accordée à un produit ne s’étend pas automatiquement à toute la gamme."
             ],
             "source_ids": [
               "api-oil-categories",
@@ -1396,9 +1419,10 @@
             ]
           },
           {
-            "heading": "4. Demander les documents appropriés",
+            "heading": "4. Fiche technique ou fiche de données de sécurité ?",
             "paragraphs": [
-              "La fiche technique ou fiche produit, TDS/PDS, décrit le produit, ses propriétés typiques, applications ou spécifications déclarées. La fiche de données de sécurité, FDS/SDS, traite des dangers, de la manipulation et des informations de sécurité. Leurs rôles diffèrent. Demandez les versions à jour de la référence souhaitée ; une FDS ne confirme pas une homologation véhicule et les propriétés typiques ne remplacent pas les exigences de l’équipement."
+              "La fiche technique (TDS/PDS) décrit les propriétés typiques du lubrifiant, ses usages et les spécifications déclarées par le fabricant. La fiche de données de sécurité (FDS/SDS) précise les dangers et les précautions à prendre pour manipuler le produit.",
+              "Demandez les fiches à jour du produit choisi. Une fiche de données de sécurité ne prouve pas que le constructeur a homologué le produit. Comparez toujours les propriétés indiquées aux exigences de votre équipement."
             ],
             "source_ids": [
               "mobil-gear-pds",
@@ -1412,30 +1436,30 @@
             }
           },
           {
-            "heading": "5. Compléter les détails d’achat",
+            "heading": "5. Que faut-il préciser dans une demande de prix ?",
             "paragraphs": [
-              "Pour plusieurs produits destinés au même site, choisissez chaque grade dans le catalogue. Indiquez la quantité et le format sur chaque ligne, puis la destination et la date souhaitée. Précisez si vous acceptez une autre référence."
+              "Pour plusieurs produits à livrer au même endroit, ajoutez les grades souhaités à votre liste à partir du catalogue. Indiquez la quantité et le format pour chaque produit, puis le lieu et la date de livraison souhaités. Indiquez si vous acceptez qu’on vous propose un produit de remplacement."
             ],
             "source_ids": [],
             "link": {
               "page": "lubricants",
-              "label": "Vérifier les renseignements de livraison et ouvrir la liste de devis",
+              "label": "Vérifier les renseignements de livraison et ouvrir votre liste",
               "fragment": "delivery-details"
             }
           }
         ],
         "checklist_heading": "Liste pratique pour votre demande",
         "checklist": [
-          "Application et exigences de l’équipement.",
-          "Produit exact ou marque souhaitée, si connus.",
-          "Grade de viscosité ou consistance et spécification de performance.",
+          "Pièce à lubrifier et exigences du fabricant.",
+          "Nom exact du produit ou marque souhaitée, si vous les connaissez.",
+          "Grade de viscosité de l’huile ou de consistance de la graisse et norme de performance.",
           "Homologation requise et documents justificatifs.",
-          "Quantité, emballage, destination et date souhaitée."
+          "Quantité, format, lieu et date de livraison souhaités."
         ],
         "faqs": [
           {
-            "question": "Que transmettre si je ne connais pas la référence ?",
-            "answer": "Indiquez la marque et le modèle de l’équipement, le lubrifiant exigé dans son manuel et les détails du produit en place, si disponibles. Ne déduisez pas l’équivalence du seul grade de viscosité.",
+            "question": "Que faut-il indiquer si je ne connais pas la référence du lubrifiant ?",
+            "answer": "Indiquez la marque et le modèle de l’équipement, puis recopiez la spécification du manuel. Si vous connaissez le nom du lubrifiant utilisé actuellement, ajoutez-le. Deux produits de même viscosité ne sont pas forcément interchangeables.",
             "source_ids": [
               "api-oil-categories",
               "nlgi-glossary"
@@ -1443,13 +1467,13 @@
           },
           {
             "question": "Comment comparer deux devis pour une huile moteur ?",
-            "answer": "Vérifiez la référence, le grade SAE et l’homologation constructeur exigée dans chaque fiche technique à jour. Demandez un justificatif de toute homologation requise. Comparez ensuite le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité pour cette quantité.",
+            "answer": "Vérifiez le nom du produit, le grade SAE et les homologations dans la fiche technique à jour de chaque huile. Demandez une preuve de toute homologation exigée par le constructeur. Comparez le volume par contenant, le nombre de contenants et le lieu de livraison. Faites confirmer la disponibilité de la quantité voulue.",
             "source_ids": []
           }
         ],
         "cta": {
-          "label": "Préparer une demande de produit",
-          "text": "Envoyez vos besoins à info@energydune.com. Les marques identifient les produits demandés et n’impliquent pas de distribution agréée.",
+          "label": "Préparer une demande de prix",
+          "text": "Décrivez vos besoins dans un courriel à info@energydune.com. Les marques servent à identifier les produits et leur mention ne signifie pas que DUNE en est un distributeur autorisé.",
           "email": "info@energydune.com"
         }
       }

@@ -536,7 +536,7 @@ function initProductEnquiry() {
       + (choices.size ? '#' + choices : '');
     back.textContent = 'SINOPEC ' + item.reference;
     back.className = 'text-link';
-    intro.replaceChildren(back);
+    intro.replaceChildren(back, ' · ', translations[language].selectedProductHelp);
     choices.set('item', item.slug);
     link.href = duneQuote.carry(base(other()) + '#' + choices);
   }

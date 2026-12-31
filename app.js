@@ -23,16 +23,19 @@ const translations = {
     "downloadLogo": "Download our logo",
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
+    "legalNavLabel": "Legal information",
     "terms": "Terms of Use",
     "backTop": "Back to top",
     "inquiryTitle": "Your product enquiry.",
-    "inquiryDescription": "Tell us the product and quantity you need.",
+    "inquiryDescription": "Check the category and tell us what you need. If you don’t know the grade, describe the application.",
+    "selectedProductHelp": "The grade is already filled in. Briefly tell us what you need.",
+    "contactRequired": "Your name, company and email address are required.",
     "nameLabel": "Name",
     "companyLabel": "Company",
     "emailLabel": "Email",
     "interestLabel": "Product category",
     "messageLabel": "Your requirements",
-    "formNote": "At DUNE, we use your details to handle this enquiry and reply to you.",
+    "formNote": "Sending an enquiry does not place an order. At DUNE, we use your details to handle this enquiry and reply to you.",
     "prepareInquiry": "Send enquiry",
     "inquiryReady": "Your enquiry has been submitted.",
     "inquiryReadyBody": "Thank you for contacting DUNE ENERGY GLOBAL.",
@@ -87,16 +90,21 @@ const translations = {
     "quantityLabel": "Quantity / packaging",
     "destinationLabel": "Destination",
     "documentsLabel": "Documents",
+    "technicalSheet": "Product or technical data sheet (PDS or TDS)",
+    "safetySheet": "Safety data sheet (SDS)",
     "optional": "Optional",
     "brandPlaceholder": "Brand name",
     "referencePlaceholder": "Name or code on the label",
-    "viscosityPlaceholder": "SAE 5W-30 / ISO VG 46 / NLGI 2",
+    "viscosityPlaceholder": "SAE 5W-30, ISO VG 46, NLGI 2",
     "specificationPlaceholder": "API / ACEA / OEM requirement",
     "quantityPlaceholder": "e.g. 4 × 20 L",
     "destinationPlaceholder": "City, state or province, country",
-    "messagePlaceholder": "Product, quantity and delivery requirements",
+    "messagePlaceholder": "Which pack sizes are available for delivery to Montréal?",
     "notSpecified": "Not specified",
     "inquiryDocumentTitle": "Product and supply enquiry",
+    "passengerOption": "Passenger car engine oils",
+    "dieselOption": "Heavy-duty diesel oils",
+    "drivelineOption": "Transmission & gear oils",
     "product1Title": "Passenger car engine oils",
     "product1Body": "Engine oils matched to vehicle requirements.",
     "product1Tag": "SAE · API / ACEA",
@@ -119,7 +127,7 @@ const translations = {
     "productScrollPrevious": "Previous product categories",
     "productScrollNext": "Next product categories",
     "brandNoteLabel": "Brand information",
-    "moreSpecifications": "Grade, packaging and documents",
+    "moreSpecifications": "Grade, quantity, packaging, destination and documents (optional)",
     "requiredField": "Please complete this field.",
     "invalidEmail": "Please enter a valid email address.",
     "categoryIndustrial": "INDUSTRIAL",
@@ -128,7 +136,7 @@ const translations = {
     "categoryEnergy": "ENERGY",
     "backToWebsite": "Back to website",
     "enquiryPageTitle": "Product enquiry | DUNE ENERGY GLOBAL",
-    "enquiryPageDescription": "Send a product and supply enquiry to DUNE ENERGY GLOBAL.",
+    "enquiryPageDescription": "Ask DUNE ENERGY GLOBAL for a quote on one or more products. Include quantities and a delivery location if known, or request technical and safety data sheets.",
     "amountLabel": "Quantity and size",
     "packLabel": "Preferred packaging",
     "packNone": "No preference",
@@ -139,28 +147,29 @@ const translations = {
     "packBulk": "Bulk",
     "unknownProduct": "This product link is incomplete. Choose a category and enter the product reference on your label.",
     "quoteNav": "Quote list",
+    "quoteNavLabel": "Quote list",
     "multiQuote": "Request a multi-product quote",
     "browseGrades": "Browse the catalogue",
     "listFirst": "Select your first product",
-    "listScope": "This tab remembers products, packaging and document choices. Enter quantities and contact details after browsing.",
-    "listIntroEmpty": "Choose a product below or compare grades in the catalogue. Add as many products as you need to one request.",
+    "listScope": "This tab saves your product, packaging and document choices only. Enter quantities and contact details last.",
+    "listIntroEmpty": "Choose a product below or compare grades in the catalogue. You can request several products in one quote.",
     "listTitle": "Your quote request",
-    "listIntro": "Enter a quantity and size for each product. All products share one destination and the same document requests.",
+    "listIntro": "Enter a quantity and size for each grade. Packaging is optional. Any delivery location or document requests apply to the whole list.",
     "listHeading": "Products to quote",
     "listRemove": "Remove",
     "listAdd": "Add another product",
     "listSelect": "Choose a SINOPEC grade",
     "listNote": "Additional notes (optional)",
-    "listHint": "Equipment, delivery dates or other requirements",
-    "listShared": "Destination and documents",
+    "listHint": "Equipment model, preferred delivery date or other requirements",
+    "listShared": "Delivery location and documents (optional)",
     "listMissing": "Some product references were not recognised. Check your list before sending.",
     "listQuantity": "Quantity and size",
     "listRemaining": "Characters left for notes",
     "listShorten": "Shorten your notes by this many characters",
     "listComment": "Notes",
     "listEmpty": "Choose at least one product.",
-    "openGradeList": "Open the SINOPEC quote list",
-    "gradeListHelp": "Choose a grade, then “Add another product”. Set the quantity and packaging for each line."
+    "openGradeList": "Request a quote for several SINOPEC products",
+    "gradeListHelp": "Choose a grade, then select “Add another product”. Enter a quantity and size for each item."
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -171,13 +180,13 @@ const translations = {
     "heroEyebrow": "ÉNERGIE & LUBRIFIANTS MULTIMARQUES",
     "heroTitle": "Énergie &",
     "heroTitleItalic": "lubrifiants.",
-    "heroDescription": "Demandez un devis pour des huiles moteur, des lubrifiants industriels, des graisses ou des produits énergétiques.",
+    "heroDescription": "Demandez un devis pour vos huiles moteur, vos lubrifiants industriels, vos graisses ou vos produits énergétiques.",
     "explore": "Voir les produits",
     "meetDune": "Nous joindre",
     "aboutLabel": "DUNE ENERGY GLOBAL",
-    "aboutTitle": "Un partenaire à l’écoute.",
-    "aboutTitleItalic": "Un choix élargi.",
-    "aboutLead": "DUNE ENERGY GLOBAL propose des produits énergétiques et des lubrifiants multimarques pour les véhicules légers, les poids lourds et l’industrie. Chaque demande tient compte de vos marques, spécifications, quantités et besoins de livraison.",
+    "aboutTitle": "Plusieurs marques.",
+    "aboutTitleItalic": "Une seule demande.",
+    "aboutLead": "DUNE ENERGY GLOBAL fournit des lubrifiants et des produits énergétiques pour les véhicules légers, les poids lourds et les équipements industriels. Pour obtenir un devis, indiquez les marques que vous préférez, les spécifications à respecter, les quantités et le lieu de livraison.",
     "contactLabel": "CONTACT",
     "contactTitle": "Parlons de vos besoins.",
     "startConversation": "Demander un prix",
@@ -185,37 +194,40 @@ const translations = {
     "downloadLogo": "Télécharger le logo",
     "rights": "Tous droits réservés.",
     "privacy": "Politique de confidentialité",
+    "legalNavLabel": "Renseignements juridiques",
     "terms": "Conditions d’utilisation",
     "backTop": "Haut de page",
-    "inquiryTitle": "Votre demande de prix.",
-    "inquiryDescription": "Précisez le produit et la quantité souhaités.",
+    "inquiryTitle": "Votre demande de prix",
+    "inquiryDescription": "Vérifiez la catégorie et décrivez ce qu’il vous faut. Si vous ne connaissez pas le grade, précisez à quoi servira le produit.",
+    "selectedProductHelp": "Le grade est déjà indiqué. Dites-nous ce qu’il vous faut.",
+    "contactRequired": "Indiquez votre nom, celui de votre entreprise et votre adresse courriel.",
     "nameLabel": "Nom",
     "companyLabel": "Entreprise",
     "emailLabel": "Courriel",
     "interestLabel": "Catégorie de produits",
     "messageLabel": "Vos besoins",
-    "formNote": "DUNE utilise vos coordonnées pour traiter votre demande et vous répondre.",
+    "formNote": "Cette demande ne vous engage à aucun achat. DUNE utilise vos coordonnées pour traiter votre demande et vous répondre.",
     "prepareInquiry": "Envoyer la demande",
     "inquiryReady": "Votre demande a été transmise.",
-    "inquiryReadyBody": "Merci d’avoir contacté DUNE ENERGY GLOBAL.",
-    "inquirySending": "Transmission de votre demande…",
+    "inquiryReadyBody": "Merci d’avoir communiqué avec DUNE ENERGY GLOBAL.",
+    "inquirySending": "Envoi de votre demande en cours…",
     "inquirySendingBody": "Veuillez attendre la confirmation.",
-    "inquiryUnconfirmed": "Transmission non confirmée.",
+    "inquiryUnconfirmed": "Nous n’avons pas pu confirmer l’envoi.",
     "inquirySendError": "Veuillez réessayer.",
-    "inquiryEmailHelp": "Vous pouvez aussi copier votre demande et l’envoyer à",
+    "inquiryEmailHelp": "Vous pouvez aussi copier votre demande et nous l’envoyer par courriel à",
     "noScriptEmail": "Activez JavaScript pour utiliser ce formulaire ou écrivez-nous à",
     "inquiryRateLimited": "Patientez une minute avant de réessayer.",
-    "inquiryUnavailable": "Les demandes en ligne sont temporairement indisponibles. Veuillez réessayer plus tard.",
-    "inquiryConflict": "Nous n’avons pas pu confirmer cette demande. Vérifiez son contenu avant de réessayer.",
-    "inquiryInvalid": "Veuillez vérifier les champs de votre demande avant de réessayer.",
+    "inquiryUnavailable": "Le formulaire est temporairement indisponible. Veuillez réessayer plus tard.",
+    "inquiryConflict": "Vérifiez le contenu de votre demande avant de la renvoyer.",
+    "inquiryInvalid": "Vérifiez les renseignements fournis avant de renvoyer votre demande.",
     "retryInquiry": "Réessayer",
     "startAnotherInquiry": "Nouvelle demande",
     "invalidField": "Veuillez vérifier ce champ.",
     "copyInquiry": "Copier la demande",
-    "downloadInquiry": "Télécharger .txt",
+    "downloadInquiry": "Télécharger le fichier .txt",
     "editInquiry": "← Modifier la demande",
     "copySuccess": "Demande copiée.",
-    "copyFailure": "La copie automatique est indisponible. Sélectionnez le texte ci-dessus ou téléchargez le fichier .txt.",
+    "copyFailure": "Impossible de copier la demande automatiquement. Sélectionnez le texte ci-dessus ou téléchargez le fichier .txt.",
     "menuOpen": "Ouvrir le menu",
     "menuClose": "Fermer le menu",
     "close": "Fermer la fenêtre",
@@ -223,7 +235,7 @@ const translations = {
     "home": "DUNE ENERGY GLOBAL — accueil",
     "navLabel": "Navigation principale",
     "mobileNavLabel": "Navigation mobile",
-    "heroAlt": "Engrenages en acier de précision et ruban d’huile lubrifiante ambrée sur fond industriel aux tons froids",
+    "heroAlt": "Un filet d’huile ambrée coule sur des engrenages en acier.",
     "pageTitle": "Lubrifiants multimarques et énergie | DUNE ENERGY GLOBAL",
     "metaDescription": "Demandez un devis à DUNE ENERGY GLOBAL pour des lubrifiants multimarques ou des produits énergétiques. Précisez la quantité et la destination.",
     "navBrands": "Marques",
@@ -237,51 +249,56 @@ const translations = {
     "filterLabel": "Filtrer les catégories de produits",
     "productCount": "Catégories : {n}",
     "productQuote": "Demander un prix",
-    "productsNote": "Disponibilité et spécifications confirmées par devis.",
+    "productsNote": "Le devis confirme les spécifications et la disponibilité des produits.",
     "brandsTitle": "Vos marques préférées.",
     "brandsBody": "Choisissez une marque pour votre demande.",
-    "brandsNote": "Les marques identifient les produits demandés et n’impliquent pas de distribution agréée. Disponibilité confirmée par devis.",
+    "brandsNote": "Les marques servent à identifier les produits recherchés. Leur présence sur ce site ne signifie pas que DUNE est un distributeur autorisé. Le devis confirme la disponibilité des produits.",
     "brandAsk": "Préparer une demande pour {brand}",
     "brandLabel": "Marque",
-    "referenceLabel": "Produit / référence",
-    "viscosityLabel": "Grade de viscosité / consistance",
-    "specificationLabel": "Norme / homologation",
-    "quantityLabel": "Quantité / emballage",
-    "destinationLabel": "Destination",
+    "referenceLabel": "Produit ou référence",
+    "viscosityLabel": "Grade de viscosité ou de consistance",
+    "specificationLabel": "Norme ou homologation du constructeur",
+    "quantityLabel": "Quantité et emballage",
+    "destinationLabel": "Lieu de livraison",
     "documentsLabel": "Documents",
+    "technicalSheet": "Fiche technique (TDS ou PDS)",
+    "safetySheet": "Fiche de données de sécurité (FDS)",
     "optional": "Facultatif",
     "brandPlaceholder": "Nom de la marque",
     "referencePlaceholder": "Nom ou code sur l’étiquette",
-    "viscosityPlaceholder": "SAE 5W-30 / ISO VG 46 / NLGI 2",
-    "specificationPlaceholder": "API / ACEA / exigence OEM",
+    "viscosityPlaceholder": "SAE 5W-30, ISO VG 46, NLGI 2",
+    "specificationPlaceholder": "API, ACEA ou constructeur",
     "quantityPlaceholder": "Ex. 4 × 20 L",
     "destinationPlaceholder": "Ville, province ou État, pays",
-    "messagePlaceholder": "Produit, quantité et livraison souhaitée",
+    "messagePlaceholder": "Quels formats sont offerts pour une livraison à Montréal?",
     "notSpecified": "Non précisé",
-    "inquiryDocumentTitle": "Demande de produits et d’approvisionnement",
-    "product1Title": "Huiles moteur véhicules légers",
-    "product1Body": "Selon les exigences du véhicule.",
+    "inquiryDocumentTitle": "Demande de prix",
+    "passengerOption": "Huiles pour véhicules légers",
+    "dieselOption": "Huiles pour poids lourds",
+    "drivelineOption": "Transmission et engrenages",
+    "product1Title": "Huiles moteur pour véhicules légers",
+    "product1Body": "Selon le moteur et les exigences du constructeur.",
     "product1Tag": "SAE · API / ACEA",
-    "product2Title": "Huiles moteur poids lourds",
-    "product2Body": "Pour véhicules commerciaux et équipements hors route.",
+    "product2Title": "Huiles moteur diesel pour poids lourds",
+    "product2Body": "Pour les camions et les engins hors route.",
     "product2Tag": "SAE · API / OEM",
     "product3Title": "Lubrifiants industriels",
-    "product3Body": "Huiles hydrauliques, pour engrenages et compresseurs.",
+    "product3Body": "Huiles pour circuits hydrauliques, réducteurs et compresseurs.",
     "product3Tag": "ISO VG",
-    "product4Title": "Huiles de transmission",
-    "product4Body": "ATF, CVT, DCT et huiles d’engrenages automobiles.",
+    "product4Title": "Huiles de transmission et d’engrenages",
+    "product4Body": "Fluides ATF, CVT et DCT. Huiles pour différentiels.",
     "product4Tag": "ATF / MTF · OEM",
     "product5Title": "Graisses lubrifiantes",
-    "product5Body": "Graisses polyvalentes et pour roulements.",
+    "product5Body": "Graisses pour roulements et graisses polyvalentes.",
     "product5Tag": "NLGI",
     "product6Title": "Produits énergétiques",
-    "product6Body": "Demandes par produit, spécification et destination.",
+    "product6Body": "Précisez le produit, la norme et le lieu de livraison.",
     "product6Tag": "SPÉC. / VOLUME",
     "productListLabel": "Catégories de produits",
     "productScrollPrevious": "Catégories précédentes",
     "productScrollNext": "Catégories suivantes",
     "brandNoteLabel": "À propos des marques",
-    "moreSpecifications": "Grade, emballage et documents",
+    "moreSpecifications": "Grade, quantité, emballage, livraison et documents (facultatif)",
     "requiredField": "Veuillez remplir ce champ.",
     "categoryIndustrial": "INDUSTRIE",
     "categoryDriveline": "TRANSMISSION",
@@ -290,7 +307,7 @@ const translations = {
     "invalidEmail": "Veuillez saisir une adresse courriel valide.",
     "backToWebsite": "Retour au site",
     "enquiryPageTitle": "Demande de prix | DUNE ENERGY GLOBAL",
-    "enquiryPageDescription": "Envoyez une demande de produits et d’approvisionnement à DUNE ENERGY GLOBAL.",
+    "enquiryPageDescription": "Demandez un devis à DUNE ENERGY GLOBAL pour un ou plusieurs produits. Vous pouvez aussi demander les fiches techniques et les fiches de données de sécurité.",
     "amountLabel": "Quantité et format",
     "packLabel": "Emballage souhaité",
     "packNone": "Sans préférence",
@@ -299,30 +316,31 @@ const translations = {
     "packTote": "Conteneur (GRV)",
     "packCartridge": "Cartouche",
     "packBulk": "Vrac",
-    "unknownProduct": "Ce lien produit est incomplet. Choisissez une catégorie et indiquez la référence qui figure sur votre étiquette.",
-    "quoteNav": "Liste de devis",
+    "unknownProduct": "Le lien ne précise pas le produit. Choisissez une catégorie et indiquez la référence qui figure sur l’étiquette.",
+    "quoteNav": "Ma liste",
+    "quoteNavLabel": "Ma liste de produits pour la demande de prix",
     "multiQuote": "Demander un devis pour plusieurs produits",
     "browseGrades": "Parcourir le catalogue",
     "listFirst": "Choisir le premier produit",
-    "listScope": "Cet onglet conserve les produits, les formats et les documents choisis. Saisissez les quantités et vos coordonnées à la fin.",
-    "listIntroEmpty": "Choisissez un produit ci-dessous ou comparez les grades dans le catalogue. Ajoutez plusieurs produits à une même demande.",
-    "listTitle": "Votre demande de devis",
-    "listIntro": "Indiquez la quantité et le format de chaque produit. La destination et les documents demandés sont communs à tous les produits.",
+    "listScope": "Cet onglet conserve vos choix de produits, d’emballages et de documents. Entrez les quantités et vos coordonnées en dernier.",
+    "listIntroEmpty": "Choisissez un produit ci-dessous ou comparez les grades dans le catalogue. Vous pouvez regrouper plusieurs produits dans la même demande.",
+    "listTitle": "Votre demande de prix",
+    "listIntro": "Précisez la quantité et le format par produit. L’emballage est facultatif. Le lieu de livraison et les documents demandés s’appliquent à toute la liste.",
     "listHeading": "Produits demandés",
     "listRemove": "Retirer",
     "listAdd": "Ajouter un produit",
     "listSelect": "Choisir un grade SINOPEC",
-    "listNote": "Précisions (facultatif)",
-    "listHint": "Équipement, dates de livraison ou autres exigences",
-    "listShared": "Destination et documents",
-    "listMissing": "Certaines références sont inconnues. Vérifiez votre liste avant l’envoi.",
+    "listNote": "Précisions facultatives",
+    "listHint": "Modèle de l’équipement, date de livraison souhaitée ou autres précisions",
+    "listShared": "Lieu de livraison et documents (facultatif)",
+    "listMissing": "Certains produits n’ont pas pu être ajoutés. Vérifiez la liste avant l’envoi.",
     "listQuantity": "Quantité et format",
-    "listRemaining": "Caractères disponibles pour les précisions",
-    "listShorten": "Nombre de caractères à retirer des précisions",
+    "listRemaining": "Caractères restants",
+    "listShorten": "Caractères à retirer",
     "listComment": "Remarques",
     "listEmpty": "Choisissez au moins un produit.",
-    "openGradeList": "Ouvrir la liste de devis SINOPEC",
-    "gradeListHelp": "Choisissez un grade, puis « Ajouter un produit ». Indiquez les quantités et les formats ligne par ligne."
+    "openGradeList": "Demander un devis pour plusieurs produits SINOPEC",
+    "gradeListHelp": "Choisissez un grade, puis « Ajouter un produit ». Précisez les quantités et les formats pour chaque produit."
   }
 };
 const enquiryGrades = [
@@ -406,7 +424,7 @@ const enquiryGrades = [
     },
     "names": {
       "en": "Low-temperature hydraulic oil (L-HV)",
-      "fr": "Huile hydraulique basse température (L-HV)"
+      "fr": "Huile hydraulique pour basse température (L-HV)"
     }
   },
   {
@@ -419,7 +437,7 @@ const enquiryGrades = [
     },
     "names": {
       "en": "Off-highway transmission fluid (TO-4)",
-      "fr": "Huile de transmission hors route (TO-4)"
+      "fr": "Huile de transmission pour engins hors route (TO-4)"
     }
   }
 ];
@@ -434,7 +452,7 @@ const enquiryTopics = {
     "fr": {
       "label": "Demander un devis pour les deux produits",
       "reference": "Huile pour compresseur et graisse",
-      "hint": "Une ligne par produit avec sa spécification, la quantité et le format. Ajoutez ensuite la destination."
+      "hint": "Prévoyez une ligne par produit. Précisez la spécification, la quantité et le format de chacun, puis le lieu de livraison."
     }
   },
   "compressor": {
@@ -445,9 +463,9 @@ const enquiryTopics = {
       "hint": "Compressor make and model, oil specification from the manual, current oil and quantity"
     },
     "fr": {
-      "label": "Demander une huile pour compresseur d’air",
+      "label": "Obtenir un prix pour l’huile de mon compresseur",
       "reference": "Huile pour compresseur d’air",
-      "hint": "Marque et modèle du compresseur, spécification du manuel, huile en service et quantité"
+      "hint": "Précisez la marque et le modèle du compresseur, l’huile utilisée et la quantité souhaitée. Ajoutez la spécification indiquée dans le manuel si vous la connaissez."
     }
   },
   "cvt": {
@@ -458,9 +476,9 @@ const enquiryTopics = {
       "hint": "Vehicle year, make and model, CVT code, exact fluid specification and quantity"
     },
     "fr": {
-      "label": "Demander un fluide CVT",
+      "label": "Demander un devis pour du fluide CVT",
       "reference": "Fluide pour transmission à variation continue (CVT)",
-      "hint": "Année, marque et modèle du véhicule, code de la boîte CVT, spécification exacte du fluide et quantité"
+      "hint": "Indiquez l’année, la marque et le modèle du véhicule. Si vous les connaissez, ajoutez le code de la boîte CVT, la spécification exacte du fluide et la quantité souhaitée."
     }
   },
   "dct": {
@@ -471,9 +489,9 @@ const enquiryTopics = {
       "hint": "Vehicle year, make and model, DCT code, exact fluid specification and quantity"
     },
     "fr": {
-      "label": "Demander un fluide DCT",
+      "label": "Demander un devis pour du fluide DCT",
       "reference": "Fluide pour boîte à double embrayage (DCT)",
-      "hint": "Année, marque et modèle du véhicule, code de la boîte DCT, spécification exacte du fluide et quantité"
+      "hint": "Indiquez l’année, la marque et le modèle du véhicule. Si vous les connaissez, ajoutez le code de la boîte à double embrayage, la spécification exacte du fluide et la quantité souhaitée."
     }
   },
   "bulk-engine": {
@@ -485,9 +503,9 @@ const enquiryTopics = {
       "hint": "List the SAE grade, performance specification and volume per delivery for each oil."
     },
     "fr": {
-      "label": "Demander une huile moteur en vrac",
+      "label": "Demander un devis pour de l’huile moteur en vrac",
       "reference": "Huile moteur pour véhicule léger",
-      "hint": "Pour chaque huile, indiquez le grade SAE, la norme de performance et le volume par livraison."
+      "hint": "Pour chaque huile, précisez le grade SAE, la norme de performance et le volume souhaité par livraison."
     }
   },
   "central-grease": {
@@ -498,9 +516,9 @@ const enquiryTopics = {
       "hint": "Pump model, specified NLGI grade, lowest line temperature, grease in use and quantity"
     },
     "fr": {
-      "label": "Demander une graisse pour graissage centralisé",
+      "label": "Obtenir un prix pour la graisse de mon système centralisé",
       "reference": "Graisse pour système de graissage centralisé",
-      "hint": "Modèle de pompe, grade NLGI prescrit, température minimale des conduites, graisse en service et quantité"
+      "hint": "Précisez le modèle de la pompe, le grade NLGI prescrit et la température minimale dans les conduites. Indiquez aussi la graisse utilisée et la quantité souhaitée."
     }
   }
 };
@@ -1257,7 +1275,7 @@ function initProductEnquiry() {
       + (choices.size ? '#' + choices : '');
     back.textContent = 'SINOPEC ' + item.reference;
     back.className = 'text-link';
-    intro.replaceChildren(back);
+    intro.replaceChildren(back, ' · ', translations[language].selectedProductHelp);
     choices.set('item', item.slug);
     link.href = duneQuote.carry(base(other()) + '#' + choices);
   }

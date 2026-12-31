@@ -7,8 +7,8 @@
       "Check the engine maker’s permitted SAE grades for the coldest start and the expected operating conditions. Both T700 oils list API CK-4. At 100 °C the data sheets give a typical viscosity of {value} for 10W-30 and {other} for {peer}. Confirm any additional manufacturer approvals in the engine manual."
     ],
     "fr": [
-      "La catégorie CK-4 suffit-elle pour choisir la 10W-30 ?",
-      "Vérifiez les grades SAE admis par le motoriste pour les démarrages les plus froids et les conditions de service prévues. Les deux huiles T700 indiquent API CK-4. À 100 °C, les fiches donnent une viscosité typique de {value} pour la 10W-30 et de {other} pour la {peer}. Vérifiez aussi les homologations exigées par le motoriste."
+      "La mention API CK-4 suffit-elle pour choisir une huile 10W-30 ?",
+      "Non. Les deux huiles T700 portent la mention API CK-4. À 100 °C, la viscosité typique est de {value} pour la 10W-30 et de {other} pour la {peer}. Consultez le manuel du moteur pour connaître les grades SAE permis à la température de démarrage la plus basse prévue et dans vos conditions de service. Vérifiez aussi les homologations exigées par le motoriste."
     ]
   },
   "tulux-t700-15w-40": {
@@ -19,8 +19,8 @@
       "Use 15W-40 only where the engine manual allows that grade and the oil meets all required specifications. At 150 °C, typical high-temperature, high-shear (HTHS) viscosity is {value} for 15W-40 and {other} for {peer}. The higher reading alone does not establish suitability. If the engines require different grades, request a separate quantity for each."
     ],
     "fr": [
-      "TULUX T700 15W-40 ou 10W-30 pour un parc de camions ?",
-      "Utilisez la 15W-40 seulement si le motoriste autorise ce grade et si l’huile répond à toutes les normes exigées. À 150 °C, la viscosité typique à haute température et à haut taux de cisaillement (HTHS) est de {value} pour la 15W-40 et de {other} pour la {peer}. La valeur la plus élevée ne suffit pas pour choisir. Si les moteurs exigent des grades différents, précisez la quantité de chaque grade."
+      "Quelle huile TULUX T700 choisir pour un parc de camions, la 15W-40 ou la 10W-30 ?",
+      "Choisissez la 15W-40 uniquement si le motoriste autorise ce grade et si l’huile respecte toutes les normes prescrites. À 150 °C, la viscosité typique à haute température et à haut taux de cisaillement (HTHS) est de {value} pour la 15W-40 et de {other} pour la {peer}. Une valeur plus élevée ne suffit pas à justifier ce choix. Si votre parc exige les deux grades, indiquez la quantité voulue pour chacun."
     ],
     "search": {
       "en": {
@@ -29,7 +29,7 @@
       },
       "fr": {
         "title": "SINOPEC TULUX T700 15W-40 | Huile diesel API CK-4",
-        "description": "Vérifiez les normes API CK-4 et ACEA E11 de la TULUX T700 15W-40, comparez la 10W-30 et demandez un devis en fût, en GRV ou en vrac au Canada ou aux États-Unis."
+        "description": "Comparez la TULUX T700 15W-40 (API CK-4, ACEA E11) à la 10W-30. Demandez un devis pour une livraison en fûts, en GRV ou en vrac au Canada ou aux États-Unis."
       }
     },
     "ordering": {
@@ -39,8 +39,8 @@
         "Choose packaging and request the PDS"
       ],
       "fr": [
-        "Comment demander un devis de TULUX T700 15W-40 en vrac ou en GRV avec la fiche technique ?",
-        "Pour un devis au Canada ou aux États-Unis, sélectionnez le format et demandez à DUNE ENERGY GLOBAL la fiche technique à jour de l’huile diesel SINOPEC TULUX T700 15W-40. Pour le vrac, indiquez le volume par livraison en litres ou en gallons américains et le raccord du réservoir. Pour les GRV, précisez la capacité et le nombre de contenants. Ajoutez le modèle du moteur et les homologations requises.",
+        "Comment demander un devis et la fiche technique pour la TULUX T700 15W-40 en vrac ou en GRV ?",
+        "Pour une livraison au Canada ou aux États-Unis, choisissez « Vrac » ou « Conteneur (GRV) ». Cochez « Fiche technique (PDS) » pour demander à DUNE ENERGY GLOBAL la fiche à jour de la SINOPEC TULUX T700 15W-40. Pour le vrac, précisez le volume par livraison en litres ou en gallons américains et le type de raccord du réservoir. Pour les GRV, indiquez le nombre de contenants et la capacité de chacun. Ajoutez le modèle du moteur et les homologations requises.",
         "Choisir le format et demander la fiche technique"
       ]
     }
@@ -53,8 +53,8 @@
       "Ask for viscosity data at the lowest oil temperature before the pump starts. Compare that figure with the pump’s maximum starting viscosity. AW 32 and {peer} both carry ISO VG 32, but their typical viscosity indices are {value} and {other} respectively. Neither index gives the starting viscosity."
     ],
     "fr": [
-      "Comment vérifier si l’AW 32 convient au démarrage à froid ?",
-      "Demandez la viscosité à la température minimale de l’huile avant le démarrage et comparez-la à la limite de la pompe. L’AW 32 et la {peer} sont de grade ISO VG 32. Leurs indices de viscosité typiques respectifs de {value} et de {other} ne donnent pas la viscosité au démarrage."
+      "L’AW 32 convient-elle au démarrage à froid ?",
+      "Demandez quelle sera la viscosité de l’huile à la température la plus basse prévue au démarrage. Comparez cette valeur à la limite indiquée par le fabricant de la pompe. L’AW 32 et la {peer} sont toutes deux de grade ISO VG 32. Leurs indices de viscosité typiques, respectivement de {value} et de {other}, ne permettent pas à eux seuls de connaître la viscosité au démarrage."
     ]
   },
   "aw-46": {
@@ -65,8 +65,8 @@
       "Read the fluid class on the service record as well as the grade. At 40 °C the typical viscosities are close, {value} for AW 46 and {other} for {peer}. Confirm that the system calls for L-HM and check compatibility with the oil in the reservoir before mixing."
     ],
     "fr": [
-      "Que vérifier avant de faire l’appoint avec l’AW 46 ?",
-      "Relevez la classe du fluide et le grade dans le registre d’entretien. À 40 °C, les viscosités typiques sont proches, soit {value} pour l’AW 46 et {other} pour la {peer}. Vérifiez que le circuit exige la classe L-HM et que les huiles sont compatibles avant tout mélange."
+      "Que faut-il vérifier avant de faire l’appoint avec de l’AW 46 ?",
+      "Consultez le registre d’entretien pour connaître la classe et le grade de l’huile déjà dans le réservoir. À 40 °C, l’AW 46 et la {peer} ont des viscosités typiques proches, soit {value} et {other} respectivement. Avant de faire l’appoint, vérifiez que le circuit exige une huile de classe L-HM et que l’AW 46 est compatible avec l’huile en place."
     ],
     "search": {
       "en": {
@@ -75,7 +75,7 @@
       },
       "fr": {
         "title": "Huile hydraulique SINOPEC AW 46 | ISO VG 46, L-HM",
-        "description": "Vérifiez si l’huile hydraulique antiusure SINOPEC AW 46 convient à votre pompe. Comparez la L-HV 46 et demandez un devis en fût avec la FDS en français."
+        "description": "L’huile hydraulique antiusure SINOPEC AW 46 convient-elle à votre pompe ? Comparez-la à la L-HV 46 et demandez un devis pour des fûts avec la FDS en français."
       }
     },
     "ordering": {
@@ -85,9 +85,9 @@
         "Request drums and a safety data sheet"
       ],
       "fr": [
-        "Puis-je demander de l’huile hydraulique SINOPEC AW 46 en fût avec une FDS en français ?",
-        "Oui. Pour un devis au Canada ou aux États-Unis, sélectionnez le format en fût et la fiche de données de sécurité (FDS). Indiquez la capacité et le nombre de fûts, la destination et le pays d’utilisation. Demandez à DUNE ENERGY GLOBAL la FDS en français et vérifiez la classe de fluide dans le manuel de la pompe avant d’accepter le devis.",
-        "Demander un devis en fût et une FDS"
+        "Puis-je demander de l’huile hydraulique SINOPEC AW 46 en fûts et obtenir la FDS en français ?",
+        "Oui. Pour une livraison au Canada ou aux États-Unis, choisissez « Fût » et cochez « Fiche de données de sécurité (FDS) ». Précisez le nombre de fûts, la capacité de chacun, le lieu de livraison et le pays d’utilisation. Indiquez à DUNE ENERGY GLOBAL que vous souhaitez la FDS en français. Avant d’accepter le devis, vérifiez la classe de fluide prescrite dans le manuel de la pompe.",
+        "Choisir le format en fût et demander la FDS"
       ]
     }
   },
@@ -99,8 +99,8 @@
       "First record the oil temperature under load and check the pump’s operating viscosity range. The data sheets list {value} for AW 68 and {other} for {peer} at 40 °C. Ask for the viscosity at the measured temperature before considering a grade change."
     ],
     "fr": [
-      "Faut-il passer de l’AW 46 à l’AW 68 si le circuit chauffe ?",
-      "Mesurez la température de l’huile en charge et relevez la plage de viscosité admissible de la pompe. Les fiches indiquent {value} pour l’AW 68 et {other} pour l’{peer} à 40 °C. Demandez la viscosité à la température mesurée avant d’envisager un changement de grade."
+      "Si le circuit chauffe, faut-il remplacer l’AW 46 par de l’AW 68 ?",
+      "Mesurez d’abord la température de l’huile en charge et vérifiez la plage de viscosité admise par la pompe. À 40 °C, les fiches indiquent une viscosité de {value} pour l’AW 68 et de {other} pour l’{peer}. Avant de changer de grade, demandez les valeurs de viscosité à la température que vous avez mesurée."
     ]
   },
   "l-hv-32": {
@@ -111,8 +111,8 @@
       "No. A pour point test measures oil flow under specific laboratory conditions. Use the pump maker’s start-up limit and a viscosity chart for the oil at the expected temperature. The typical viscosity index of L-HV 32 is {value}, compared with {other} for {peer}. The higher index indicates less change in viscosity with temperature."
     ],
     "fr": [
-      "Le point d’écoulement permet-il de décider quand démarrer la pompe ?",
-      "Non. Cet essai mesure l’écoulement de l’huile dans des conditions de laboratoire précises. Comparez la limite de démarrage de la pompe à la courbe de viscosité de l’huile à la température prévue. L’indice de viscosité typique de la L-HV 32 est de {value} contre {other} pour l’{peer}. Un indice plus élevé traduit une moindre variation de viscosité avec la température."
+      "Peut-on se fier au point d’écoulement pour démarrer une pompe à froid ?",
+      "Non. Le point d’écoulement est mesuré en laboratoire. Sur la courbe de viscosité de l’huile, relevez la valeur à la température prévue au démarrage. Comparez-la à la limite indiquée par le fabricant de la pompe. L’indice de viscosité typique est de {value} pour la L-HV 32 et de {other} pour l’{peer}. Plus l’indice est élevé, moins la viscosité varie avec la température."
     ]
   },
   "l-hv-46": {
@@ -123,8 +123,8 @@
       "Both oils are ISO VG 46. The typical viscosity index is {value} for L-HV 46 and {other} for {peer}. The higher index means viscosity varies less with temperature. Check the required ISO fluid class and the pump limits at both morning start-up and full operating temperature."
     ],
     "fr": [
-      "Quelle différence entre la L-HV 46 et l’AW 46 en extérieur ?",
-      "Les deux huiles sont de grade ISO VG 46. L’indice de viscosité typique est de {value} pour la L-HV 46 et de {other} pour l’{peer}. Plus l’indice est élevé, moins la viscosité varie avec la température. Vérifiez la classe ISO exigée et les limites de la pompe au démarrage le matin et en régime établi."
+      "Pour un engin qui travaille dehors, que choisir entre la L-HV 46 et l’AW 46 ?",
+      "Les deux huiles sont de grade ISO VG 46. L’indice de viscosité typique est de {value} pour la L-HV 46 et de {other} pour l’{peer}. Plus l’indice est élevé, moins la viscosité varie avec la température. Vérifiez la classe de fluide prescrite par le fabricant de la pompe et les limites de viscosité au démarrage à froid et en régime établi."
     ]
   },
   "l-ckd-150": {
@@ -135,8 +135,8 @@
       "Use it for comparison only. At 40 °C the 2017 sheet gives {value} for L-CKD 150 and {other} for {peer}. Read the reducer model and oil grade from the nameplate, confirm CKD in the manual and ask for the current sheet before setting acceptance limits."
     ],
     "fr": [
-      "La fiche L-CKD 150 de 2017 suffit-elle pour un cahier des charges ?",
-      "Utilisez-la uniquement pour comparer les grades. À 40 °C, la fiche de 2017 indique {value} pour la L-CKD 150 et {other} pour la {peer}. Relevez le modèle du réducteur et le grade sur la plaque, confirmez la classe CKD dans le manuel et demandez la fiche à jour avant de fixer les critères de réception."
+      "Peut-on rédiger un cahier des charges à partir de la fiche de 2017 ?",
+      "Réservez cette fiche à la comparaison des grades. À 40 °C, elle indique une viscosité de {value} pour la L-CKD 150 et de {other} pour la {peer}. Relevez le modèle et le grade sur la plaque du réducteur, puis vérifiez dans le manuel que la classe CKD est bien prescrite. Demandez la fiche à jour avant de fixer les critères d’acceptation."
     ]
   },
   "l-ckd-220": {
@@ -147,8 +147,8 @@
       "Include the reducer model, gear type, oil temperature under steady load and any shock loads at start-up. The 2017 sheet lists {value} at 40 °C for L-CKD 220 and {other} for {peer}. If the conveyor load has changed, confirm the grade with the reducer maker before switching."
     ],
     "fr": [
-      "Que relever sur un convoyeur qui utilise une huile ISO VG 220 ?",
-      "Précisez le modèle du réducteur, le type d’engrenage, la température de l’huile en charge stable et les chocs au démarrage. À 40 °C, la fiche de 2017 indique {value} pour la L-CKD 220 et {other} pour la {peer}. Si la charge a changé, faites confirmer le grade par le fabricant du réducteur."
+      "Quelles précisions fournir pour un convoyeur qui utilise une huile ISO VG 220 ?",
+      "Indiquez le modèle du réducteur, le type d’engrenage et la température de l’huile à charge constante. Signalez tout choc au démarrage. À 40 °C, la fiche de 2017 indique une viscosité de {value} pour la L-CKD 220 et de {other} pour la {peer}. Si la charge a changé, faites confirmer le grade par le fabricant du réducteur."
     ]
   },
   "l-ckd-320": {
@@ -159,8 +159,8 @@
       "Check the reducer manual for the gear type, lubrication method and specified grade. The 2017 sheet lists a viscosity at 40 °C of {value} for L-CKD 320 and {other} for {peer}. A crusher’s duty alone cannot establish which oil the gearbox needs."
     ],
     "fr": [
-      "Un réducteur de concasseur exige-t-il toujours le grade ISO VG 320 ?",
-      "Consultez le manuel du réducteur pour le type d’engrenage, le mode de lubrification et le grade prescrit. À 40 °C, la fiche de 2017 indique une viscosité de {value} pour la L-CKD 320 et de {other} pour la {peer}. La seule fonction du concasseur ne suffit pas pour choisir l’huile."
+      "Le réducteur d’un concasseur exige-t-il toujours une huile ISO VG 320 ?",
+      "Non. Le choix de l’huile dépend du réducteur. Consultez son manuel pour connaître le type d’engrenage, le mode de lubrification et le grade prescrit. À 40 °C, la fiche de 2017 indique une viscosité de {value} pour la L-CKD 320 et de {other} pour la {peer}."
     ]
   },
   "ep-lithium-0": {
@@ -171,8 +171,8 @@
       "Check the pump maker’s limits for the line length, bore and lowest temperature. The worked penetration after 60 strokes is {value} for NLGI 0 and {other} for {peer}. The larger reading indicates a softer grease. Ask for low-temperature pumpability data for the actual system."
     ],
     "fr": [
-      "La graisse NLGI 0 atteindra-t-elle le bout du circuit par temps froid ?",
-      "Vérifiez les limites de la pompe selon la longueur des conduites, leur diamètre intérieur et la température minimale. La pénétration après 60 coups est de {value} pour le grade NLGI 0 et de {other} pour la {peer}. Une valeur plus élevée indique une graisse plus souple. Demandez les données de pompabilité à froid adaptées au circuit."
+      "Par temps froid, la graisse NLGI 0 atteindra-t-elle le dernier point de graissage ?",
+      "Vérifiez les limites de la pompe en tenant compte de la longueur et du diamètre intérieur des conduites ainsi que de la température minimale du circuit. La pénétration après 60 coups est de {value} pour la graisse NLGI 0 et de {other} pour la {peer}. Plus la valeur est élevée, plus la graisse est souple. Demandez les données de pompabilité à froid pour vos conditions de service."
     ]
   },
   "ep-lithium-1": {
@@ -184,7 +184,7 @@
     ],
     "fr": [
       "Peut-on mélanger deux graisses au lithium si le roulement exige le grade NLGI 1 ?",
-      "La mention « lithium » ne suffit pas à établir la compatibilité. Comparez les épaississants et les huiles de base, puis demandez la procédure de remplacement pour les deux références exactes. Les pénétrations après 60 coups de {value} pour le grade NLGI 1 et de {other} pour la {peer} décrivent uniquement la consistance."
+      "La mention « lithium » ne garantit pas la compatibilité. Comparez les épaississants et les huiles de base, puis demandez comment passer d’une graisse à l’autre en précisant les deux produits. Après 60 coups, la pénétration atteint {value} pour la graisse NLGI 1 et {other} pour la {peer}. Cet essai renseigne uniquement sur la consistance."
     ]
   },
   "ep-lithium-2": {
@@ -195,8 +195,8 @@
       "A smaller penetration reading means firmer grease. After 60 strokes the sheet lists {value} for NLGI 2 and {other} for {peer}. Check the bearing maker’s base oil viscosity and load requirements separately. For a dusty or wet bearing, also check the seals and the recommended greasing interval."
     ],
     "fr": [
-      "Que signifie le grade NLGI 2 pour une graisse de roulement ?",
-      "Une pénétration plus faible indique une graisse plus ferme. Après 60 coups, la fiche indique {value} pour le grade NLGI 2 et {other} pour la {peer}. Vérifiez séparément la viscosité de l’huile de base et la charge prescrites par le fabricant. En présence de poussière ou d’eau, vérifiez aussi les joints et la fréquence de graissage."
+      "Que signifie le grade NLGI 2 pour une graisse à roulements ?",
+      "Le grade indique la consistance de la graisse. Plus la pénétration est faible, plus la graisse est ferme. Après 60 coups, la pénétration est de {value} pour la graisse NLGI 2 et de {other} pour la {peer}. Vérifiez séparément la viscosité de l’huile de base et la charge admissible du roulement. Si le roulement est exposé à l’eau ou à la poussière, vérifiez aussi les joints et la fréquence de graissage."
     ]
   },
   "to-4-10w": {
@@ -207,8 +207,8 @@
       "Find the hydraulic circuit and the transmission on separate lines of the machine’s lubrication chart. Use 10W only where the chart permits it for the expected temperature range. At 40 °C the sheet lists {value} for 10W and {other} for {peer}, even though both carry the TO-4 designation."
     ],
     "fr": [
-      "Dans quel compartiment utiliser la TO-4 SAE 10W ?",
-      "Repérez séparément le circuit hydraulique et la transmission sur le plan de lubrification de l’engin. Réservez la 10W aux compartiments qui l’admettent pour la plage de températures prévue. À 40 °C, la fiche indique {value} pour la 10W et {other} pour la {peer}, toutes deux de spécification TO-4."
+      "La TO-4 SAE 10W convient-elle au circuit hydraulique ou à la transmission ?",
+      "Dans le tableau de lubrification de l’engin, vérifiez séparément le grade prescrit pour le circuit hydraulique et pour la transmission. Utilisez la 10W uniquement là où le constructeur la permet aux températures prévues. Même si les deux huiles portent la désignation TO-4, leur viscosité à 40 °C diffère. Elle est de {value} pour la 10W et de {other} pour la {peer}."
     ]
   },
   "to-4-30": {
@@ -219,8 +219,8 @@
       "Send the transmission model and the manual entry for its clutch friction requirements. The typical viscosity at 40 °C is {value} for SAE 30 and {other} for {peer}. Check the transmission entry even if the final drive on the same machine uses a heavier TO-4 grade."
     ],
     "fr": [
-      "Comment préciser le grade SAE 30 pour une transmission powershift ?",
-      "Indiquez le modèle de transmission et les exigences de friction des embrayages inscrites dans le manuel. La viscosité typique à 40 °C est de {value} pour le grade SAE 30 et de {other} pour la {peer}. Vérifiez la prescription de la transmission même si le réducteur final utilise une huile TO-4 plus visqueuse."
+      "Quelle huile SAE 30 pour une transmission à changement de vitesse sous charge ?",
+      "Indiquez le modèle de la transmission et recopiez le passage du manuel qui précise les exigences de friction des embrayages. À 40 °C, la viscosité typique est de {value} pour la SAE 30 et de {other} pour la {peer}. Suivez les consignes propres à la transmission, même si le réducteur final du même engin utilise une huile TO-4 plus visqueuse."
     ]
   },
   "to-4-50": {
@@ -231,8 +231,8 @@
       "Only if the transmission specifications also allow TO-4 SAE 50 for those conditions. At 40 °C the sheet lists {value} for SAE 50 and {other} for {peer}. Record the grade and refill capacity of each compartment separately before combining quantities."
     ],
     "fr": [
-      "La SAE 50 du réducteur final convient-elle aussi à la transmission ?",
-      "Seulement si les prescriptions de la transmission permettent aussi la TO-4 SAE 50 dans ces conditions. À 40 °C, la fiche indique {value} pour le grade SAE 50 et {other} pour la {peer}. Notez séparément le grade et le volume de remplissage de chaque compartiment avant d’additionner les quantités."
+      "Peut-on utiliser la SAE 50 du réducteur final dans la boîte de vitesses ?",
+      "Seulement si le constructeur autorise aussi la TO-4 SAE 50 dans la boîte de vitesses pour les conditions prévues. À 40 °C, la fiche indique une viscosité de {value} pour la SAE 50 et de {other} pour la {peer}. Notez séparément le grade et la capacité de remplissage de chaque compartiment avant d’additionner les quantités d’une même huile."
     ]
   },
   "to-4-60": {
@@ -243,8 +243,8 @@
       "Record the drive model, duty cycle, peak load and ambient temperature range. The typical viscosity at 40 °C is {value} for SAE 60 and {other} for {peer}. Confirm the permitted grade on the drive’s temperature chart before changing oil in response to a load increase."
     ],
     "fr": [
-      "Une charge accrue justifie-t-elle le passage à la TO-4 SAE 60 ?",
-      "Notez le modèle du réducteur, le cycle de travail, la charge maximale et la plage de températures ambiantes. La viscosité typique à 40 °C est de {value} pour le grade SAE 60 et de {other} pour la {peer}. Vérifiez le grade admis dans le tableau des températures du constructeur avant de changer d’huile."
+      "Faut-il passer à la TO-4 SAE 60 si la charge augmente ?",
+      "Notez le modèle du réducteur, le cycle de travail, la charge maximale et les températures ambiantes prévues. À 40 °C, la viscosité typique est de {value} pour la SAE 60 et de {other} pour la {peer}. Avant de changer d’huile, consultez le tableau du constructeur pour vérifier quels grades conviennent à ces températures."
     ]
   }
 }

@@ -14,20 +14,20 @@
     "alternate": "/fr/mail/",
     "language": "en",
     "title": "Product enquiry | DUNE ENERGY GLOBAL",
-    "description": "Send a product and supply enquiry to DUNE ENERGY GLOBAL.",
+    "description": "Ask DUNE ENERGY GLOBAL for a quote on one or more products. Include quantities and a delivery location if known, or request technical and safety data sheets.",
     "file": "mail/index.html",
     "kind": "ContactPage",
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/lubricants/",
     "alternate": "/fr/lubrifiants/",
     "language": "en",
     "title": "Lubricant Supplier for Canada and the US | DUNE ENERGY GLOBAL",
-    "description": "Compare automotive and industrial Lubricants from DUNE. Request a quote for SINOPEC drums, IBC totes or bulk supply to a US or Canadian destination.",
+    "description": "Compare heavy-duty Lubricants for trucks and industrial equipment. Request a DUNE quote for engine oil, hydraulic oil and grease in Canada or the US.",
     "file": "lubricants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/products/",
@@ -37,7 +37,7 @@
     "description": "Explore the product categories for your application, then send the specifications, quantity and destination needed for a quotation.",
     "file": "products/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/products/sinopec/",
@@ -237,17 +237,17 @@
     "description": "Compare SINOPEC TULUX T700 15W-40 and 10W-30 diesel oils for your fleet. Check API CK-4 requirements and request a quote for Canada or the US.",
     "file": "products/heavy-duty-diesel-engine-oils/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/products/industrial-lubricants/",
     "alternate": "/fr/products/lubrifiants-industriels/",
     "language": "en",
     "title": "Industrial Lubricants and Hydraulic Oil | DUNE ENERGY GLOBAL",
-    "description": "Request industrial Lubricants for Canada or the US. Compare SINOPEC AW 46 and L-HV 46 hydraulic oil and check which ISO VG 46 specification to quote.",
+    "description": "Compare ISO VG 46 hydraulic oils for your pump. Check SINOPEC AW 46 and L-HV 46 specifications and request a quote for drums or pails in Canada or the US.",
     "file": "products/industrial-lubricants/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/products/transmission-and-gear-oils/",
@@ -257,7 +257,7 @@
     "description": "Enquire about ATF, CVT, DCT, manual transmission and automotive gear oils. Identify the transmission or axle and exact manufacturer specification.",
     "file": "products/transmission-and-gear-oils/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/products/lubricating-greases/",
@@ -307,157 +307,157 @@
     "description": "Demandez un devis à DUNE ENERGY GLOBAL pour des lubrifiants multimarques ou des produits énergétiques. Précisez la quantité et la destination.",
     "file": "fr/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/mail/",
     "alternate": "/mail/",
     "language": "fr",
     "title": "Demande de prix | DUNE ENERGY GLOBAL",
-    "description": "Envoyez une demande de produits et d’approvisionnement à DUNE ENERGY GLOBAL.",
+    "description": "Demandez un devis à DUNE ENERGY GLOBAL pour un ou plusieurs produits. Vous pouvez aussi demander les fiches techniques et les fiches de données de sécurité.",
     "file": "fr/mail/index.html",
     "kind": "ContactPage",
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/lubrifiants/",
     "alternate": "/lubricants/",
     "language": "fr",
     "title": "Fournisseur de lubrifiants au Canada et aux États-Unis | DUNE ENERGY GLOBAL",
-    "description": "Demandez un devis à DUNE pour des lubrifiants industriels ou automobiles au Canada et aux États-Unis. Comparez les grades SINOPEC et précisez le format.",
+    "description": "Vous cherchez des lubrifiants au Québec, ailleurs au Canada ou aux États-Unis ? Comparez les huiles et les graisses et demandez un devis pour votre site.",
     "file": "fr/lubrifiants/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/",
     "alternate": "/products/",
     "language": "fr",
     "title": "Lubrifiants et produits énergétiques | DUNE ENERGY GLOBAL",
-    "description": "Consultez les catégories adaptées à votre application, puis transmettez les spécifications, la quantité et la destination pour obtenir un devis.",
+    "description": "Choisissez le produit adapté à votre équipement. Pour obtenir un devis, précisez les caractéristiques recherchées, la quantité et le lieu de livraison.",
     "file": "fr/products/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/",
     "alternate": "/products/sinopec/",
     "language": "fr",
     "title": "Lubrifiants SINOPEC | Huiles et graisses par grade | DUNE ENERGY GLOBAL",
-    "description": "Comparez les huiles moteur, hydrauliques, pour réducteurs et transmissions, ainsi que les graisses. Consultez les fiches par grade et demandez un devis.",
+    "description": "Comparez les huiles et les graisses SINOPEC par grade. Consultez les fiches techniques en français et demandez un devis pour un ou plusieurs produits.",
     "file": "fr/products/sinopec/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/tulux-t700-10w-30/",
     "alternate": "/products/sinopec/tulux-t700-10w-30/",
     "language": "fr",
     "title": "SINOPEC TULUX T700 E11/CK-4 10W-30 | Huile moteur diesel | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC TULUX T700 E11/CK-4 10W-30 · Huile moteur diesel. La catégorie CK-4 suffit-elle pour choisir la 10W-30 ?",
+    "description": "SINOPEC TULUX T700 E11/CK-4 10W-30 · Huile moteur diesel. La mention API CK-4 suffit-elle pour choisir une huile 10W-30 ?",
     "file": "fr/products/sinopec/tulux-t700-10w-30/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/tulux-t700-15w-40/",
     "alternate": "/products/sinopec/tulux-t700-15w-40/",
     "language": "fr",
     "title": "SINOPEC TULUX T700 15W-40 | Huile diesel API CK-4 | DUNE ENERGY GLOBAL",
-    "description": "Vérifiez les normes API CK-4 et ACEA E11 de la TULUX T700 15W-40, comparez la 10W-30 et demandez un devis en fût, en GRV ou en vrac au Canada ou aux États-Unis.",
+    "description": "Comparez la TULUX T700 15W-40 (API CK-4, ACEA E11) à la 10W-30. Demandez un devis pour une livraison en fûts, en GRV ou en vrac au Canada ou aux États-Unis.",
     "file": "fr/products/sinopec/tulux-t700-15w-40/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/aw-32/",
     "alternate": "/products/sinopec/aw-32/",
     "language": "fr",
     "title": "SINOPEC AW 32 (L-HM) | Huile hydraulique antiusure | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 32 (L-HM) · Huile hydraulique antiusure, ISO VG 32. Comment vérifier si l’AW 32 convient au démarrage à froid ?",
+    "description": "SINOPEC AW 32 (L-HM) · Huile hydraulique antiusure, ISO VG 32. L’AW 32 convient-elle au démarrage à froid ?",
     "file": "fr/products/sinopec/aw-32/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/aw-46/",
     "alternate": "/products/sinopec/aw-46/",
     "language": "fr",
     "title": "Huile hydraulique SINOPEC AW 46 | ISO VG 46, L-HM | DUNE ENERGY GLOBAL",
-    "description": "Vérifiez si l’huile hydraulique antiusure SINOPEC AW 46 convient à votre pompe. Comparez la L-HV 46 et demandez un devis en fût avec la FDS en français.",
+    "description": "L’huile hydraulique antiusure SINOPEC AW 46 convient-elle à votre pompe ? Comparez-la à la L-HV 46 et demandez un devis pour des fûts avec la FDS en français.",
     "file": "fr/products/sinopec/aw-46/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/aw-68/",
     "alternate": "/products/sinopec/aw-68/",
     "language": "fr",
     "title": "SINOPEC AW 68 (L-HM) | Huile hydraulique antiusure | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC AW 68 (L-HM) · Huile hydraulique antiusure, ISO VG 68. Faut-il passer de l’AW 46 à l’AW 68 si le circuit chauffe ?",
+    "description": "SINOPEC AW 68 (L-HM) · Huile hydraulique antiusure, ISO VG 68. Si le circuit chauffe, faut-il remplacer l’AW 46 par de l’AW 68 ?",
     "file": "fr/products/sinopec/aw-68/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/l-hv-32/",
     "alternate": "/products/sinopec/l-hv-32/",
     "language": "fr",
     "title": "SINOPEC L-HV 32 | Huile hydraulique basse température | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC L-HV 32 · Huile hydraulique basse température, ISO VG 32. Le point d’écoulement permet-il de décider quand démarrer la pompe ?",
+    "description": "SINOPEC L-HV 32 · Huile hydraulique basse température, ISO VG 32. Peut-on se fier au point d’écoulement pour démarrer une pompe à froid ?",
     "file": "fr/products/sinopec/l-hv-32/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/l-hv-46/",
     "alternate": "/products/sinopec/l-hv-46/",
     "language": "fr",
     "title": "SINOPEC L-HV 46 | Huile hydraulique basse température | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC L-HV 46 · Huile hydraulique basse température, ISO VG 46. Quelle différence entre la L-HV 46 et l’AW 46 en extérieur ?",
+    "description": "SINOPEC L-HV 46 · Huile hydraulique basse température, ISO VG 46. Pour un engin qui travaille dehors, que choisir entre la L-HV 46 et l’AW 46 ?",
     "file": "fr/products/sinopec/l-hv-46/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/l-ckd-150/",
     "alternate": "/products/sinopec/l-ckd-150/",
     "language": "fr",
     "title": "SINOPEC L-CKD 150 | Huile pour réducteurs industriels | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC L-CKD 150 · Huile pour réducteurs industriels, ISO VG 150. La fiche L-CKD 150 de 2017 suffit-elle pour un cahier des charges ?",
+    "description": "SINOPEC L-CKD 150 · Huile pour réducteurs industriels, ISO VG 150. Peut-on rédiger un cahier des charges à partir de la fiche de 2017 ?",
     "file": "fr/products/sinopec/l-ckd-150/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/l-ckd-220/",
     "alternate": "/products/sinopec/l-ckd-220/",
     "language": "fr",
     "title": "SINOPEC L-CKD 220 | Huile pour réducteurs industriels | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC L-CKD 220 · Huile pour réducteurs industriels, ISO VG 220. Que relever sur un convoyeur qui utilise une huile ISO VG 220 ?",
+    "description": "SINOPEC L-CKD 220 · Huile pour réducteurs industriels, ISO VG 220. Quelles précisions fournir pour un convoyeur qui utilise une huile ISO VG 220 ?",
     "file": "fr/products/sinopec/l-ckd-220/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/l-ckd-320/",
     "alternate": "/products/sinopec/l-ckd-320/",
     "language": "fr",
     "title": "SINOPEC L-CKD 320 | Huile pour réducteurs industriels | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC L-CKD 320 · Huile pour réducteurs industriels, ISO VG 320. Un réducteur de concasseur exige-t-il toujours le grade ISO VG 320 ?",
+    "description": "SINOPEC L-CKD 320 · Huile pour réducteurs industriels, ISO VG 320. Le réducteur d’un concasseur exige-t-il toujours une huile ISO VG 320 ?",
     "file": "fr/products/sinopec/l-ckd-320/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/ep-lithium-0/",
     "alternate": "/products/sinopec/ep-lithium-0/",
     "language": "fr",
     "title": "SINOPEC EP Lithium NLGI 0 | Graisse au lithium extrême pression | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC EP Lithium NLGI 0 · Graisse au lithium extrême pression. La graisse NLGI 0 atteindra-t-elle le bout du circuit par temps froid ?",
+    "description": "SINOPEC EP Lithium NLGI 0 · Graisse au lithium extrême pression. Par temps froid, la graisse NLGI 0 atteindra-t-elle le dernier point de graissage ?",
     "file": "fr/products/sinopec/ep-lithium-0/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/ep-lithium-1/",
@@ -467,117 +467,117 @@
     "description": "SINOPEC EP Lithium NLGI 1 · Graisse au lithium extrême pression. Peut-on mélanger deux graisses au lithium si le roulement exige le grade NLGI 1 ?",
     "file": "fr/products/sinopec/ep-lithium-1/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/ep-lithium-2/",
     "alternate": "/products/sinopec/ep-lithium-2/",
     "language": "fr",
     "title": "SINOPEC EP Lithium NLGI 2 | Graisse au lithium extrême pression | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC EP Lithium NLGI 2 · Graisse au lithium extrême pression. Que signifie le grade NLGI 2 pour une graisse de roulement ?",
+    "description": "SINOPEC EP Lithium NLGI 2 · Graisse au lithium extrême pression. Que signifie le grade NLGI 2 pour une graisse à roulements ?",
     "file": "fr/products/sinopec/ep-lithium-2/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/to-4-10w/",
     "alternate": "/products/sinopec/to-4-10w/",
     "language": "fr",
     "title": "SINOPEC TO-4 SAE 10W | Huile de transmission hors route | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC TO-4 SAE 10W · Huile de transmission hors route. Dans quel compartiment utiliser la TO-4 SAE 10W ?",
+    "description": "SINOPEC TO-4 SAE 10W · Huile de transmission hors route. La TO-4 SAE 10W convient-elle au circuit hydraulique ou à la transmission ?",
     "file": "fr/products/sinopec/to-4-10w/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/to-4-30/",
     "alternate": "/products/sinopec/to-4-30/",
     "language": "fr",
     "title": "SINOPEC TO-4 SAE 30 | Huile de transmission hors route | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC TO-4 SAE 30 · Huile de transmission hors route. Comment préciser le grade SAE 30 pour une transmission powershift ?",
+    "description": "SINOPEC TO-4 SAE 30 · Huile de transmission hors route. Quelle huile SAE 30 pour une transmission à changement de vitesse sous charge ?",
     "file": "fr/products/sinopec/to-4-30/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/to-4-50/",
     "alternate": "/products/sinopec/to-4-50/",
     "language": "fr",
     "title": "SINOPEC TO-4 SAE 50 | Huile de transmission hors route | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC TO-4 SAE 50 · Huile de transmission hors route. La SAE 50 du réducteur final convient-elle aussi à la transmission ?",
+    "description": "SINOPEC TO-4 SAE 50 · Huile de transmission hors route. Peut-on utiliser la SAE 50 du réducteur final dans la boîte de vitesses ?",
     "file": "fr/products/sinopec/to-4-50/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/sinopec/to-4-60/",
     "alternate": "/products/sinopec/to-4-60/",
     "language": "fr",
     "title": "SINOPEC TO-4 SAE 60 | Huile de transmission hors route | DUNE ENERGY GLOBAL",
-    "description": "SINOPEC TO-4 SAE 60 · Huile de transmission hors route. Une charge accrue justifie-t-elle le passage à la TO-4 SAE 60 ?",
+    "description": "SINOPEC TO-4 SAE 60 · Huile de transmission hors route. Faut-il passer à la TO-4 SAE 60 si la charge augmente ?",
     "file": "fr/products/sinopec/to-4-60/index.html",
     "kind": "ItemPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/huiles-moteur-vehicules-legers/",
     "alternate": "/products/passenger-car-engine-oils/",
     "language": "fr",
     "title": "Huiles moteur pour véhicules légers | DUNE ENERGY GLOBAL",
-    "description": "Demandez une huile moteur selon la marque, le grade SAE, la norme API/ACEA et les exigences du véhicule. Précisez quantité, emballage et destination.",
+    "description": "Pour choisir une huile moteur, vérifiez le grade SAE et les normes API ou ACEA dans le manuel du véhicule. Précisez la quantité et le lieu de livraison.",
     "file": "fr/products/huiles-moteur-vehicules-legers/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/huiles-moteur-diesel-poids-lourds/",
     "alternate": "/products/heavy-duty-diesel-engine-oils/",
     "language": "fr",
-    "title": "Huiles diesel poids lourds | 15W-40 et 10W-30 | DUNE ENERGY GLOBAL",
-    "description": "Comparez les huiles diesel SINOPEC TULUX T700 15W-40 et 10W-30. Vérifiez la norme API CK-4 et demandez un devis pour le Canada ou les États-Unis.",
+    "title": "Huiles moteur pour poids lourds | 15W-40 et 10W-30 | DUNE ENERGY GLOBAL",
+    "description": "Quelle huile moteur diesel choisir pour votre parc de camions ? Comparez les grades 15W-40 et 10W-30 de la gamme SINOPEC TULUX T700 et demandez un devis.",
     "file": "fr/products/huiles-moteur-diesel-poids-lourds/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/lubrifiants-industriels/",
     "alternate": "/products/industrial-lubricants/",
     "language": "fr",
     "title": "Lubrifiants industriels et huiles hydrauliques | DUNE ENERGY GLOBAL",
-    "description": "Demandez un devis au Canada ou aux États-Unis. Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46 selon la classe et le grade ISO VG 46.",
+    "description": "Comparez les huiles hydrauliques SINOPEC AW 46 et L-HV 46. Demandez un devis pour vos lubrifiants industriels au Québec, ailleurs au Canada ou aux États-Unis.",
     "file": "fr/products/lubrifiants-industriels/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/huiles-transmission-engrenages/",
     "alternate": "/products/transmission-and-gear-oils/",
     "language": "fr",
     "title": "Huiles de transmission et d’engrenages | DUNE ENERGY GLOBAL",
-    "description": "Demandez des fluides ATF, CVT, DCT et huiles pour boîtes manuelles ou ponts. Identifiez la transmission et la spécification exacte du constructeur.",
+    "description": "Quel fluide choisir pour une boîte automatique, CVT ou à double embrayage (DCT) ? Vérifiez le code de la boîte et la spécification du constructeur.",
     "file": "fr/products/huiles-transmission-engrenages/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-20"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/graisses-lubrifiantes/",
     "alternate": "/products/lubricating-greases/",
     "language": "fr",
     "title": "Graisses pour roulements | EP Lithium NLGI 0, 1 et 2 | DUNE ENERGY GLOBAL",
-    "description": "Comparez les graisses SINOPEC EP Lithium NLGI 0, 1 et 2 pour roulements et graissage centralisé. Demandez un devis en cartouches ou en seaux.",
+    "description": "Comparez les graisses SINOPEC EP Lithium NLGI 0, 1 et 2 pour roulements et graissage centralisé. Précisez le nombre de cartouches ou de seaux voulu.",
     "file": "fr/products/graisses-lubrifiantes/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/products/produits-energetiques/",
     "alternate": "/products/energy-products/",
     "language": "fr",
     "title": "Produits énergétiques | DUNE ENERGY GLOBAL",
-    "description": "Précisez produit énergétique, spécification, volume, mode de livraison et destination dans votre demande. Les conditions sont confirmées par devis.",
+    "description": "Vous cherchez un produit énergétique ? Pour obtenir un devis, précisez la norme, le volume requis, le mode de livraison et la destination.",
     "file": "fr/products/produits-energetiques/index.html",
     "kind": "CollectionPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/guides/lubricant-selection/",
@@ -587,7 +587,7 @@
     "description": "Comparez SAE 5W-30 et 75W-90, ISO VG 46 et NLGI 2. Distinguez la viscosité des huiles de la consistance des graisses et vérifiez les exigences du fabricant.",
     "file": "fr/guides/lubricant-selection/index.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-30"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/fr/about/",
@@ -597,7 +597,7 @@
     "description": "DUNE ENERGY GLOBAL : vente de lubrifiants multimarques et de produits énergétiques. Découvrez l’entreprise et préparez votre demande de devis.",
     "file": "fr/about/index.html",
     "kind": "AboutPage",
-    "lastmod": "2026-12-17"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/privacy.html",
@@ -617,7 +617,7 @@
     "description": "Comment Dune Energy Global Inc. recueille, utilise et communique les renseignements transmis par energydune.com et par courriel.",
     "file": "privacy-fr.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-12"
+    "lastmod": "2026-12-31"
   },
   {
     "path": "/terms.html",
@@ -637,6 +637,6 @@
     "description": "Conditions d’utilisation du site de DUNE, y compris les règles de recherche, de citation et d’entraînement de modèles d’IA sur les contenus publics.",
     "file": "terms-fr.html",
     "kind": "WebPage",
-    "lastmod": "2026-12-24"
+    "lastmod": "2026-12-31"
   }
 ]
